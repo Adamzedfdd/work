@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyGuide Morocco - Réalisez vos ambitions internationales | Orientation universitaire & Bourses d'études</title>
+    <meta name="description" content="StudyGuide Morocco, votre partenaire de confiance pour réaliser vos ambitions académiques internationales. 1000+ étudiants accompagnés, 50M$ de bourses obtenues, 7 ans d'expertise.">
+    <meta name="keywords" content="orientation universitaire, bourses études, SAT, IELTS, GRE, universités internationales, Maroc, Casablanca">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://studyguide.ma/">
+    <meta property="og:title" content="StudyGuide Morocco - Réalisez vos ambitions internationales">
+    <meta property="og:description" content="Experts en orientation universitaire & bourses à l'étranger. 1000+ étudiants accompagnés avec succès.">
+    <meta property="og:image" content="https://studyguide.ma/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://studyguide.ma/">
+    <meta property="twitter:title" content="StudyGuide Morocco - Réalisez vos ambitions internationales">
+    <meta property="twitter:description" content="Experts en orientation universitaire & bourses à l'étranger. 1000+ étudiants accompagnés avec succès.">
+    <meta property="twitter:image" content="https://studyguide.ma/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "StudyGuide Morocco",
+        "description": "Experts en orientation universitaire et bourses d'études à l'étranger",
+        "url": "https://studyguide.ma",
+        "telephone": "+212664646693",
+        "email": "infos@studyguide.ma",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "36A, Boulevard Anfa 12ème étage",
+            "addressLocality": "Casablanca",
+            "addressCountry": "MA"
+        },
+        "sameAs": [
+            "https://www.instagram.com/studyguidemorocco",
+            "https://www.facebook.com/studyguidemorocco",
+            "https://www.linkedin.com/company/studyguidemorocco",
+            "https://www.tiktok.com/@studyguidemorocco"
+        ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="logo-animation">
+                <h1>StudyGuide</h1>
+                <span>Morocco</span>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p>Chargement de votre avenir...</p>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-trail"></div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">StudyGuide</span>
+                    <span class="logo-sub">Morocco</span>
+                </div>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#accueil" class="nav-link active" data-section="accueil">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </a>
+                <a href="#services" class="nav-link" data-section="services">
+                    <i class="fas fa-star"></i>
+                    <span>Services</span>
+                </a>
+                <a href="#tarifs" class="nav-link" data-section="tarifs">
+                    <i class="fas fa-tags"></i>
+                    <span>Tarifs</span>
+                </a>
+                <a href="#success-stories" class="nav-link" data-section="success-stories">
+                    <i class="fas fa-trophy"></i>
+                    <span>Success Stories</span>
+                </a>
+                <a href="#processus" class="nav-link" data-section="processus">
+                    <i class="fas fa-route"></i>
+                    <span>Processus</span>
+                </a>
+                <a href="#equipe" class="nav-link" data-section="equipe">
+                    <i class="fas fa-users"></i>
+                    <span>Équipe</span>
+                </a>
+                <a href="#contact" class="nav-link" data-section="contact">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+                <button class="cta-button nav-cta">
+                    <span>Consultation Gratuite</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="scroll-progress">
+            <div class="progress-bar"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-background">
+            <!-- 3D Globe Container -->
+            <div class="globe-container" id="globe-container"></div>
+            
+            <!-- Floating Elements -->
+            <div class="floating-elements">
+                <div class="floating-element" data-speed="2">
+                    <i class="fas fa-plane"></i>
+                </div>
+                <div class="floating-element" data-speed="3">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="floating-element" data-speed="1.5">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <div class="floating-element" data-speed="2.5">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="floating-element" data-speed="1.8">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="floating-element" data-speed="2.2">
+                    <i class="fas fa-medal"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-icon">🏆</span>
+                <span class="badge-text">Leader de l'orientation universitaire au Maroc</span>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="title-line">Réalisez vos</span>
+                <span class="title-line highlight">ambitions</span>
+                <span class="title-line">internationales</span>
+                <span class="title-line">avec StudyGuide</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                Experts en orientation universitaire & bourses à l'étranger
+                <br>
+                <span class="subtitle-highlight">Votre passeport vers l'excellence académique mondiale</span>
+            </p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="1000">0</div>
+                    <div class="stat-label">Élèves accompagnés</div>
+                    <div class="stat-plus">+</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-label">Millions $ de bourses</div>
+                    <div class="stat-plus">M$</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="95">0</div>
+                    <div class="stat-label">Taux de réussite</div>
+                    <div class="stat-plus">%</div>
+                </div>
+            </div>
+            
+            <div class="hero-cta">
+                <button class="cta-primary" id="hero-cta-primary">
+                    <span class="cta-text">Réserver ma consultation gratuite</span>
+                    <span class="cta-icon"><i class="fas fa-calendar-check"></i></span>
+                    <div class="cta-particles"></div>
+                </button>
+                <button class="cta-secondary" id="hero-cta-secondary">
+                    <span class="cta-text">Découvrir nos success stories</span>
+                    <span class="cta-icon"><i class="fas fa-play"></i></span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-text">Découvrir</div>
+            <div class="scroll-arrow">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Numbers Section -->
+    <section class="trust-numbers" id="trust-numbers">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-highlight">Chiffres</span> de Confiance
+                </h2>
+                <p class="section-subtitle">
+                    Des résultats qui parlent d'eux-mêmes
+                </p>
+            </div>
+            
+            <div class="numbers-grid">
+                <div class="number-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="number-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="number-value" data-count="1000">0</div>
+                    <div class="number-suffix">+</div>
+                    <div class="number-label">Élèves accompagnés avec succès</div>
+                    <div class="number-description">Depuis notre création en 2017</div>
+                </div>
+                
+                <div class="number-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="number-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="number-value" data-count="50">0</div>
+                    <div class="number-suffix">M$</div>
+                    <div class="number-label">Bourses d'études obtenues</div>
+                    <div class="number-description">Financement total sécurisé</div>
+                </div>
+                
+                <div class="number-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="number-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="number-value" data-count="7">0</div>
+                    <div class="number-suffix">+</div>
+                    <div class="number-label">Années d'expérience</div>
+                    <div class="number-description">Expertise reconnue</div>
+                </div>
+                
+                <div class="number-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="number-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="number-value" data-count="15">0</div>
+                    <div class="number-suffix">+</div>
+                    <div class="number-label">Experts pédagogiques</div>
+                    <div class="number-description">Conseillers spécialisés</div>
+                </div>
+                
+                <div class="number-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="number-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="number-value" data-count="95">0</div>
+                    <div class="number-suffix">%</div>
+                    <div class="number-label">Taux de réussite</div>
+                    <div class="number-description">Admissions confirmées</div>
+                </div>
+                
+                <div class="number-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="number-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="number-value" data-count="200">0</div>
+                    <div class="number-suffix">+</div>
+                    <div class="number-label">Universités partenaires</div>
+                    <div class="number-description">Réseau mondial</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Nos Services <span class="title-highlight">d'Excellence</span>
+                </h2>
+                <p class="section-subtitle">
+                    Accompagnement personnalisé pour votre réussite internationale
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1: Orientation Académique -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-front">
+                        <div class="service-icon">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <h3 class="service-title">Orientation Académique</h3>
+                        <p class="service-description">
+                            Accompagnement personnalisé pour choisir la meilleure université et programme d'études selon vos objectifs.
+                        </p>
+                        <div class="service-features">
+                            <span class="feature-tag">Analyse de profil</span>
+                            <span class="feature-tag">Sélection d'universités</span>
+                            <span class="feature-tag">Plan d'études</span>
+                        </div>
+                        <div class="service-price">À partir de 500 DH/heure</div>
+                    </div>
+                    <div class="service-back">
+                        <h4>Détails du service</h4>
+                        <ul class="service-details">
+                            <li><i class="fas fa-check"></i> Analyse approfondie du profil étudiant</li>
+                            <li><i class="fas fa-check"></i> Identification des forces et axes d'amélioration</li>
+                            <li><i class="fas fa-check"></i> Sélection stratégique d'universités cibles</li>
+                            <li><i class="fas fa-check"></i> Plan de carrière personnalisé</li>
+                            <li><i class="fas fa-check"></i> Conseils sur les spécialisations</li>
+                            <li><i class="fas fa-check"></i> Suivi personnalisé</li>
+                        </ul>
+                        <button class="service-cta">En savoir plus</button>
+                    </div>
+                </div>
+                
+                <!-- Service 2: Préparation aux Examens -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-front">
+                        <div class="service-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3 class="service-title">Préparation aux Examens</h3>
+                        <p class="service-description">
+                            Formation intensive pour SAT, IELTS, GRE et autres tests requis pour l'admission internationale.
+                        </p>
+                        <div class="service-features">
+                            <span class="feature-tag">Tests blancs</span>
+                            <span class="feature-tag">Coaching individuel</span>
+                            <span class="feature-tag">Flexibilité horaire</span>
+                        </div>
+                        <div class="service-price">4000-6000 DH (groupe)</div>
+                    </div>
+                    <div class="service-back">
+                        <h4>Examens préparés</h4>
+                        <ul class="service-details">
+                            <li><i class="fas fa-check"></i> <strong>SAT</strong>: Stratégies avancées, tests blancs</li>
+                            <li><i class="fas fa-check"></i> <strong>IELTS</strong>: Maîtrise des 4 compétences</li>
+                            <li><i class="fas fa-check"></i> <strong>GRE</strong>: Préparation intensive</li>
+                            <li><i class="fas fa-check"></i> Sessions en groupe (max 10) ou individuelles</li>
+                            <li><i class="fas fa-check"></i> Matériel pédagogique inclus</li>
+                            <li><i class="fas fa-check"></i> Suivi des progrès</li>
+                        </ul>
+                        <button class="service-cta">Commencer</button>
+                    </div>
+                </div>
+                
+                <!-- Service 3: Bourses & Financement -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-front">
+                        <div class="service-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="service-title">Bourses & Financement</h3>
+                        <p class="service-description">
+                            Recherche et candidature aux meilleures bourses d'études pour financer votre parcours international.
+                        </p>
+                        <div class="service-features">
+                            <span class="feature-tag">Recherche de bourses</span>
+                            <span class="feature-tag">Préparation entretiens</span>
+                        </div>
+                        <div class="service-price">50M$ obtenus</div>
+                    </div>
+                    <div class="service-back">
+                        <h4>Notre expertise</h4>
+                        <ul class="service-details">
+                            <li><i class="fas fa-check"></i> Recherche personnalisée de bourses</li>
+                            <li><i class="fas fa-check"></i> Préparation des dossiers de candidature</li>
+                            <li><i class="fas fa-check"></i> Coaching pour entretiens de sélection</li>
+                            <li><i class="fas fa-check"></i> Suivi jusqu'à l'obtention</li>
+                            <li><i class="fas fa-check"></i> Réseau international de partenaires</li>
+                            <li><i class="fas fa-check"></i> 50M$ de bourses obtenues</li>
+                        </ul>
+                        <button class="service-cta">Découvrir</button>
+                    </div>
+                </div>
+                
+                <!-- Service 4: Dossiers de Candidature -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-front">
+                        <div class="service-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3 class="service-title">Dossiers de Candidature</h3>
+                        <p class="service-description">
+                            Création et optimisation de dossiers complets pour maximiser vos chances d'admission.
+                        </p>
+                        <div class="service-features">
+                            <span class="feature-tag">Essays personnalisés</span>
+                            <span class="feature-tag">Lettres de motivation</span>
+                            <span class="feature-tag">Portfolio académique</span>
+                        </div>
+                        <div class="service-price">5000-20000 DH</div>
+                    </div>
+                    <div class="service-back">
+                        <h4>Contenu du service</h4>
+                        <ul class="service-details">
+                            <li><i class="fas fa-check"></i> Rédaction d'essays personnalisés</li>
+                            <li><i class="fas fa-check"></i> Lettres de motivation percutantes</li>
+                            <li><i class="fas fa-check"></i> Portfolio académique optimisé</li>
+                            <li><i class="fas fa-check"></i> Stratégie de candidature globale</li>
+                            <li><i class="fas fa-check"></i> Révisions et optimisations</li>
+                            <li><i class="fas fa-check"></i> Suivi jusqu'à l'admission</li>
+                        </ul>
+                        <button class="service-cta">Commencer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="tarifs">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Nos <span class="title-highlight">Formules</span>
+                </h2>
+                <p class="section-subtitle">
+                    Choisissez l'accompagnement qui correspond à vos besoins
+                </p>
+            </div>
+            
+            <!-- Sessions Individuelles -->
+            <div class="pricing-category">
+                <h3 class="category-title">Sessions Individuelles</h3>
+                <p class="category-subtitle">Flexibilité maximale pour un accompagnement sur mesure</p>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4 class="pricing-title">Consultation Ciblée</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">500</span>
+                                <span class="price-currency">DH</span>
+                                <span class="price-period">/ 1 Heure</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Consultation personnalisée</li>
+                                <li><i class="fas fa-check"></i> Orientation ciblée</li>
+                                <li><i class="fas fa-check"></i> Plan d'action</li>
+                                <li><i class="fas fa-check"></i> Flexibilité horaire</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">Réserver</button>
+                    </div>
+                    
+                    <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <h4 class="pricing-title">Accompagnement Structuré</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">4500</span>
+                                <span class="price-currency">DH</span>
+                                <span class="price-period">/ 10 Heures</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Accompagnement complet</li>
+                                <li><i class="fas fa-check"></i> Suivi personnalisé</li>
+                                <li><i class="fas fa-check"></i> Flexibilité horaire</li>
+                                <li><i class="fas fa-check"></i> Support continu</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">Réserver</button>
+                    </div>
+                    
+                    <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="300">
+                        <div class="popular-badge">Populaire</div>
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="pricing-title">Formation Intensive</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">7500</span>
+                                <span class="price-currency">DH</span>
+                                <span class="price-period">/ 20 Heures</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Formation intensive</li>
+                                <li><i class="fas fa-check"></i> Préparation complète</li>
+                                <li><i class="fas fa-check"></i> Garantie résultats</li>
+                                <li><i class="fas fa-check"></i> Support prioritaire</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">Réserver</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sessions de Groupe -->
+            <div class="pricing-category">
+                <h3 class="category-title">Sessions de Groupe</h3>
+                <p class="category-subtitle">Dynamique collaborative pour une préparation efficace (max 10 étudiants)</p>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h4 class="pricing-title">IELTS</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">4000</span>
+                                <span class="price-currency">DH</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Groupe de 10 max</li>
+                                <li><i class="fas fa-check"></i> Tests blancs inclus</li>
+                                <li><i class="fas fa-check"></i> Matériel fourni</li>
+                                <li><i class="fas fa-check"></i> Certification</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">S'inscrire</button>
+                    </div>
+                    
+                    <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h4 class="pricing-title">SAT</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">5000</span>
+                                <span class="price-currency">DH</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Groupe de 10 max</li>
+                                <li><i class="fas fa-check"></i> Stratégies avancées</li>
+                                <li><i class="fas fa-check"></i> Suivi individuel</li>
+                                <li><i class="fas fa-check"></i> Garantie score</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">S'inscrire</button>
+                    </div>
+                    
+                    <div class="pricing-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h4 class="pricing-title">GRE</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">6000</span>
+                                <span class="price-currency">DH</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Groupe de 10 max</li>
+                                <li><i class="fas fa-check"></i> Préparation intensive</li>
+                                <li><i class="fas fa-check"></i> Coaching personnalisé</li>
+                                <li><i class="fas fa-check"></i> Résultats garantis</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">S'inscrire</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Accompagnement Universitaire -->
+            <div class="pricing-category">
+                <h3 class="category-title">Accompagnement Universitaire</h3>
+                <p class="category-subtitle">Préparation complète des dossiers de candidature</p>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <h4 class="pricing-title">1 Université</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">5000</span>
+                                <span class="price-currency">DH</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> 1 Université ciblée</li>
+                                <li><i class="fas fa-check"></i> Dossier complet</li>
+                                <li><i class="fas fa-check"></i> Essays personnalisés</li>
+                                <li><i class="fas fa-check"></i> Suivi admission</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">Choisir</button>
+                    </div>
+                    
+                    <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h4 class="pricing-title">3 Universités</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">10000</span>
+                                <span class="price-currency">DH</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> 3 Universités</li>
+                                <li><i class="fas fa-check"></i> Diversification</li>
+                                <li><i class="fas fa-check"></i> Stratégie globale</li>
+                                <li><i class="fas fa-check"></i> Support étendu</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">Choisir</button>
+                    </div>
+                    
+                    <div class="pricing-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <h4 class="pricing-title">5 Universités</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">15000</span>
+                                <span class="price-currency">DH</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> 5 Universités</li>
+                                <li><i class="fas fa-check"></i> Optimisation</li>
+                                <li><i class="fas fa-check"></i> Chances maximisées</li>
+                                <li><i class="fas fa-check"></i> Accompagnement VIP</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">Choisir</button>
+                    </div>
+                    
+                    <div class="pricing-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="pricing-header">
+                            <div class="pricing-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <h4 class="pricing-title">10 Universités</h4>
+                            <div class="pricing-price">
+                                <span class="price-amount">20000</span>
+                                <span class="price-currency">DH</span>
+                            </div>
+                        </div>
+                        <div class="pricing-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> 10 Universités</li>
+                                <li><i class="fas fa-check"></i> Maximisation</li>
+                                <li><i class="fas fa-check"></i> Couverture mondiale</li>
+                                <li><i class="fas fa-check"></i> Service premium</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-cta">Choisir</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Best Seller Pack -->
+            <div class="best-seller-section">
+                <div class="best-seller-badge">
+                    <span class="badge-icon">🏆</span>
+                    <span class="badge-text">BEST SELLER</span>
+                </div>
+                
+                <div class="best-seller-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="best-seller-header">
+                        <h3 class="best-seller-title">Pack Complet</h3>
+                        <div class="best-seller-price">
+                            <span class="price-amount">25.000</span>
+                            <span class="price-currency">DH</span>
+                        </div>
+                        <div class="best-seller-savings">Économisez 6.000 DH</div>
+                    </div>
+                    
+                    <div class="best-seller-content">
+                        <div class="best-seller-includes">
+                            <h4>Ce pack inclut :</h4>
+                            <div class="includes-grid">
+                                <div class="include-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Préparation SAT complète</span>
+                                </div>
+                                <div class="include-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Préparation IELTS intensive</span>
+                                </div>
+                                <div class="include-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Accompagnement 10 Universités</span>
+                                </div>
+                                <div class="include-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Recherche de bourses incluse</span>
+                                </div>
+                                <div class="include-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Suivi jusqu'à l'admission</span>
+                                </div>
+                                <div class="include-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Support prioritaire 24/7</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="best-seller-benefits">
+                            <h4>Avantages exclusifs :</h4>
+                            <ul>
+                                <li><i class="fas fa-star"></i> Garantie d'admission</li>
+                                <li><i class="fas fa-star"></i> Coaching personnalisé</li>
+                                <li><i class="fas fa-star"></i> Accès VIP aux ressources</li>
+                                <li><i class="fas fa-star"></i> Suivi post-admission</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <button class="best-seller-cta">
+                        <span>Choisir ce pack</span>
+                        <i class="fas fa-crown"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="success-stories" id="success-stories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Success <span class="title-highlight">Stories</span>
+                </h2>
+                <p class="section-subtitle">
+                    Découvrez les parcours inspirants de nos étudiants
+                </p>
+            </div>
+            
+            <div class="stories-carousel" id="stories-carousel">
+                <div class="story-card active" data-aos="fade-up">
+                    <div class="story-background">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face" alt="Youssef El Amrani">
+                            <div class="story-overlay"></div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-header">
+                            <h3 class="story-name">Youssef El Amrani</h3>
+                            <div class="story-university">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/MIT_logo.svg/200px-MIT_logo.svg.png" alt="MIT" class="university-logo">
+                                <span class="university-name">MIT - Master en Intelligence Artificielle</span>
+                            </div>
+                            <div class="story-scholarship">Bourse complète de $120,000</div>
+                        </div>
+                        <div class="story-quote">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <p>"Grâce à StudyGuide, j'ai pu réaliser mon rêve d'étudier au MIT. Leur accompagnement a été exceptionnel, de la préparation du SAT jusqu'à l'obtention de ma bourse complète."</p>
+                        </div>
+                        <div class="story-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Parcours :</span>
+                                <span class="detail-value">Ingénieur ENSAM → MIT</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Durée accompagnement :</span>
+                                <span class="detail-value">8 mois</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-card" data-aos="fade-up">
+                    <div class="story-background">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face" alt="Fatima Benali">
+                            <div class="story-overlay"></div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-header">
+                            <h3 class="story-name">Fatima Benali</h3>
+                            <div class="story-university">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Oxford-University-Circlet.svg/200px-Oxford-University-Circlet.svg.png" alt="Oxford" class="university-logo">
+                                <span class="university-name">Oxford - Doctorat en Médecine</span>
+                            </div>
+                            <div class="story-scholarship">Bourse Rhodes Scholar</div>
+                        </div>
+                        <div class="story-quote">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <p>"L'équipe m'a aidée à structurer mon dossier et à me préparer pour les entretiens les plus exigeants. Aujourd'hui, je poursuis mon doctorat à Oxford."</p>
+                        </div>
+                        <div class="story-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Parcours :</span>
+                                <span class="detail-value">Médecine Rabat → Oxford</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Durée accompagnement :</span>
+                                <span class="detail-value">10 mois</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-card" data-aos="fade-up">
+                    <div class="story-background">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" alt="Ahmed Tazi">
+                            <div class="story-overlay"></div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-header">
+                            <h3 class="story-name">Ahmed Tazi</h3>
+                            <div class="story-university">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Stanford_Cardinal_logo.svg/200px-Stanford_Cardinal_logo.svg.png" alt="Stanford" class="university-logo">
+                                <span class="university-name">Stanford - MBA</span>
+                            </div>
+                            <div class="story-scholarship">Bourse de $80,000</div>
+                        </div>
+                        <div class="story-quote">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <p>"Leur expertise m'a permis d'accéder aux meilleures business schools américaines. Le coaching pour les entretiens a fait toute la différence."</p>
+                        </div>
+                        <div class="story-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Parcours :</span>
+                                <span class="detail-value">HEC Casablanca → Stanford</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Durée accompagnement :</span>
+                                <span class="detail-value">6 mois</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-controls">
+                <button class="carousel-btn prev-btn" id="prev-story">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+                <button class="carousel-btn next-btn" id="next-story">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="processus">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Notre <span class="title-highlight">Processus</span>
+                </h2>
+                <p class="section-subtitle">
+                    Un accompagnement structuré pour votre réussite
+                </p>
+            </div>
+            
+            <div class="process-timeline">
+                <div class="timeline-line"></div>
+                
+                <div class="process-step" data-aos="fade-right" data-aos-delay="100">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="step-title">Consultation Initiale</h3>
+                        <p class="step-description">
+                            Rencontre gratuite d'1 heure pour comprendre vos objectifs, évaluer votre profil et définir votre stratégie personnalisée.
+                        </p>
+                        <div class="step-duration">Durée : 1 heure (Gratuite)</div>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-aos="fade-left" data-aos-delay="200">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 class="step-title">Analyse de Profil</h3>
+                        <p class="step-description">
+                            Évaluation approfondie de vos compétences, expériences et aspirations pour identifier les meilleures opportunités.
+                        </p>
+                        <div class="step-duration">Durée : 1-2 semaines</div>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-aos="fade-right" data-aos-delay="300">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <h3 class="step-title">Stratégie Personnalisée</h3>
+                        <p class="step-description">
+                            Élaboration d'un plan d'action détaillé avec sélection d'universités, timeline et objectifs spécifiques.
+                        </p>
+                        <div class="step-duration">Durée : 1 semaine</div>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-aos="fade-left" data-aos-delay="400">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="step-title">Préparation Examens</h3>
+                        <p class="step-description">
+                            Formation intensive pour SAT, IELTS, GRE avec tests blancs, coaching personnalisé et suivi des progrès.
+                        </p>
+                        <div class="step-duration">Durée : 2-6 mois</div>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-aos="fade-right" data-aos-delay="500">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3 class="step-title">Candidatures</h3>
+                        <p class="step-description">
+                            Rédaction d'essays, lettres de motivation, préparation des dossiers complets et soumission des candidatures.
+                        </p>
+                        <div class="step-duration">Durée : 2-3 mois</div>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-aos="fade-left" data-aos-delay="600">
+                    <div class="step-number">06</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3 class="step-title">Bourses & Financement</h3>
+                        <p class="step-description">
+                            Recherche active de bourses, préparation des dossiers de financement et coaching pour les entretiens.
+                        </p>
+                        <div class="step-duration">En parallèle</div>
+                    </div>
+                </div>
+                
+                <div class="process-step" data-aos="fade-right" data-aos-delay="700">
+                    <div class="step-number">07</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="step-title">Admission & Visa</h3>
+                        <p class="step-description">
+                            Suivi des admissions, aide pour les démarches de visa et préparation au départ pour votre nouvelle aventure.
+                        </p>
+                        <div class="step-duration">Durée : 2-4 mois</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="equipe">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Notre <span class="title-highlight">Équipe</span> d'Experts
+                </h2>
+                <p class="section-subtitle">
+                    15+ experts pédagogiques dédiés à votre réussite
+                </p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member" data-aos="fade-up" data-aos-delay="100">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop&crop=face" alt="Dr. Karim Bennani">
+                        <div class="member-overlay">
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Dr. Karim Bennani</h3>
+                        <p class="member-role">Directeur Pédagogique</p>
+                        <p class="member-credentials">PhD Harvard, 15 ans d'expérience</p>
+                        <div class="member-specialties">
+                            <span class="specialty-tag">Orientation Académique</span>
+                            <span class="specialty-tag">Stratégie d'Admission</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member" data-aos="fade-up" data-aos-delay="200">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop&crop=face" alt="Sarah El Fassi">
+                        <div class="member-overlay">
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Sarah El Fassi</h3>
+                        <p class="member-role">Conseillère USA/Canada</p>
+                        <p class="member-credentials">Master Stanford, Certifiée SAT</p>
+                        <div class="member-specialties">
+                            <span class="specialty-tag">Universités Américaines</span>
+                            <span class="specialty-tag">Préparation SAT</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member" data-aos="fade-up" data-aos-delay="300">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" alt="Omar Alami">
+                        <div class="member-overlay">
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Omar Alami</h3>
+                        <p class="member-role">Conseiller Europe</p>
+                        <p class="member-credentials">Master Oxford, Certifié IELTS</p>
+                        <div class="member-specialties">
+                            <span class="specialty-tag">Universités Européennes</span>
+                            <span class="specialty-tag">Préparation IELTS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member" data-aos="fade-up" data-aos-delay="400">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face" alt="Leila Benjelloun">
+                        <div class="member-overlay">
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Leila Benjelloun</h3>
+                        <p class="member-role">Spécialiste Bourses</p>
+                        <p class="member-credentials">MBA INSEAD, Réseau International</p>
+                        <div class="member-specialties">
+                            <span class="specialty-tag">Bourses d'Excellence</span>
+                            <span class="specialty-tag">Financement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Commencez Votre <span class="title-highlight">Parcours</span>
+                </h2>
+                <p class="section-subtitle">
+                    Réservez votre consultation gratuite et découvrez comment nous pouvons vous aider à réaliser vos ambitions.
+                </p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card" data-aos="fade-right" data-aos-delay="100">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Adresse</h3>
+                        <p>36A, Boulevard Anfa 12ème étage, Casablanca</p>
+                        <span class="contact-note">Également disponible en ligne partout au Maroc</span>
+                    </div>
+                    
+                    <div class="contact-card" data-aos="fade-right" data-aos-delay="200">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Téléphone</h3>
+                        <a href="tel:+212664646693">+212 664 646 693</a>
+                        <span class="contact-note">Disponible 7j/7 de 9h à 20h</span>
+                    </div>
+                    
+                    <div class="contact-card" data-aos="fade-right" data-aos-delay="300">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <a href="mailto:infos@studyguide.ma">infos@studyguide.ma</a>
+                        <span class="contact-note">Réponse sous 24h garantie</span>
+                    </div>
+                    
+                    <div class="contact-card" data-aos="fade-right" data-aos-delay="400">
+                        <div class="contact-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Site web</h3>
+                        <a href="https://www.collegeassist.ma" target="_blank">www.collegeassist.ma</a>
+                        <span class="contact-note">Ressources et guides gratuits</span>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container" data-aos="fade-left" data-aos-delay="200">
+                    <div class="form-header">
+                        <h3>Informations personnelles</h3>
+                        <div class="form-progress">
+                            <div class="progress-step active">1</div>
+                            <div class="progress-line"></div>
+                            <div class="progress-step">2</div>
+                        </div>
+                    </div>
+                    
+                    <form class="contact-form" id="contact-form">
+                        <!-- Étape 1 -->
+                        <div class="form-step active" id="step-1">
+                            <div class="form-group">
+                                <label for="fullName">Nom complet *</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                                <span class="form-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="form-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Téléphone *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                                <span class="form-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="city">Ville</label>
+                                <select id="city" name="city">
+                                    <option value="">Sélectionnez votre ville</option>
+                                    <option value="casablanca">Casablanca</option>
+                                    <option value="rabat">Rabat</option>
+                                    <option value="marrakech">Marrakech</option>
+                                    <option value="fes">Fès</option>
+                                    <option value="tanger">Tanger</option>
+                                    <option value="agadir">Agadir</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <button type="button" class="form-next" id="next-step">
+                                <span>Suivant</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Étape 2 -->
+                        <div class="form-step" id="step-2">
+                            <div class="form-group">
+                                <label for="studyLevel">Niveau d'études actuel</label>
+                                <select id="studyLevel" name="studyLevel">
+                                    <option value="">Sélectionnez votre niveau</option>
+                                    <option value="bac">Baccalauréat</option>
+                                    <option value="licence">Licence</option>
+                                    <option value="master">Master</option>
+                                    <option value="doctorat">Doctorat</option>
+                                    <option value="professionnel">Professionnel</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="targetCountry">Pays de destination souhaité</label>
+                                <select id="targetCountry" name="targetCountry">
+                                    <option value="">Sélectionnez un pays</option>
+                                    <option value="usa">États-Unis</option>
+                                    <option value="canada">Canada</option>
+                                    <option value="uk">Royaume-Uni</option>
+                                    <option value="france">France</option>
+                                    <option value="germany">Allemagne</option>
+                                    <option value="australia">Australie</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="fieldOfStudy">Domaine d'études</label>
+                                <select id="fieldOfStudy" name="fieldOfStudy">
+                                    <option value="">Sélectionnez un domaine</option>
+                                    <option value="engineering">Ingénierie</option>
+                                    <option value="business">Business/Management</option>
+                                    <option value="medicine">Médecine</option>
+                                    <option value="computer-science">Informatique</option>
+                                    <option value="arts">Arts et Lettres</option>
+                                    <option value="sciences">Sciences</option>
+                                    <option value="law">Droit</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="budget">Budget approximatif</label>
+                                <select id="budget" name="budget">
+                                    <option value="">Sélectionnez votre budget</option>
+                                    <option value="0-10000">0 - 10,000 DH</option>
+                                    <option value="10000-25000">10,000 - 25,000 DH</option>
+                                    <option value="25000-50000">25,000 - 50,000 DH</option>
+                                    <option value="50000+">50,000+ DH</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message (optionnel)</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Parlez-nous de vos objectifs et aspirations..."></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="form-prev" id="prev-step">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span>Précédent</span>
+                                </button>
+                                <button type="submit" class="form-submit" id="submit-form">
+                                    <span>Envoyer ma demande</span>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <div class="logo-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="logo-text">
+                                <span class="logo-main">StudyGuide</span>
+                                <span class="logo-sub">Morocco</span>
+                            </div>
+                        </div>
+                        <p class="footer-tagline">
+                            Transforme tes rêves d'études à l'étranger en réalité
+                        </p>
+                        <div class="footer-social">
+                            <a href="https://www.instagram.com/studyguidemorocco" target="_blank" class="social-link instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/studyguidemorocco" target="_blank" class="social-link facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/company/studyguidemorocco" target="_blank" class="social-link linkedin">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@studyguidemorocco" target="_blank" class="social-link tiktok">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4>Services</h4>
+                            <a href="#services">Orientation académique</a>
+                            <a href="#services">Préparation examens</a>
+                            <a href="#services">Bourses d'études</a>
+                            <a href="#services">Dossiers candidature</a>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Ressources</h4>
+                            <a href="#">Guide des universités</a>
+                            <a href="#">Blog</a>
+                            <a href="#">Webinaires</a>
+                            <a href="#">FAQ</a>
+                        </div>
+                        <div class="footer-column">
+                            <h4>Contact</h4>
+                            <a href="tel:+212664646693">+212 664 646 693</a>
+                            <a href="mailto:infos@studyguide.ma">infos@studyguide.ma</a>
+                            <a href="https://www.collegeassist.ma" target="_blank">www.collegeassist.ma</a>
+                            <span class="address">36A, Bd Anfa 12ème étage, Casablanca</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 StudyGuide Morocco. Tous droits réservés.</p>
+                <div class="footer-legal">
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">Conditions d'utilisation</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Demande envoyée avec succès !</h3>
+                <button class="modal-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-animation">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <p>Merci pour votre intérêt ! Notre équipe vous contactera dans les 24 heures pour programmer votre consultation gratuite.</p>
+                <div class="modal-actions">
+                    <button class="modal-btn primary" id="modal-ok">Parfait !</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    
+    <!-- Analytics -->
+    <script>
+        // Google Analytics ou autre outil d'analyse
+        // À configurer selon vos besoins
+    </script>
+</body>
+</html>
+
+
