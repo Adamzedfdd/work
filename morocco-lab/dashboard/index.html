@@ -37,7 +37,7 @@
   .tm-key:focus-visible, .tm-btn:focus-visible, .tm-range:focus-visible { outline: 2px solid var(--series-b); outline-offset: 2px; }
   .tm-ticker { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
   .tm-tick { background: var(--panel); padding: 8px 12px; display: grid; gap: 2px; min-width: 0; align-content: start; }
-  .tm-tick-l { color: var(--fg-dim); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .tm-tick-l { color: var(--fg-dim); font-size: 11px; letter-spacing: .04em; }
   .tm-tick-v { color: var(--amber); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .tm-tick-s { font-size: 11px; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
   .tm-up { color: var(--good); } .tm-down { color: var(--bad); }
@@ -83,7 +83,8 @@
   .tm tr.tm-best td { color: var(--amber); }
   .tm-alloc { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
   .tm-alloc > * { min-width: 0; }
-  .tm-slider { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 7.5em; align-items: center; gap: 10px; }
+  .tm-slider { display: grid; grid-template-columns: minmax(8em, 11em) minmax(0, 1fr) 9.5em; align-items: center; gap: 10px; }
+  @media (max-width: 520px) { .tm-slider { grid-template-columns: 1fr auto; } .tm-slider .tm-range { grid-column: 1 / -1; grid-row: 2; } }
   .tm-slider label { color: var(--fg); letter-spacing: .06em; }
   .tm-sv { color: var(--amber); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .tm-range { width: 100%; accent-color: var(--amber); }
@@ -97,6 +98,14 @@
   .tm a { color: var(--series-b); }
   .tm-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-block: 6px; border-top: 1px solid var(--line-strong); background: #0a0d11; color: var(--fg-faint); font-size: 11px; letter-spacing: .04em; }
   .tm-err { color: var(--bad); font-size: 12px; }
+  .tm-plain { margin: 0; max-width: 90ch; font-size: 13px; color: var(--fg); border-left: 2px solid var(--amber); padding: 4px 0 4px 10px; background: #0b0f14; }
+  .tm-plain b { color: var(--amber); font-weight: 600; }
+  .tm-story { font-size: 14px; line-height: 1.6; gap: 10px; }
+  .tm-story b { color: var(--fg); }
+  .tm-gloss { margin: 0; display: grid; gap: 10px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .tm-gloss > div { min-width: 0; }
+  .tm-gloss dt { color: var(--amber); font-weight: 600; font-size: 12px; letter-spacing: .03em; }
+  .tm-gloss dd { margin: 2px 0 0; color: var(--fg-dim); font-size: 12px; }
   @media print {
     .tm { min-height: 0; }
     .tm-cmd, .tm-keys, .tm-msg { display: none; }
@@ -105,184 +114,223 @@
 
 <div class="tm" lang="en" id="terminal">
   <header class="tm-top tm-wrap">
-    <div class="tm-brand"><span class="tm-logo">MQL</span><span class="tm-title">MOROCCO QUANT LAB</span><span class="tm-dim">ECOSYSTEM &lt;GO&gt;</span></div>
+    <div class="tm-brand"><span class="tm-logo">MQL</span><span class="tm-title">MOROCCO QUANT LAB</span><span class="tm-dim">Can Morocco's startups catch up?</span></div>
     <form class="tm-cmd" id="cmd" autocomplete="off">
-      <label for="cmd-input">CMD&gt;</label>
-      <input id="cmd-input" name="cmd" spellcheck="false" placeholder="type GAP, MACRO, OPT, ALLOC, METHOD or HELP, then Enter" aria-label="Command">
+      <label for="cmd-input">GO TO&gt;</label>
+      <input id="cmd-input" name="cmd" spellcheck="false" placeholder="Optional: type a page name (SUMMARY, USA, ECONOMY, BUDGET, TRY, HOW) and press Enter" aria-label="Go to a page by name">
     </form>
     <div class="tm-clock" data-draw="clock">—</div>
   </header>
   <div class="tm-msg tm-wrap" data-draw="cmd-msg">—</div>
 
   <nav class="tm-keys tm-wrap" role="tablist" aria-label="Pages">
-    <button class="tm-key" role="tab" data-tab="overview" aria-selected="true"><b>1</b>OVERVIEW</button>
-    <button class="tm-key" role="tab" data-tab="gap" aria-selected="false"><b>2</b>GAP vs US</button>
-    <button class="tm-key" role="tab" data-tab="macro" aria-selected="false"><b>3</b>MACRO</button>
-    <button class="tm-key" role="tab" data-tab="opt" aria-selected="false"><b>4</b>OPTIMIZER</button>
-    <button class="tm-key" role="tab" data-tab="alloc" aria-selected="false"><b>5</b>ALLOCATOR</button>
-    <button class="tm-key" role="tab" data-tab="method" aria-selected="false"><b>6</b>METHOD</button>
+    <button class="tm-key" role="tab" data-tab="overview" aria-selected="true"><b>1</b>SUMMARY</button>
+    <button class="tm-key" role="tab" data-tab="gap" aria-selected="false"><b>2</b>MOROCCO vs USA</button>
+    <button class="tm-key" role="tab" data-tab="macro" aria-selected="false"><b>3</b>ECONOMY OUTLOOK</button>
+    <button class="tm-key" role="tab" data-tab="opt" aria-selected="false"><b>4</b>BEST BUDGET PLAN</button>
+    <button class="tm-key" role="tab" data-tab="alloc" aria-selected="false"><b>5</b>TRY YOUR OWN PLAN</button>
+    <button class="tm-key" role="tab" data-tab="method" aria-selected="false"><b>6</b>HOW IT WORKS</button>
   </nav>
 
   <div class="tm-ticker" id="ticker">
-    <div class="tm-tick"><span class="tm-tick-l">VC per capita, Morocco</span><span class="tm-tick-v dash-skeleton" data-draw="tk-vcpc" data-source="gap" data-field="morocco" data-where="key=vc_per_capita">—</span><span class="tm-tick-s">US <span data-draw="tk-vcpc-us" data-source="gap" data-field="usa" data-where="key=vc_per_capita">—</span> · <span data-draw="tk-vcpc-pct" data-source="gap" data-field="pct_of_us" data-where="key=vc_per_capita">—</span>% of US</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">Series B rounds 2025</span><span class="tm-tick-v dash-skeleton" data-draw="tk-b" data-source="funnel" data-field="rounds" data-where="stage=series-b">—</span><span class="tm-tick-s tm-down">▼ the late-stage gap</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">E[scale-ups 2035], optimized</span><span class="tm-tick-v dash-skeleton" data-draw="tk-opt" data-source="plans" data-field="e_scaleups" data-where="key=optimized">—</span><span class="tm-tick-s tm-up">▲ +<span data-draw="tk-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span> vs current split</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">P(unicorn by 2030)</span><span class="tm-tick-v dash-skeleton" data-draw="tk-uni" data-source="plans" data-field="p_unicorn_2030_pct" data-where="key=optimized">—</span><span class="tm-tick-s">target: 1 to 2 by 2030</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">VC growth needed, DM2030</span><span class="tm-tick-v dash-skeleton" data-draw="tk-cagr" data-source="targets" data-field="cagr_needed_pct" data-where="key=dm2030">—</span><span class="tm-tick-s tm-down">▼ actual 2024→25: <span data-draw="tk-cagr-act" data-source="targets" data-field="cagr_2024_2025_pct" data-where="key=dm2030">—</span>%</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">GDP per capita, % of US</span><span class="tm-tick-v dash-skeleton" data-draw="tk-gdp" data-source="macro" data-field="ratio_2025_pct" data-where="scenario=historical">—</span><span class="tm-tick-s">2050 median <span data-draw="tk-gdp50" data-source="macro" data-field="p50_2050_pct" data-where="scenario=historical">—</span>% (historical)</span></div>
+    <div class="tm-tick"><span class="tm-tick-l">Startup investment per person</span><span class="tm-tick-v dash-skeleton" data-draw="tk-vcpc" data-source="gap" data-field="morocco" data-where="key=vc_per_capita">—</span><span class="tm-tick-s">in the USA: <span data-draw="tk-vcpc-us" data-source="gap" data-field="usa" data-where="key=vc_per_capita">—</span> per person</span></div>
+    <div class="tm-tick"><span class="tm-tick-l">Big growth rounds in 2025</span><span class="tm-tick-v dash-skeleton" data-draw="tk-b" data-source="funnel" data-field="rounds" data-where="stage=series-b">—</span><span class="tm-tick-s tm-down">▼ startups can't find money to grow big</span></div>
+    <div class="tm-tick"><span class="tm-tick-l">Large companies expected by 2035</span><span class="tm-tick-v dash-skeleton" data-draw="tk-opt" data-source="plans" data-field="e_scaleups" data-where="key=optimized">—</span><span class="tm-tick-s tm-up">▲ +<span data-draw="tk-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span> with our recommended plan</span></div>
+    <div class="tm-tick"><span class="tm-tick-l">Chance of a $1 billion startup by 2030</span><span class="tm-tick-v dash-skeleton" data-draw="tk-uni" data-source="plans" data-field="p_unicorn_2030_pct" data-where="key=optimized">—</span><span class="tm-tick-s">the government hopes for 1 or 2</span></div>
+    <div class="tm-tick"><span class="tm-tick-l">Yearly growth needed for the 2030 goal</span><span class="tm-tick-v dash-skeleton" data-draw="tk-cagr" data-source="targets" data-field="cagr_needed_pct" data-where="key=dm2030">—</span><span class="tm-tick-s tm-down">▼ last year it grew <span data-draw="tk-cagr-act" data-source="targets" data-field="cagr_2024_2025_pct" data-where="key=dm2030">—</span>%</span></div>
+    <div class="tm-tick"><span class="tm-tick-l">Average income, compared with the USA</span><span class="tm-tick-v dash-skeleton" data-draw="tk-gdp" data-source="macro" data-field="ratio_2025_pct" data-where="scenario=historical">—</span><span class="tm-tick-s">likely <span data-draw="tk-gdp50" data-source="macro" data-field="p50_2050_pct" data-where="scenario=historical">—</span>% by 2050 at today's pace</span></div>
   </div>
 
   <main class="tm-main tm-wrap">
     <section class="tm-page" id="overview" role="tabpanel">
       <div class="tm-panel" id="brief">
-        <div class="tm-ph"><h2>Briefing</h2><span class="tm-code">BRIEF &lt;GO&gt;</span></div>
+        <div class="tm-ph"><h2>Start here: the story in four points</h2><span class="tm-code">SUMMARY</span></div>
         <div class="tm-pb">
-          <p>Morocco raises <span class="tm-hl" data-draw="b-vcgdp" data-source="gap" data-field="pct_of_us" data-where="key=vc_gdp">—</span>% of US venture intensity (VC as a share of GDP). Its funding funnel stops at Series A, and the simulated optimum puts most of the MAD 1.3bn startup budget into late-stage co-investment, which raises expected scale-ups in 2035 from <span class="tm-hl" data-draw="b-cur" data-source="plans" data-field="e_scaleups" data-where="key=current">—</span> to <span class="tm-hl" data-draw="b-opt" data-source="plans" data-field="e_scaleups" data-where="key=optimized">—</span>. Press 5 to test your own split.</p>
+          <ol class="tm-story">
+            <li><b>Very little money goes into Moroccan startups.</b> Investors put about <span class="tm-hl" data-draw="s-vcpc" data-source="gap" data-field="morocco" data-where="key=vc_per_capita">—</span> per person into young companies in Morocco each year, against <span class="tm-hl" data-draw="s-vcpc-us" data-source="gap" data-field="usa" data-where="key=vc_per_capita">—</span> per person in the USA.</li>
+            <li><b>Startups get stuck before they can grow big.</b> Many receive small first investments, but in 2025 there were <span class="tm-hl" data-draw="s-b" data-source="funnel" data-field="rounds" data-where="stage=series-b">—</span> of the large "Series B" rounds a company needs to become big.</li>
+            <li><b>The same budget can do more.</b> Morocco plans to spend MAD 1.3 billion (about $140 million) on startups. Our simulation suggests putting most of it into a fund that invests in those large rounds alongside private investors. That raises the number of large companies expected by 2035 from <span class="tm-hl" data-draw="s-cur" data-source="plans" data-field="e_scaleups" data-where="key=current">—</span> to <span class="tm-hl" data-draw="s-opt" data-source="plans" data-field="e_scaleups" data-where="key=optimized">—</span>.</li>
+            <li><b>Catching up with the USA will take decades.</b> A realistic goal is to reach a quarter of the US level of startup investment, compared with the size of the economy, by 2035.</li>
+          </ol>
+          <p class="tm-note">Use the buttons above to explore each point. Page 5 lets you try your own budget plan. Hover over any chart to see exact numbers.</p>
         </div>
       </div>
       <div class="tm-grid">
-        <div class="tm-panel" id="ov-gap"><div class="tm-ph"><h3>Morocco as % of US, 2025 (log)</h3><span class="tm-code">GAP</span></div><div class="tm-pb"><div class="tm-chart dash-skeleton" data-draw="gap-chart" data-source="gap" style="min-height:210px"></div></div></div>
-        <div class="tm-panel" id="ov-funnel"><div class="tm-ph"><h3>Funding rounds by stage, 2025</h3><span class="tm-code">FUNL</span></div><div class="tm-pb"><div class="tm-chart dash-skeleton" data-draw="funnel-chart" data-source="funnel" style="min-height:210px"></div></div></div>
-        <div class="tm-panel" id="ov-plans"><div class="tm-ph"><h3>Expected scale-ups 2035 by plan</h3><span class="tm-code">OPT</span></div><div class="tm-pb"><div class="tm-chart dash-skeleton" data-draw="plans-chart" data-source="plans" style="min-height:180px"></div></div></div>
-        <div class="tm-panel" id="ov-fan"><div class="tm-ph"><h3>Startup funding per year, $M (log)</h3><span class="tm-code">FAN</span></div><div class="tm-pb">
-          <div class="tm-legend"><span><i class="tm-sw" style="background:var(--muted)"></i>No programme</span><span><i class="tm-sw" style="background:var(--series-a)"></i>Optimized</span><span>Band 5–95% · dashed: target</span></div>
-          <div class="tm-chart dash-skeleton" data-draw="fan-chart" data-source="funding_fan targets" style="min-height:220px"></div></div></div>
+        <div class="tm-panel" id="ov-gap"><div class="tm-ph"><h3>How Morocco compares with the USA</h3><span class="tm-code">USA = 100%</span></div><div class="tm-pb">
+          <div class="tm-chart dash-skeleton" data-draw="gap-chart" data-source="gap" style="min-height:210px"></div>
+          <p class="tm-plain"><b>In plain words:</b> on every measure Morocco is far below the USA, and furthest behind on startup investment per person. Each step on the scale is ten times bigger than the one before.</p></div></div>
+        <div class="tm-panel" id="ov-funnel"><div class="tm-ph"><h3>Startup funding rounds in 2025, from small to big</h3><span class="tm-code">COUNT</span></div><div class="tm-pb">
+          <div class="tm-chart dash-skeleton" data-draw="funnel-chart" data-source="funnel" style="min-height:210px"></div>
+          <p class="tm-plain"><b>In plain words:</b> many startups raise small first rounds (left), fewer raise bigger ones, and none raised a Series B, the round that turns a startup into a large company.</p></div></div>
+        <div class="tm-panel" id="ov-plans"><div class="tm-ph"><h3>Large companies expected by 2035, by budget plan</h3><span class="tm-code">SAME BUDGET</span></div><div class="tm-pb">
+          <div class="tm-chart dash-skeleton" data-draw="plans-chart" data-source="plans" style="min-height:180px"></div>
+          <p class="tm-plain"><b>In plain words:</b> every plan spends the same MAD 1.3 billion. The orange one, our recommendation, produces the most large companies. The thin line on each bar is the margin of error.</p></div></div>
+        <div class="tm-panel" id="ov-fan"><div class="tm-ph"><h3>Startup investment per year, likely range</h3><span class="tm-code">$ MILLIONS</span></div><div class="tm-pb">
+          <div class="tm-legend"><span><i class="tm-sw" style="background:var(--muted)"></i>Without the program</span><span><i class="tm-sw" style="background:var(--series-a)"></i>With our recommended plan</span><span>Dashed line: government goal</span></div>
+          <div class="tm-chart dash-skeleton" data-draw="fan-chart" data-source="funding_fan targets" style="min-height:220px"></div>
+          <p class="tm-plain"><b>In plain words:</b> the line is the most likely amount each year, and the shaded band is where it lands in 9 out of 10 simulated futures. The government's goal (dashed) is far above anything likely.</p></div></div>
       </div>
+      <div class="tm-panel" id="glossary"><div class="tm-ph"><h2>Words used on this page</h2><span class="tm-code">GLOSSARY</span></div><div class="tm-pb">
+        <dl class="tm-gloss">
+          <div><dt>Startup investment (venture capital)</dt><dd>Money that investors put into young companies in exchange for a share of the company.</dd></div>
+          <div><dt>Funding round</dt><dd>One fundraising event. Pre-seed and seed rounds are small first checks. Series A is the first big round. Series B is the round that lets a company grow large.</dd></div>
+          <div><dt>Large company (scale-up)</dt><dd>A startup that has raised a Series B or more, or is worth $1 billion.</dd></div>
+          <div><dt>$1 billion startup (unicorn)</dt><dd>A young company valued at $1 billion or more.</dd></div>
+          <div><dt>MAD</dt><dd>Moroccan dirham. About 9.3 dirhams make one US dollar.</dd></div>
+          <div><dt>Simulation</dt><dd>We let a computer play out the next 10 to 25 years thousands of times, each with different luck (rain, markets, investor mood), and count how often each outcome happens.</dd></div>
+          <div><dt>Margin of error</dt><dd>How much a result could move just by chance. Two results whose margins overlap are about the same.</dd></div>
+          <div><dt>Income per person (GDP per capita, PPP)</dt><dd>The value a country produces per person in a year, adjusted so that prices in different countries compare fairly.</dd></div>
+        </dl>
+      </div></div>
     </section>
 
     <section class="tm-page" id="gap" role="tabpanel" hidden>
       <div class="tm-grid">
-        <div class="tm-panel" id="gap-main"><div class="tm-ph"><h2>Morocco as % of the US level, 2025 (log scale)</h2><span class="tm-code">GAP &lt;GO&gt;</span></div><div class="tm-pb">
+        <div class="tm-panel" id="gap-main"><div class="tm-ph"><h2>How Morocco compares with the USA (USA = 100%)</h2><span class="tm-code">2025</span></div><div class="tm-pb">
           <div class="tm-chart dash-skeleton" data-draw="gap-chart" data-source="gap" style="min-height:230px"></div>
-          <p class="tm-note">100% is parity. Hover a bar for both levels.</p></div></div>
-        <div class="tm-panel" id="gap-levels"><div class="tm-ph"><h2>Levels</h2><span class="tm-code">GAP LVL</span></div><div class="tm-pb"><div class="tm-tw">
+          <p class="tm-plain"><b>In plain words:</b> a bar reaching the dashed line would mean Morocco equals the USA. Each step on the scale is ten times bigger than the one before, so the gaps are larger than they look.</p></div></div>
+        <div class="tm-panel" id="gap-levels"><div class="tm-ph"><h2>The numbers behind the chart</h2><span class="tm-code">2025</span></div><div class="tm-pb"><div class="tm-tw">
           <table data-source="gap" data-row-key="metric">
-            <thead><tr><th data-field="metric">Metric</th><th data-field="morocco">Morocco</th><th data-field="usa">USA</th><th data-field="pct_of_us">% of US</th></tr></thead>
+            <thead><tr><th data-field="metric">Measure</th><th data-field="morocco">Morocco</th><th data-field="usa">USA</th><th data-field="pct_of_us">Morocco as % of USA</th></tr></thead>
             <tbody data-draw="gap-rows"></tbody>
-          </table></div></div></div>
-        <div class="tm-panel tm-span" id="gap-cagr"><div class="tm-ph"><h2>Annual VC growth needed to reach a share of US VC intensity (median %)</h2><span class="tm-code">CAGR</span></div><div class="tm-pb">
+          </table></div>
+          <p class="tm-note">Money in US dollars. Shares of the economy are in percent of GDP, the total value a country produces in a year.</p></div></div>
+        <div class="tm-panel tm-span" id="gap-cagr"><div class="tm-ph"><h2>How fast startup investment must grow each year to catch up</h2><span class="tm-code">% PER YEAR</span></div><div class="tm-pb">
           <div class="tm-tw"><table data-source="cagr" data-row-key="target">
-            <thead><tr><th data-field="target">Target</th><th data-field="by_2030">by 2030</th><th data-field="by_2035">by 2035</th><th data-field="by_2040">by 2040</th></tr></thead>
+            <thead><tr><th data-field="target">Goal: reach this share of the US level</th><th data-field="by_2030">by 2030</th><th data-field="by_2035">by 2035</th><th data-field="by_2040">by 2040</th></tr></thead>
             <tbody data-draw="cagr-rows"></tbody>
           </table></div>
-          <p class="tm-note">The Digital Morocco 2030 target of MAD 7bn a year (about $<span class="tm-hl" data-draw="t-usd" data-source="targets" data-field="funding_target_usd_m" data-where="key=dm2030">—</span>M) needs <span class="tm-hl" data-draw="t-cagr" data-source="targets" data-field="cagr_needed_pct" data-where="key=dm2030">—</span>% a year. A quarter of US intensity by 2035 is the realistic definition of competing. Sources shows the 90% intervals.</p></div></div>
+          <p class="tm-plain"><b>How to read it:</b> to reach a quarter of the US level by 2035, investment must grow by about a quarter every single year. The government's own goal of MAD 7 billion a year (about $<span class="tm-hl" data-draw="t-usd" data-source="targets" data-field="funding_target_usd_m" data-where="key=dm2030">—</span> million) would need <span class="tm-hl" data-draw="t-cagr" data-source="targets" data-field="cagr_needed_pct" data-where="key=dm2030">—</span>% growth every year. That is why we suggest the quarter-of-the-US goal as ambitious but realistic.</p></div></div>
       </div>
     </section>
 
     <section class="tm-page" id="macro" role="tabpanel" hidden>
       <div class="tm-grid">
-        <div class="tm-panel tm-span" id="macro-conv"><div class="tm-ph"><h2>GDP per capita (PPP) as % of US · 50,000 Monte Carlo paths</h2>
-          <div class="tm-seg" role="group" aria-label="Scenario"><button class="tm-btn" data-scen="both" aria-pressed="true">BOTH</button><button class="tm-btn" data-scen="historical" aria-pressed="false">HISTORICAL</button><button class="tm-btn" data-scen="reform" aria-pressed="false">REFORM</button></div></div>
+        <div class="tm-panel tm-span" id="macro-conv"><div class="tm-ph"><h2>Average income per person in Morocco, as % of the USA, to 2050</h2>
+          <div class="tm-seg" role="group" aria-label="Which forecast to show"><button class="tm-btn" data-scen="both" aria-pressed="true">BOTH</button><button class="tm-btn" data-scen="historical" aria-pressed="false">TODAY'S PACE</button><button class="tm-btn" data-scen="reform" aria-pressed="false">WITH REFORMS</button></div></div>
           <div class="tm-pb">
-            <div class="tm-legend"><span><i class="tm-sw" style="background:var(--series-b)"></i>Historical growth</span><span><i class="tm-sw" style="background:var(--series-a)"></i>Reform (+1 to 2.5 pp)</span><span>Line: median · bands: 25–75% and 5–95%</span></div>
+            <div class="tm-legend"><span><i class="tm-sw" style="background:var(--series-b)"></i>Today's pace (based on 2000–2025)</span><span><i class="tm-sw" style="background:var(--series-a)"></i>With reforms (1 to 2.5 points more growth a year)</span><span>Line: most likely · shading: likely range</span></div>
             <div class="tm-chart dash-skeleton" data-draw="conv-chart" data-source="convergence" style="min-height:280px"></div>
+            <p class="tm-plain"><b>In plain words:</b> at today's pace, the average Moroccan would earn about a fifth of what the average American earns by 2050. With strong reforms it could reach about a quarter. Matching the USA is not realistic within this period.</p>
           </div></div>
-        <div class="tm-panel" id="macro-growth"><div class="tm-ph"><h2>Real GDP growth 2000–2025 (%)</h2><span class="tm-code">GDP HIST</span></div><div class="tm-pb">
-          <div class="tm-legend"><span><i class="tm-sw box" style="background:var(--series-b)"></i>Morocco, normal year</span><span><i class="tm-sw box" style="background:var(--series-a)"></i>Morocco, drought or shock</span><span><i class="tm-sw" style="background:var(--fg-dim)"></i>United States</span></div>
-          <div class="tm-chart dash-skeleton" data-draw="growth-chart" data-source="growth" style="min-height:240px"></div></div></div>
-        <div class="tm-panel" id="macro-2050"><div class="tm-ph"><h2>2050 outcome by scenario</h2><span class="tm-code">CONV</span></div><div class="tm-pb">
+        <div class="tm-panel" id="macro-growth"><div class="tm-ph"><h2>How much the economy grew each year, 2000–2025</h2><span class="tm-code">%</span></div><div class="tm-pb">
+          <div class="tm-legend"><span><i class="tm-sw box" style="background:var(--series-b)"></i>Morocco, normal year</span><span><i class="tm-sw box" style="background:var(--series-a)"></i>Morocco, drought year or 2020 pandemic</span><span><i class="tm-sw" style="background:var(--fg-dim)"></i>USA</span></div>
+          <div class="tm-chart dash-skeleton" data-draw="growth-chart" data-source="growth" style="min-height:240px"></div>
+          <p class="tm-plain"><b>In plain words:</b> Morocco usually grows faster than the USA, but droughts (orange) cut growth sharply. Rain matters more to the economy than markets do.</p></div></div>
+        <div class="tm-panel" id="macro-2050"><div class="tm-ph"><h2>Where income could be in 2050</h2><span class="tm-code">% OF USA</span></div><div class="tm-pb">
           <div class="tm-tw"><table data-source="macro" data-row-key="scenario">
-            <thead><tr><th data-field="scenario">Scenario</th><th data-field="p5_2050_pct">P5 %</th><th data-field="p50_2050_pct">Median %</th><th data-field="p95_2050_pct">P95 %</th><th data-field="p_25pct_by_2050">P(≥25% of US) %</th></tr></thead>
+            <thead><tr><th data-field="scenario">Path</th><th data-field="p5_2050_pct">Bad luck</th><th data-field="p50_2050_pct">Most likely</th><th data-field="p95_2050_pct">Good luck</th><th data-field="p_25pct_by_2050">Chance of reaching 25%</th></tr></thead>
             <tbody data-draw="macro-rows"></tbody>
           </table></div>
-          <p class="tm-note">Drought, not markets, drives most of Morocco's growth volatility: 7 of the last 26 years. The model has three regimes (normal, drought, global shock) with parameters drawn from their posterior distributions.</p></div></div>
+          <p class="tm-note">"Bad luck" and "good luck" are the outcomes that only 1 in 20 simulated futures fall below or above.</p></div></div>
       </div>
     </section>
 
     <section class="tm-page" id="opt" role="tabpanel" hidden>
+      <div class="tm-panel" id="opt-intro"><div class="tm-ph"><h2>The question: how should Morocco split its MAD 1.3 billion startup budget?</h2><span class="tm-code">4 AREAS</span></div><div class="tm-pb">
+        <dl class="tm-gloss">
+          <div><dt><span class="tm-hl">Big-round fund</span></dt><dd>A public fund that invests in large rounds (Series A and B) next to private investors.</dd></div>
+          <div><dt><span class="tm-hl">New-startup programs</span></dt><dd>Programs that create and coach brand-new startups.</dd></div>
+          <div><dt><span class="tm-hl">Talent &amp; skills</span></dt><dd>Training engineers and bringing skilled Moroccans home from abroad.</dd></div>
+          <div><dt><span class="tm-hl">Market access</span></dt><dd>Helping startups sell: government contracts, easier rules, expansion to Africa and Europe.</dd></div>
+        </dl>
+        <p class="tm-note">We simulated every possible split thousands of times and kept the one that creates the most large companies by 2035.</p>
+      </div></div>
       <div class="tm-grid">
-        <div class="tm-panel" id="opt-plans"><div class="tm-ph"><h2>Expected scale-ups 2035 · 95% interval</h2><span class="tm-code">OPT &lt;GO&gt;</span></div><div class="tm-pb">
+        <div class="tm-panel" id="opt-plans"><div class="tm-ph"><h2>Large companies expected by 2035</h2><span class="tm-code">SAME BUDGET</span></div><div class="tm-pb">
           <div class="tm-chart dash-skeleton" data-draw="plans-chart" data-source="plans" style="min-height:190px"></div>
-          <p class="tm-note">The optimized split beats the stylized current split by <span class="tm-hl" data-draw="o-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span> ± <span class="tm-hl" data-draw="o-gain-ci" data-source="plans" data-field="gain_ci" data-where="key=current">—</span> scale-ups (paired 95% interval, 20,000 fresh scenarios).</p></div></div>
-        <div class="tm-panel" id="opt-kkt"><div class="tm-ph"><h2>Optimality check · value of +MAD 0.1bn</h2><span class="tm-code">KKT</span></div><div class="tm-pb">
+          <p class="tm-plain"><b>In plain words:</b> our recommended plan creates <span class="tm-hl" data-draw="o-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span> more large companies than a plan like today's, give or take <span class="tm-hl" data-draw="o-gain-ci" data-source="plans" data-field="gain_ci" data-where="key=current">—</span>. Even at the bottom of that range it still wins.</p></div></div>
+        <div class="tm-panel" id="opt-kkt"><div class="tm-ph"><h2>Check: could the plan be improved?</h2><span class="tm-code">PROOF</span></div><div class="tm-pb">
           <div class="tm-tw"><table data-source="marginal" data-row-key="lever">
-            <thead><tr><th data-field="lever">Lever</th><th data-field="per_0_1bn">Extra scale-ups</th><th data-field="ci95">± 95%</th></tr></thead>
+            <thead><tr><th data-field="lever">If we add MAD 0.1 billion to…</th><th data-field="per_0_1bn">Extra large companies</th><th data-field="ci95">Margin of error (±)</th></tr></thead>
             <tbody data-draw="kkt-rows"></tbody>
           </table></div>
-          <p class="tm-note">Funded levers return equal marginal value within their intervals, and the unfunded lever returns less: the conditions for an optimum.</p></div></div>
-        <div class="tm-panel tm-span" id="opt-table"><div class="tm-ph"><h2>Plans compared · MAD bn, 2026–2030</h2><span class="tm-code">PLAN TBL</span></div><div class="tm-pb">
+          <p class="tm-plain"><b>In plain words:</b> the three areas that get money give about the same small gain from one more dirham, and new-startup programs give less. When that happens, moving money around can't help, which is how we know the plan is the best one.</p></div></div>
+        <div class="tm-panel tm-span" id="opt-table"><div class="tm-ph"><h2>The four plans side by side</h2><span class="tm-code">MAD BILLIONS, 2026–2030</span></div><div class="tm-pb">
           <div class="tm-tw"><table data-source="plans" data-row-key="plan">
-            <thead><tr><th data-field="plan">Plan</th><th data-field="fund">FUND</th><th data-field="build">BUILD</th><th data-field="talent">TALENT</th><th data-field="market">MARKET</th><th data-field="e_scaleups">Scale-ups</th><th data-field="p_ge5_pct">P(≥5) %</th><th data-field="p_unicorn_2030_pct">P(uni ≤30) %</th><th data-field="p_unicorn_2035_pct">P(uni ≤35) %</th><th data-field="alive_2030">Alive 2030</th></tr></thead>
+            <thead><tr><th data-field="plan">Plan</th><th data-field="fund">Big-round fund</th><th data-field="build">New-startup programs</th><th data-field="talent">Talent</th><th data-field="market">Market access</th><th data-field="e_scaleups">Large companies by 2035</th><th data-field="p_ge5_pct">Chance of 5 or more</th><th data-field="p_unicorn_2030_pct">$1bn startup by 2030</th><th data-field="p_unicorn_2035_pct">$1bn startup by 2035</th><th data-field="alive_2030">Startups alive in 2030</th></tr></thead>
             <tbody data-draw="plans-rows"></tbody>
           </table></div>
-          <p class="tm-note">FUND: late-stage fund-of-funds and co-investment · BUILD: venture building · TALENT: engineering talent and diaspora · MARKET: procurement, sandboxes, expansion. More startups (BUILD) means fewer scale-ups when local capital is scarce.</p></div></div>
-        <div class="tm-panel" id="opt-frontier"><div class="tm-ph"><h2>Budget frontier</h2><span class="tm-code">FRNT</span></div><div class="tm-pb">
-          <div class="tm-chart dash-skeleton" data-draw="frontier-chart" data-source="frontier" style="min-height:230px"></div></div></div>
-        <div class="tm-panel" id="opt-fan"><div class="tm-ph"><h2>Funding per year, $M (log)</h2>
-          <div class="tm-seg" role="group" aria-label="Plans shown"><button class="tm-btn" data-fan="both" aria-pressed="true">BOTH</button><button class="tm-btn" data-fan="none" aria-pressed="false">NONE</button><button class="tm-btn" data-fan="optimized" aria-pressed="false">OPT</button></div></div>
+          <p class="tm-plain"><b>In plain words:</b> spending more on new-startup programs creates more startups (last column) but fewer large companies, because all those new startups compete for the same small pool of investor money.</p></div></div>
+        <div class="tm-panel" id="opt-frontier"><div class="tm-ph"><h2>What more money would buy</h2><span class="tm-code">BEST PLAN AT EACH BUDGET</span></div><div class="tm-pb">
+          <div class="tm-chart dash-skeleton" data-draw="frontier-chart" data-source="frontier" style="min-height:230px"></div>
+          <p class="tm-plain"><b>In plain words:</b> every extra billion dirhams helps, but each one helps a bit less than the one before.</p></div></div>
+        <div class="tm-panel" id="opt-fan"><div class="tm-ph"><h2>Startup investment per year, $ millions</h2>
+          <div class="tm-seg" role="group" aria-label="Which plan to show"><button class="tm-btn" data-fan="both" aria-pressed="true">BOTH</button><button class="tm-btn" data-fan="none" aria-pressed="false">WITHOUT</button><button class="tm-btn" data-fan="optimized" aria-pressed="false">WITH PLAN</button></div></div>
           <div class="tm-pb">
-            <div class="tm-legend"><span><i class="tm-sw" style="background:var(--muted)"></i>No programme</span><span><i class="tm-sw" style="background:var(--series-a)"></i>Optimized</span><span>Band 5–95%</span></div>
+            <div class="tm-legend"><span><i class="tm-sw" style="background:var(--muted)"></i>Without the program</span><span><i class="tm-sw" style="background:var(--series-a)"></i>With our recommended plan</span><span>Shading: likely range</span></div>
             <div class="tm-chart dash-skeleton" data-draw="fan-chart" data-source="funding_fan targets" style="min-height:230px"></div>
-            <p class="tm-note">The 2031 drop is the programme ending. An evergreen fund-of-funds avoids that cliff.</p></div></div>
+            <p class="tm-plain"><b>In plain words:</b> investment drops in 2031 because the program stops. A permanent fund that reinvests its profits would avoid that drop.</p></div></div>
       </div>
     </section>
 
     <section class="tm-page" id="alloc" role="tabpanel" hidden>
       <div class="tm-alloc">
-        <div class="tm-panel" id="alloc-input"><div class="tm-ph"><h2>Your split of MAD 1.3bn</h2><span class="tm-code">ALLOC &lt;GO&gt;</span></div><div class="tm-pb">
-          <p class="tm-note">Each step is MAD 0.13bn. Use exactly 10 steps. All 286 possible splits were simulated on the same 3,000 scenarios.</p>
-          <div class="tm-slider"><label for="al-fund">FUND</label><input class="tm-range" type="range" id="al-fund" min="0" max="10" step="1" value="8"><span class="tm-sv" data-draw="al-v-fund">—</span></div>
-          <div class="tm-slider"><label for="al-build">BUILD</label><input class="tm-range" type="range" id="al-build" min="0" max="10" step="1" value="0"><span class="tm-sv" data-draw="al-v-build">—</span></div>
-          <div class="tm-slider"><label for="al-talent">TALENT</label><input class="tm-range" type="range" id="al-talent" min="0" max="10" step="1" value="0"><span class="tm-sv" data-draw="al-v-talent">—</span></div>
-          <div class="tm-slider"><label for="al-market">MARKET</label><input class="tm-range" type="range" id="al-market" min="0" max="10" step="1" value="2"><span class="tm-sv" data-draw="al-v-market">—</span></div>
+        <div class="tm-panel" id="alloc-input"><div class="tm-ph"><h2>Your plan: split MAD 1.3 billion</h2><span class="tm-code">10 STEPS</span></div><div class="tm-pb">
+          <p class="tm-plain"><b>How to use it:</b> move the sliders to give money to each area. Each step is MAD 0.13 billion, and you must use exactly 10 steps. The result appears straight away in the next panel. Or click a ready-made plan below.</p>
+          <div class="tm-slider"><label for="al-fund">Big-round fund</label><input class="tm-range" type="range" id="al-fund" min="0" max="10" step="1" value="8"><span class="tm-sv" data-draw="al-v-fund">—</span></div>
+          <div class="tm-slider"><label for="al-build">New-startup programs</label><input class="tm-range" type="range" id="al-build" min="0" max="10" step="1" value="0"><span class="tm-sv" data-draw="al-v-build">—</span></div>
+          <div class="tm-slider"><label for="al-talent">Talent &amp; skills</label><input class="tm-range" type="range" id="al-talent" min="0" max="10" step="1" value="0"><span class="tm-sv" data-draw="al-v-talent">—</span></div>
+          <div class="tm-slider"><label for="al-market">Market access</label><input class="tm-range" type="range" id="al-market" min="0" max="10" step="1" value="2"><span class="tm-sv" data-draw="al-v-market">—</span></div>
           <div data-draw="al-sum">—</div>
           <div class="tm-presets">
-            <button class="tm-btn" data-preset="8,0,0,2">BEST</button>
-            <button class="tm-btn" data-preset="2,6,1,1">BUILD-HEAVY</button>
+            <button class="tm-btn" data-preset="8,0,0,2">OUR BEST PLAN</button>
+            <button class="tm-btn" data-preset="2,6,1,1">LIKE TODAY'S PLAN</button>
             <button class="tm-btn" data-preset="3,3,2,2">BALANCED</button>
-            <button class="tm-btn" data-preset="10,0,0,0">ALL FUND</button>
-            <button class="tm-btn" data-preset="0,10,0,0">ALL BUILD</button>
+            <button class="tm-btn" data-preset="10,0,0,0">ALL TO THE FUND</button>
+            <button class="tm-btn" data-preset="0,10,0,0">ALL TO NEW STARTUPS</button>
           </div>
         </div></div>
-        <div class="tm-panel" id="alloc-output"><div class="tm-ph"><h2>Simulated outcome</h2><span class="tm-code">SIM</span></div><div class="tm-pb">
+        <div class="tm-panel" id="alloc-output"><div class="tm-ph"><h2>What your plan would give</h2><span class="tm-code">RESULT</span></div><div class="tm-pb">
           <div class="tm-readout" data-draw="al-out" data-source="grid">—</div>
-          <p class="tm-note">The interval shown is for this split alone, so neighbouring splits within about ±0.2 are statistically close. The optimizer's paired comparisons on page 4 separate the top plans properly.</p>
+          <p class="tm-note">Plans less than about 0.2 apart are practically equal, because chance alone could swap them.</p>
         </div></div>
-        <div class="tm-panel tm-span" id="alloc-land"><div class="tm-ph"><h2>All 286 splits · expected scale-ups vs FUND</h2><span class="tm-code">LAND</span></div><div class="tm-pb">
-          <div class="tm-legend"><span><i class="tm-sw box" style="background:var(--muted)"></i>Every split</span><span><i class="tm-sw box" style="background:var(--series-b)"></i>Splits with no BUILD</span><span><i class="tm-sw box" style="background:var(--amber)"></i>Your split (click any dot to load it)</span></div>
-          <div class="tm-chart dash-skeleton" data-draw="al-land" data-source="grid" style="min-height:280px"></div></div></div>
-        <div class="tm-panel tm-span" id="alloc-top"><div class="tm-ph"><h2>Top 10 splits</h2><span class="tm-code">RANK</span></div><div class="tm-pb">
+        <div class="tm-panel tm-span" id="alloc-land"><div class="tm-ph"><h2>All 286 possible plans at a glance</h2><span class="tm-code">EACH DOT = ONE PLAN</span></div><div class="tm-pb">
+          <div class="tm-legend"><span><i class="tm-sw box" style="background:var(--muted)"></i>Any plan</span><span><i class="tm-sw box" style="background:var(--series-b)"></i>Plans that give nothing to new-startup programs</span><span><i class="tm-sw box" style="background:var(--amber)"></i>Your plan (click any dot to try it)</span></div>
+          <div class="tm-chart dash-skeleton" data-draw="al-land" data-source="grid" style="min-height:280px"></div>
+          <p class="tm-plain"><b>In plain words:</b> the further right, the more money goes to the big-round fund. Higher means more large companies. The best plans, top right, put most money into the fund and little or none into new-startup programs.</p></div></div>
+        <div class="tm-panel tm-span" id="alloc-top"><div class="tm-ph"><h2>The 10 best plans</h2><span class="tm-code">STEPS OF MAD 0.13BN</span></div><div class="tm-pb">
           <div class="tm-tw"><table data-source="grid" data-row-key="key">
-            <thead><tr><th data-field="rank">Rank</th><th data-field="fund_u">FUND</th><th data-field="build_u">BUILD</th><th data-field="talent_u">TALENT</th><th data-field="market_u">MARKET</th><th data-field="e_scaleups">Scale-ups</th><th data-field="ci95">± 95%</th><th data-field="p_unicorn_2035_pct">P(uni ≤35) %</th><th data-field="raised_2030_p50">Raised 2030, $M</th></tr></thead>
+            <thead><tr><th data-field="rank">Rank</th><th data-field="fund_u">Big-round fund</th><th data-field="build_u">New-startup programs</th><th data-field="talent_u">Talent</th><th data-field="market_u">Market access</th><th data-field="e_scaleups">Large companies by 2035</th><th data-field="ci95">Margin of error (±)</th><th data-field="p_unicorn_2035_pct">$1bn startup by 2035</th><th data-field="raised_2030_p50">Investment in 2030, $M</th></tr></thead>
             <tbody data-draw="top-rows"></tbody>
           </table></div>
-          <p class="tm-note">Allocations in steps of MAD 0.13bn. Click a row to load it into the sliders.</p></div></div>
+          <p class="tm-note">Each number in the four area columns is a count of steps of MAD 0.13 billion. Click a row to load it into the sliders.</p></div></div>
       </div>
     </section>
 
     <section class="tm-page" id="method" role="tabpanel" hidden>
       <div class="tm-grid">
-        <div class="tm-panel" id="method-reco"><div class="tm-ph"><h2>Recommendations</h2><span class="tm-code">RECO</span></div><div class="tm-pb">
+        <div class="tm-panel" id="method-reco"><div class="tm-ph"><h2>What Morocco should do</h2><span class="tm-code">5 STEPS</span></div><div class="tm-pb">
           <ol>
-            <li>Define competing as 25% of US venture intensity by 2035, about 0.26% of GDP. Track scale-ups, not startup counts.</li>
-            <li>Close the Series B gap first with an evergreen, counter-cyclical fund-of-funds co-investing alongside international VCs. About two thirds of 2025 funding already involved a foreign investor.</li>
-            <li>Give talent and market access about 40% of any budget above MAD 1.3bn. Venture building stays at zero at every budget tested.</li>
-            <li>Evaluate before scaling. Perfect knowledge of what works is worth <span class="tm-hl" data-draw="evpi" data-source="evpi" data-field="evpi_scaleups" data-where="key=evpi">—</span> scale-ups, roughly what MAD 0.4bn to 0.5bn of extra budget buys.</li>
-            <li>Publish one official ecosystem dataset. The two main trackers disagree by 26% on 2025 funding.</li>
+            <li><b>Set a realistic goal.</b> Aim for a quarter of the US level of startup investment by 2035, and count large companies, not just the number of startups.</li>
+            <li><b>Fix the missing big rounds first.</b> Create a permanent public fund that invests in large rounds alongside private and foreign investors. About two thirds of 2025 investment already involved a foreign investor.</li>
+            <li><b>Then invest in talent and market access.</b> If the budget grows, give them about 40% of the extra money.</li>
+            <li><b>Test before scaling up.</b> Knowing exactly which programs work is worth about <span class="tm-hl" data-draw="evpi" data-source="evpi" data-field="evpi_scaleups" data-where="key=evpi">—</span> large companies, about what MAD 0.4 to 0.5 billion of extra budget would buy. Careful pilot programs pay for themselves.</li>
+            <li><b>Publish one official count.</b> The two main trackers disagree by 26% on how much startups raised in 2025.</li>
           </ol></div></div>
-        <div class="tm-panel" id="method-models"><div class="tm-ph"><h2>Models and checks</h2><span class="tm-code">MTHD</span></div><div class="tm-pb">
+        <div class="tm-panel" id="method-models"><div class="tm-ph"><h2>How it works, in plain words</h2><span class="tm-code">METHOD</span></div><div class="tm-pb">
           <ul>
-            <li>Startup pipeline: annual stage transitions with binomial survival and advancement, Poisson entry, and a geometric random walk for VC supply. When late-stage demand exceeds supply, A/B/C rounds are rationed.</li>
-            <li>Series A to B hazard: Bayesian, Beta(0.5, 24.5), from zero Series B rounds over about 24 Series A company-years.</li>
-            <li>Policy levers: concave responses with wide prior uncertainty. The exact percentages are assumptions. The main conclusions hold when each lever's effectiveness is in its bottom or top third.</li>
-            <li>Checks: the stochastic simulator matches its mean-field model when volatility is off. The macro model reproduces 2000–2025 growth moments. The optimum passes the equal-marginal-value test.</li>
-            <li>Limits: Series B and later round sizes are emerging-market assumptions. 2000–2017 growth figures are approximate until refreshed from the World Bank API. This is decision support, not a forecast.</li>
+            <li><b>A model of every startup.</b> Each simulated year, startups can raise their next round, stay where they are, or close. The chances come from real 2025 data on Moroccan startups.</li>
+            <li><b>Money can run out.</b> Investor money changes from year to year. When there isn't enough for everyone, the big rounds are the first to go short. That is the "missing big rounds" problem.</li>
+            <li><b>Thousands of possible futures.</b> We played the next ten years 20,000 times with different luck, and report what usually happens and how wide the range is.</li>
+            <li><b>Checked several ways.</b> The economy model reproduces Morocco's real growth from 2000 to 2025. The startup model gives the right average when we switch off luck. The best plan passes the test on page 4.</li>
+            <li><b>Honest limits.</b> No one has yet measured how well each Moroccan program works, so the exact split depends on our assumptions. The main message, big rounds first, holds under all the assumptions we tested. This is a planning tool, not a promise.</li>
           </ul></div></div>
-        <div class="tm-panel tm-span" id="method-sources"><div class="tm-ph"><h2>Data sources</h2><span class="tm-code">SRC</span></div><div class="tm-pb">
+        <div class="tm-panel tm-span" id="method-sources"><div class="tm-ph"><h2>Where the data comes from</h2><span class="tm-code">SOURCES</span></div><div class="tm-pb">
           <ul>
-            <li><a href="https://www.moroccoworldnews.com/2026/08/333604/um6p-report-moroccos-startup-funding-spread-across-more-companies-in-2025/" target="_blank" rel="noopener">UM6P Morocco Startup Ecosystem Report 2025</a> and <a href="https://fr.hespress.com/484438-startups-lecosysteme-national-franchit-un-cap-mais-bute-encore-sur-la-serie-b.html" target="_blank" rel="noopener">its stage breakdown</a></li>
-            <li><a href="https://partech-admin.prod.unomena.io/media/documents/2025_Partech-Africa-Tech-VC-Report.pdf" target="_blank" rel="noopener">Partech Africa Tech VC Report 2025</a> · <a href="https://nvca.org/?p=124853" target="_blank" rel="noopener">NVCA 2026 Yearbook</a></li>
-            <li><a href="https://www.moroccoworldnews.com/2025/12/271730/morocco-commits-mad-1-3-billion-to-boost-startups-under-digital-2030-strategy/" target="_blank" rel="noopener">Digital Morocco 2030 startup envelope</a> · <a href="https://www.atalayar.com/en/articulo/economy-and-business/morocco-plans-to-have-two-startups-in-the-unicorn-club-by-2030/20241128080000207967.html" target="_blank" rel="noopener">unicorn target</a></li>
-            <li><a href="https://www.worldbank.org/en/news/press-release/2026/07/23/public-investment-powers-morocco-s-strongest-growth-in-a-decade" target="_blank" rel="noopener">World Bank, July 2026</a> · <a href="https://www.imf.org/-/media/files/publications/cr/2026/english/1marea2026001-source-pdf.pdf" target="_blank" rel="noopener">IMF 2026 Article IV</a> · <a href="https://www.wipo.int/edocs/gii-ranking/2026/ma.pdf" target="_blank" rel="noopener">WIPO GII 2026</a></li>
+            <li><a href="https://www.moroccoworldnews.com/2026/08/333604/um6p-report-moroccos-startup-funding-spread-across-more-companies-in-2025/" target="_blank" rel="noopener">UM6P Morocco Startup Ecosystem Report 2025</a> and <a href="https://fr.hespress.com/484438-startups-lecosysteme-national-franchit-un-cap-mais-bute-encore-sur-la-serie-b.html" target="_blank" rel="noopener">its breakdown by round</a></li>
+            <li><a href="https://partech-admin.prod.unomena.io/media/documents/2025_Partech-Africa-Tech-VC-Report.pdf" target="_blank" rel="noopener">Partech Africa Tech VC Report 2025</a> · <a href="https://nvca.org/?p=124853" target="_blank" rel="noopener">NVCA 2026 Yearbook (USA)</a></li>
+            <li><a href="https://www.moroccoworldnews.com/2025/12/271730/morocco-commits-mad-1-3-billion-to-boost-startups-under-digital-2030-strategy/" target="_blank" rel="noopener">Digital Morocco 2030 startup budget</a> · <a href="https://www.atalayar.com/en/articulo/economy-and-business/morocco-plans-to-have-two-startups-in-the-unicorn-club-by-2030/20241128080000207967.html" target="_blank" rel="noopener">$1 billion startup goal</a></li>
+            <li><a href="https://www.worldbank.org/en/news/press-release/2026/07/23/public-investment-powers-morocco-s-strongest-growth-in-a-decade" target="_blank" rel="noopener">World Bank, July 2026</a> · <a href="https://www.imf.org/-/media/files/publications/cr/2026/english/1marea2026001-source-pdf.pdf" target="_blank" rel="noopener">IMF 2026 report on Morocco</a> · <a href="https://www.wipo.int/edocs/gii-ranking/2026/ma.pdf" target="_blank" rel="noopener">WIPO Global Innovation Index 2026</a></li>
           </ul>
-          <p class="tm-note">Full code and data: morocco-lab in the work repository. The Sources panel shows each table's rows and the model code.</p></div></div>
+          <p class="tm-note">The full code and data are in the morocco-lab folder of the work repository. The Sources panel shows each table and the code that made it.</p></div></div>
       </div>
     </section>
   </main>
 
   <footer class="tm-status tm-wrap">
-    <span>DATA morocco_lab_results.json · 20,000 validation scenarios · 286-split grid</span>
-    <span>KEYS 1–6 switch pages · / focuses the command line</span>
+    <span>Results from a computer simulation of 20,000 possible futures, built on public data</span>
+    <span>Tip: press 1–6 to switch pages</span>
   </footer>
 </div>
 
@@ -308,6 +356,15 @@
   window.tm = {
     state: { tab: 'overview', scen: 'both', fan: 'both', msg: null },
     C: { a: 'var(--series-a)', b: 'var(--series-b)', muted: 'var(--muted)' },
+    names: {
+      metric: { 'VC per capita ($)': 'Startup investment per person ($)', 'VC as % of GDP': 'Startup investment, % of economy', 'R&D as % of GDP': 'Research spending, % of economy', 'GDP per capita, PPP ($)': 'Average income per person ($)', 'VC deals per million people': 'Startup deals per million people' },
+      plan: { 'No programme': 'No program', 'Stylized current split': "Plan like today's", 'Equal split': 'Equal split', 'Optimized (this lab)': 'Our recommended plan' },
+      lever: { FUND: 'Big-round fund', BUILD: 'New-startup programs', TALENT: 'Talent & skills', MARKET: 'Market access' },
+      scenario: { historical: "Today's pace", reform: 'With reforms' },
+      regime: { normal: 'normal year', drought: 'drought year', 'global shock': 'pandemic year' },
+      stage: { 'pre-seed': 'PRE-SEED', seed: 'SEED', 'pre-series-a': 'PRE-A', 'series-a': 'SERIES A', 'series-b': 'SERIES B' },
+    },
+    nm(kind, v) { return (tm.names[kind] && tm.names[kind][v]) || v; },
     f0: d3.format(',.0f'), f1: d3.format(',.1f'), f2: d3.format(',.2f'), f3: d3.format(',.3f'),
     ready(el, d) {
       if (d.status === 'loading') return false;
@@ -358,13 +415,15 @@
   tm.text('tk-opt', 'plans', 'key', 'optimized', 'e_scaleups', tm.f2);
   tm.text('tk-gain', 'plans', 'key', 'current', 'gain_of_optimized', tm.f2);
   tm.text('tk-uni', 'plans', 'key', 'optimized', 'p_unicorn_2030_pct', (v) => tm.f1(v) + '%');
-  tm.text('tk-cagr', 'targets', 'key', 'dm2030', 'cagr_needed_pct', (v) => v + '%/yr');
+  tm.text('tk-cagr', 'targets', 'key', 'dm2030', 'cagr_needed_pct', (v) => v + '% a year');
   tm.text('tk-cagr-act', 'targets', 'key', 'dm2030', 'cagr_2024_2025_pct', tm.f1);
   tm.text('tk-gdp', 'macro', 'scenario', 'historical', 'ratio_2025_pct', (v) => tm.f1(v) + '%');
   tm.text('tk-gdp50', 'macro', 'scenario', 'historical', 'p50_2050_pct', tm.f1);
-  tm.text('b-vcgdp', 'gap', 'key', 'vc_gdp', 'pct_of_us', tm.f2);
-  tm.text('b-cur', 'plans', 'key', 'current', 'e_scaleups', tm.f2);
-  tm.text('b-opt', 'plans', 'key', 'optimized', 'e_scaleups', tm.f2);
+  tm.text('s-vcpc', 'gap', 'key', 'vc_per_capita', 'morocco', (v) => '$' + tm.f2(v));
+  tm.text('s-vcpc-us', 'gap', 'key', 'vc_per_capita', 'usa', (v) => '$' + tm.f0(v));
+  tm.text('s-b', 'funnel', 'stage', 'series-b', 'rounds', (v) => (v === 0 ? 'zero' : String(v)));
+  tm.text('s-cur', 'plans', 'key', 'current', 'e_scaleups', tm.f2);
+  tm.text('s-opt', 'plans', 'key', 'optimized', 'e_scaleups', tm.f2);
   tm.text('t-usd', 'targets', 'key', 'dm2030', 'funding_target_usd_m', tm.f0);
   tm.text('t-cagr', 'targets', 'key', 'dm2030', 'cagr_needed_pct', s);
   tm.text('o-gain', 'plans', 'key', 'current', 'gain_of_optimized', tm.f2);
@@ -385,8 +444,10 @@
 <script>
   // Navigation: function keys, number keys and the command line.
   const TABS = ['overview', 'gap', 'macro', 'opt', 'alloc', 'method'];
-  const ALIASES = { OVERVIEW: 'overview', HOME: 'overview', BRIEF: 'overview', GAP: 'gap', US: 'gap', CAGR: 'gap', MACRO: 'macro', GDP: 'macro', CONV: 'macro',
-    OPT: 'opt', OPTIMIZER: 'opt', KKT: 'opt', PLAN: 'opt', FAN: 'opt', FRNT: 'opt', ALLOC: 'alloc', SIM: 'alloc', RANK: 'alloc', LAND: 'alloc', METHOD: 'method', MTHD: 'method', SRC: 'method', RECO: 'method' };
+  const ALIASES = { SUMMARY: 'overview', START: 'overview', HOME: 'overview', OVERVIEW: 'overview', GLOSSARY: 'overview', WORDS: 'overview',
+    USA: 'gap', US: 'gap', GAP: 'gap', COMPARE: 'gap', ECONOMY: 'macro', INCOME: 'macro', GROWTH: 'macro', MACRO: 'macro',
+    BUDGET: 'opt', BEST: 'opt', PLAN: 'opt', PLANS: 'opt', OPT: 'opt', TRY: 'alloc', MYPLAN: 'alloc', ALLOC: 'alloc', SIMULATOR: 'alloc',
+    HOW: 'method', METHOD: 'method', SOURCES: 'method', DATA: 'method', ADVICE: 'method' };
   window.tmOpen = (name, quiet) => {
     if (!TABS.includes(name)) return;
     tm.state.tab = name;
@@ -410,15 +471,16 @@
     const input = document.getElementById('cmd-input');
     const word = (input.value || '').trim().toUpperCase().replace(/\s*<?GO>?$/, '');
     if (!word) return;
-    if (word === 'HELP') tm.state.msg = { kind: 'ok', text: 'FUNCTIONS: GAP · MACRO · OPT · KKT · FAN · ALLOC · RANK · METHOD · SRC · keys 1–6 also switch pages' };
-    else if (ALIASES[word]) { window.tmOpen(ALIASES[word]); tm.state.msg = { kind: 'ok', text: word + ' <GO> → ' + ALIASES[word].toUpperCase() }; }
-    else tm.state.msg = { kind: 'err', text: 'UNKNOWN FUNCTION "' + word + '". Type HELP for the list.' };
+    const label = { overview: 'Summary', gap: 'Morocco vs USA', macro: 'Economy outlook', opt: 'Best budget plan', alloc: 'Try your own plan', method: 'How it works' };
+    if (word === 'HELP') tm.state.msg = { kind: 'ok', text: 'Page names you can type: SUMMARY, USA, ECONOMY, BUDGET, TRY, HOW. You can also click the buttons or press 1–6.' };
+    else if (ALIASES[word]) { window.tmOpen(ALIASES[word]); tm.state.msg = { kind: 'ok', text: 'Opened: ' + label[ALIASES[word]] }; }
+    else tm.state.msg = { kind: 'err', text: 'No page called "' + word + '". Try SUMMARY, USA, ECONOMY, BUDGET, TRY or HOW.' };
     input.value = '';
     dash.draw('cmd-msg');
   });
   dash.draw('cmd-msg', (el) => {
     const m = tm.state.msg;
-    if (!m) { el.textContent = 'READY. Type HELP for functions, or press 1–6.'; return; }
+    if (!m) { el.textContent = 'New here? Read the four points below, then click the page buttons. Hover over any chart to see exact numbers.'; return; }
     const span = document.createElement('span'); span.className = m.kind; span.textContent = m.text; el.replaceChildren(span);
   });
   const startTab = (location.hash || '').replace('#', '');
@@ -447,11 +509,11 @@
   window.tmSetAlloc = (u) => { sliders().forEach((x, i) => { if (x) x.value = String(u[i]); }); window.tmOpen('alloc'); redrawAlloc(); };
   sliders().forEach((x) => x && x.addEventListener('input', redrawAlloc));
   document.querySelectorAll('#terminal [data-preset]').forEach((b) => b.addEventListener('click', () => window.tmSetAlloc(b.dataset.preset.split(',').map(Number))));
-  LEV.forEach((l, i) => dash.draw('al-v-' + l, (el) => { const u = window.tmAlloc()[i]; el.textContent = u + ' · ' + (u * UNIT).toFixed(2) + 'bn'; }));
+  LEV.forEach((l, i) => dash.draw('al-v-' + l, (el) => { const u = window.tmAlloc()[i]; el.textContent = u + (u === 1 ? ' step' : ' steps') + ' · ' + (u * UNIT).toFixed(2) + 'bn'; }));
   dash.draw('al-sum', (el) => {
     const u = window.tmAlloc(), tot = u.reduce((a, b) => a + b, 0);
     const p = document.createElement('p'); p.className = tot === 10 ? 'tm-note' : 'tm-warn';
-    p.textContent = tot === 10 ? `ALLOCATED 10/10 steps · MAD ${(tot * UNIT).toFixed(2)}bn` : `ALLOCATED ${tot}/10 steps · ${tot < 10 ? 'add ' + (10 - tot) : 'remove ' + (tot - 10)} step${Math.abs(10 - tot) === 1 ? '' : 's'} to simulate`;
+    p.textContent = tot === 10 ? `You used all 10 steps (MAD ${(tot * UNIT).toFixed(2)} billion). See the result in the next panel.` : `You used ${tot} of 10 steps. ${tot < 10 ? 'Add ' + (10 - tot) : 'Remove ' + (tot - 10)} more step${Math.abs(10 - tot) === 1 ? '' : 's'} to see the result.`;
     el.replaceChildren(p);
   });
 
@@ -468,18 +530,19 @@
       return tr;
     }));
   });
-  rowsDraw('gap-rows', 'gap', [['metric'], ['morocco', d3.format(',.3~f')], ['usa', d3.format(',.3~f')], ['pct_of_us', tm.f2]]);
-  rowsDraw('cagr-rows', 'cagr', [['target'], ['by_2030'], ['by_2035'], ['by_2040']]);
-  rowsDraw('macro-rows', 'macro', [['scenario'], ['p5_2050_pct', tm.f1], ['p50_2050_pct', tm.f1], ['p95_2050_pct', tm.f1], ['p_25pct_by_2050', tm.f1]]);
-  rowsDraw('kkt-rows', 'marginal', [['lever'], ['per_0_1bn', d3.format('+.3f')], ['ci95', tm.f3]]);
-  rowsDraw('plans-rows', 'plans', [['plan'], ['fund', tm.f2], ['build', tm.f2], ['talent', tm.f2], ['market', tm.f2], ['e_scaleups', tm.f2], ['p_ge5_pct', tm.f1], ['p_unicorn_2030_pct', tm.f1], ['p_unicorn_2035_pct', tm.f1], ['alive_2030', tm.f0]], { best: (r) => r.key === 'optimized' });
-  rowsDraw('top-rows', 'grid', [['rank'], ['fund_u'], ['build_u'], ['talent_u'], ['market_u'], ['e_scaleups', tm.f3], ['ci95', tm.f3], ['p_unicorn_2035_pct', tm.f1], ['raised_2030_p50', tm.f1]],
+  const pct1 = (v) => tm.f1(v) + '%';
+  rowsDraw('gap-rows', 'gap', [['metric', (v) => tm.nm('metric', v)], ['morocco', d3.format(',.3~f')], ['usa', d3.format(',.3~f')], ['pct_of_us', (v) => tm.f2(v) + '%']], { key: 'metric' });
+  rowsDraw('cagr-rows', 'cagr', [['target', (v) => v.replace(' of US VC intensity', ' of the US level')], ['by_2030', (v) => v + '% a year'], ['by_2035', (v) => v + '% a year'], ['by_2040', (v) => v + '% a year']], { key: 'target' });
+  rowsDraw('macro-rows', 'macro', [['scenario', (v) => tm.nm('scenario', v)], ['p5_2050_pct', pct1], ['p50_2050_pct', pct1], ['p95_2050_pct', pct1], ['p_25pct_by_2050', pct1]], { key: 'scenario' });
+  rowsDraw('kkt-rows', 'marginal', [['lever', (v) => tm.nm('lever', v)], ['per_0_1bn', d3.format('+.3f')], ['ci95', tm.f3]], { key: 'lever' });
+  rowsDraw('plans-rows', 'plans', [['plan', (v) => tm.nm('plan', v)], ['fund', tm.f2], ['build', tm.f2], ['talent', tm.f2], ['market', tm.f2], ['e_scaleups', tm.f2], ['p_ge5_pct', pct1], ['p_unicorn_2030_pct', pct1], ['p_unicorn_2035_pct', pct1], ['alive_2030', tm.f0]], { key: 'plan', best: (r) => r.key === 'optimized' });
+  rowsDraw('top-rows', 'grid', [['rank'], ['fund_u'], ['build_u'], ['talent_u'], ['market_u'], ['e_scaleups', tm.f2], ['ci95', tm.f2], ['p_unicorn_2035_pct', (v) => tm.f1(v) + '%'], ['raised_2030_p50', tm.f0]],
     { key: 'key', pick: (rows) => rows.slice().sort((a, b) => a.rank - b.rank).slice(0, 10), best: (r) => r.rank === 1, click: (r) => window.tmSetAlloc([r.fund_u, r.build_u, r.talent_u, r.market_u]) });
 
   dash.draw('al-out', (el) => {
     const d = dash.data('grid'); if (!tm.ready(el, d)) return;
     const key = window.tmAlloc().join('-'), row = d.data.find((r) => r.key === key);
-    if (!row) { const p = document.createElement('p'); p.className = 'tm-warn'; p.textContent = 'NO RESULT: allocate exactly 10 steps.'; el.replaceChildren(p); return; }
+    if (!row) { const p = document.createElement('p'); p.className = 'tm-warn'; p.textContent = 'No result yet: your plan must use exactly 10 steps.'; el.replaceChildren(p); return; }
     const best = d.data.reduce((a, b) => (a.e_scaleups >= b.e_scaleups ? a : b));
     const cell = (label, field, fmt, extra, big) => {
       const box = document.createElement('div');
@@ -492,12 +555,12 @@
     };
     const diff = row.e_scaleups - best.e_scaleups;
     el.replaceChildren(
-      cell('E[scale-ups 2035]', 'e_scaleups', tm.f2, '± ' + tm.f2(row.ci95) + ' · ' + (diff === 0 ? 'the grid best' : tm.f2(diff) + ' vs grid best'), true),
-      cell('Rank of 286', 'rank', String, row.rank <= 10 ? 'top 10' : row.rank <= 50 ? 'top 50' : 'below top 50'),
-      cell('P(unicorn by 2030)', 'p_unicorn_2030_pct', (v) => tm.f1(v) + '%'),
-      cell('P(unicorn by 2035)', 'p_unicorn_2035_pct', (v) => tm.f1(v) + '%'),
-      cell('Raised in 2030, median', 'raised_2030_p50', (v) => '$' + tm.f0(v) + 'M'),
-      cell('Startups alive 2030', 'alive_2030_p50', tm.f0),
+      cell('Large companies expected by 2035', 'e_scaleups', tm.f2, 'give or take ' + tm.f2(row.ci95) + ' · ' + (diff === 0 ? 'this is the best plan' : tm.f2(-diff) + ' fewer than the best plan'), true),
+      cell('Rank among all 286 plans (1 = best)', 'rank', String, row.rank <= 10 ? 'one of the 10 best' : row.rank <= 50 ? 'in the top 50' : 'well below the best'),
+      cell('Chance of a $1bn startup by 2030', 'p_unicorn_2030_pct', (v) => tm.f1(v) + '%'),
+      cell('Chance of a $1bn startup by 2035', 'p_unicorn_2035_pct', (v) => tm.f1(v) + '%'),
+      cell('Startup investment in 2030', 'raised_2030_p50', (v) => '$' + tm.f0(v) + 'M', 'most likely amount'),
+      cell('Startups still running in 2030', 'alive_2030_p50', tm.f0, 'most likely number'),
     );
   });
 
@@ -509,14 +572,14 @@
     const y = d3.scaleLinear().domain(d3.extent(rows, (r) => r.e_scaleups)).nice().range([H - m.b, m.t]);
     svg.append('g').attr('class', 'tm-gl').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)));
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(d3.range(0, 11, W < 480 ? 2 : 1)).tickFormat((v) => (v * UNIT).toFixed(2)).tickSizeOuter(0));
-    svg.append('text').attr('class', 'tm-axl').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('FUND, MAD bn');
+    svg.append('text').attr('class', 'tm-axl').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('Money in the big-round fund (MAD billions)');
     const jitter = (r) => (r.talent_u - r.market_u) * 0.035;
     const tip = tm.tip(el), key = window.tmAlloc().join('-');
     svg.append('g').selectAll('circle').data(rows.slice().sort((a, b) => (a.key === key) - (b.key === key))).join('circle')
       .attr('cx', (r) => x(r.fund_u + jitter(r))).attr('cy', (r) => y(r.e_scaleups)).attr('r', (r) => (r.key === key ? 7 : 3.5))
       .style('fill', (r) => (r.key === key ? 'var(--amber)' : r.build_u === 0 ? 'var(--series-b)' : 'var(--muted)'))
       .style('stroke', (r) => (r.key === key ? '#000' : 'var(--panel)')).style('stroke-width', (r) => (r.key === key ? 2 : 1)).style('cursor', 'pointer')
-      .on('pointermove', (ev, r) => tip.show(ev, [['Split F/B/T/M', `${r.fund_u}/${r.build_u}/${r.talent_u}/${r.market_u} steps`], ['Scale-ups', tm.f2(r.e_scaleups) + ' ± ' + tm.f2(r.ci95)], ['Rank', String(r.rank)], ['Click', 'load this split']]))
+      .on('pointermove', (ev, r) => tip.show(ev, [['Fund / new startups / talent / market', `${r.fund_u} / ${r.build_u} / ${r.talent_u} / ${r.market_u} steps`], ['Large companies by 2035', tm.f2(r.e_scaleups)], ['Rank', '#' + r.rank + ' of 286'], ['Click', 'to try this plan']]))
       .on('pointerleave', tip.hide)
       .on('click', (ev, r) => window.tmSetAlloc([r.fund_u, r.build_u, r.talent_u, r.market_u]));
   });
@@ -527,10 +590,10 @@
   dash.draw('gap-chart', (el) => {
     const d = dash.data('gap'); if (!tm.ready(el, d)) return;
     const W = el.clientWidth, rows = d.data;
-    const probe = tm.svg(el, 10, ''); const fit = tm.leftLabels(probe, rows, (r) => r.metric, W);
+    const probe = tm.svg(el, 10, ''); const fit = tm.leftLabels(probe, rows, (r) => tm.nm('metric', r.metric), W);
     const rowH = fit.stacked ? 46 : 34, H = rows.length * rowH + 30;
     const svg = tm.svg(el, H, 'Bar chart of Morocco as a percentage of the US on five metrics, log scale');
-    const { labels, width, stacked } = tm.leftLabels(svg, rows, (r) => r.metric, W);
+    const { labels, width, stacked } = tm.leftLabels(svg, rows, (r) => tm.nm('metric', r.metric), W);
     const m = { l: width, r: 50, t: stacked ? 16 : 4, b: 22 };
     const x = d3.scaleLog().domain([0.1, 100]).range([m.l, W - m.r]);
     const y = d3.scaleBand().domain(rows.map((r) => r.key)).range([m.t, H - m.b]).paddingInner(stacked ? 0.55 : 0.3).paddingOuter(0.2);
@@ -541,7 +604,7 @@
     const tip = tm.tip(el);
     svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', x(0.1)).attr('y', (r) => y(r.key)).attr('height', y.bandwidth())
       .attr('width', (r) => Math.max(1, x(Math.max(0.1, r.pct_of_us)) - x(0.1))).style('fill', tm.C.a)
-      .on('pointermove', (ev, r) => tip.show(ev, [[r.metric, ''], ['Morocco', d3.format(',.3~f')(r.morocco)], ['USA', d3.format(',.3~f')(r.usa)], ['% of US', tm.f2(r.pct_of_us) + '%']]))
+      .on('pointermove', (ev, r) => tip.show(ev, [[tm.nm('metric', r.metric), ''], ['Morocco', d3.format(',.3~f')(r.morocco)], ['USA', d3.format(',.3~f')(r.usa)], ['Morocco is', tm.f2(r.pct_of_us) + '% of the US level']]))
       .on('pointerleave', tip.hide);
     svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'tm-lab').attr('x', (r) => x(Math.max(0.1, r.pct_of_us)) + 6)
       .attr('y', (r) => y(r.key) + y.bandwidth() / 2).attr('dy', '0.35em').text((r) => d3.format('.2~')(r.pct_of_us) + '%');
@@ -554,25 +617,25 @@
     const x = d3.scaleBand().domain(rows.map((r) => r.stage)).range([m.l, W - m.r]).padding(0.28);
     const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.rounds) * 1.1]).nice().range([H - m.b, m.t]);
     svg.append('g').attr('class', 'tm-gl').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)));
-    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((v) => v.toUpperCase().replace('PRE-SERIES-A', 'PRE-A').replace('SERIES-', 'SER ')).tickSizeOuter(0));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((v) => (W < 460 ? tm.nm('stage', v).replace('SERIES ', 'SER ') : tm.nm('stage', v))).tickSizeOuter(0));
     const tip = tm.tip(el);
     svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.stage)).attr('width', x.bandwidth())
       .attr('y', (r) => y(r.rounds)).attr('height', (r) => Math.max(0, y(0) - y(r.rounds))).style('fill', tm.C.b)
-      .on('pointermove', (ev, r) => tip.show(ev, [['Stage', r.stage], ['Rounds', String(r.rounds)], ['Raised', '$' + tm.f2(r.usd_m) + 'M']]))
+      .on('pointermove', (ev, r) => tip.show(ev, [['Stage', tm.nm('stage', r.stage)], ['Number of rounds', String(r.rounds)], ['Money raised', '$' + tm.f2(r.usd_m) + ' million']]))
       .on('pointerleave', tip.hide);
     svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'tm-lab').attr('text-anchor', 'middle')
       .attr('x', (r) => x(r.stage) + x.bandwidth() / 2).attr('y', (r) => y(r.rounds) - 6)
       .style('fill', (r) => (r.rounds === 0 ? 'var(--bad)' : null))
-      .text((r) => (r.rounds === 0 ? '0 ▼ GAP' : W < 460 ? String(r.rounds) : `${r.rounds} · $${tm.f1(r.usd_m)}M`));
+      .text((r) => (r.rounds === 0 ? '0: missing' : W < 460 ? String(r.rounds) : `${r.rounds} · $${tm.f1(r.usd_m)}M`));
   });
 
   dash.draw('plans-chart', (el) => {
     const d = dash.data('plans'); if (!tm.ready(el, d)) return;
     const W = el.clientWidth, rows = d.data;
-    const probe = tm.svg(el, 10, ''); const fit = tm.leftLabels(probe, rows, (r) => r.plan, W);
+    const probe = tm.svg(el, 10, ''); const fit = tm.leftLabels(probe, rows, (r) => tm.nm('plan', r.plan), W);
     const rowH = fit.stacked ? 46 : 34, H = rows.length * rowH + 28;
     const svg = tm.svg(el, H, 'Bar chart of expected scale-ups in 2035 for four budget plans, optimized highest');
-    const { labels, width, stacked } = tm.leftLabels(svg, rows, (r) => r.plan, W);
+    const { labels, width, stacked } = tm.leftLabels(svg, rows, (r) => tm.nm('plan', r.plan), W);
     const m = { l: width, r: 44, t: stacked ? 16 : 4, b: 22 };
     const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.e_scaleups + r.ci95) * 1.05]).nice().range([m.l, W - m.r]);
     const y = d3.scaleBand().domain(rows.map((r) => r.key)).range([m.t, H - m.b]).paddingInner(stacked ? 0.55 : 0.3).paddingOuter(0.2);
@@ -582,7 +645,7 @@
     const tip = tm.tip(el);
     svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', x(0)).attr('y', (r) => y(r.key)).attr('height', y.bandwidth())
       .attr('width', (r) => x(r.e_scaleups) - x(0)).style('fill', (r) => (r.key === 'optimized' ? tm.C.a : tm.C.muted))
-      .on('pointermove', (ev, r) => tip.show(ev, [[r.plan, ''], ['Scale-ups', tm.f2(r.e_scaleups) + ' ± ' + tm.f2(r.ci95)], ['P(unicorn ≤2035)', tm.f1(r.p_unicorn_2035_pct) + '%'], ['Optimized gains', '+' + tm.f2(r.gain_of_optimized)]]))
+      .on('pointermove', (ev, r) => tip.show(ev, [[tm.nm('plan', r.plan), ''], ['Large companies by 2035', tm.f2(r.e_scaleups) + ', give or take ' + tm.f2(r.ci95)], ['Chance of a $1bn startup by 2035', tm.f1(r.p_unicorn_2035_pct) + '%']]))
       .on('pointerleave', tip.hide);
     svg.append('g').selectAll('line').data(rows).join('line').attr('x1', (r) => x(r.e_scaleups - r.ci95)).attr('x2', (r) => x(r.e_scaleups + r.ci95))
       .attr('y1', (r) => y(r.key) + y.bandwidth() / 2).attr('y2', (r) => y(r.key) + y.bandwidth() / 2).style('stroke', 'var(--fg)').style('stroke-width', 1.5).style('pointer-events', 'none');
@@ -614,7 +677,7 @@
         const px = d3.pointer(ev)[0], yr = years.reduce((a, b) => (Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a));
         hair.attr('x1', x(yr)).attr('x2', x(yr)).attr('visibility', 'visible');
         const h = d.data.find((r) => r.year === yr && r.scenario === 'historical'), f = d.data.find((r) => r.year === yr && r.scenario === 'reform');
-        tip.show(ev, [['Year', String(yr)], ['Historical', tm.f1(h.p50) + '% (' + tm.f1(h.p5) + '–' + tm.f1(h.p95) + ')'], ['Reform', tm.f1(f.p50) + '% (' + tm.f1(f.p5) + '–' + tm.f1(f.p95) + ')']]);
+        tip.show(ev, [['Year', String(yr)], ["Today's pace", tm.f1(h.p50) + '% of US (likely ' + tm.f1(h.p5) + '–' + tm.f1(h.p95) + ')'], ['With reforms', tm.f1(f.p50) + '% of US (likely ' + tm.f1(f.p5) + '–' + tm.f1(f.p95) + ')']]);
       })
       .on('pointerleave', () => { tip.hide(); hair.attr('visibility', 'hidden'); });
   });
@@ -631,7 +694,7 @@
     svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.year)).attr('width', x.bandwidth())
       .attr('y', (r) => y(Math.max(0, r.morocco))).attr('height', (r) => Math.abs(y(r.morocco) - y(0)))
       .style('fill', (r) => (r.regime === 'normal' ? tm.C.b : tm.C.a))
-      .on('pointermove', (ev, r) => tip.show(ev, [['Year', String(r.year)], ['Morocco', tm.f1(r.morocco) + '% · ' + r.regime], ['USA', tm.f1(r.usa) + '%']]))
+      .on('pointermove', (ev, r) => tip.show(ev, [['Year', String(r.year)], ['Morocco grew', tm.f1(r.morocco) + '% (' + tm.nm('regime', r.regime) + ')'], ['USA grew', tm.f1(r.usa) + '%']]))
       .on('pointerleave', tip.hide);
     svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.year) + x.bandwidth() / 2).y((r) => y(r.usa)))
       .style('fill', 'none').style('stroke', 'var(--fg-dim)').style('stroke-width', 1.5).style('pointer-events', 'none');
@@ -646,12 +709,12 @@
     svg.append('g').attr('class', 'tm-gl').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)));
     const spaced = []; rows.forEach((r) => { if (!spaced.length || x(r.budget_mad_bn) - x(spaced[spaced.length - 1].budget_mad_bn) >= 44) spaced.push(r); });
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(spaced.map((r) => r.budget_mad_bn)).tickFormat((v) => v).tickSizeOuter(0));
-    svg.append('text').attr('class', 'tm-axl').attr('x', (m.l + W - m.r) / 2).attr('y', H - 2).attr('text-anchor', 'middle').text('BUDGET, MAD bn');
+    svg.append('text').attr('class', 'tm-axl').attr('x', (m.l + W - m.r) / 2).attr('y', H - 2).attr('text-anchor', 'middle').text('Budget (MAD billions)');
     svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.budget_mad_bn)).y((r) => y(r.e_scaleups))).style('fill', 'none').style('stroke', tm.C.a).style('stroke-width', 2);
     const tip = tm.tip(el);
     svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.budget_mad_bn)).attr('cy', (r) => y(r.e_scaleups)).attr('r', 5)
       .style('fill', tm.C.a).style('stroke', 'var(--panel)').style('stroke-width', 2)
-      .on('pointermove', (ev, r) => tip.show(ev, [['Budget', 'MAD ' + r.budget_mad_bn + 'bn'], ['Scale-ups', tm.f2(r.e_scaleups)], ['Split F/B/T/M', [r.fund, r.build, r.talent, r.market].map(tm.f2).join(' / ')]]))
+      .on('pointermove', (ev, r) => tip.show(ev, [['Budget', 'MAD ' + r.budget_mad_bn + ' billion'], ['Large companies by 2035', tm.f2(r.e_scaleups)], ['Best split (fund / new / talent / market)', [r.fund, r.build, r.talent, r.market].map(tm.f2).join(' / ')]]))
       .on('pointerleave', tip.hide);
     svg.append('g').selectAll('text').data(spaced).join('text').attr('class', 'tm-lab').attr('text-anchor', 'middle')
       .attr('x', (r) => x(r.budget_mad_bn)).attr('y', (r) => y(r.e_scaleups) - 10).text((r) => tm.f2(r.e_scaleups));
@@ -668,7 +731,7 @@
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 4 : 8).tickFormat(d3.format('d')).tickSizeOuter(0));
     if (target) {
       svg.append('line').attr('class', 'tm-ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(target)).attr('y2', y(target));
-      svg.append('text').attr('class', 'tm-lab-dim').attr('x', W - m.r).attr('y', y(target) - 6).attr('text-anchor', 'end').text('TARGET $' + tm.f0(target) + 'M/yr');
+      svg.append('text').attr('class', 'tm-lab-dim').attr('x', W - m.r).attr('y', y(target) - 6).attr('text-anchor', 'end').text('Government goal: $' + tm.f0(target) + 'M a year');
     }
     const show = tm.state.fan;
     [['none', tm.C.muted], ['optimized', tm.C.a]].filter(([p]) => show === 'both' || show === p).forEach(([p, c]) => {
@@ -683,7 +746,7 @@
         const px = d3.pointer(ev)[0], yr = years.reduce((a, b) => (Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a));
         hair.attr('x1', x(yr)).attr('x2', x(yr)).attr('visibility', 'visible');
         const n = d.data.find((r) => r.year === yr && r.plan === 'none'), o = d.data.find((r) => r.year === yr && r.plan === 'optimized');
-        tip.show(ev, [['Year', String(yr)], ['No programme', '$' + tm.f0(n.p50) + 'M'], ['Optimized', '$' + tm.f0(o.p50) + 'M (' + tm.f0(o.p5) + '–' + tm.f0(o.p95) + ')']]);
+        tip.show(ev, [['Year', String(yr)], ['Without the program', '$' + tm.f0(n.p50) + ' million'], ['With our plan', '$' + tm.f0(o.p50) + ' million (likely ' + tm.f0(o.p5) + '–' + tm.f0(o.p95) + ')']]);
       })
       .on('pointerleave', () => { tip.hide(); hair.attr('visibility', 'hidden'); });
   });
