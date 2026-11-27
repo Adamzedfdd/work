@@ -27,6 +27,21 @@ pip install -r requirements.txt
 ./run_all.sh          # every lab prints "Lab NN OK" when its assertions pass
 ```
 
+## Advanced labs (`advanced/`): research-grade algorithms, each with a certificate
+
+| Lab | Algorithm | Certificate checked |
+|-----|-----------|---------------------|
+| `adv01` | **Column generation** (Gilmore–Gomory cutting stock) | Integer solution 527 = ⌈LP bound⌉ → proven optimal |
+| `adv02` | **L-shaped / Benders decomposition** (Farmer problem) | Upper and lower bounds meet at 108,390 in 11 iterations |
+| `adv03` | **Lagrangian relaxation + subgradient** (generalized assignment) | Lagrangian bound 570 > LP bound 551.4, and equals the heuristic → optimal |
+| `adv04` | **Mehrotra predictor–corrector interior point** (LP) | Matches HiGHS to 1e-9. Iterations stay at 10–15 as size grows 12× |
+| `adv05` | **CP-SAT job-shop** vs big-M MIP (ft06) | Known optimum 55 proven |
+
+Run them with `advanced/run_all.sh`. Exercise: try `ft10` (10×10, optimum 930) and watch the big-M MIP struggle while CP-SAT copes.
+
+A project skill at `.claude/skills/operations-research/SKILL.md` makes every Claude session in this repo follow
+an expert OR workflow: classify the problem, formulate it strongly, verify with a certificate, and explain the result.
+
 ## The map
 
 ```
