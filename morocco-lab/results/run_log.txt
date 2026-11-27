@@ -1,0 +1,42 @@
+
+===== m1_macro_convergence =====
+Fit: normal-year growth 4.66% (sd 1.34), drought 2.46%
+Moment check: simulated growth mean 3.60% sd 3.17 vs history mean 3.75% sd 2.83
+historical: ratio 2035 p50 15.0%  2050 p5/p50/p95 = 13.9%/18.4%/23.8%   P(>=25% of US by 2050) = 0.024  P(>=50%) = 0.0000
+reform    : ratio 2035 p50 16.4%  2050 p5/p50/p95 = 16.8%/23.7%/32.9%   P(>=25% of US by 2050) = 0.394  P(>=50%) = 0.0000
+  per-capita growth 2%: years to 25% of US = 132.0, to 50% = 273.1
+  per-capita growth 3%: years to 25% of US =  44.2, to 50% =  91.5
+  per-capita growth 4%: years to 25% of US =  26.7, to 50% =  55.2
+  per-capita growth 5%: years to 25% of US =  19.1, to 50% =  39.6
+  per-capita growth 6%: years to 25% of US =  15.0, to 50% =  30.9
+  per-capita growth 7%: years to 25% of US =  12.3, to 50% =  25.4
+figures: ['figures/m1_growth_history.png', 'figures/m1_convergence_fan.png']
+(1s)
+
+===== m2_policy_optimization =====
+Optimized split (MAD bn): {'FUND': 1.04, 'BUILD': 0.0, 'TALENT': 0.098, 'MARKET': 0.162}
+No programme             E[scaleups'35]=3.17+/-0.05  CVaR25=0.31  P(>=5)=0.220  P($750M by 2030)=0.0000  P(unicorn<=2030)=0.046  P(unicorn<=2035)=0.143  raised'30 p50=$92M  gain of optimized=+1.70+/-0.05
+Stylized current split   E[scaleups'35]=3.66+/-0.06  CVaR25=0.40  P(>=5)=0.250  P($750M by 2030)=0.0000  P(unicorn<=2030)=0.076  P(unicorn<=2035)=0.209  raised'30 p50=$138M  gain of optimized=+1.21+/-0.06
+Equal split              E[scaleups'35]=4.03+/-0.07  CVaR25=0.48  P(>=5)=0.277  P($750M by 2030)=0.0000  P(unicorn<=2030)=0.102  P(unicorn<=2035)=0.257  raised'30 p50=$134M  gain of optimized=+0.84+/-0.06
+Optimized (this lab)     E[scaleups'35]=4.87+/-0.07  CVaR25=0.58  P(>=5)=0.377  P($750M by 2030)=0.0000  P(unicorn<=2030)=0.106  P(unicorn<=2035)=0.283  raised'30 p50=$127M  gain of optimized=+0.00+/-0.00
+Budget frontier: [(0.0, np.float64(3.17), [0.0, 0.0, 0.0, 0.0]), (0.65, np.float64(4.2), [0.585, 0.0, 0.0, 0.065]), (1.3, np.float64(4.85), [1.04, 0.0, 0.0, 0.26]), (2.6, np.float64(5.83), [1.82, 0.0, 0.26, 0.52]), (3.9, np.float64(6.6), [2.73, 0.0, 0.78, 0.39])]
+EVPI on elasticities (fluid): 0.401 scale-ups  (fluid optimum 5.91)
+Marginal value of +MAD 0.1bn per lever at optimum: {'FUND': '+0.082+/-0.045', 'BUILD': '-0.039+/-0.053', 'TALENT': '+0.091+/-0.046', 'MARKET': '+0.093+/-0.049'}
+Conditional optima: {'FUND': {'x_if_low': [1.04, 0.0, 0.13, 0.13], 'x_if_high': [1.17, 0.0, 0.0, 0.13]}, 'BUILD': {'x_if_low': [1.04, 0.0, 0.0, 0.26], 'x_if_high': [1.17, 0.0, 0.0, 0.13]}, 'TALENT': {'x_if_low': [1.17, 0.0, 0.0, 0.13], 'x_if_high': [0.91, 0.0, 0.26, 0.13]}, 'MARKET': {'x_if_low': [1.04, 0.0, 0.26, 0.0], 'x_if_high': [1.04, 0.0, 0.0, 0.26]}}
+figures: ['figures/m2_plans.png', 'figures/m2_funding_fan.png', 'figures/m2_budget_frontier.png']
+(75s)
+
+===== m3_gap_vs_usa =====
+VC per capita ($)              Morocco      2.947   USA    938.416   Morocco =   0.314% of US
+VC as % of GDP                 Morocco      0.066   USA      1.056   Morocco =   6.223% of US
+R&D as % of GDP                Morocco      0.500   USA      3.400   Morocco =  14.706% of US
+GDP per capita, PPP ($)        Morocco   9800.000   USA  75000.000   Morocco =  13.067% of US
+VC deals per million people    Morocco      1.304   USA     45.021   Morocco =   2.897% of US
+US VC intensity: 1.06% of GDP
+  reach 10% of US VC intensity: by 2030: CAGR 21% [16-26]  by 2035: CAGR 13% [10-17]  by 2040: CAGR 11% [8-14]
+  reach 25% of US VC intensity: by 2030: CAGR 45% [40-51]  by 2035: CAGR 24% [21-28]  by 2040: CAGR 18% [15-21]
+  reach 50% of US VC intensity: by 2030: CAGR 67% [60-74]  by 2035: CAGR 33% [30-37]  by 2040: CAGR 24% [21-27]
+  reach 100% of US VC intensity: by 2030: CAGR 92% [84-99]  by 2035: CAGR 43% [39-47]  by 2040: CAGR 30% [26-33]
+Digital Morocco 2030 funding target $753M needs CAGR 47%/yr (2024->25 actual: 14.2%)
+figures: ['figures/m3_gap_bars.png', 'figures/m3_stage_funnel.png']
+(1s)
