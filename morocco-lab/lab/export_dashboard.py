@@ -53,13 +53,14 @@ for plan in ("No programme", "Optimized (this lab)"):
     q = m2["raised_fan"][plan]
     fan += [{"year": 2026 + t, "plan": PLAN_KEYS[plan], "p5": round(q[0][t], 1), "p50": round(q[2][t], 1), "p95": round(q[4][t], 1)} for t in range(10)]
 tables["funding_fan"] = fan
+tables["grid"] = json.loads((ROOT / "results" / "m2_grid.json").read_text())
 tables["evpi"] = [{"key": "evpi", "evpi_scaleups": round(m2["evpi_scaleups"], 2)}]
 
 code = lambda p: {"label": p, "value": (ROOT / p).read_text(), "type": "code", "lang": "python"}
 meta = [{"label": "Lab", "value": "morocco-lab (repository adamzedfdd/work). Rerun: python run_all.py && python lab/export_dashboard.py"},
         {"label": "Inputs", "value": "data/snapshot.py: UM6P 2025 report, Partech 2025, NVCA 2026 Yearbook, World Bank/IMF, WIPO GII, Digital Morocco 2030"},
         code("lab/ecosystem_sim.py"), code("lab/m2_policy_optimization.py"), code("lab/m1_macro_convergence.py"),
-        code("lab/m3_gap_vs_usa.py"), code("lab/export_dashboard.py")]
+        code("lab/m3_gap_vs_usa.py"), code("lab/m2_grid_explorer.py"), code("lab/export_dashboard.py")]
 out = ROOT / "dashboard" / "morocco_lab_results.json"
 out.write_text(json.dumps({"tables": tables, "meta": meta}, separators=(",", ":")))
 print(out, out.stat().st_size, "bytes;", {k: len(v) for k, v in tables.items()})
