@@ -1,0 +1,426 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  /* Visual analysis: one argument read top to bottom, each chart under a heading that states its finding */
+  .mq { max-width: 62rem; margin: 0 auto; display: grid; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+  .mq h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .mq h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .mq p { margin: 0; max-width: 68ch; line-height: 1.55; }
+  .mq-lede { font-size: 1.08em; }
+  .mq-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .mq-section { display: grid; gap: var(--cds-gap-md); }
+  .mq-eyebrow { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); letter-spacing: .06em; text-transform: uppercase; }
+  .mq-num { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .mq-grid2 { display: grid; gap: var(--cds-gap-lg); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .mq-grid2 > * { min-width: 0; }
+  .mq-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); min-width: 0; }
+  .mq-chart { position: relative; width: 100%; min-height: 220px; }
+  .mq-chart svg { display: block; width: 100%; overflow: visible; }
+  .mq-chart .tick text, .mq-chart .mq-axis-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .mq-chart .tick line, .mq-chart .domain { stroke: var(--cds-chart-axis); }
+  .mq-chart .mq-gridline line { stroke: var(--cds-chart-grid); }
+  .mq-chart .mq-gridline .domain { display: none; }
+  .mq-chart .mq-label { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .mq-chart .mq-ref { stroke: var(--cds-chart-reference); stroke-dasharray: 4 3; }
+  .mq-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .mq-tip b { font-variant-numeric: tabular-nums; }
+  .mq-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .mq-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .mq-sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .mq-tablewrap { overflow-x: auto; }
+  .mq table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+  .mq th, .mq td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mq th:first-child, .mq td:first-child { text-align: left; white-space: normal; }
+  .mq th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); }
+  .mq tr.mq-best td { font-weight: var(--cds-font-weight-medium); }
+  .mq ol { margin: 0; padding-left: 1.3em; display: grid; gap: var(--cds-gap-sm); max-width: 70ch; line-height: 1.55; }
+  .mq details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
+  .mq summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .mq details ul { line-height: 1.55; max-width: 70ch; }
+  .mq-error { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+
+<article class="mq" lang="en">
+  <header class="mq-section" id="summary">
+    <div class="mq-eyebrow">Morocco quant lab · Monte Carlo, stochastic simulation, optimization</div>
+    <h1>Morocco Startup Quant Study</h1>
+    <p class="mq-lede">Morocco attracts <span class="mq-num dash-skeleton" data-draw="lede-vcpc" data-source="gap" data-field="morocco" data-where="key=vc_per_capita">—</span> of venture capital per person, against <span class="mq-num dash-skeleton" data-draw="lede-vcpc-us" data-source="gap" data-field="usa" data-where="key=vc_per_capita">—</span> in the US. The bottleneck is late-stage capital: there were <span class="mq-num dash-skeleton" data-draw="lede-b" data-source="funnel" data-field="rounds" data-where="stage=series-b">—</span> public Series B rounds in 2025. Spending the same MAD 1.3bn mostly on late-stage co-investment raises the expected number of scale-ups in 2035 from <span class="mq-num dash-skeleton" data-draw="lede-cur" data-source="plans" data-field="e_scaleups" data-where="key=current">—</span> to <span class="mq-num dash-skeleton" data-draw="lede-opt" data-source="plans" data-field="e_scaleups" data-where="key=optimized">—</span>.</p>
+    <p class="mq-muted">A scale-up here is a company that has raised a Series B or later, or reached a $1bn valuation. All figures are model outputs from the lab's code, which Sources shows in full, built on published data from UM6P, Partech, NVCA/PitchBook, the World Bank, the IMF and WIPO.</p>
+  </header>
+
+  <section class="mq-section" id="gap">
+    <h2>The gap with the US is two orders of magnitude in venture capital</h2>
+    <div class="mq-card">
+      <div class="mq-chart dash-skeleton" id="gap-chart" data-draw="gap-chart" data-source="gap" style="min-height:230px"></div>
+      <p class="mq-muted">Morocco as a percentage of the US level, 2025, on a log scale. 100% would be parity.</p>
+    </div>
+    <p>The Digital Morocco 2030 funding target of MAD 7bn a year, about $<span class="mq-num dash-skeleton" data-draw="t-usd" data-source="targets" data-field="funding_target_usd_m" data-where="key=dm2030">—</span>M, needs funding to grow <span class="mq-num dash-skeleton" data-draw="t-cagr" data-source="targets" data-field="cagr_needed_pct" data-where="key=dm2030">—</span>% a year. Funding grew <span class="mq-num dash-skeleton" data-draw="t-hist" data-source="targets" data-field="cagr_2024_2025_pct" data-where="key=dm2030">—</span>% from 2024 to 2025. A realistic definition of competing is a quarter of US venture intensity (VC as a share of GDP) by 2035.</p>
+    <div class="mq-card">
+      <h3 class="mq-eyebrow" style="margin:0">Annual growth in Moroccan VC needed to reach a share of US VC intensity (median, %)</h3>
+      <div class="mq-tablewrap">
+        <table id="cagr-table" data-source="cagr" data-row-key="target">
+          <thead><tr><th data-field="target">Target</th><th data-field="by_2030">by 2030</th><th data-field="by_2035">by 2035</th><th data-field="by_2040">by 2040</th></tr></thead>
+          <tbody data-draw="cagr-rows"></tbody>
+        </table>
+      </div>
+      <p class="mq-muted">Monte Carlo over the measurement scope ($80M to $108M in 2025), the GDP level and nominal GDP growth. Sources shows the 90% intervals.</p>
+    </div>
+  </section>
+
+  <section class="mq-section" id="funnel">
+    <h2>The funding funnel stops at Series A</h2>
+    <div class="mq-card">
+      <div class="mq-chart dash-skeleton" id="funnel-chart" data-draw="funnel-chart" data-source="funnel" style="min-height:240px"></div>
+      <p class="mq-muted">Rounds raised by Moroccan startups in 2025, by stage (UM6P Morocco Startup Ecosystem Report). The model's Bayesian estimate of the chance that a Series A company raises a Series B in a given year is about 2%.</p>
+    </div>
+  </section>
+
+  <section class="mq-section" id="macro">
+    <h2>Income convergence with the US is a multi-decade project</h2>
+    <p>On its historical growth pattern, Morocco's GDP per capita (PPP) moves from <span class="mq-num dash-skeleton" data-draw="m-now" data-source="macro" data-field="ratio_2025_pct" data-where="scenario=historical">—</span>% of the US level today to a median of <span class="mq-num dash-skeleton" data-draw="m-hist" data-source="macro" data-field="p50_2050_pct" data-where="scenario=historical">—</span>% by 2050. With sustained reforms adding 1 to 2.5 points of growth, the median is <span class="mq-num dash-skeleton" data-draw="m-ref" data-source="macro" data-field="p50_2050_pct" data-where="scenario=reform">—</span>%, and the chance of passing a quarter of US income by 2050 is <span class="mq-num dash-skeleton" data-draw="m-p25" data-source="macro" data-field="p_25pct_by_2050" data-where="scenario=reform">—</span>%.</p>
+    <div class="mq-grid2">
+      <div class="mq-card">
+        <h3 class="mq-eyebrow" style="margin:0">GDP per capita (PPP) as % of the US, 50,000 paths</h3>
+        <div class="mq-legend"><span><i class="mq-sw" data-draw="sw-hist"></i>Historical growth</span><span><i class="mq-sw" data-draw="sw-ref"></i>Reform scenario</span><span>Line: median · band: 5th to 95th percentile</span></div>
+        <div class="mq-chart dash-skeleton" id="conv-chart" data-draw="conv-chart" data-source="convergence" style="min-height:260px"></div>
+      </div>
+      <div class="mq-card">
+        <h3 class="mq-eyebrow" style="margin:0">Real GDP growth, 2000 to 2025 (%)</h3>
+        <div class="mq-legend"><span><i class="mq-sw" data-draw="sw-normal"></i>Morocco, normal year</span><span><i class="mq-sw" data-draw="sw-drought"></i>Morocco, drought or shock</span><span><i class="mq-sw" data-draw="sw-us"></i>United States</span></div>
+        <div class="mq-chart dash-skeleton" id="growth-chart" data-draw="growth-chart" data-source="growth" style="min-height:260px"></div>
+      </div>
+    </div>
+    <p class="mq-muted">Drought, not markets, drives most of Morocco's growth volatility. The model has three regimes (normal, drought, global shock) fitted to 2000 to 2025, with parameter uncertainty drawn from posterior distributions.</p>
+  </section>
+
+  <section class="mq-section" id="budget">
+    <h2>Where the MAD 1.3bn startup budget should go</h2>
+    <p>A stochastic simulation of every Moroccan funded startup from 2026 to 2035, with capital rationing when demand exceeds supply, was optimized over all splits of the budget across four levers: late-stage fund-of-funds (FUND), venture building (BUILD), talent and diaspora (TALENT), and market access (MARKET). The best split was then validated on 20,000 fresh scenarios. It beats the stylized current split by <span class="mq-num dash-skeleton" data-draw="b-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span> expected scale-ups (±<span class="mq-num dash-skeleton" data-draw="b-gain-ci" data-source="plans" data-field="gain_ci" data-where="key=current">—</span>, 95% interval, which does not cross zero).</p>
+    <div class="mq-card">
+      <h3 class="mq-eyebrow" style="margin:0">Expected scale-ups in 2035, with 95% interval</h3>
+      <div class="mq-chart dash-skeleton" id="plans-chart" data-draw="plans-chart" data-source="plans" style="min-height:200px"></div>
+    </div>
+    <div class="mq-card">
+      <div class="mq-tablewrap">
+        <table id="plans-table" data-source="plans" data-row-key="plan">
+          <thead><tr><th data-field="plan">Plan</th><th data-field="fund">FUND</th><th data-field="build">BUILD</th><th data-field="talent">TALENT</th><th data-field="market">MARKET</th><th data-field="e_scaleups">Scale-ups 2035</th><th data-field="p_ge5_pct">P(5 or more) %</th><th data-field="p_unicorn_2030_pct">P(unicorn by 2030) %</th><th data-field="alive_2030">Startups alive 2030</th></tr></thead>
+          <tbody data-draw="plans-rows"></tbody>
+        </table>
+      </div>
+      <p class="mq-muted">Allocations in MAD bn over 2026 to 2030. The venture-building-heavy split creates more startups but fewer scale-ups, because new early-stage companies compete for the same scarce local capital.</p>
+    </div>
+    <div class="mq-grid2">
+      <div class="mq-card">
+        <h3 class="mq-eyebrow" style="margin:0">Optimality check: value of one more MAD 0.1bn at the optimum</h3>
+        <div class="mq-tablewrap">
+          <table id="kkt-table" data-source="marginal" data-row-key="lever">
+            <thead><tr><th data-field="lever">Lever</th><th data-field="per_0_1bn">Extra scale-ups</th><th data-field="ci95">± 95%</th></tr></thead>
+            <tbody data-draw="kkt-rows"></tbody>
+          </table>
+        </div>
+        <p class="mq-muted">At a true optimum, every funded lever returns the same marginal value and an unfunded lever returns less. FUND, TALENT and MARKET agree within their intervals, and BUILD sits at zero with a lower value.</p>
+      </div>
+      <div class="mq-card">
+        <h3 class="mq-eyebrow" style="margin:0">Diminishing returns: optimally spent budget vs expected scale-ups</h3>
+        <div class="mq-chart dash-skeleton" id="frontier-chart" data-draw="frontier-chart" data-source="frontier" style="min-height:220px"></div>
+      </div>
+    </div>
+    <div class="mq-card">
+      <h3 class="mq-eyebrow" style="margin:0">Startup funding raised per year, $M (log scale)</h3>
+      <div class="mq-legend"><span><i class="mq-sw" data-draw="sw-none"></i>No programme</span><span><i class="mq-sw" data-draw="sw-opt"></i>Optimized split</span><span>Line: median · band: 5th to 95th percentile · dashed: MAD 7bn target</span></div>
+      <div class="mq-chart dash-skeleton" id="fan-chart" data-draw="fan-chart" data-source="funding_fan targets" style="min-height:260px"></div>
+      <p class="mq-muted">Funding drops in 2031 when a five-year programme ends. An evergreen fund-of-funds that recycles its returns avoids that cliff.</p>
+    </div>
+  </section>
+
+  <section class="mq-section" id="actions">
+    <h2>What the numbers recommend</h2>
+    <ol>
+      <li>Define competing as 25% of US venture intensity by 2035 (about 0.26% of GDP), and track scale-ups rather than startup counts.</li>
+      <li>Close the Series B gap first, with an evergreen, counter-cyclical fund-of-funds that co-invests alongside international VCs. About two thirds of 2025 funding already involved a foreign investor.</li>
+      <li>Give talent and market access about 40% of any budget above MAD 1.3bn. Venture building stays at zero at every budget level tested.</li>
+      <li>Evaluate before scaling. Perfect knowledge of which programmes work is worth <span class="mq-num dash-skeleton" data-draw="evpi" data-source="evpi" data-field="evpi_scaleups" data-where="key=evpi">—</span> scale-ups, roughly what MAD 0.4bn to 0.5bn of extra budget buys, so randomized pilots pay for themselves.</li>
+      <li>Publish one official ecosystem dataset. The two main trackers disagree by 26% on 2025 funding.</li>
+    </ol>
+  </section>
+
+  <details id="method">
+    <summary>Method, assumptions and limits</summary>
+    <ul>
+      <li>Startup pipeline: annual stage transitions (pre-seed, seed, pre-A, A, B, growth, unicorn) with binomial survival and advancement, Poisson entry, and a geometric random walk for VC supply (drift about 10%, volatility 25 to 40%). Calibrated to the 2025 funnel.</li>
+      <li>The Series A to B hazard is Bayesian: a Jeffreys prior updated with no Series B rounds observed over about 24 Series A company-years.</li>
+      <li>The effect of each policy lever is a concave response with wide prior uncertainty. No causal evaluation of Moroccan programmes exists yet, so the exact percentages are assumptions. The main conclusions (late-stage capital first, no extra venture building) hold when each lever's effectiveness is in its bottom or top third.</li>
+      <li>Verification: with volatility set to zero, the stochastic simulator matches its mean-field model within its confidence interval. With volatility, scale-ups fall by about 27%, the cost of unstable capital supply.</li>
+      <li>Series B and later round sizes ($20M, $50M) are emerging-market assumptions. Morocco's 2000 to 2017 growth figures are approximate until refreshed from the World Bank API.</li>
+      <li>This is decision support, not a forecast. The full code and data are in the lab (morocco-lab in the work repository) and in Sources.</li>
+    </ul>
+  </details>
+</article>
+
+<script>
+  // Loaders: each selects one table from the lab's results file (self-contained, as readers see them).
+  dash.loader('gap', { description: 'Selects the Morocco vs US metrics table from the lab results file.', fn: ({answer}) => ({ data: answer.tables.gap, columns: Object.keys(answer.tables.gap[0]), meta: answer.meta }) });
+  dash.loader('cagr', { description: 'Selects the required-growth table from the lab results file.', fn: ({answer}) => ({ data: answer.tables.cagr, columns: Object.keys(answer.tables.cagr[0]), meta: answer.meta }) });
+  dash.loader('targets', { description: 'Selects the Digital Morocco 2030 target row from the lab results file.', fn: ({answer}) => ({ data: answer.tables.targets, columns: Object.keys(answer.tables.targets[0]), meta: answer.meta }) });
+  dash.loader('funnel', { description: 'Selects the 2025 funding funnel from the lab results file.', fn: ({answer}) => ({ data: answer.tables.funnel, columns: Object.keys(answer.tables.funnel[0]), meta: answer.meta }) });
+  dash.loader('growth', { description: 'Selects the real GDP growth history from the lab results file.', fn: ({answer}) => ({ data: answer.tables.growth, columns: Object.keys(answer.tables.growth[0]), meta: answer.meta }) });
+  dash.loader('convergence', { description: 'Selects the convergence fan percentiles from the lab results file.', fn: ({answer}) => ({ data: answer.tables.convergence, columns: Object.keys(answer.tables.convergence[0]), meta: answer.meta }) });
+  dash.loader('macro', { description: 'Selects the 2050 convergence summary from the lab results file.', fn: ({answer}) => ({ data: answer.tables.macro, columns: Object.keys(answer.tables.macro[0]), meta: answer.meta }) });
+  dash.loader('plans', { description: 'Selects the budget plan comparison from the lab results file.', fn: ({answer}) => ({ data: answer.tables.plans, columns: Object.keys(answer.tables.plans[0]), meta: answer.meta }) });
+  dash.loader('marginal', { description: 'Selects the marginal values at the optimum from the lab results file.', fn: ({answer}) => ({ data: answer.tables.marginal, columns: Object.keys(answer.tables.marginal[0]), meta: answer.meta }) });
+  dash.loader('frontier', { description: 'Selects the budget frontier from the lab results file.', fn: ({answer}) => ({ data: answer.tables.frontier, columns: Object.keys(answer.tables.frontier[0]), meta: answer.meta }) });
+  dash.loader('funding_fan', { description: 'Selects the funding fan percentiles from the lab results file.', fn: ({answer}) => ({ data: answer.tables.funding_fan, columns: Object.keys(answer.tables.funding_fan[0]), meta: answer.meta }) });
+  dash.loader('evpi', { description: 'Selects the expected value of perfect information from the lab results file.', fn: ({answer}) => ({ data: answer.tables.evpi, columns: Object.keys(answer.tables.evpi[0]), meta: answer.meta }) });
+</script>
+
+<script>
+  // Shared helpers for drawings (on window so other scripts can use them).
+  window.mq = {
+    ready(el, d) {
+      if (d.status === 'loading') return false;
+      el.classList.remove('dash-skeleton');
+      if (d.status === 'error') { const p = document.createElement('p'); p.className = 'mq-error'; p.textContent = 'This part could not load its data.'; el.replaceChildren(p); return false; }
+      if (d.status !== 'ok') { el.textContent = '—'; return false; }
+      return true;
+    },
+    text(name, id, col, val, field, fmt) {
+      dash.draw(name, (el) => {
+        const d = dash.data(id);
+        if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+        if (d.status !== 'ok') { el.textContent = '—'; return; }
+        const row = d.data.find((r) => String(r[col]) === val);
+        el.textContent = row ? fmt(row[field]) : '—';
+      });
+    },
+    tip(el) {
+      const t = document.createElement('div'); t.className = 'mq-tip'; t.hidden = true; el.appendChild(t);
+      return {
+        show(ev, rows) {
+          t.replaceChildren(...rows.map(([k, v]) => { const line = document.createElement('div'); line.append(k + ' '); const b = document.createElement('b'); b.textContent = v; line.append(b); return line; }));
+          t.hidden = false;
+          const box = el.getBoundingClientRect(); let x = ev.clientX - box.left + 12, y = ev.clientY - box.top + 12;
+          const w = t.offsetWidth, h = t.offsetHeight;
+          if (x + w > el.clientWidth) x = Math.max(0, ev.clientX - box.left - w - 12);
+          if (y + h > el.clientHeight) y = Math.max(0, ev.clientY - box.top - h - 12);
+          t.style.left = x + 'px'; t.style.top = y + 'px';
+        },
+        hide() { t.hidden = true; },
+      };
+    },
+    svg(el, h, label) {
+      const s = d3.create('svg').attr('width', el.clientWidth).attr('height', h).attr('role', 'img').attr('aria-label', label);
+      el.replaceChildren(s.node());
+      return s;
+    },
+    f2: d3.format(',.2f'), f1: d3.format(',.1f'), f0: d3.format(',.0f'),
+  };
+  const id = (v) => String(v);
+  mq.text('lede-vcpc', 'gap', 'key', 'vc_per_capita', 'morocco', (v) => '$' + mq.f2(v));
+  mq.text('lede-vcpc-us', 'gap', 'key', 'vc_per_capita', 'usa', (v) => '$' + mq.f0(v));
+  mq.text('lede-b', 'funnel', 'stage', 'series-b', 'rounds', id);
+  mq.text('lede-cur', 'plans', 'key', 'current', 'e_scaleups', (v) => mq.f2(v));
+  mq.text('lede-opt', 'plans', 'key', 'optimized', 'e_scaleups', (v) => mq.f2(v));
+  mq.text('t-usd', 'targets', 'key', 'dm2030', 'funding_target_usd_m', (v) => mq.f0(v));
+  mq.text('t-cagr', 'targets', 'key', 'dm2030', 'cagr_needed_pct', id);
+  mq.text('t-hist', 'targets', 'key', 'dm2030', 'cagr_2024_2025_pct', (v) => mq.f1(v));
+  mq.text('m-now', 'macro', 'scenario', 'historical', 'ratio_2025_pct', (v) => mq.f1(v));
+  mq.text('m-hist', 'macro', 'scenario', 'historical', 'p50_2050_pct', (v) => mq.f1(v));
+  mq.text('m-ref', 'macro', 'scenario', 'reform', 'p50_2050_pct', (v) => mq.f1(v));
+  mq.text('m-p25', 'macro', 'scenario', 'reform', 'p_25pct_by_2050', (v) => mq.f1(v));
+  mq.text('b-gain', 'plans', 'key', 'current', 'gain_of_optimized', (v) => mq.f2(v));
+  mq.text('b-gain-ci', 'plans', 'key', 'current', 'gain_ci', (v) => mq.f2(v));
+  mq.text('evpi', 'evpi', 'key', 'evpi', 'evpi_scaleups', (v) => mq.f2(v));
+
+  // Legend swatches take the series colors.
+  const swatch = (name, color, opacity) => dash.draw(name, (el) => { el.style.background = color; el.style.opacity = opacity ?? 1; });
+  swatch('sw-hist', dash.colors[0]); swatch('sw-ref', dash.colors[2]);
+  swatch('sw-normal', dash.colors[0]); swatch('sw-drought', dash.colors[1]); swatch('sw-us', 'var(--cds-chart-muted)');
+  swatch('sw-none', 'var(--cds-chart-muted)'); swatch('sw-opt', dash.colors[0]);
+</script>
+
+<script>
+  // Tables
+  const fillRows = (name, src, cols, opts = {}) => dash.draw(name, (tb) => {
+    const d = dash.data(src);
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    tb.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr');
+      if (opts.best && opts.best(r)) tr.className = 'mq-best';
+      cols.forEach(([c, f]) => { const td = document.createElement('td'); td.textContent = f ? f(r[c]) : String(r[c]); tr.appendChild(td); });
+      return tr;
+    }));
+  });
+  fillRows('cagr-rows', 'cagr', [['target'], ['by_2030'], ['by_2035'], ['by_2040']]);
+  fillRows('plans-rows', 'plans', [['plan'], ['fund', mq.f2], ['build', mq.f2], ['talent', mq.f2], ['market', mq.f2], ['e_scaleups', mq.f2], ['p_ge5_pct', mq.f1], ['p_unicorn_2030_pct', mq.f1], ['alive_2030', mq.f0]], { best: (r) => r.key === 'optimized' });
+  fillRows('kkt-rows', 'marginal', [['lever'], ['per_0_1bn', d3.format('+.3f')], ['ci95', d3.format('.3f')]]);
+</script>
+
+<script>
+  // Gap chart: horizontal bars on a log scale, Morocco as % of the US.
+  dash.draw('gap-chart', (el) => {
+    const d = dash.data('gap'); if (!mq.ready(el, d)) return;
+    const rows = d.data, W = el.clientWidth, rowH = 36, H = rows.length * rowH + 34;
+    const svg = mq.svg(el, H, 'Bar chart of Morocco as a percentage of the US on five metrics, log scale');
+    const labels = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'mq-label').text((r) => r.metric);
+    let lw = 0; labels.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    const m = { l: Math.min(lw + 10, W * 0.45), r: 54, t: 6, b: 24 };
+    const x = d3.scaleLog().domain([0.1, 100]).range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.key)).range([m.t, H - m.b]).padding(0.32);
+    labels.attr('x', m.l - 8).attr('y', (r) => y(r.key) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)');
+    svg.append('g').attr('class', 'mq-gridline').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([0.1, 1, 10, 100]).tickFormat((v) => v + '%').tickSize(-(H - m.b - m.t)));
+    svg.append('line').attr('class', 'mq-ref').attr('x1', x(100)).attr('x2', x(100)).attr('y1', m.t).attr('y2', H - m.b);
+    const tip = mq.tip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', x(0.1)).attr('y', (r) => y(r.key)).attr('height', y.bandwidth()).attr('rx', 3)
+      .attr('width', (r) => Math.max(1, x(Math.max(0.1, r.pct_of_us)) - x(0.1))).style('fill', dash.colors[0])
+      .on('pointermove', (ev, r) => tip.show(ev, [[r.metric, ''], ['Morocco', d3.format(',.3~f')(r.morocco)], ['United States', d3.format(',.3~f')(r.usa)], ['Morocco as % of US', mq.f2(r.pct_of_us) + '%']]))
+      .on('pointerleave', tip.hide);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'mq-label')
+      .attr('x', (r) => x(Math.max(0.1, r.pct_of_us)) + 6).attr('y', (r) => y(r.key) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .text((r) => d3.format('.2~')(r.pct_of_us) + '%');
+  });
+
+  // Funnel chart: rounds by stage.
+  dash.draw('funnel-chart', (el) => {
+    const d = dash.data('funnel'); if (!mq.ready(el, d)) return;
+    const rows = d.data, W = el.clientWidth, H = 240, m = { l: 34, r: 8, t: 34, b: 28 };
+    const svg = mq.svg(el, H, 'Bar chart of Moroccan funding rounds by stage in 2025, falling to zero at Series B');
+    const x = d3.scaleBand().domain(rows.map((r) => r.stage)).range([m.l, W - m.r]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.rounds) * 1.1]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'mq-gridline').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0));
+    const tip = mq.tip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.stage)).attr('width', x.bandwidth()).attr('y', (r) => y(r.rounds)).attr('height', (r) => Math.max(0, y(0) - y(r.rounds))).attr('rx', 3)
+      .style('fill', (r) => r.rounds === 0 ? 'var(--cds-chart-status-critical)' : dash.colors[0])
+      .on('pointermove', (ev, r) => tip.show(ev, [['Stage', r.stage], ['Rounds', String(r.rounds)], ['Raised', '$' + mq.f2(r.usd_m) + 'M']]))
+      .on('pointerleave', tip.hide);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'mq-label').attr('text-anchor', 'middle')
+      .attr('x', (r) => x(r.stage) + x.bandwidth() / 2).attr('y', (r) => y(r.rounds) - 6)
+      .text((r) => r.rounds === 0 ? '0: the gap' : `${r.rounds} · $${mq.f1(r.usd_m)}M`);
+  });
+
+  // Convergence fan: two scenarios, 5-95% bands and medians.
+  dash.draw('conv-chart', (el) => {
+    const d = dash.data('convergence'); if (!mq.ready(el, d)) return;
+    const W = el.clientWidth, H = 260, m = { l: 38, r: 12, t: 10, b: 26 };
+    const svg = mq.svg(el, H, 'Fan chart of Morocco GDP per capita as a percentage of the US to 2050 under two scenarios');
+    const x = d3.scaleLinear().domain(d3.extent(d.data, (r) => r.year)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([10, d3.max(d.data, (r) => r.p95)]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'mq-gridline').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%').tickSize(-(W - m.l - m.r)));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 4 : 6).tickFormat(d3.format('d')).tickSizeOuter(0));
+    const series = [['historical', dash.colors[0]], ['reform', dash.colors[2]]];
+    series.forEach(([s, c]) => {
+      const rows = d.data.filter((r) => r.scenario === s);
+      svg.append('path').datum(rows).attr('d', d3.area().x((r) => x(r.year)).y0((r) => y(r.p5)).y1((r) => y(r.p95))).style('fill', c).style('fill-opacity', 0.14);
+      svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.year)).y((r) => y(r.p50))).style('fill', 'none').style('stroke', c).style('stroke-width', 2);
+    });
+    const tip = mq.tip(el), years = [...new Set(d.data.map((r) => r.year))];
+    const hair = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const yr = years.reduce((a, b) => Math.abs(x(b) - d3.pointer(ev)[0]) < Math.abs(x(a) - d3.pointer(ev)[0]) ? b : a);
+        hair.attr('x1', x(yr)).attr('x2', x(yr)).attr('visibility', 'visible');
+        const h = d.data.find((r) => r.year === yr && r.scenario === 'historical'), f = d.data.find((r) => r.year === yr && r.scenario === 'reform');
+        tip.show(ev, [['Year', String(yr)], ['Historical median', mq.f1(h.p50) + '% (' + mq.f1(h.p5) + ' to ' + mq.f1(h.p95) + ')'], ['Reform median', mq.f1(f.p50) + '% (' + mq.f1(f.p5) + ' to ' + mq.f1(f.p95) + ')']]);
+      })
+      .on('pointerleave', () => { tip.hide(); hair.attr('visibility', 'hidden'); });
+  });
+
+  // Growth history: Morocco bars by regime, US line.
+  dash.draw('growth-chart', (el) => {
+    const d = dash.data('growth'); if (!mq.ready(el, d)) return;
+    const rows = d.data, W = el.clientWidth, H = 260, m = { l: 32, r: 8, t: 10, b: 26 };
+    const svg = mq.svg(el, H, 'Bar chart of Morocco real GDP growth 2000 to 2025 with drought years highlighted, and a line for US growth');
+    const x = d3.scaleBand().domain(rows.map((r) => r.year)).range([m.l, W - m.r]).padding(0.25);
+    const y = d3.scaleLinear().domain([d3.min(rows, (r) => Math.min(r.morocco, r.usa)), d3.max(rows, (r) => Math.max(r.morocco, r.usa))]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'mq-gridline').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%').tickSize(-(W - m.l - m.r)));
+    svg.append('g').attr('transform', `translate(0,${y(0)})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.year).filter((v) => v % 5 === 0)).tickSizeOuter(0));
+    const tip = mq.tip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.year)).attr('width', x.bandwidth()).attr('y', (r) => y(Math.max(0, r.morocco))).attr('height', (r) => Math.abs(y(r.morocco) - y(0))).attr('rx', 2)
+      .style('fill', (r) => r.regime === 'normal' ? dash.colors[0] : dash.colors[1])
+      .on('pointermove', (ev, r) => tip.show(ev, [['Year', String(r.year)], ['Morocco', mq.f1(r.morocco) + '% (' + r.regime + ')'], ['United States', mq.f1(r.usa) + '%']]))
+      .on('pointerleave', tip.hide);
+    svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.year) + x.bandwidth() / 2).y((r) => y(r.usa)))
+      .style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 2).style('pointer-events', 'none');
+  });
+
+  // Plans: expected scale-ups with 95% CI.
+  dash.draw('plans-chart', (el) => {
+    const d = dash.data('plans'); if (!mq.ready(el, d)) return;
+    const rows = d.data, W = el.clientWidth, rowH = 38, H = rows.length * rowH + 30;
+    const svg = mq.svg(el, H, 'Bar chart of expected scale-ups in 2035 for four budget plans, optimized highest');
+    const labels = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'mq-label').text((r) => r.plan);
+    let lw = 0; labels.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    const m = { l: Math.min(lw + 10, W * 0.45), r: 44, t: 4, b: 24 };
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.e_scaleups + r.ci95) * 1.05]).nice().range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.key)).range([m.t, H - m.b]).padding(0.3);
+    labels.attr('x', m.l - 8).attr('y', (r) => y(r.key) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)');
+    svg.append('g').attr('class', 'mq-gridline').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 3 : 5).tickSize(-(H - m.b - m.t)));
+    const tip = mq.tip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', x(0)).attr('y', (r) => y(r.key)).attr('height', y.bandwidth()).attr('rx', 3).attr('width', (r) => x(r.e_scaleups) - x(0))
+      .style('fill', (r) => r.key === 'optimized' ? dash.colors[0] : 'var(--cds-chart-muted)')
+      .on('pointermove', (ev, r) => tip.show(ev, [[r.plan, ''], ['Expected scale-ups', mq.f2(r.e_scaleups) + ' ± ' + mq.f2(r.ci95)], ['P(unicorn by 2035)', mq.f1(r.p_unicorn_2035_pct) + '%'], ['Optimized gains', '+' + mq.f2(r.gain_of_optimized)]]))
+      .on('pointerleave', tip.hide);
+    svg.append('g').selectAll('line').data(rows).join('line')
+      .attr('x1', (r) => x(r.e_scaleups - r.ci95)).attr('x2', (r) => x(r.e_scaleups + r.ci95)).attr('y1', (r) => y(r.key) + y.bandwidth() / 2).attr('y2', (r) => y(r.key) + y.bandwidth() / 2)
+      .style('stroke', 'var(--color-fg)').style('stroke-width', 1.5).style('pointer-events', 'none');
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'mq-label')
+      .attr('x', (r) => x(r.e_scaleups + r.ci95) + 6).attr('y', (r) => y(r.key) + y.bandwidth() / 2).attr('dy', '0.35em').text((r) => mq.f2(r.e_scaleups));
+  });
+
+  // Budget frontier.
+  dash.draw('frontier-chart', (el) => {
+    const d = dash.data('frontier'); if (!mq.ready(el, d)) return;
+    const rows = d.data, W = el.clientWidth, H = 230, m = { l: 34, r: 24, t: 24, b: 44 };
+    const svg = mq.svg(el, H, 'Line chart of expected scale-ups rising with diminishing returns as the startup budget grows');
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.budget_mad_bn)]).range([m.l + 28, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.e_scaleups) * 1.12]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'mq-gridline').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)));
+    // keep only ticks and value labels at least 44px apart, so nothing collides at narrow widths
+    const spaced = []; rows.forEach((r) => { if (!spaced.length || x(r.budget_mad_bn) - x(spaced[spaced.length - 1].budget_mad_bn) >= 44) spaced.push(r); });
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(spaced.map((r) => r.budget_mad_bn)).tickFormat((v) => v).tickSizeOuter(0));
+    svg.append('text').attr('class', 'mq-axis-label').attr('x', (m.l + W - m.r) / 2).attr('y', H - 2).attr('text-anchor', 'middle').text('Budget, MAD bn');
+    svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.budget_mad_bn)).y((r) => y(r.e_scaleups))).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2);
+    const tip = mq.tip(el);
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.budget_mad_bn)).attr('cy', (r) => y(r.e_scaleups)).attr('r', 5)
+      .style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 2)
+      .on('pointermove', (ev, r) => tip.show(ev, [['Budget', 'MAD ' + r.budget_mad_bn + 'bn'], ['Expected scale-ups', mq.f2(r.e_scaleups)], ['Split F/B/T/M', [r.fund, r.build, r.talent, r.market].map(mq.f2).join(' / ')]]))
+      .on('pointerleave', tip.hide);
+    svg.append('g').selectAll('text').data(spaced).join('text').attr('class', 'mq-label').attr('text-anchor', 'middle')
+      .attr('x', (r) => x(r.budget_mad_bn)).attr('y', (r) => y(r.e_scaleups) - 10).text((r) => mq.f2(r.e_scaleups));
+  });
+
+  // Funding fan with the official target.
+  dash.draw('fan-chart', (el) => {
+    const d = dash.data('funding_fan'), t = dash.data('targets'); if (!mq.ready(el, d)) return;
+    const W = el.clientWidth, H = 260, m = { l: 46, r: 12, t: 12, b: 26 };
+    const target = t.status === 'ok' && t.data.length ? t.data[0].funding_target_usd_m : null;
+    const svg = mq.svg(el, H, 'Fan chart of startup funding per year 2026 to 2035 with and without the optimized programme, far below the official target');
+    const x = d3.scaleLinear().domain(d3.extent(d.data, (r) => r.year)).range([m.l, W - m.r]);
+    const y = d3.scaleLog().domain([30, Math.max(1000, target || 0)]).range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'mq-gridline').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([50, 100, 200, 400, 800]).tickFormat((v) => '$' + v + 'M').tickSize(-(W - m.l - m.r)));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 4 : 8).tickFormat(d3.format('d')).tickSizeOuter(0));
+    if (target) {
+      svg.append('line').attr('class', 'mq-ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(target)).attr('y2', y(target));
+      svg.append('text').attr('class', 'mq-label').attr('x', W - m.r).attr('y', y(target) - 6).attr('text-anchor', 'end').text('Target: $' + mq.f0(target) + 'M a year');
+    }
+    [['none', 'var(--cds-chart-muted)'], ['optimized', dash.colors[0]]].forEach(([p, c]) => {
+      const rows = d.data.filter((r) => r.plan === p);
+      svg.append('path').datum(rows).attr('d', d3.area().x((r) => x(r.year)).y0((r) => y(r.p5)).y1((r) => y(r.p95))).style('fill', c).style('fill-opacity', 0.14);
+      svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.year)).y((r) => y(r.p50))).style('fill', 'none').style('stroke', c).style('stroke-width', 2);
+    });
+    const tip = mq.tip(el), years = [...new Set(d.data.map((r) => r.year))];
+    const hair = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const px = d3.pointer(ev)[0], yr = years.reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a);
+        hair.attr('x1', x(yr)).attr('x2', x(yr)).attr('visibility', 'visible');
+        const n = d.data.find((r) => r.year === yr && r.plan === 'none'), o = d.data.find((r) => r.year === yr && r.plan === 'optimized');
+        tip.show(ev, [['Year', String(yr)], ['No programme, median', '$' + mq.f0(n.p50) + 'M'], ['Optimized, median', '$' + mq.f0(o.p50) + 'M (' + mq.f0(o.p5) + ' to ' + mq.f0(o.p95) + ')']]);
+      })
+      .on('pointerleave', () => { tip.hide(); hair.attr('visibility', 'hidden'); });
+  });
+</script>

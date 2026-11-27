@@ -1,1 +1,4 @@
 __pycache__/
+dashboard/docs/
+dashboard/index_doc.json
+dashboard/batch.json

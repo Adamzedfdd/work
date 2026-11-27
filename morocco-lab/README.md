@@ -21,6 +21,7 @@ python data/fetch_data.py    # refresh macro series from the World Bank API (nee
 | `lab/m2_policy_optimization.py` | Simulation optimization of the MAD 1.3bn Digital Morocco 2030 startup budget: CRN grid search, local refinement, independent validation, KKT check, budget shadow price, EVPI |
 | `lab/m3_gap_vs_usa.py` | Morocco vs US metrics, and the Monte Carlo growth rates needed to reach x% of US VC intensity |
 | `results/`, `figures/` | Outputs (JSON + PNG) |
+| `lab/export_dashboard.py`, `dashboard/` | Builds `dashboard/morocco_lab_results.json` and the page (`dashboard/index.html`) for the interactive dashboard: [Morocco Startup Quant Study](https://claude.ai/artifact/EZrzwC1ggGSk2u5Wi6JHpv) |
 
 ## Methods and how each result is certified
 
