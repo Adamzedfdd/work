@@ -1,174 +1,243 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="freeform">
 <style>
-  /* Terminal workstation: function-key tabs over a dense panel grid, one dark look by design */
+  /* Data-journalism workstation: zellige-patterned hero, story cards, then pill-tab pages of rounded panels */
   #dash-root { --dash-gutter: 0; }
   .tm {
-    --bg: #07090c; --panel: #0e1217; --panel-head: #141a21; --line: #222a33; --line-strong: #2f3944;
-    --fg: #e4e7eb; --fg-dim: #8a94a1; --fg-faint: #5d6673;
-    --amber: #ffb020; --series-a: #d98a12; --series-b: #3393d6; --muted: #4b5562;
-    --good: #2fd07a; --bad: #ff5c5c; --grid: #1a2028; --axis: #36404b;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    color-scheme: dark; background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 13px; line-height: 1.45;
+    --bg: #0a0f15; --bg-2: #0d131b; --panel: #111820; --panel-2: #141c26; --line: #1f2a36; --line-2: #2a3746;
+    --fg: #eef2f6; --fg-2: #b6c0cc; --fg-dim: #8693a3; --fg-faint: #5c6878;
+    --amber: #f5b13d; --amber-soft: rgba(245, 177, 61, .12);
+    --series-a: #d98a12; --series-b: #3393d6; --muted: #4a5666;
+    --lev-fund: #d98a12; --lev-build: #3393d6; --lev-talent: #e76624; --lev-market: #00a888;
+    --good: #34d399; --good-soft: rgba(52, 211, 153, .12); --bad: #ff6b6b; --bad-soft: rgba(255, 107, 107, .12);
+    --grid: #18222d; --axis: #334152;
+    --sans: Inter, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --r: 14px; --r-sm: 9px;
+    color-scheme: dark; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14.5px; line-height: 1.55;
     min-height: 100vh; display: flex; flex-direction: column;
   }
   .tm *, .tm *::before, .tm *::after { box-sizing: border-box; }
   .tm [hidden] { display: none !important; }
-  .tm-wrap { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
-  .tm-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 10px; border-bottom: 1px solid var(--line-strong); background: #0a0d11; }
-  .tm-brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; flex-wrap: wrap; }
-  .tm-logo { background: var(--amber); color: #000; font-weight: 700; padding: 1px 7px; letter-spacing: .08em; }
-  .tm-title { color: var(--amber); letter-spacing: .12em; font-weight: 600; }
-  .tm-dim { color: var(--fg-dim); }
-  .tm-cmd { flex: 1 1 320px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); background: #000; padding: 5px 10px; min-width: 0; margin: 0; }
-  .tm-cmd label { color: var(--amber); font-weight: 700; }
-  .tm-cmd input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--fg); font: inherit; text-transform: uppercase; caret-color: var(--amber); }
-  .tm-cmd input::placeholder { color: var(--fg-faint); text-transform: none; }
+  .tm-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .tm h1, .tm h2, .tm h3 { margin: 0; text-wrap: balance; }
+  .tm p { margin: 0; }
+  .tm a { color: #7cc0ff; text-underline-offset: 3px; }
+
+  /* Hero */
+  .tm-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(900px 380px at 85% -10%, rgba(245, 177, 61, .16), transparent 60%),
+      radial-gradient(700px 320px at 0% 120%, rgba(0, 168, 136, .12), transparent 60%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%23f5b13d' stroke-opacity='0.07' stroke-width='1'><rect x='18' y='18' width='28' height='28'/><rect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/><circle cx='32' cy='32' r='6'/><path d='M0 0L18 18M64 0L46 18M0 64L18 46M64 64L46 46'/></g></svg>"),
+      var(--bg-2);
+  }
+  .tm-hero-in { padding-block: 28px 24px; display: grid; gap: 14px; }
+  .tm-brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tm-logo { display: inline-grid; place-items: center; height: 30px; padding: 0 9px; border-radius: 8px; background: var(--amber); color: #1a1100; font-weight: 800; font-size: 13px; letter-spacing: .02em; }
+  .tm-brandname { font-weight: 700; letter-spacing: .14em; font-size: 12px; color: var(--amber); text-transform: uppercase; }
+  .tm-clock { margin-left: auto; color: var(--fg-dim); font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tm-hero h1 { font-size: clamp(26px, 4.2vw, 44px); line-height: 1.12; font-weight: 750; letter-spacing: -.02em; max-width: 22ch; }
+  .tm-hero h1 em { font-style: normal; color: var(--amber); }
+  .tm-lede { color: var(--fg-2); font-size: 16px; max-width: 70ch; }
+  .tm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tm-chip { font-size: 12px; color: var(--fg-2); border: 1px solid var(--line-2); background: rgba(255,255,255,.03); padding: 4px 10px; border-radius: 999px; }
+
+  /* Sticky navigation */
+  .tm-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: rgba(10, 15, 21, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  @media (max-width: 560px) { .tm-nav { position: static; } .tm-key { padding: 6px 11px; font-size: 12.5px; } }
+  .tm-nav-in { display: flex; align-items: center; gap: 10px; padding-block: 10px; flex-wrap: wrap; }
+  .tm-keys { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
+  .tm-key { font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-2); background: transparent; border: 1px solid var(--line-2); padding: 7px 14px; cursor: pointer; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center; transition: background .15s, color .15s, border-color .15s; }
+  .tm-key b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--line-2); color: var(--fg-2); font-size: 11px; font-weight: 700; }
+  .tm-key:hover { border-color: var(--amber); color: var(--fg); }
+  .tm-key[aria-selected="true"] { background: var(--amber); color: #1a1100; border-color: var(--amber); }
+  .tm-key[aria-selected="true"] b { background: #1a1100; color: var(--amber); }
+  .tm-cmd { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); background: var(--bg); padding: 6px 12px; border-radius: 999px; margin: 0; flex: 0 1 260px; min-width: 0; }
+  .tm-cmd svg { flex: none; }
+  .tm-cmd input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--fg); font: inherit; font-size: 13px; caret-color: var(--amber); }
+  .tm-cmd input::placeholder { color: var(--fg-faint); }
   .tm-cmd:focus-within { border-color: var(--amber); }
-  .tm-clock { color: var(--fg-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .tm-msg { color: var(--fg-dim); padding-block: 4px; min-height: 26px; border-bottom: 1px solid var(--line); background: #0a0d11; }
+  .tm-msg { color: var(--fg-dim); font-size: 12.5px; padding-block: 0 8px; }
   .tm-msg .ok { color: var(--good); } .tm-msg .err { color: var(--bad); }
-  .tm-keys { display: flex; flex-wrap: wrap; gap: 4px; padding-block: 8px; border-bottom: 1px solid var(--line); }
-  .tm-key { font: inherit; color: var(--fg); background: var(--panel-head); border: 1px solid var(--line-strong); padding: 5px 10px; cursor: pointer; letter-spacing: .06em; display: inline-flex; gap: 8px; align-items: center; }
-  .tm-key b { color: #000; background: var(--fg-dim); padding: 0 5px; font-weight: 700; }
-  .tm-key:hover { border-color: var(--amber); }
-  .tm-key[aria-selected="true"] { background: var(--amber); color: #000; border-color: var(--amber); }
-  .tm-key[aria-selected="true"] b { background: #000; color: var(--amber); }
-  .tm-key:focus-visible, .tm-btn:focus-visible, .tm-range:focus-visible { outline: 2px solid var(--series-b); outline-offset: 2px; }
-  .tm-ticker { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
-  .tm-tick { background: var(--panel); padding: 8px 12px; display: grid; gap: 2px; min-width: 0; align-content: start; }
-  .tm-tick-l { color: var(--fg-dim); font-size: 11px; letter-spacing: .04em; }
-  .tm-tick-v { color: var(--amber); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .tm-tick-s { font-size: 11px; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+  .tm-key:focus-visible, .tm-btn:focus-visible, .tm-range:focus-visible, .tm-cmd input:focus-visible { outline: 2px solid #7cc0ff; outline-offset: 2px; }
+
+  /* KPI cards */
+  .tm-ticker { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 12px; padding-block: 18px 6px; }
+  @media (max-width: 560px) { .tm-ticker { grid-template-columns: 1fr 1fr; gap: 8px; } .tm-tick { padding: 12px; } .tm-tick-v { font-size: 21px; } }
+  .tm-tick { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 4px; min-width: 0; align-content: start; }
+  .tm-tick-l { color: var(--fg-dim); font-size: 12.5px; line-height: 1.35; }
+  .tm-tick-v { color: var(--fg); font-size: 26px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tm-tick-s { font-size: 12px; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+  .tm-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11.5px; width: fit-content; }
   .tm-up { color: var(--good); } .tm-down { color: var(--bad); }
-  .tm-main { flex: 1; padding-block: 12px; }
-  .tm-page { display: grid; gap: 12px; }
-  .tm-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .tm-pill.tm-up { background: var(--good-soft); } .tm-pill.tm-down { background: var(--bad-soft); }
+  .tm-meter { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 4px; }
+  .tm-meter > i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--amber); }
+
+  /* Pages */
+  .tm-main { flex: 1; padding-block: 14px 28px; }
+  .tm-page { display: grid; gap: 16px; }
+  .tm-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
   .tm-grid > * { min-width: 0; }
   .tm-span { grid-column: 1 / -1; }
-  .tm-panel { background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
-  .tm-ph { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel-head); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  .tm-ph h2, .tm-ph h3 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--amber); text-transform: uppercase; }
-  .tm-code { color: var(--fg-faint); font-size: 11px; letter-spacing: .08em; }
-  .tm-pb { padding: 10px; display: grid; gap: 10px; min-width: 0; }
-  .tm-note { color: var(--fg-dim); font-size: 12px; margin: 0; max-width: 90ch; }
-  .tm p { margin: 0; max-width: 90ch; }
-  .tm-hl { color: var(--amber); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .tm-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: var(--fg-dim); }
+  .tm-panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); display: flex; flex-direction: column; min-width: 0; }
+  .tm-ph { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 14px 18px 0; flex-wrap: wrap; }
+  .tm-ph h2, .tm-ph h3 { font-size: 16px; font-weight: 700; letter-spacing: -.005em; color: var(--fg); }
+  .tm-code { color: var(--fg-dim); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line-2); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .tm-pb { padding: 12px 18px 18px; display: grid; gap: 12px; min-width: 0; }
+  .tm-note { color: var(--fg-dim); font-size: 12.5px; max-width: 90ch; }
+  .tm-hl { color: var(--amber); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tm-plain { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; max-width: 95ch; font-size: 13.5px; color: var(--fg-2); background: var(--amber-soft); border: 1px solid rgba(245, 177, 61, .22); border-radius: var(--r-sm); padding: 10px 12px; }
+  .tm-plain svg { margin-top: 2px; }
+  .tm-plain b { color: var(--amber); font-weight: 700; }
+  .tm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--fg-dim); }
   .tm-legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .tm-sw { width: 12px; height: 3px; display: inline-block; }
-  .tm-sw.box { height: 10px; width: 10px; }
-  .tm-seg { display: inline-flex; border: 1px solid var(--line-strong); }
-  .tm-btn { font: inherit; font-size: 11px; letter-spacing: .06em; color: var(--fg-dim); background: transparent; border: 0; border-right: 1px solid var(--line-strong); padding: 3px 9px; cursor: pointer; }
-  .tm-btn:last-child { border-right: 0; }
+  .tm-sw { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .tm-sw.box { height: 10px; width: 10px; border-radius: 3px; }
+  .tm-seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 2px; gap: 2px; }
+  .tm-btn { font: inherit; font-size: 12px; font-weight: 600; color: var(--fg-dim); background: transparent; border: 0; padding: 5px 11px; cursor: pointer; border-radius: 999px; }
   .tm-btn:hover { color: var(--fg); }
-  .tm-btn[aria-pressed="true"] { background: var(--line-strong); color: var(--amber); }
+  .tm-btn[aria-pressed="true"] { background: var(--amber); color: #1a1100; }
+
+  /* Story */
+  .tm-story { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin: 0; padding: 0; list-style: none; }
+  .tm-story li { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; align-content: start; position: relative; min-width: 0; }
+  .tm-story .tm-n { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--fg-dim); }
+  .tm-story .tm-bignum { font-size: 34px; font-weight: 800; letter-spacing: -.03em; color: var(--amber); line-height: 1; font-variant-numeric: tabular-nums; }
+  .tm-story h3 { font-size: 15.5px; font-weight: 700; }
+  .tm-story p { color: var(--fg-2); font-size: 13.5px; }
+
+  /* Charts */
   .tm-chart { position: relative; width: 100%; min-height: 200px; }
   .tm-chart svg { display: block; width: 100%; overflow: visible; }
-  .tm-chart .tick text, .tm-chart .tm-axl { fill: var(--fg-dim); font-size: 11px; font-family: var(--mono); }
+  .tm-chart .tick text, .tm-chart .tm-axl { fill: var(--fg-dim); font-size: 11.5px; font-family: var(--sans); }
   .tm-chart .tick line, .tm-chart .domain { stroke: var(--axis); }
   .tm-chart .tm-gl line { stroke: var(--grid); }
   .tm-chart .tm-gl .domain { display: none; }
-  .tm-chart .tm-lab { fill: var(--fg); font-size: 11px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .tm-chart .tm-lab-dim { fill: var(--fg-dim); font-size: 11px; font-family: var(--mono); }
-  .tm-chart .tm-ref { stroke: var(--fg-faint); stroke-dasharray: 4 3; }
-  .tm-tip { position: absolute; pointer-events: none; background: #000; border: 1px solid var(--amber); padding: 5px 8px; font-size: 11px; white-space: nowrap; z-index: 3; color: var(--fg); }
-  .tm-tip b { color: var(--amber); font-variant-numeric: tabular-nums; font-weight: 600; }
-  .tm-tw { overflow-x: auto; }
-  .tm table { border-collapse: collapse; width: 100%; font-size: 12px; }
-  .tm th, .tm td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tm-chart .tm-lab { fill: var(--fg); font-size: 12px; font-weight: 600; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+  .tm-chart .tm-lab-dim { fill: var(--fg-2); font-size: 12px; font-family: var(--sans); }
+  .tm-chart .tm-ref { stroke: var(--fg-faint); stroke-dasharray: 4 4; }
+  .tm-chart svg g > rect { rx: 3px; }
+  .tm-tip { position: absolute; pointer-events: none; background: #05080c; border: 1px solid var(--line-2); box-shadow: 0 10px 30px rgba(0,0,0,.5); border-radius: 10px; padding: 8px 10px; font-size: 12px; white-space: nowrap; z-index: 3; color: var(--fg-2); display: grid; gap: 2px; }
+  .tm-tip b { color: var(--fg); font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  /* Tables */
+  .tm-tw { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-sm); }
+  .tm table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .tm th, .tm td { text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tm tbody tr:last-child td { border-bottom: 0; }
   .tm th:first-child, .tm td:first-child { text-align: left; }
-  .tm th { color: var(--fg-dim); font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; background: #0b0f13; }
-  .tm tbody tr:hover td { background: #131a22; }
-  .tm tr.tm-best td { color: var(--amber); }
-  .tm-alloc { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+  .tm th { color: var(--fg-dim); font-weight: 600; font-size: 11.5px; background: var(--panel-2); }
+  .tm tbody tr:hover td { background: rgba(255,255,255,.025); }
+  .tm tr.tm-best td { color: var(--amber); font-weight: 700; }
+
+  /* Allocator */
+  .tm-alloc { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
   .tm-alloc > * { min-width: 0; }
-  .tm-slider { display: grid; grid-template-columns: minmax(8em, 11em) minmax(0, 1fr) 9.5em; align-items: center; gap: 10px; }
-  @media (max-width: 520px) { .tm-slider { grid-template-columns: 1fr auto; } .tm-slider .tm-range { grid-column: 1 / -1; grid-row: 2; } }
-  .tm-slider label { color: var(--fg); letter-spacing: .06em; }
-  .tm-sv { color: var(--amber); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .tm-range { width: 100%; accent-color: var(--amber); }
-  .tm-presets { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tm-presets .tm-btn { border: 1px solid var(--line-strong); }
-  .tm-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .tm-readout > div { background: #0a0d11; padding: 8px 10px; display: grid; gap: 2px; align-content: start; }
-  .tm-big { color: var(--amber); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .tm-warn { color: var(--bad); margin: 0; }
-  .tm ol, .tm ul { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; max-width: 95ch; }
-  .tm a { color: var(--series-b); }
-  .tm-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-block: 6px; border-top: 1px solid var(--line-strong); background: #0a0d11; color: var(--fg-faint); font-size: 11px; letter-spacing: .04em; }
-  .tm-err { color: var(--bad); font-size: 12px; }
-  .tm-plain { margin: 0; max-width: 90ch; font-size: 13px; color: var(--fg); border-left: 2px solid var(--amber); padding: 4px 0 4px 10px; background: #0b0f14; }
-  .tm-plain b { color: var(--amber); font-weight: 600; }
-  .tm-story { font-size: 14px; line-height: 1.6; gap: 10px; }
-  .tm-story b { color: var(--fg); }
-  .tm-gloss { margin: 0; display: grid; gap: 10px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .tm-slider { display: grid; grid-template-columns: minmax(9em, 12em) minmax(0, 1fr) 9.5em; align-items: center; gap: 12px; }
+  .tm-slider label { color: var(--fg); font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; gap: 8px; }
+  .tm-dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .tm-sv { color: var(--fg-2); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; }
+  .tm-range { width: 100%; }
+  #al-fund { accent-color: var(--lev-fund); } #al-build { accent-color: var(--lev-build); } #al-talent { accent-color: var(--lev-talent); } #al-market { accent-color: var(--lev-market); }
+  @media (max-width: 560px) { .tm-slider { grid-template-columns: 1fr auto; } .tm-slider .tm-range { grid-column: 1 / -1; grid-row: 2; } }
+  .tm-mix { display: flex; height: 30px; border-radius: 8px; overflow: hidden; background: var(--line); gap: 2px; }
+  .tm-mix > span { display: grid; place-items: center; color: #08111a; font-size: 11.5px; font-weight: 700; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .tm-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tm-presets .tm-btn { border: 1px solid var(--line-2); }
+  .tm-presets .tm-btn:hover { border-color: var(--amber); }
+  .tm-readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+  .tm-readout > div { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px; display: grid; gap: 3px; align-content: start; }
+  .tm-readout > div:first-child { grid-column: 1 / -1; background: var(--amber-soft); border-color: rgba(245, 177, 61, .3); }
+  .tm-big { color: var(--amber); font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .tm-readout .tm-tick-v { font-size: 22px; }
+  .tm-warn { color: var(--bad); font-size: 13px; }
+
+  /* Lists and glossary */
+  .tm ol:not(.tm-story), .tm ul { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 95ch; color: var(--fg-2); }
+  .tm li b { color: var(--fg); }
+  .tm-gloss { margin: 0; display: grid; gap: 14px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .tm-gloss > div { min-width: 0; }
-  .tm-gloss dt { color: var(--amber); font-weight: 600; font-size: 12px; letter-spacing: .03em; }
-  .tm-gloss dd { margin: 2px 0 0; color: var(--fg-dim); font-size: 12px; }
-  @media print {
-    .tm { min-height: 0; }
-    .tm-cmd, .tm-keys, .tm-msg { display: none; }
-  }
+  .tm-gloss dt { color: var(--fg); font-weight: 700; font-size: 13.5px; }
+  .tm-gloss dd { margin: 3px 0 0; color: var(--fg-dim); font-size: 13px; }
+  .tm-err { color: var(--bad); font-size: 13px; }
+
+  .tm-foot { border-top: 1px solid var(--line); color: var(--fg-faint); font-size: 12px; }
+  .tm-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-block: 14px; }
+  @media (prefers-reduced-motion: no-preference) { .tm-meter > i { transition: width .6s cubic-bezier(.2, .8, .2, 1); } .tm-mix > span { transition: flex-grow .25s ease; } }
+  @media print { .tm { min-height: 0; } .tm-nav { position: static; } .tm-cmd { display: none; } }
 </style>
 
 <div class="tm" lang="en" id="terminal">
-  <header class="tm-top tm-wrap">
-    <div class="tm-brand"><span class="tm-logo">MQL</span><span class="tm-title">MOROCCO QUANT LAB</span><span class="tm-dim">Can Morocco's startups catch up?</span></div>
-    <form class="tm-cmd" id="cmd" autocomplete="off">
-      <label for="cmd-input">GO TO&gt;</label>
-      <input id="cmd-input" name="cmd" spellcheck="false" placeholder="Optional: type a page name (SUMMARY, USA, ECONOMY, BUDGET, TRY, HOW) and press Enter" aria-label="Go to a page by name">
-    </form>
-    <div class="tm-clock" data-draw="clock">—</div>
+  <header class="tm-hero">
+    <div class="tm-wrap tm-hero-in">
+      <div class="tm-brand"><span class="tm-logo">MQL</span><span class="tm-brandname">Morocco Quant Lab</span><span class="tm-clock" data-draw="clock">—</span></div>
+      <h1>Can Morocco's startups <em>catch up</em> with the USA?</h1>
+      <p class="tm-lede">A data lab that compares Morocco with the USA, forecasts the economy, and tests how best to spend the country's MAD 1.3 billion startup budget, using thousands of computer simulations.</p>
+      <div class="tm-chips"><span class="tm-chip">Data: 2025, from UM6P, Partech, NVCA, World Bank, IMF</span><span class="tm-chip">20,000 simulated futures</span><span class="tm-chip">286 budget plans tested</span></div>
+    </div>
   </header>
-  <div class="tm-msg tm-wrap" data-draw="cmd-msg">—</div>
 
-  <nav class="tm-keys tm-wrap" role="tablist" aria-label="Pages">
-    <button class="tm-key" role="tab" data-tab="overview" aria-selected="true"><b>1</b>SUMMARY</button>
-    <button class="tm-key" role="tab" data-tab="gap" aria-selected="false"><b>2</b>MOROCCO vs USA</button>
-    <button class="tm-key" role="tab" data-tab="macro" aria-selected="false"><b>3</b>ECONOMY OUTLOOK</button>
-    <button class="tm-key" role="tab" data-tab="opt" aria-selected="false"><b>4</b>BEST BUDGET PLAN</button>
-    <button class="tm-key" role="tab" data-tab="alloc" aria-selected="false"><b>5</b>TRY YOUR OWN PLAN</button>
-    <button class="tm-key" role="tab" data-tab="method" aria-selected="false"><b>6</b>HOW IT WORKS</button>
+  <nav class="tm-nav" aria-label="Pages">
+    <div class="tm-wrap">
+      <div class="tm-nav-in">
+        <div class="tm-keys" role="tablist">
+          <button class="tm-key" role="tab" data-tab="overview" aria-selected="true"><b>1</b>Summary</button>
+          <button class="tm-key" role="tab" data-tab="gap" aria-selected="false"><b>2</b>Morocco vs USA</button>
+          <button class="tm-key" role="tab" data-tab="macro" aria-selected="false"><b>3</b>Economy outlook</button>
+          <button class="tm-key" role="tab" data-tab="opt" aria-selected="false"><b>4</b>Best budget plan</button>
+          <button class="tm-key" role="tab" data-tab="alloc" aria-selected="false"><b>5</b>Try your own plan</button>
+          <button class="tm-key" role="tab" data-tab="method" aria-selected="false"><b>6</b>How it works</button>
+        </div>
+        <form class="tm-cmd" id="cmd" autocomplete="off">
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#8693a3" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="#8693a3" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="cmd-input" name="cmd" spellcheck="false" placeholder="Jump to a page…" aria-label="Jump to a page by name">
+        </form>
+      </div>
+      <div class="tm-msg" data-draw="cmd-msg">—</div>
+    </div>
   </nav>
 
-  <div class="tm-ticker" id="ticker">
-    <div class="tm-tick"><span class="tm-tick-l">Startup investment per person</span><span class="tm-tick-v dash-skeleton" data-draw="tk-vcpc" data-source="gap" data-field="morocco" data-where="key=vc_per_capita">—</span><span class="tm-tick-s">in the USA: <span data-draw="tk-vcpc-us" data-source="gap" data-field="usa" data-where="key=vc_per_capita">—</span> per person</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">Big growth rounds in 2025</span><span class="tm-tick-v dash-skeleton" data-draw="tk-b" data-source="funnel" data-field="rounds" data-where="stage=series-b">—</span><span class="tm-tick-s tm-down">▼ startups can't find money to grow big</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">Large companies expected by 2035</span><span class="tm-tick-v dash-skeleton" data-draw="tk-opt" data-source="plans" data-field="e_scaleups" data-where="key=optimized">—</span><span class="tm-tick-s tm-up">▲ +<span data-draw="tk-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span> with our recommended plan</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">Chance of a $1 billion startup by 2030</span><span class="tm-tick-v dash-skeleton" data-draw="tk-uni" data-source="plans" data-field="p_unicorn_2030_pct" data-where="key=optimized">—</span><span class="tm-tick-s">the government hopes for 1 or 2</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">Yearly growth needed for the 2030 goal</span><span class="tm-tick-v dash-skeleton" data-draw="tk-cagr" data-source="targets" data-field="cagr_needed_pct" data-where="key=dm2030">—</span><span class="tm-tick-s tm-down">▼ last year it grew <span data-draw="tk-cagr-act" data-source="targets" data-field="cagr_2024_2025_pct" data-where="key=dm2030">—</span>%</span></div>
-    <div class="tm-tick"><span class="tm-tick-l">Average income, compared with the USA</span><span class="tm-tick-v dash-skeleton" data-draw="tk-gdp" data-source="macro" data-field="ratio_2025_pct" data-where="scenario=historical">—</span><span class="tm-tick-s">likely <span data-draw="tk-gdp50" data-source="macro" data-field="p50_2050_pct" data-where="scenario=historical">—</span>% by 2050 at today's pace</span></div>
+  <div class="tm-wrap">
+    <div class="tm-ticker" id="ticker">
+      <div class="tm-tick"><span class="tm-tick-l">Startup investment per person</span><span class="tm-tick-v dash-skeleton" data-draw="tk-vcpc" data-source="gap" data-field="morocco" data-where="key=vc_per_capita">—</span><span class="tm-tick-s">USA: <span data-draw="tk-vcpc-us" data-source="gap" data-field="usa" data-where="key=vc_per_capita">—</span> per person</span></div>
+      <div class="tm-tick"><span class="tm-tick-l">Big growth rounds in 2025</span><span class="tm-tick-v dash-skeleton" data-draw="tk-b" data-source="funnel" data-field="rounds" data-where="stage=series-b">—</span><span class="tm-pill tm-down">▼ the missing step</span></div>
+      <div class="tm-tick"><span class="tm-tick-l">Large companies expected by 2035</span><span class="tm-tick-v dash-skeleton" data-draw="tk-opt" data-source="plans" data-field="e_scaleups" data-where="key=optimized">—</span><span class="tm-pill tm-up">▲ +<span data-draw="tk-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span> with our plan</span></div>
+      <div class="tm-tick"><span class="tm-tick-l">Chance of a $1 billion startup by 2030</span><span class="tm-tick-v dash-skeleton" data-draw="tk-uni" data-source="plans" data-field="p_unicorn_2030_pct" data-where="key=optimized">—</span><div class="tm-meter"><i data-draw="m-uni"></i></div><span class="tm-tick-s">the government hopes for 1 or 2</span></div>
+      <div class="tm-tick"><span class="tm-tick-l">Yearly investment growth needed for the 2030 goal</span><span class="tm-tick-v dash-skeleton" data-draw="tk-cagr" data-source="targets" data-field="cagr_needed_pct" data-where="key=dm2030">—</span><div class="tm-meter"><i data-draw="m-growth"></i></div><span class="tm-tick-s">last year it grew <span data-draw="tk-cagr-act" data-source="targets" data-field="cagr_2024_2025_pct" data-where="key=dm2030">—</span>%: the bar shows how far that is from what's needed</span></div>
+      <div class="tm-tick"><span class="tm-tick-l">Average income, as a share of the USA</span><span class="tm-tick-v dash-skeleton" data-draw="tk-gdp" data-source="macro" data-field="ratio_2025_pct" data-where="scenario=historical">—</span><div class="tm-meter"><i data-draw="m-income"></i></div><span class="tm-tick-s">likely <span data-draw="tk-gdp50" data-source="macro" data-field="p50_2050_pct" data-where="scenario=historical">—</span>% by 2050 at today's pace</span></div>
+    </div>
   </div>
 
   <main class="tm-main tm-wrap">
     <section class="tm-page" id="overview" role="tabpanel">
       <div class="tm-panel" id="brief">
-        <div class="tm-ph"><h2>Start here: the story in four points</h2><span class="tm-code">SUMMARY</span></div>
+        <div class="tm-ph"><h2>The story in four numbers</h2><span class="tm-code">Start here</span></div>
         <div class="tm-pb">
           <ol class="tm-story">
-            <li><b>Very little money goes into Moroccan startups.</b> Investors put about <span class="tm-hl" data-draw="s-vcpc" data-source="gap" data-field="morocco" data-where="key=vc_per_capita">—</span> per person into young companies in Morocco each year, against <span class="tm-hl" data-draw="s-vcpc-us" data-source="gap" data-field="usa" data-where="key=vc_per_capita">—</span> per person in the USA.</li>
-            <li><b>Startups get stuck before they can grow big.</b> Many receive small first investments, but in 2025 there were <span class="tm-hl" data-draw="s-b" data-source="funnel" data-field="rounds" data-where="stage=series-b">—</span> of the large "Series B" rounds a company needs to become big.</li>
-            <li><b>The same budget can do more.</b> Morocco plans to spend MAD 1.3 billion (about $140 million) on startups. Our simulation suggests putting most of it into a fund that invests in those large rounds alongside private investors. That raises the number of large companies expected by 2035 from <span class="tm-hl" data-draw="s-cur" data-source="plans" data-field="e_scaleups" data-where="key=current">—</span> to <span class="tm-hl" data-draw="s-opt" data-source="plans" data-field="e_scaleups" data-where="key=optimized">—</span>.</li>
-            <li><b>Catching up with the USA will take decades.</b> A realistic goal is to reach a quarter of the US level of startup investment, compared with the size of the economy, by 2035.</li>
+            <li><span class="tm-n">01 · THE MONEY</span><span class="tm-bignum" data-draw="s-vcpc" data-source="gap" data-field="morocco" data-where="key=vc_per_capita">—</span><h3>invested in startups per person each year</h3><p>In the USA it is <span class="tm-hl" data-draw="s-vcpc-us" data-source="gap" data-field="usa" data-where="key=vc_per_capita">—</span> per person. Very little money reaches Moroccan startups.</p></li>
+            <li><span class="tm-n">02 · THE BLOCKAGE</span><span class="tm-bignum" data-draw="s-b" data-source="funnel" data-field="rounds" data-where="stage=series-b">—</span><h3>big growth rounds (Series B) in 2025</h3><p>Many startups get small first investments, but none got the large round a company needs to become big.</p></li>
+            <li><span class="tm-n">03 · THE FIX</span><span class="tm-bignum">+<span data-draw="s-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span></span><h3>more large companies by 2035, same budget</h3><p>Putting most of the MAD 1.3 billion (about $140 million) into a fund for big rounds raises the expected number from <span class="tm-hl" data-draw="s-cur" data-source="plans" data-field="e_scaleups" data-where="key=current">—</span> to <span class="tm-hl" data-draw="s-opt" data-source="plans" data-field="e_scaleups" data-where="key=optimized">—</span>.</p></li>
+            <li><span class="tm-n">04 · THE GOAL</span><span class="tm-bignum">25%</span><h3>of the US level by 2035</h3><p>Matching the USA would take decades. Reaching a quarter of the US level of startup investment, compared with the size of the economy, is ambitious but realistic.</p></li>
           </ol>
-          <p class="tm-note">Use the buttons above to explore each point. Page 5 lets you try your own budget plan. Hover over any chart to see exact numbers.</p>
+          <p class="tm-note">Explore each point with the page buttons above. Page 5 lets you try your own budget plan. Hover over any chart to see exact numbers.</p>
         </div>
       </div>
       <div class="tm-grid">
         <div class="tm-panel" id="ov-gap"><div class="tm-ph"><h3>How Morocco compares with the USA</h3><span class="tm-code">USA = 100%</span></div><div class="tm-pb">
           <div class="tm-chart dash-skeleton" data-draw="gap-chart" data-source="gap" style="min-height:210px"></div>
-          <p class="tm-plain"><b>In plain words:</b> on every measure Morocco is far below the USA, and furthest behind on startup investment per person. Each step on the scale is ten times bigger than the one before.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> on every measure Morocco is far below the USA, and furthest behind on startup investment per person. Each step on the scale is ten times bigger than the one before.</p></div></div></div>
         <div class="tm-panel" id="ov-funnel"><div class="tm-ph"><h3>Startup funding rounds in 2025, from small to big</h3><span class="tm-code">COUNT</span></div><div class="tm-pb">
           <div class="tm-chart dash-skeleton" data-draw="funnel-chart" data-source="funnel" style="min-height:210px"></div>
-          <p class="tm-plain"><b>In plain words:</b> many startups raise small first rounds (left), fewer raise bigger ones, and none raised a Series B, the round that turns a startup into a large company.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> many startups raise small first rounds (left), fewer raise bigger ones, and none raised a Series B, the round that turns a startup into a large company.</p></div></div></div>
         <div class="tm-panel" id="ov-plans"><div class="tm-ph"><h3>Large companies expected by 2035, by budget plan</h3><span class="tm-code">SAME BUDGET</span></div><div class="tm-pb">
           <div class="tm-chart dash-skeleton" data-draw="plans-chart" data-source="plans" style="min-height:180px"></div>
-          <p class="tm-plain"><b>In plain words:</b> every plan spends the same MAD 1.3 billion. The orange one, our recommendation, produces the most large companies. The thin line on each bar is the margin of error.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> every plan spends the same MAD 1.3 billion. The orange one, our recommendation, produces the most large companies. The thin line on each bar is the margin of error.</p></div></div></div>
         <div class="tm-panel" id="ov-fan"><div class="tm-ph"><h3>Startup investment per year, likely range</h3><span class="tm-code">$ MILLIONS</span></div><div class="tm-pb">
           <div class="tm-legend"><span><i class="tm-sw" style="background:var(--muted)"></i>Without the program</span><span><i class="tm-sw" style="background:var(--series-a)"></i>With our recommended plan</span><span>Dashed line: government goal</span></div>
           <div class="tm-chart dash-skeleton" data-draw="fan-chart" data-source="funding_fan targets" style="min-height:220px"></div>
-          <p class="tm-plain"><b>In plain words:</b> the line is the most likely amount each year, and the shaded band is where it lands in 9 out of 10 simulated futures. The government's goal (dashed) is far above anything likely.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> the line is the most likely amount each year, and the shaded band is where it lands in 9 out of 10 simulated futures. The government's goal (dashed) is far above anything likely.</p></div></div></div>
       </div>
       <div class="tm-panel" id="glossary"><div class="tm-ph"><h2>Words used on this page</h2><span class="tm-code">GLOSSARY</span></div><div class="tm-pb">
         <dl class="tm-gloss">
@@ -188,7 +257,7 @@
       <div class="tm-grid">
         <div class="tm-panel" id="gap-main"><div class="tm-ph"><h2>How Morocco compares with the USA (USA = 100%)</h2><span class="tm-code">2025</span></div><div class="tm-pb">
           <div class="tm-chart dash-skeleton" data-draw="gap-chart" data-source="gap" style="min-height:230px"></div>
-          <p class="tm-plain"><b>In plain words:</b> a bar reaching the dashed line would mean Morocco equals the USA. Each step on the scale is ten times bigger than the one before, so the gaps are larger than they look.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> a bar reaching the dashed line would mean Morocco equals the USA. Each step on the scale is ten times bigger than the one before, so the gaps are larger than they look.</p></div></div></div>
         <div class="tm-panel" id="gap-levels"><div class="tm-ph"><h2>The numbers behind the chart</h2><span class="tm-code">2025</span></div><div class="tm-pb"><div class="tm-tw">
           <table data-source="gap" data-row-key="metric">
             <thead><tr><th data-field="metric">Measure</th><th data-field="morocco">Morocco</th><th data-field="usa">USA</th><th data-field="pct_of_us">Morocco as % of USA</th></tr></thead>
@@ -200,7 +269,7 @@
             <thead><tr><th data-field="target">Goal: reach this share of the US level</th><th data-field="by_2030">by 2030</th><th data-field="by_2035">by 2035</th><th data-field="by_2040">by 2040</th></tr></thead>
             <tbody data-draw="cagr-rows"></tbody>
           </table></div>
-          <p class="tm-plain"><b>How to read it:</b> to reach a quarter of the US level by 2035, investment must grow by about a quarter every single year. The government's own goal of MAD 7 billion a year (about $<span class="tm-hl" data-draw="t-usd" data-source="targets" data-field="funding_target_usd_m" data-where="key=dm2030">—</span> million) would need <span class="tm-hl" data-draw="t-cagr" data-source="targets" data-field="cagr_needed_pct" data-where="key=dm2030">—</span>% growth every year. That is why we suggest the quarter-of-the-US goal as ambitious but realistic.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>How to read it:</b> to reach a quarter of the US level by 2035, investment must grow by about a quarter every single year. The government's own goal of MAD 7 billion a year (about $<span class="tm-hl" data-draw="t-usd" data-source="targets" data-field="funding_target_usd_m" data-where="key=dm2030">—</span> million) would need <span class="tm-hl" data-draw="t-cagr" data-source="targets" data-field="cagr_needed_pct" data-where="key=dm2030">—</span>% growth every year. That is why we suggest the quarter-of-the-US goal as ambitious but realistic.</p></div></div></div>
       </div>
     </section>
 
@@ -211,12 +280,12 @@
           <div class="tm-pb">
             <div class="tm-legend"><span><i class="tm-sw" style="background:var(--series-b)"></i>Today's pace (based on 2000–2025)</span><span><i class="tm-sw" style="background:var(--series-a)"></i>With reforms (1 to 2.5 points more growth a year)</span><span>Line: most likely · shading: likely range</span></div>
             <div class="tm-chart dash-skeleton" data-draw="conv-chart" data-source="convergence" style="min-height:280px"></div>
-            <p class="tm-plain"><b>In plain words:</b> at today's pace, the average Moroccan would earn about a fifth of what the average American earns by 2050. With strong reforms it could reach about a quarter. Matching the USA is not realistic within this period.</p>
+            <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> at today's pace, the average Moroccan would earn about a fifth of what the average American earns by 2050. With strong reforms it could reach about a quarter. Matching the USA is not realistic within this period.</p></div>
           </div></div>
         <div class="tm-panel" id="macro-growth"><div class="tm-ph"><h2>How much the economy grew each year, 2000–2025</h2><span class="tm-code">%</span></div><div class="tm-pb">
           <div class="tm-legend"><span><i class="tm-sw box" style="background:var(--series-b)"></i>Morocco, normal year</span><span><i class="tm-sw box" style="background:var(--series-a)"></i>Morocco, drought year or 2020 pandemic</span><span><i class="tm-sw" style="background:var(--fg-dim)"></i>USA</span></div>
           <div class="tm-chart dash-skeleton" data-draw="growth-chart" data-source="growth" style="min-height:240px"></div>
-          <p class="tm-plain"><b>In plain words:</b> Morocco usually grows faster than the USA, but droughts (orange) cut growth sharply. Rain matters more to the economy than markets do.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> Morocco usually grows faster than the USA, but droughts (orange) cut growth sharply. Rain matters more to the economy than markets do.</p></div></div></div>
         <div class="tm-panel" id="macro-2050"><div class="tm-ph"><h2>Where income could be in 2050</h2><span class="tm-code">% OF USA</span></div><div class="tm-pb">
           <div class="tm-tw"><table data-source="macro" data-row-key="scenario">
             <thead><tr><th data-field="scenario">Path</th><th data-field="p5_2050_pct">Bad luck</th><th data-field="p50_2050_pct">Most likely</th><th data-field="p95_2050_pct">Good luck</th><th data-field="p_25pct_by_2050">Chance of reaching 25%</th></tr></thead>
@@ -229,49 +298,50 @@
     <section class="tm-page" id="opt" role="tabpanel" hidden>
       <div class="tm-panel" id="opt-intro"><div class="tm-ph"><h2>The question: how should Morocco split its MAD 1.3 billion startup budget?</h2><span class="tm-code">4 AREAS</span></div><div class="tm-pb">
         <dl class="tm-gloss">
-          <div><dt><span class="tm-hl">Big-round fund</span></dt><dd>A public fund that invests in large rounds (Series A and B) next to private investors.</dd></div>
-          <div><dt><span class="tm-hl">New-startup programs</span></dt><dd>Programs that create and coach brand-new startups.</dd></div>
-          <div><dt><span class="tm-hl">Talent &amp; skills</span></dt><dd>Training engineers and bringing skilled Moroccans home from abroad.</dd></div>
-          <div><dt><span class="tm-hl">Market access</span></dt><dd>Helping startups sell: government contracts, easier rules, expansion to Africa and Europe.</dd></div>
+          <div><dt><i class="tm-dot" style="background:var(--lev-fund);display:inline-block;margin-right:8px"></i>Big-round fund</dt><dd>A public fund that invests in large rounds (Series A and B) next to private investors.</dd></div>
+          <div><dt><i class="tm-dot" style="background:var(--lev-build);display:inline-block;margin-right:8px"></i>New-startup programs</dt><dd>Programs that create and coach brand-new startups.</dd></div>
+          <div><dt><i class="tm-dot" style="background:var(--lev-talent);display:inline-block;margin-right:8px"></i>Talent &amp; skills</dt><dd>Training engineers and bringing skilled Moroccans home from abroad.</dd></div>
+          <div><dt><i class="tm-dot" style="background:var(--lev-market);display:inline-block;margin-right:8px"></i>Market access</dt><dd>Helping startups sell: government contracts, easier rules, expansion to Africa and Europe.</dd></div>
         </dl>
         <p class="tm-note">We simulated every possible split thousands of times and kept the one that creates the most large companies by 2035.</p>
       </div></div>
       <div class="tm-grid">
         <div class="tm-panel" id="opt-plans"><div class="tm-ph"><h2>Large companies expected by 2035</h2><span class="tm-code">SAME BUDGET</span></div><div class="tm-pb">
           <div class="tm-chart dash-skeleton" data-draw="plans-chart" data-source="plans" style="min-height:190px"></div>
-          <p class="tm-plain"><b>In plain words:</b> our recommended plan creates <span class="tm-hl" data-draw="o-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span> more large companies than a plan like today's, give or take <span class="tm-hl" data-draw="o-gain-ci" data-source="plans" data-field="gain_ci" data-where="key=current">—</span>. Even at the bottom of that range it still wins.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> our recommended plan creates <span class="tm-hl" data-draw="o-gain" data-source="plans" data-field="gain_of_optimized" data-where="key=current">—</span> more large companies than a plan like today's, give or take <span class="tm-hl" data-draw="o-gain-ci" data-source="plans" data-field="gain_ci" data-where="key=current">—</span>. Even at the bottom of that range it still wins.</p></div></div></div>
         <div class="tm-panel" id="opt-kkt"><div class="tm-ph"><h2>Check: could the plan be improved?</h2><span class="tm-code">PROOF</span></div><div class="tm-pb">
           <div class="tm-tw"><table data-source="marginal" data-row-key="lever">
-            <thead><tr><th data-field="lever">If we add MAD 0.1 billion to…</th><th data-field="per_0_1bn">Extra large companies</th><th data-field="ci95">Margin of error (±)</th></tr></thead>
+            <thead><tr><th data-field="lever">If we add MAD 0.1 billion to…</th><th data-field="per_0_1bn">Extra large companies</th><th data-field="ci95">Margin of error</th></tr></thead>
             <tbody data-draw="kkt-rows"></tbody>
           </table></div>
-          <p class="tm-plain"><b>In plain words:</b> the three areas that get money give about the same small gain from one more dirham, and new-startup programs give less. When that happens, moving money around can't help, which is how we know the plan is the best one.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> the three areas that get money give about the same small gain from one more dirham, and new-startup programs give less. When that happens, moving money around can't help, which is how we know the plan is the best one.</p></div></div></div>
         <div class="tm-panel tm-span" id="opt-table"><div class="tm-ph"><h2>The four plans side by side</h2><span class="tm-code">MAD BILLIONS, 2026–2030</span></div><div class="tm-pb">
           <div class="tm-tw"><table data-source="plans" data-row-key="plan">
             <thead><tr><th data-field="plan">Plan</th><th data-field="fund">Big-round fund</th><th data-field="build">New-startup programs</th><th data-field="talent">Talent</th><th data-field="market">Market access</th><th data-field="e_scaleups">Large companies by 2035</th><th data-field="p_ge5_pct">Chance of 5 or more</th><th data-field="p_unicorn_2030_pct">$1bn startup by 2030</th><th data-field="p_unicorn_2035_pct">$1bn startup by 2035</th><th data-field="alive_2030">Startups alive in 2030</th></tr></thead>
             <tbody data-draw="plans-rows"></tbody>
           </table></div>
-          <p class="tm-plain"><b>In plain words:</b> spending more on new-startup programs creates more startups (last column) but fewer large companies, because all those new startups compete for the same small pool of investor money.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> spending more on new-startup programs creates more startups (last column) but fewer large companies, because all those new startups compete for the same small pool of investor money.</p></div></div></div>
         <div class="tm-panel" id="opt-frontier"><div class="tm-ph"><h2>What more money would buy</h2><span class="tm-code">BEST PLAN AT EACH BUDGET</span></div><div class="tm-pb">
           <div class="tm-chart dash-skeleton" data-draw="frontier-chart" data-source="frontier" style="min-height:230px"></div>
-          <p class="tm-plain"><b>In plain words:</b> every extra billion dirhams helps, but each one helps a bit less than the one before.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> every extra billion dirhams helps, but each one helps a bit less than the one before.</p></div></div></div>
         <div class="tm-panel" id="opt-fan"><div class="tm-ph"><h2>Startup investment per year, $ millions</h2>
           <div class="tm-seg" role="group" aria-label="Which plan to show"><button class="tm-btn" data-fan="both" aria-pressed="true">BOTH</button><button class="tm-btn" data-fan="none" aria-pressed="false">WITHOUT</button><button class="tm-btn" data-fan="optimized" aria-pressed="false">WITH PLAN</button></div></div>
           <div class="tm-pb">
             <div class="tm-legend"><span><i class="tm-sw" style="background:var(--muted)"></i>Without the program</span><span><i class="tm-sw" style="background:var(--series-a)"></i>With our recommended plan</span><span>Shading: likely range</span></div>
             <div class="tm-chart dash-skeleton" data-draw="fan-chart" data-source="funding_fan targets" style="min-height:230px"></div>
-            <p class="tm-plain"><b>In plain words:</b> investment drops in 2031 because the program stops. A permanent fund that reinvests its profits would avoid that drop.</p></div></div>
+            <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> investment drops in 2031 because the program stops. A permanent fund that reinvests its profits would avoid that drop.</p></div></div></div>
       </div>
     </section>
 
     <section class="tm-page" id="alloc" role="tabpanel" hidden>
       <div class="tm-alloc">
         <div class="tm-panel" id="alloc-input"><div class="tm-ph"><h2>Your plan: split MAD 1.3 billion</h2><span class="tm-code">10 STEPS</span></div><div class="tm-pb">
-          <p class="tm-plain"><b>How to use it:</b> move the sliders to give money to each area. Each step is MAD 0.13 billion, and you must use exactly 10 steps. The result appears straight away in the next panel. Or click a ready-made plan below.</p>
-          <div class="tm-slider"><label for="al-fund">Big-round fund</label><input class="tm-range" type="range" id="al-fund" min="0" max="10" step="1" value="8"><span class="tm-sv" data-draw="al-v-fund">—</span></div>
-          <div class="tm-slider"><label for="al-build">New-startup programs</label><input class="tm-range" type="range" id="al-build" min="0" max="10" step="1" value="0"><span class="tm-sv" data-draw="al-v-build">—</span></div>
-          <div class="tm-slider"><label for="al-talent">Talent &amp; skills</label><input class="tm-range" type="range" id="al-talent" min="0" max="10" step="1" value="0"><span class="tm-sv" data-draw="al-v-talent">—</span></div>
-          <div class="tm-slider"><label for="al-market">Market access</label><input class="tm-range" type="range" id="al-market" min="0" max="10" step="1" value="2"><span class="tm-sv" data-draw="al-v-market">—</span></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>How to use it:</b> move the sliders to give money to each area. Each step is MAD 0.13 billion, and you must use exactly 10 steps. The result appears straight away in the next panel. Or click a ready-made plan below.</p></div>
+          <div class="tm-slider"><label for="al-fund"><i class="tm-dot" style="background:var(--lev-fund)"></i>Big-round fund</label><input class="tm-range" type="range" id="al-fund" min="0" max="10" step="1" value="8"><span class="tm-sv" data-draw="al-v-fund">—</span></div>
+          <div class="tm-slider"><label for="al-build"><i class="tm-dot" style="background:var(--lev-build)"></i>New-startup programs</label><input class="tm-range" type="range" id="al-build" min="0" max="10" step="1" value="0"><span class="tm-sv" data-draw="al-v-build">—</span></div>
+          <div class="tm-slider"><label for="al-talent"><i class="tm-dot" style="background:var(--lev-talent)"></i>Talent &amp; skills</label><input class="tm-range" type="range" id="al-talent" min="0" max="10" step="1" value="0"><span class="tm-sv" data-draw="al-v-talent">—</span></div>
+          <div class="tm-slider"><label for="al-market"><i class="tm-dot" style="background:var(--lev-market)"></i>Market access</label><input class="tm-range" type="range" id="al-market" min="0" max="10" step="1" value="2"><span class="tm-sv" data-draw="al-v-market">—</span></div>
+          <div class="tm-mix" data-draw="al-mix" aria-label="Your budget split"></div>
           <div data-draw="al-sum">—</div>
           <div class="tm-presets">
             <button class="tm-btn" data-preset="8,0,0,2">OUR BEST PLAN</button>
@@ -286,12 +356,12 @@
           <p class="tm-note">Plans less than about 0.2 apart are practically equal, because chance alone could swap them.</p>
         </div></div>
         <div class="tm-panel tm-span" id="alloc-land"><div class="tm-ph"><h2>All 286 possible plans at a glance</h2><span class="tm-code">EACH DOT = ONE PLAN</span></div><div class="tm-pb">
-          <div class="tm-legend"><span><i class="tm-sw box" style="background:var(--muted)"></i>Any plan</span><span><i class="tm-sw box" style="background:var(--series-b)"></i>Plans that give nothing to new-startup programs</span><span><i class="tm-sw box" style="background:var(--amber)"></i>Your plan (click any dot to try it)</span></div>
+          <div class="tm-legend"><span><i class="tm-sw box" style="background:var(--muted)"></i>Any plan</span><span><i class="tm-sw box" style="background:var(--series-a)"></i>The 10 best plans</span><span><i class="tm-sw box" style="background:#fff;border:2px solid var(--amber)"></i>Your plan (click any dot to try it)</span></div>
           <div class="tm-chart dash-skeleton" data-draw="al-land" data-source="grid" style="min-height:280px"></div>
-          <p class="tm-plain"><b>In plain words:</b> the further right, the more money goes to the big-round fund. Higher means more large companies. The best plans, top right, put most money into the fund and little or none into new-startup programs.</p></div></div>
+          <div class="tm-plain"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#f5b13d" stroke-width="1.5"/><path d="M8 7v4.5M8 4.6v.1" stroke="#f5b13d" stroke-width="1.8" stroke-linecap="round"/></svg><p><b>In plain words:</b> the further right, the more money goes to the big-round fund. Higher means more large companies. The 10 best plans (amber, top right) all put most of the money into the fund and nothing into new-startup programs.</p></div></div></div>
         <div class="tm-panel tm-span" id="alloc-top"><div class="tm-ph"><h2>The 10 best plans</h2><span class="tm-code">STEPS OF MAD 0.13BN</span></div><div class="tm-pb">
           <div class="tm-tw"><table data-source="grid" data-row-key="key">
-            <thead><tr><th data-field="rank">Rank</th><th data-field="fund_u">Big-round fund</th><th data-field="build_u">New-startup programs</th><th data-field="talent_u">Talent</th><th data-field="market_u">Market access</th><th data-field="e_scaleups">Large companies by 2035</th><th data-field="ci95">Margin of error (±)</th><th data-field="p_unicorn_2035_pct">$1bn startup by 2035</th><th data-field="raised_2030_p50">Investment in 2030, $M</th></tr></thead>
+            <thead><tr><th data-field="rank">Rank</th><th data-field="fund_u">Big-round fund</th><th data-field="build_u">New-startup programs</th><th data-field="talent_u">Talent</th><th data-field="market_u">Market access</th><th data-field="e_scaleups">Large companies by 2035</th><th data-field="ci95">Margin of error</th><th data-field="p_unicorn_2035_pct">$1bn startup by 2035</th><th data-field="raised_2030_p50">Investment in 2030, $M</th></tr></thead>
             <tbody data-draw="top-rows"></tbody>
           </table></div>
           <p class="tm-note">Each number in the four area columns is a count of steps of MAD 0.13 billion. Click a row to load it into the sliders.</p></div></div>
@@ -328,10 +398,7 @@
     </section>
   </main>
 
-  <footer class="tm-status tm-wrap">
-    <span>Results from a computer simulation of 20,000 possible futures, built on public data</span>
-    <span>Tip: press 1–6 to switch pages</span>
-  </footer>
+  <footer class="tm-foot"><div class="tm-wrap tm-foot-in"><span>Results come from a computer simulation of 20,000 possible futures, built on public data. A planning tool, not a promise.</span><span>Tip: press 1–6 to switch pages</span></div></footer>
 </div>
 
 <script>
@@ -421,7 +488,16 @@
   tm.text('tk-gdp50', 'macro', 'scenario', 'historical', 'p50_2050_pct', tm.f1);
   tm.text('s-vcpc', 'gap', 'key', 'vc_per_capita', 'morocco', (v) => '$' + tm.f2(v));
   tm.text('s-vcpc-us', 'gap', 'key', 'vc_per_capita', 'usa', (v) => '$' + tm.f0(v));
-  tm.text('s-b', 'funnel', 'stage', 'series-b', 'rounds', (v) => (v === 0 ? 'zero' : String(v)));
+  tm.text('s-b', 'funnel', 'stage', 'series-b', 'rounds', String);
+  tm.text('s-gain', 'plans', 'key', 'current', 'gain_of_optimized', tm.f2);
+  // KPI meters: bar widths only, the printed numbers sit beside them
+  const meter = (name, id, col, val, fn) => dash.draw(name, (el) => {
+    const d = dash.data(id); if (d.status !== 'ok') { el.style.width = '0'; return; }
+    const row = d.data.find((x) => String(x[col]) === val); el.style.width = row ? Math.max(1, Math.min(100, fn(row))) + '%' : '0';
+  });
+  meter('m-uni', 'plans', 'key', 'optimized', (x) => x.p_unicorn_2030_pct);
+  meter('m-growth', 'targets', 'key', 'dm2030', (x) => (100 * x.cagr_2024_2025_pct) / x.cagr_needed_pct);
+  meter('m-income', 'macro', 'scenario', 'historical', (x) => x.ratio_2025_pct);
   tm.text('s-cur', 'plans', 'key', 'current', 'e_scaleups', tm.f2);
   tm.text('s-opt', 'plans', 'key', 'optimized', 'e_scaleups', tm.f2);
   tm.text('t-usd', 'targets', 'key', 'dm2030', 'funding_target_usd_m', tm.f0);
@@ -480,7 +556,7 @@
   });
   dash.draw('cmd-msg', (el) => {
     const m = tm.state.msg;
-    if (!m) { el.textContent = 'New here? Read the four points below, then click the page buttons. Hover over any chart to see exact numbers.'; return; }
+    if (!m) { el.textContent = 'New here? Start with the four numbers below, then use the page buttons. Hover over any chart for exact numbers.'; return; }
     const span = document.createElement('span'); span.className = m.kind; span.textContent = m.text; el.replaceChildren(span);
   });
   const startTab = (location.hash || '').replace('#', '');
@@ -505,7 +581,15 @@
   const UNIT = 0.13;
   const sliders = () => LEV.map((l) => document.getElementById('al-' + l));
   window.tmAlloc = () => sliders().map((x) => (x ? Number(x.value) : 0));
-  const redrawAlloc = () => { LEV.forEach((l) => dash.draw('al-v-' + l)); ['al-sum', 'al-out', 'al-land'].forEach((n) => dash.draw(n)); };
+  const redrawAlloc = () => { LEV.forEach((l) => dash.draw('al-v-' + l)); ['al-mix', 'al-sum', 'al-out', 'al-land'].forEach((n) => dash.draw(n)); };
+  const LEVNAME = { fund: 'Fund', build: 'New startups', talent: 'Talent', market: 'Market' };
+  dash.draw('al-mix', (el) => {
+    const u = window.tmAlloc(), tot = u.reduce((a, b) => a + b, 0);
+    el.replaceChildren(...LEV.map((l, i) => {
+      const seg = document.createElement('span'); seg.style.flexGrow = String(u[i]); seg.style.flexBasis = '0'; seg.style.background = 'var(--lev-' + l + ')';
+      seg.hidden = u[i] === 0; seg.textContent = u[i] >= 2 ? LEVNAME[l] + ' ' + u[i] : String(u[i]); seg.title = LEVNAME[l] + ': ' + u[i] + ' steps'; return seg;
+    }), ...(tot < 10 ? [(() => { const gap = document.createElement('span'); gap.style.flexGrow = String(10 - tot); gap.style.flexBasis = '0'; gap.style.color = 'var(--fg-dim)'; gap.textContent = (10 - tot) + ' left'; return gap; })()] : []));
+  });
   window.tmSetAlloc = (u) => { sliders().forEach((x, i) => { if (x) x.value = String(u[i]); }); window.tmOpen('alloc'); redrawAlloc(); };
   sliders().forEach((x) => x && x.addEventListener('input', redrawAlloc));
   document.querySelectorAll('#terminal [data-preset]').forEach((b) => b.addEventListener('click', () => window.tmSetAlloc(b.dataset.preset.split(',').map(Number))));
@@ -575,10 +659,11 @@
     svg.append('text').attr('class', 'tm-axl').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('Money in the big-round fund (MAD billions)');
     const jitter = (r) => (r.talent_u - r.market_u) * 0.035;
     const tip = tm.tip(el), key = window.tmAlloc().join('-');
-    svg.append('g').selectAll('circle').data(rows.slice().sort((a, b) => (a.key === key) - (b.key === key))).join('circle')
-      .attr('cx', (r) => x(r.fund_u + jitter(r))).attr('cy', (r) => y(r.e_scaleups)).attr('r', (r) => (r.key === key ? 7 : 3.5))
-      .style('fill', (r) => (r.key === key ? 'var(--amber)' : r.build_u === 0 ? 'var(--series-b)' : 'var(--muted)'))
-      .style('stroke', (r) => (r.key === key ? '#000' : 'var(--panel)')).style('stroke-width', (r) => (r.key === key ? 2 : 1)).style('cursor', 'pointer')
+    const order = (r) => (r.key === key ? 2 : r.rank <= 10 ? 1 : 0);
+    svg.append('g').selectAll('circle').data(rows.slice().sort((a, b) => order(a) - order(b))).join('circle')
+      .attr('cx', (r) => x(r.fund_u + jitter(r))).attr('cy', (r) => y(r.e_scaleups)).attr('r', (r) => (r.key === key ? 8 : r.rank <= 10 ? 4.5 : 3.5))
+      .style('fill', (r) => (r.key === key ? '#fff' : r.rank <= 10 ? 'var(--series-a)' : 'var(--muted)'))
+      .style('stroke', (r) => (r.key === key ? 'var(--amber)' : 'var(--panel)')).style('stroke-width', (r) => (r.key === key ? 3 : 1)).style('cursor', 'pointer')
       .on('pointermove', (ev, r) => tip.show(ev, [['Fund / new startups / talent / market', `${r.fund_u} / ${r.build_u} / ${r.talent_u} / ${r.market_u} steps`], ['Large companies by 2035', tm.f2(r.e_scaleups)], ['Rank', '#' + r.rank + ' of 286'], ['Click', 'to try this plan']]))
       .on('pointerleave', tip.hide)
       .on('click', (ev, r) => window.tmSetAlloc([r.fund_u, r.build_u, r.talent_u, r.market_u]));
