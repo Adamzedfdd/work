@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nook Travel</title>
+  <meta name="description" content="Nook Travel: a cozy, AI-native operating system for travel agencies. Trips, itineraries, travelers, suppliers, payments and automations in one warm place.">
+  <meta name="theme-color" content="#f3ece1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191512" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f3ece1'/%3E%3Cpath d='M5 15 16 6l11 9v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z' fill='%23bf5f36'/%3E%3Cpath d='M10.5 21.5c2.5-3.5 8.5-3.5 11 0' fill='none' stroke='%23fffaf2' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='15' r='2.2' fill='%23e0a43c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nook.css">
+  <link rel="stylesheet" href="css/travel.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+    <aside class="copilot" id="copilot" aria-label="AI copilot"></aside>
+  </div>
+  <div class="scrim"></div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/insights.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ai.js"></script>
+  <script>window.Nook.views = {}; window.Nook.actions = {};</script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/trips.js"></script>
+  <script src="js/views/travelers.js"></script>
+  <script src="js/views/suppliers.js"></script>
+  <script src="js/views/tasks.js"></script>
+  <script src="js/views/finance.js"></script>
+  <script src="js/views/more.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sync.js"></script>
+</body>
+</html>
