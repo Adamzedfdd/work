@@ -38,7 +38,7 @@
     const counts = { trips: st.trips.filter(Nook.insights.isOpen).length, tasks: st.tasks.filter((t) => t.status !== 'done' && t.assigneeId === 'u_me').length, inbox: unread };
     return `
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M10 22V10l12 12V10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M10 22V10l12 12V10" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div><div class="brand-name">Nook <span class="brand-tag">Travel</span></div><div class="brand-sub">${U.esc(st.settings.companyName)}</div></div>
       </div>
       <button class="search-trigger" data-action="palette">${U.icon('search', 16)}<span>Search or jump to…</span><kbd>⌘K</kbd></button>
