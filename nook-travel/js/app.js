@@ -38,7 +38,7 @@
     const counts = { trips: st.trips.filter(Nook.insights.isOpen).length, tasks: st.tasks.filter((t) => t.status !== 'done' && t.assigneeId === 'u_me').length, inbox: unread };
     return `
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M5 15 16 6l11 9v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" fill="var(--accent)"/><path d="M10.5 21.5c2.5-3.5 8.5-3.5 11 0" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="15" r="2.2" fill="var(--honey)"/></svg></div>
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M10 22V10l12 12V10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div><div class="brand-name">Nook <span class="brand-tag">Travel</span></div><div class="brand-sub">${U.esc(st.settings.companyName)}</div></div>
       </div>
       <button class="search-trigger" data-action="palette">${U.icon('search', 16)}<span>Search or jump to…</span><kbd>⌘K</kbd></button>
@@ -59,7 +59,7 @@
       <div class="top-actions">
         <button class="icon-btn" data-action="undo" title="Undo (⌘Z)" aria-label="Undo" ${S.canUndo() ? '' : 'disabled'}>${U.icon('undo', 18)}</button>
         <button class="icon-btn" data-action="focus" title="Focus mode" aria-label="Focus mode">${U.icon('focus', 18)}</button>
-        <button class="icon-btn lamp" data-action="theme" title="Toggle lamp (light/dark)" aria-label="Toggle theme">${U.icon(isDark() ? 'sun' : 'moon', 18)}</button>
+        <button class="icon-btn lamp" data-action="theme" title="Toggle light/dark" aria-label="Toggle theme">${U.icon(isDark() ? 'sun' : 'moon', 18)}</button>
         <a class="icon-btn bell" href="#/inbox" aria-label="Notifications">${U.icon('bell', 18)}${unread ? `<span class="dot">${unread > 9 ? '9+' : unread}</span>` : ''}</a>
         <div class="quick-add">
           <button class="btn btn-soft" data-action="quick-menu" aria-haspopup="menu">${U.icon('plus', 16)}<span class="hide-sm">New</span></button>
@@ -219,8 +219,6 @@
     focus: focusMode,
     theme() {
       const next = isDark() ? 'light' : 'dark';
-      document.body.classList.add('lamp-flick');
-      setTimeout(() => document.body.classList.remove('lamp-flick'), 500);
       S.setSettings({ theme: next });
       applyTheme();
     },

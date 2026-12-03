@@ -1,6 +1,6 @@
 # Nook Travel
 
-A cozy, AI-native operating system for travel agencies, built on [Nook](../nook). It covers trips and itineraries, travelers, suppliers, client and supplier payments, a calendar, tasks, docs and automations. Claude works throughout as a copilot.
+A sharp, AI-native operating system for travel agencies, built on [Nook](../nook). It covers trips and itineraries, travelers, suppliers, client and supplier payments, a calendar, tasks, docs and automations. Claude works throughout as a copilot.
 
 No build step, no server: open `index.html` in a browser. Data stays in your browser's local storage until you export it.
 
@@ -71,7 +71,8 @@ No build step, no server: open `index.html` in a browser. Data stays in your bro
 
 ```
 index.html               shell + script order
-css/nook.css             Nook design system (light + dark)
+css/nook.css             design tokens: Ledger palette, light + dark
+css/ledger.css           fintech component finish (dark nav rail, hairlines, tabular figures)
 css/travel.css           travel components
 js/store.js              data, demo agency, undo, automations engine
 js/insights.js           money, schedules, readiness, passports, next actions, reports

@@ -42,18 +42,6 @@
               <button class="btn btn-ghost" data-action="ask-ai" data-q="Give me my morning brief: who is traveling, what departs soon, what money is due in or out, and the three things I should do today.">${U.icon('sparkle', 16)} ${Nook.ai.online ? 'Brief me with AI' : 'Ask the copilot'}</button>
             </div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <svg viewBox="0 0 220 180" width="220" height="180">
-              <ellipse cx="110" cy="164" rx="92" ry="10" class="art-shadow"/>
-              <circle cx="150" cy="58" r="26" class="art-sun"/>
-              <path d="M18 150c30-40 58-58 86-58s54 18 98 58Z" class="art-hill"/>
-              <path d="M70 150c18-26 36-38 56-38s36 12 66 38Z" class="art-hill2"/>
-              <rect x="62" y="104" width="62" height="46" rx="8" class="art-mug-body"/>
-              <path d="M80 104v-8a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v8" class="art-handle"/>
-              <path d="M62 122h62" class="art-strap"/>
-              <path d="M28 52c10-6 20-6 30 0M40 40c6-4 12-4 18 0" class="art-steam"/>
-            </svg>
-          </div>
         </section>
 
         <section class="tiles">
