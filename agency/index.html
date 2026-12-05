@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-playful work tool: a studio you can watch at work
+   IDEA an agency floor plan seen from above, four coloured rooms around the director's table
+   PICTURE the live office: 12 agents at desks, wires from the director light up as briefs and handoffs travel
+   COLOUR white floor, ink walls; coral marketing, blue sales, green growth, amber dev
+   TYPE Figtree 800 + Figtree
+   LAYOUT brief bar on top; office (wide) + live feed column; deliverables below. Phone: hub, rooms, feed stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#121417,#eef0f3);--mute:light-dark(#5d636c,#9aa1ab);--line:light-dark(#d9dce1,#2a2f38);--card:light-dark(#ffffff,#171a21);--soft:light-dark(#f3f4f6,#1b1f27);--mkt:#ff5a4e;--sales:#2f6bff;--growth:#00a86b;--dev:#ffb400;--dir:light-dark(#121417,#eef0f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h3{font-size:17px;margin:0;font-weight:800}
+p{margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:start}
+.lede{color:var(--mute);margin-top:10px;max-width:46ch}
+.brief{display:grid;gap:10px}
+.brief label{font-weight:600;font-size:14px}
+textarea{width:100%;font:16px/1.45 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical;min-height:76px}
+textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--sales) 60%,transparent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:500 14px/1 inherit;font-family:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 13px;min-height:38px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.btn{font:800 16px/1 inherit;font-family:inherit;border:0;border-radius:12px;padding:0 20px;min-height:46px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.mode{font-size:14px;color:var(--mute)}
+.mode b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
+.stat{background:var(--card);padding:12px 16px}
+.stat b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.1;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:20px;align-items:stretch}
+.office{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 172px minmax(0,1fr);grid-template-areas:"mkt hub sales" "growth hub dev";gap:14px;padding:14px;border:3px solid var(--ink);border-radius:18px;background:var(--soft)}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.room{border:2px solid var(--ink);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.room header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 2px 2px}
+.room header span{font-size:13px;color:var(--mute)}
+.mkt{grid-area:mkt;--c:var(--mkt)}.sales{grid-area:sales;--c:var(--sales)}.growth{grid-area:growth;--c:var(--growth)}.dev{grid-area:dev;--c:var(--dev)}
+.room{background:color-mix(in srgb,var(--c) 16%,var(--bg))}
+.room h3::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:-1px}
+.desk{position:relative;z-index:2;display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;text-align:left;width:100%;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px 8px 8px;cursor:pointer;transition:border-color .2s,transform .2s}
+.desk:hover{border-color:var(--ink)}
+.av{position:relative;width:56px;height:56px}
+.av svg{width:100%;height:100%;display:block}
+.av::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid transparent}
+.who b{display:block;font-weight:800;line-height:1.2}
+.who i{font-style:normal;font-size:13px;color:var(--mute);display:block;line-height:1.3}
+.st{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:3px;color:var(--mute)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.say{grid-column:1/-1;font-size:13px;line-height:1.4;background:var(--soft);border:6px solid var(--soft);border-inline-width:8px;border-radius:8px;padding:0;overflow:hidden;max-height:calc(2.8em + 12px)}
+.say:empty{display:none}
+.desk.queued .st::before{background:var(--c)}
+.desk.working{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.desk.working .av::after{border-color:var(--c) transparent var(--c) transparent;animation:spin 1.1s linear infinite}
+.desk.working .st{color:var(--ink);font-weight:600}
+.desk.working .st::before{background:var(--c);animation:blink .8s ease-in-out infinite}
+.desk.done .st::before{background:var(--growth)}
+.desk.error .st::before{background:var(--mkt)}
+.hub{grid-area:hub;position:relative;z-index:2;align-self:center;display:grid;justify-items:center;text-align:center;gap:6px;background:var(--card);border:3px solid var(--ink);border-radius:50%;aspect-ratio:1;padding:16px;cursor:pointer;font:inherit;color:inherit}
+.hub .av{width:68px;height:68px}
+.hub b{font-weight:800;line-height:1.1}
+.hub i{font-style:normal;font-size:13px;color:var(--mute);line-height:1.2}
+.hub.working .av::after{border-color:var(--ink) transparent var(--ink) transparent;animation:spin 1.1s linear infinite}
+.phase{font-size:13px;font-weight:600;line-height:1.2}
+.side{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;min-height:0}
+.side header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.side header span{font-size:13px;color:var(--mute)}
+.feed{list-style:none;margin:0;padding:6px 0;overflow-y:auto;flex:1;max-height:640px}
+.feed li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;padding:8px 16px;font-size:14px;line-height:1.4}
+.feed li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--k,var(--ink));margin-top:5px}
+.feed time{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.feed .empty{display:block;color:var(--mute)}
+.feed .empty::before{display:none}
+.outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.out{border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:14px;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.out header{display:flex;gap:10px;align-items:center}
+.out header .av{width:40px;height:40px;flex:none}
+.out .task{font-size:14px;color:var(--mute)}
+.md{font-size:15px;line-height:1.5}
+.md h4{font-size:15px;margin:10px 0 2px;font-weight:800}
+.md p{margin:6px 0}
+.md ul,.md ol{margin:4px 0;padding-left:20px}
+.md li{margin:2px 0}
+.final{border:3px solid var(--ink);border-radius:18px;background:var(--card);padding:clamp(16px,3vw,28px);margin-bottom:22px}
+.final .md{font-size:16px;max-width:78ch}
+.final .md h4{font-size:19px;margin-top:16px}
+.finalhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:6px}
+.note{font-size:13px;color:var(--mute)}
+.sheet{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,#000 45%,transparent);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.sheet.open{display:flex}
+.panel{background:var(--card);color:var(--ink);border-radius:18px;width:min(640px,100%);max-height:86vh;overflow:auto;padding:20px;border-top:8px solid var(--c,var(--ink))}
+.panel .ph{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center}
+.panel .av{width:72px;height:72px}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.skills span{font-size:13px;background:var(--soft);border-radius:99px;padding:4px 10px}
+.x{font:800 22px/1 inherit;background:none;border:0;color:var(--ink);cursor:pointer;width:44px;height:44px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.wire{fill:none;stroke-width:2.5}
+.wire.queued{stroke:var(--mute);stroke-dasharray:4 6;opacity:.6}
+.wire.working{stroke:var(--c);stroke-dasharray:8 4;animation:flow .6s linear infinite}
+.wire.done{stroke:var(--c);opacity:.45}
+@media (prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+@media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}.feed{max-height:340px}}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.office{grid-template-columns:minmax(0,1fr);grid-template-areas:"hub" "mkt" "sales" "growth" "dev"}.hub{border-radius:18px;aspect-ratio:auto;grid-template-columns:68px minmax(0,1fr);text-align:left;justify-items:start}.hub .av{grid-row:span 3}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Agentic Agency</h1>
+      <p class="lede">A virtual agency of 12 AI specialists run by a director. Give them a brief, then watch them split the work, hand it off and deliver.</p>
+    </div>
+    <form class="brief" id="form">
+      <label for="brief">Client brief</label>
+      <textarea id="brief" rows="3">Launch FitLoop, a class-booking app for boutique gyms in Casablanca, and land the first 30 paying studios in 90 days.</textarea>
+      <div class="row" id="presets"></div>
+      <div class="row">
+        <button class="btn" id="run" type="submit">Run the agency</button>
+        <button class="btn ghost" id="stop" type="button" disabled>Stop</button>
+        <span class="mode" id="mode">Checking for live agents…</span>
+      </div>
+    </form>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sTasks">0 / 0</b><span>tasks delivered</span></div>
+    <div class="stat"><b id="sActive">0</b><span>agents working now</span></div>
+    <div class="stat"><b id="sWords">0</b><span>words written</span></div>
+    <div class="stat"><b id="sTime">0:00</b><span>elapsed</span></div>
+  </div>
+  <div class="main">
+    <div class="office" id="office">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <button class="hub" id="hub" type="button" aria-label="Agency director"></button>
+    </div>
+    <aside class="side">
+      <header><h3>Live feed</h3><span id="feedCount">0 events</span></header>
+      <ol class="feed" id="feed"><li class="empty">Run the agency to see the director assign work.</li></ol>
+    </aside>
+  </div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+  <section class="final" id="final" hidden>
+    <div class="finalhead"><h2 style="margin:0">Client deliverable</h2><button class="btn ghost" id="copyFinal" type="button">Copy report</button></div>
+    <p class="note" id="finalNote"></p>
+    <div class="md" id="finalBody"></div>
+  </section>
+  <h2>Work from each specialist</h2>
+  <div class="outs" id="outs"><p class="note">Deliverables appear here as each agent finishes.</p></div>
+</div></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Agent details"></div></div>
+<script>
+{
+const DEPTS={mkt:{name:'Marketing',c:'var(--mkt)'},sales:{name:'Sales',c:'var(--sales)'},growth:{name:'Growth',c:'var(--growth)'},dev:{name:'Development',c:'var(--dev)'}};
+const SK=['#f1c7a5','#d9a27b','#a86b48','#6e4430','#ffd9bd','#c08a62'];
+const ROSTER=[
+ {id:'maya',name:'Maya',role:'Brand strategist',dept:'mkt',skills:['Positioning','Audience research','Messaging','Naming'],look:[0,'#2b1d16','long',0]},
+ {id:'leo',name:'Leo',role:'Content writer',dept:'mkt',skills:['Landing copy','Email','Blog & SEO content','Ad copy'],look:[2,'#151515','curly',0]},
+ {id:'iris',name:'Iris',role:'Social media manager',dept:'mkt',skills:['Instagram & TikTok','Content calendars','Influencers','Community'],look:[4,'#b5452b','bun',0]},
+ {id:'omar',name:'Omar',role:'Head of sales',dept:'sales',skills:['Pricing','Sales playbooks','Closing','Objection handling'],look:[1,'#1c1c1c','short',1]},
+ {id:'nadia',name:'Nadia',role:'Outbound SDR',dept:'sales',skills:['Prospect lists','Cold outreach','Sequences','Qualification'],look:[3,'#0f0f0f','long',0]},
+ {id:'theo',name:'Theo',role:'Proposal writer',dept:'sales',skills:['Proposals','Case studies','Pitch decks','RFPs'],look:[0,'#c9a25a','short',0]},
+ {id:'sami',name:'Sami',role:'Growth lead',dept:'growth',skills:['Experiments','Funnels','Referral loops','Activation'],look:[5,'#2a1a10','buzz',0]},
+ {id:'zoe',name:'Zoe',role:'Data analyst',dept:'growth',skills:['Market sizing','KPIs','Forecasts','Dashboards'],look:[4,'#3b2a20','bun',1]},
+ {id:'kai',name:'Kai',role:'SEO & paid acquisition',dept:'growth',skills:['SEO','Google & Meta ads','Keyword research','CAC'],look:[2,'#121212','short',0]},
+ {id:'ada',name:'Ada',role:'Tech lead',dept:'dev',skills:['Architecture','MVP scoping','APIs','Roadmaps'],look:[1,'#5a2e1a','long',1]},
+ {id:'finn',name:'Finn',role:'Frontend developer',dept:'dev',skills:['Web apps','Landing pages','UI systems','Performance'],look:[0,'#e0b96a','curly',0]},
+ {id:'rhea',name:'Rhea',role:'QA & DevOps',dept:'dev',skills:['Testing','CI/CD','Hosting','Security'],look:[3,'#1a1a1a','buzz',0]}];
+const DIR={id:'atlas',name:'Atlas',role:'Agency director',dept:null,skills:['Planning','Delegation','Quality review','Client reports'],look:[1,'#3a3a3a','short',0]};
+const A=Object.fromEntries([...ROSTER,DIR].map(a=>[a.id,a]));
+const col=a=>a.dept?DEPTS[a.dept].c:'var(--dir)';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function avatar(a){
+  const [sk,hc,hs,gl]=a.look,s=SK[sk],c=col(a),k='c'+a.id;
+  const back=hs==='long'?`<path d="M19 27C18 11 46 11 45 27L46 45H39L40 27C36 21 28 21 24 27L25 45H18Z" fill="${hc}"/>`:'';
+  const front={short:`<path d="M20.5 26C20 12 44 12 43.5 26C40 19.5 25 19.5 20.5 26Z" fill="${hc}"/>`,long:`<path d="M21 25C21 13 43 13 43 25C38 18 26 18 21 25Z" fill="${hc}"/>`,
+   bun:`<circle cx="32" cy="11" r="6" fill="${hc}"/><path d="M21 25C21 13 43 13 43 25C38 18.5 26 18.5 21 25Z" fill="${hc}"/>`,
+   curly:[[22,21],[26,15.5],[32,13.5],[38,15.5],[42,21]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.6" fill="${hc}"/>`).join(''),
+   buzz:`<path d="M21 24C22 14 42 14 43 24C38 19.5 26 19.5 21 24Z" fill="${hc}" opacity=".8"/>`}[hs];
+  const g=gl?`<g fill="none" stroke="#121417" stroke-width="1.6"><circle cx="27.5" cy="27" r="3.6"/><circle cx="36.5" cy="27" r="3.6"/><path d="M31.1 27h1.8"/></g>`:'';
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${k}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#${k})">
+  <circle cx="32" cy="32" r="32" fill="color-mix(in srgb,${c} 22%,var(--card))"/>${back}
+  <path d="M9 66C11 47 21 42 32 42S53 47 55 66Z" fill="${c}"/><path d="M26 42L32 50L38 42Z" fill="var(--card)" opacity=".85"/>
+  <rect x="28" y="34" width="8" height="9" rx="3" fill="${s}"/><ellipse cx="32" cy="27" rx="11" ry="12.5" fill="${s}"/>
+  <ellipse cx="21.5" cy="28" rx="2" ry="3" fill="${s}"/><ellipse cx="42.5" cy="28" rx="2" ry="3" fill="${s}"/>${front}
+  <circle cx="27.5" cy="27.5" r="1.4" fill="#121417"/><circle cx="36.5" cy="27.5" r="1.4" fill="#121417"/>
+  <path d="M28.5 32.5Q32 35.5 35.5 32.5" fill="none" stroke="#121417" stroke-width="1.5" stroke-linecap="round"/>${g}</g></svg>`;
+}
+
+/* ---------- office ---------- */
+const office=$('office');
+for(const [d,info] of Object.entries(DEPTS)){
+  const r=document.createElement('section');r.className='room '+d;
+  const team=ROSTER.filter(a=>a.dept===d);
+  r.innerHTML=`<header><h3>${info.name}</h3><span>${team.length} agents</span></header>`+team.map(a=>`<button class="desk" id="d-${a.id}" data-id="${a.id}" type="button"><span class="av">${avatar(a)}</span><span class="who"><b>${a.name}</b><i>${a.role}</i><span class="st">Idle</span></span><span class="say"></span></button>`).join('');
+  office.appendChild(r);
+}
+$('hub').innerHTML=`<span class="av">${avatar(DIR)}</span><b>Atlas</b><i>Agency director</i><span class="phase" id="phase">Waiting for a brief</span>`;
+
+const PRESETS=['Launch FitLoop, a class-booking app for boutique gyms in Casablanca, and land the first 30 paying studios in 90 days.','Grow an online store selling handmade Moroccan rugs to €50k in monthly sales, mostly to buyers in Europe.','Get the first 20 B2B customers for an AI tool that reads supplier invoices and books them into accounting software.','Rebuild a dental clinic\'s website with online booking and double its new-patient appointments.'];
+$('presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" type="button" data-p="${i}">${['Gym booking app','Rug e-shop','B2B AI tool','Dental clinic'][i]}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)$('brief').value=PRESETS[b.dataset.p]});
+
+/* ---------- state ---------- */
+let S={tasks:[],final:'',feed:[],running:false,start:0,brief:'',live:false,summary:''};
+let sample=null,stopFlag=false,ctrl=null,timer=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+
+function log(id,text){
+  S.feed.unshift({id,text,t:now()});
+  const f=$('feed');
+  f.innerHTML=S.feed.slice(0,80).map(e=>`<li style="--k:${col(A[e.id])}"><span><b>${esc(A[e.id].name)}</b> ${esc(e.text)}</span><time>${e.t}</time></li>`).join('');
+  $('feedCount').textContent=S.feed.length+' events';
+}
+function setDesk(id,cls,status,say){
+  const d=$('d-'+id);if(!d)return;
+  d.className='desk '+cls;d.querySelector('.st').textContent=status;
+  if(say!==undefined)d.querySelector('.say').textContent=say;
+}
+const plain=t=>t.replace(/[#*_>`-]+/g,' ').replace(/\s+/g,' ').trim();
+const words=t=>(t.match(/\S+/g)||[]).length;
+function stats(){
+  const done=S.tasks.filter(t=>t.status==='done').length;
+  $('sTasks').textContent=`${done} / ${S.tasks.length}`;
+  $('sActive').textContent=S.tasks.filter(t=>t.status==='working').length+($('hub').classList.contains('working')?1:0);
+  $('sWords').textContent=(S.tasks.reduce((n,t)=>n+words(t.out),0)+words(S.final)).toLocaleString();
+  if(S.start){const s=Math.floor((Date.now()-S.start)/1000);$('sTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+}
+
+/* ---------- wires & packets ---------- */
+function center(el){const o=office.getBoundingClientRect(),r=(el.querySelector('.av')||el).getBoundingClientRect();return[r.left+r.width/2-o.left,r.top+r.height/2-o.top]}
+function pathFor(id){const [x1,y1]=center($('hub')),[x2,y2]=center($('d-'+id)),mx=(x1+x2)/2;return `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`}
+function drawWires(){
+  $('wires').innerHTML=S.tasks.map(t=>`<path class="wire ${t.status==='error'?'queued':t.status}" style="--c:${col(A[t.agent])}" d="${pathFor(t.agent)}"/>`).join('');
+}
+const ro=new ResizeObserver(()=>drawWires());ro.observe(office);
+function fly(id,back){
+  if(reduce)return;
+  const svg=$('wires'),p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',pathFor(id));p.setAttribute('fill','none');svg.appendChild(p);
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('r','7');c.setAttribute('fill',back?col(A[id]):'var(--ink)');c.setAttribute('stroke','var(--card)');c.setAttribute('stroke-width','3');svg.appendChild(c);
+  const L=p.getTotalLength(),t0=performance.now(),dur=900;
+  const step=n=>{const k=Math.min(1,(n-t0)/dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2,pt=p.getPointAtLength(back?L*(1-e):L*e);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(step);else{c.remove();p.remove()}};
+  requestAnimationFrame(step);
+}
+
+/* ---------- markdown (escaped) ---------- */
+function md(t){
+  const out=[];let list=null;
+  const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|\s)\*(\S.*?)\*/g,'$1<em>$2</em>');
+  for(const raw of t.split('\n')){
+    const l=raw.trim();let m;
+    if(m=l.match(/^[-*•]\s+(.*)/)){if(list!=='ul'){if(list)out.push(`</${list}>`);out.push('<ul>');list='ul'}out.push(`<li>${inl(m[1])}</li>`);continue}
+    if(m=l.match(/^\d+[.)]\s+(.*)/)){if(list!=='ol'){if(list)out.push(`</${list}>`);out.push('<ol>');list='ol'}out.push(`<li>${inl(m[1])}</li>`);continue}
+    if(list){out.push(`</${list}>`);list=null}
+    if(!l)continue;
+    if(m=l.match(/^#{1,6}\s+(.*)/))out.push(`<h4>${inl(m[1])}</h4>`);else out.push(`<p>${inl(l)}</p>`);
+  }
+  if(list)out.push(`</${list}>`);return out.join('');
+}
+
+/* ---------- deliverables ---------- */
+let rq=0;
+function renderOuts(){
+  if(rq)return;rq=requestAnimationFrame(()=>{rq=0;
+    const list=S.tasks.filter(t=>t.out);
+    $('outs').innerHTML=list.length?list.map(t=>{const a=A[t.agent];return `<article class="out" style="--c:${col(a)}"><header><span class="av">${avatar(a)}</span><div><h3>${esc(a.name)} · ${esc(a.role)}</h3><p class="task">${esc(t.task)}</p></div></header><div class="md">${md(t.out)}</div></article>`}).join(''):'<p class="note">Deliverables appear here as each agent finishes.</p>';
+    if(S.final){$('final').hidden=false;$('finalBody').innerHTML=md(S.final);$('finalNote').textContent=S.live?'Written live by the agents for this brief.':'Demo run: scripted sample output showing how the agency works. Run it with live agents for a real answer to your brief.'}
+    stats();
+  });
+}
+
+/* ---------- Claude calls ---------- */
+async function ask(prompt,onText,json){
+  for(let tries=0;tries<2;tries++){
+    try{
+      if(json)return await sample.json(prompt,{signal:ctrl.signal,modelTier:'default'});
+      const r=await sample(prompt,{signal:ctrl.signal,cache:false,modelTier:'default',onText:({text})=>onText&&onText(text)});return r.text;
+    }catch(e){if(e&&e.code==='rate_limited'&&tries===0){await sleep(5000);continue}throw e}
+  }
+}
+const rosterText=ROSTER.map(a=>`- ${a.id}: ${a.name}, ${a.role} (${DEPTS[a.dept].name}) — ${a.skills.join(', ')}`).join('\n');
+
+async function planLive(brief){
+  const prompt=`You are Atlas, director of a virtual agency with marketing, sales, growth and development teams. Plan the work for this client brief.
+
+Brief: ${brief}
+
+Team:
+${rosterText}
+
+Pick 5 to 8 specialists whose skills matter most for this brief, at most one task each. Wave 1 tasks can start right away; wave 2 tasks build on wave 1 results. Each task is one concrete deliverable, one sentence.
+Reply with JSON only: {"summary":"one-sentence strategy","tasks":[{"agent":"id","wave":1,"task":"..."}]}`;
+  const v=await ask(prompt,null,true);
+  const seen=new Set(),tasks=[];
+  for(const t of (v&&v.tasks)||[]){if(A[t.agent]&&t.agent!=='atlas'&&!seen.has(t.agent)&&t.task){seen.add(t.agent);tasks.push({agent:t.agent,wave:t.wave==2?2:1,task:String(t.task)})}}
+  if(!tasks.length)throw new Error('The director returned no usable plan.');
+  return {summary:String(v.summary||''),tasks:tasks.slice(0,8)};
+}
+async function workLive(t,brief){
+  const a=A[t.agent],prior=S.tasks.filter(x=>x.wave<t.wave&&x.status==='done').map(x=>`### ${A[x.agent].name} (${A[x.agent].role})\n${x.out.slice(0,900)}`).join('\n\n');
+  const prompt=`You are ${a.name}, ${a.role} at a virtual agency. Your strengths: ${a.skills.join(', ')}.
+Client brief: ${brief}
+Director's strategy: ${S.summary}
+Your assignment: ${t.task}
+${prior?`Teammates' finished work to build on:\n${prior}\n`:''}
+Write your deliverable in Markdown: short headings (###), bullets, numbered steps. Be concrete and specific to this client: names, numbers, channels, copy lines. 150 to 230 words. No tables, no preamble. Mark any figure you estimate as an estimate.`;
+  return ask(prompt,txt=>{t.out=txt;setDesk(t.agent,'working','Writing…',plain(txt).slice(-110));renderOuts()});
+}
+async function finalLive(brief){
+  const all=S.tasks.filter(t=>t.status==='done').map(t=>`### ${A[t.agent].name}, ${A[t.agent].role}\n${t.out}`).join('\n\n');
+  const prompt=`You are Atlas, agency director. Combine your team's work into one client deliverable.
+Brief: ${brief}
+Team work:
+${all}
+
+Write Markdown with these ### sections: The plan in one paragraph; What each team delivers (one bullet per specialist, naming them); 30/60/90-day roadmap; KPIs to track; Next three actions for the client. Under 380 words. No tables, no preamble.`;
+  return ask(prompt,txt=>{S.final=txt;$('hub').querySelector('#phase').textContent='Writing the client report…';renderOuts()});
+}
+
+/* ---------- demo script ---------- */
+const DEMO={summary:'Position FitLoop as the no-chasing booking desk for studios, prove it with a fast MVP, and sell it door-to-door with founding-studio pricing.',
+tasks:[
+{agent:'maya',wave:1,task:'Define FitLoop\'s positioning, target studios and message pillars.',out:`### Positioning
+FitLoop is the booking desk boutique studios never had to hire: classes fill themselves, members pay upfront, and nobody chases anyone on WhatsApp.
+### Who we sell to first
+- Yoga, pilates, boxing and HIIT studios with 1 to 3 locations
+- Owners who still take bookings by WhatsApp or Instagram DMs
+- Pain: no-shows, cash at the door, a full-time job managing schedules
+### Message pillars
+1. **Full classes**: waitlists auto-fill dropped spots
+2. **Paid upfront**: packs and memberships paid online
+3. **Live in an afternoon**: we import your schedule for you
+### Tagline options
+- "Full classes. Zero chasing."
+- "Your studio, booked solid."`},
+{agent:'zoe',wave:1,task:'Size the Casablanca opportunity and set the KPIs for the 90-day goal.',out:`### Market model (estimates, to verify)
+- Boutique studios in Casablanca: about 120 to 180 (count via Google Maps and Instagram)
+- Reachable in 90 days: about 100
+- Target: 30 paying = roughly 30% of reachable studios
+### Funnel needed
+1. 100 studios contacted
+2. 60 conversations (60%)
+3. 40 demos (two in three)
+4. 30 paid after a 14-day trial (75%)
+### KPIs
+- Weekly demos booked (goal: 4 or more)
+- Trial-to-paid rate (goal: 70% or more)
+- Bookings per studio per week (shows real usage)
+- Member no-show rate, before vs after FitLoop`},
+{agent:'ada',wave:1,task:'Scope the MVP and a six-week build plan.',out:`### MVP scope
+- Studio dashboard: classes, capacity, instructors
+- Member booking page per studio (mobile web, no app install)
+- Payments: card via CMI and class packs
+- WhatsApp reminders 2 hours before class
+- Waitlist that auto-promotes when someone cancels
+### Stack
+Next.js, Postgres (Supabase), WhatsApp Business API, CMI payment gateway.
+### Six-week plan
+1. Weeks 1 to 2: data model, studio setup, booking page
+2. Weeks 3 to 4: payments, packs, waitlist
+3. Week 5: reminders, schedule import from a spreadsheet
+4. Week 6: pilot with 3 friendly studios, fix and harden`},
+{agent:'nadia',wave:1,task:'Build the prospect list and a three-touch outreach sequence.',out:`### Prospect list
+- Pull studios from Google Maps and Instagram hashtags (#yogacasablanca, #pilatescasa)
+- Score by followers, class count, and whether they book by DM
+- Start with the 40 highest-scoring in Maarif, Gauthier and Anfa
+### Sequence
+1. **Day 1, Instagram DM** (French): "Bonjour ! Combien de places restent vides à cause des absences ? FitLoop remplit vos cours automatiquement. 10 min pour vous montrer ?"
+2. **Day 3, visit**: drop by during a busy class slot with a one-page sheet
+3. **Day 6, WhatsApp follow-up** with a 40-second screen video of their own schedule loaded in FitLoop
+### Qualify on
+Bookings per week, current tool, who decides.`},
+{agent:'leo',wave:2,task:'Write the landing page copy using Maya\'s pillars.',out:`### Hero
+**Full classes. Zero chasing.**
+FitLoop fills your classes, takes payment upfront and reminds members on WhatsApp, so you can teach instead of texting.
+Button: *Start your free 14 days*
+### Three blocks
+- **Waitlists that fill themselves**: when someone cancels, the next member gets the spot automatically.
+- **Paid before they arrive**: packs and memberships paid online by card.
+- **Live this afternoon**: send us your schedule, we set it up.
+### Founding studios
+The first 30 studios lock in founder pricing for life.
+### Closing line
+"Your studio, booked solid." Button: *Book a 10-minute demo*`},
+{agent:'sami',wave:2,task:'Design growth experiments that hit Zoe\'s funnel targets.',out:`### Experiments, ranked
+1. **Member-side referral**: every booking page shows "Powered by FitLoop, own a studio?" Low cost, compounding.
+2. **Founding studio wall**: public list of the first 30 studios; creates urgency and social proof.
+3. **Done-for-you setup**: we load the schedule before the demo. Expect higher demo-to-trial.
+4. **Instructor ambassadors**: freelance instructors teach at several studios; one month free per studio they introduce.
+5. **No-show report**: free audit of last month's no-shows as the outreach hook.
+### Rule
+One experiment a week, judged on demos booked and trial-to-paid.`},
+{agent:'finn',wave:2,task:'Plan the landing page build from Leo\'s copy.',out:`### Page sections
+1. Hero with phone mock-up of a studio's booking page
+2. Three benefit blocks with short looping screen clips
+3. Founding studio wall (live from the database)
+4. Pricing, FAQ, demo booking form
+### Build
+- Next.js page in the same repo as the app, shared design tokens
+- French first, English toggle
+- Demo form writes to the CRM and pings Nadia on WhatsApp
+### Performance budget
+- Under 1.5 s to first content on 4G
+- Images in WebP, clips under 400 KB each
+### Done when
+Rhea's checks pass and the form is tested end to end.`},
+{agent:'omar',wave:2,task:'Set pricing and the sales playbook to close 30 studios.',out:`### Pricing (estimates to test)
+- **Starter**: 390 MAD a month, up to 100 members
+- **Studio**: 690 MAD a month, unlimited members, waitlists, packs
+- **Founding offer**: Studio plan at 490 MAD for life, first 30 only
+### Demo script, 10 minutes
+1. Show their own schedule already loaded (from Sami's setup test)
+2. Book a class as a member on their phone
+3. Cancel it and watch the waitlist fill
+4. Ask: "What would it change if no one chased bookings?"
+### Objections
+- *"Members like WhatsApp"*: reminders still arrive on WhatsApp.
+- *"Too expensive"*: one recovered no-show a week pays for it.
+### Close
+Start the trial on the spot; follow up on day 10.`}],
+final:`### The plan in one paragraph
+FitLoop wins Casablanca's boutique studios by solving one pain everyone feels: empty spots and chasing bookings. We ship a focused booking MVP in six weeks, sell it in person with a founding-studio offer, and let every booking page recruit the next studio.
+### What each team delivers
+- **Maya (Marketing)**: positioning and the "Full classes. Zero chasing." message
+- **Leo (Marketing)**: landing page copy in French and English
+- **Zoe (Growth)**: market model and a funnel of 100 contacts to 30 paid
+- **Sami (Growth)**: five ranked growth experiments, one a week
+- **Ada (Dev)**: MVP scope and six-week build plan
+- **Finn (Dev)**: landing page build with a live founding-studio wall
+- **Nadia (Sales)**: 40-studio first list and a three-touch sequence
+- **Omar (Sales)**: pricing, demo script and objection handling
+### 30/60/90-day roadmap
+1. **Days 1 to 30**: build the MVP, launch the landing page, book 15 demos
+2. **Days 31 to 60**: pilot with 3 studios, open trials, sign the first 12
+3. **Days 61 to 90**: referral loop and instructor ambassadors live, reach 30 paying
+### KPIs to track
+- Demos booked per week, trial-to-paid rate, bookings per studio, no-show rate
+### Next three actions for the client
+1. Approve the founding-studio pricing
+2. Introduce three friendly studios for the pilot
+3. Open the WhatsApp Business and CMI accounts this week`};
+
+async function typeOut(full,on){
+  if(reduce){on(full);return}
+  let i=0;while(i<full.length){if(stopFlag)return;i=Math.min(full.length,i+5+Math.floor(Math.random()*6));on(full.slice(0,i));await sleep(28)}
+}
+
+/* ---------- orchestration ---------- */
+async function pool(items,n,fn){let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length&&!stopFlag){const it=items[i++];await fn(it)}}))}
+function phase(t,busy){$('phase').textContent=t;$('hub').classList.toggle('working',!!busy)}
+
+async function run(){
+  const brief=$('brief').value.trim();if(!brief||S.running)return;
+  S={tasks:[],final:'',feed:[],running:true,start:Date.now(),brief,live:!!sample,summary:''};
+  stopFlag=false;ctrl=new AbortController();
+  ROSTER.forEach(a=>setDesk(a.id,'','Idle',''));$('final').hidden=true;$('feed').innerHTML='';drawWires();renderOuts();
+  $('run').disabled=true;$('stop').disabled=false;
+  clearInterval(timer);timer=setInterval(stats,500);
+  try{
+    log('atlas','received the brief and is planning the work');phase('Planning the work…',1);
+    let plan;
+    if(S.live){plan=await planLive(brief)}else{await sleep(reduce?0:1400);plan=DEMO}
+    S.summary=plan.summary;
+    S.tasks=plan.tasks.map(t=>({agent:t.agent,wave:t.wave,task:t.task,status:'queued',out:'',demo:t.out||''}));
+    log('atlas','strategy: '+plan.summary);
+    for(const t of S.tasks){setDesk(t.agent,'queued',`Assigned · wave ${t.wave}`,t.task);log('atlas',`assigned ${A[t.agent].name}: ${t.task}`)}
+    drawWires();stats();
+    for(const w of [1,2]){
+      const wave=S.tasks.filter(t=>t.wave===w);if(!wave.length||stopFlag)continue;
+      phase(w===1?'Wave 1: specialists working':'Wave 2: building on handoffs',1);
+      if(w===2)log('atlas','handed wave 1 results to the next specialists');
+      await pool(wave,S.live?3:4,async t=>{
+        if(stopFlag)return;
+        t.status='working';drawWires();fly(t.agent,false);setDesk(t.agent,'working','Thinking…',t.task);log(t.agent,'started: '+t.task);stats();
+        try{
+          if(S.live){t.out=await workLive(t,brief)}
+          else{await sleep(reduce?0:500+Math.random()*900);await typeOut(t.demo,txt=>{t.out=txt;setDesk(t.agent,'working','Writing…',plain(txt).slice(-110));renderOuts()})}
+          if(stopFlag)return;
+          t.status='done';fly(t.agent,true);setDesk(t.agent,'done',`Delivered · ${words(t.out)} words`,plain(t.out).slice(0,110));log(t.agent,'delivered their work to Atlas');
+        }catch(e){if(stopFlag)return;t.status='error';setDesk(t.agent,'error','Blocked',e&&e.message||'Request failed');log(t.agent,'was blocked: '+(e&&e.message||'request failed'));if(e&&e.code==='not_granted')throw e}
+        drawWires();renderOuts();
+      });
+    }
+    if(!stopFlag){
+      phase('Writing the client report…',1);log('atlas','is reviewing everything and writing the client report');
+      if(S.live)S.final=await finalLive(brief);else await typeOut(DEMO.final,txt=>{S.final=txt;renderOuts()});
+      renderOuts();phase('Report delivered',0);log('atlas','delivered the client report');
+    }
+  }catch(e){
+    if(!stopFlag){phase('Stopped: '+(e&&e.code==='not_granted'?'live agents not allowed':'something failed'),0);log('atlas','stopped: '+(e&&e.message||'request failed'))}
+  }finally{
+    S.running=false;$('run').disabled=false;$('stop').disabled=true;$('hub').classList.remove('working');
+    clearInterval(timer);stats();renderOuts();
+  }
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();run()});
+$('stop').addEventListener('click',()=>{stopFlag=true;try{ctrl&&ctrl.abort()}catch(_){};S.tasks.forEach(t=>{if(t.status!=='done'){t.status=t.status==='working'?'error':t.status;}});ROSTER.forEach(a=>{const d=$('d-'+a.id);if(d.classList.contains('working'))setDesk(a.id,'error','Stopped')});phase('Stopped by you',0);log('atlas','work stopped by the client');drawWires()});
+$('copyFinal').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S.final);$('copyFinal').textContent='Copied'}catch(_){$('copyFinal').textContent='Copy blocked'}setTimeout(()=>$('copyFinal').textContent='Copy report',1600)});
+
+/* ---------- agent sheet ---------- */
+function openAgent(id){
+  const a=A[id],t=S.tasks.find(x=>x.agent===id);
+  const p=$('panel');p.style.setProperty('--c',col(a));
+  p.innerHTML=`<div class="ph"><span class="av">${avatar(a)}</span><div><h2 style="margin:0">${esc(a.name)}</h2><p class="note">${esc(a.role)} · ${a.dept?DEPTS[a.dept].name:'Leads the agency'}</p></div><button class="x" type="button" id="close" aria-label="Close">×</button></div>
+  <div class="skills">${a.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+  ${id==='atlas'?`<p><b>Strategy:</b> ${esc(S.summary||'No brief yet.')}</p><div class="md" style="margin-top:10px">${md(S.final||'')}</div>`:
+   t?`<p><b>Assignment (wave ${t.wave}):</b> ${esc(t.task)}</p><div class="md" style="margin-top:10px">${md(t.out||'Not started yet.')}</div>`:'<p class="note">Not assigned on this brief. Atlas picks the specialists each brief needs.</p>'}`;
+  $('sheet').classList.add('open');$('close').focus();
+}
+const closeSheet=()=>$('sheet').classList.remove('open');
+office.addEventListener('click',e=>{const d=e.target.closest('.desk');if(d)openAgent(d.dataset.id);else if(e.target.closest('#hub'))openAgent('atlas')});
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('#close'))closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* ---------- boot ---------- */
+const setMode=()=>{$('mode').innerHTML=sample?'<b>Live agents on:</b> each agent is a real Claude call.':'<b>Demo mode:</b> scripted sample run. Live agents work when Claude access is on for this page.'};
+setMode();
+(async()=>{
+  try{sample=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(_){sample=null}
+  setMode();
+})();
+run();
+}
+</script>
+</body>
+</html>
