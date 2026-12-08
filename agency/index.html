@@ -3,20 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agentic Agency</title>
+<title>Venture Lab</title>
+<meta name="claude:search" content="An AI venture studio drawn as a living isometric office. Type a business idea and a goal, and nineteen AI specialists in strategy, product, engineering, marketing, sales and growth take it through seven investment-gated stages, write a data room, ship a working web product and plan the launch and scale. Like a startup studio, accelerator or VC firm you can watch at work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE playful work tool: a living office you can watch and steer
-   IDEA an isometric dollhouse cutaway of an agency floor: four team rooms around the director's table
-   PICTURE the office itself: agents walk to huddles, sit and type, carry documents, hand off work and talk
-   COLOUR white page, warm concrete stage; coral marketing, blue sales, green growth, amber development
+/* VOICE confident studio tool: a venture firm you can watch, steer and hold to account
+   IDEA an isometric cutaway of a startup studio floor: six team rooms around the investment committee table
+   PICTURE the office itself, with a stage track above it; agents huddle, build, hand off work and face the IC
+   COLOUR white page, warm concrete stage; violet strategy, teal product, amber engineering, coral marketing, blue sales, green growth
    TYPE Figtree 800 for names and titles, Figtree for text
-   LAYOUT brief composer on top; office with an inspector beside it; task board; report and feed. Phone: stacked, office first */
+   LAYOUT intake on top; stage track; office with inspector; tabbed workspace (board, data room, product, scorecard, knowledge, activity). Phone: stacked */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#14161a,#eef0f3);--mute:light-dark(#5b616b,#9ba2ad);--line:light-dark(#dcdfe4,#2a2f39);--card:light-dark(#ffffff,#171a21);--soft:light-dark(#f3f4f6,#1c2029);
---mkt:#ff5a4e;--sales:#2f6bff;--growth:#00a86b;--dev:#ffb400;--suit:light-dark(#272b33,#5a6272);
+--strat:#7b61ff;--prod:#00a3c4;--dev:#f0a800;--mkt:#ff5a4e;--sales:#2f6bff;--growth:#00a86b;--suit:light-dark(#272b33,#5a6272);--ok:#00a86b;--bad:#e5484d;--warn:#f0a800;
 --stage:light-dark(#e7e3db,#0a0c10);--floor:light-dark(#f8f6f2,#1b1e25);--grid:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.04));
 --slab1:light-dark(#d3cdc2,#252932);--slab2:light-dark(#c2bbae,#1c1f26);
 --wallA:light-dark(#f2efea,#242832);--wallB:light-dark(#e6e2db,#1f232b);--wallT:light-dark(#cbc5ba,#363b47);--wallC:light-dark(#b9b2a5,#2d313b);
@@ -25,113 +26,158 @@
 --st1:light-dark(#4a505c,#555c6a);--st2:light-dark(#3a3f49,#454b57);--st3:light-dark(#2d3139,#383d47);
 --ct1:light-dark(#ffffff,#3c414c);--ct2:light-dark(#e8e8e8,#30343d);--ct3:light-dark(#d4d4d4,#272a32);
 --tb1:light-dark(#ffffff,#3a3f4b);--tb2:light-dark(#d9d9d9,#2a2e37);
---sh:clamp(440px,66vh,660px)}
+--sh:clamp(460px,68vh,680px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
-.wrap{max-width:1320px;margin:0 auto}
-h1{font-size:clamp(34px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
-h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800}
+.wrap{max-width:1340px;margin:0 auto}
+h1{font-size:clamp(36px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
 h3{font-size:17px;margin:0;font-weight:800;line-height:1.2}
 p{margin:0}
 .note{font-size:13px;color:var(--mute)}
-.tophead{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);gap:28px;align-items:start}
-.lede{color:var(--mute);margin-top:12px;max-width:44ch}
+.tophead{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:28px;align-items:start}
+.lede{color:var(--mute);margin-top:12px;max-width:46ch}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:14px}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .legend span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.proof{margin-top:14px;font-size:13px;color:var(--mute);max-width:52ch}
 .composer{display:grid;gap:10px;background:var(--soft);border-radius:18px;padding:14px 16px}
-.composer label{font-weight:700;font-size:14px}
-textarea,input{width:100%;font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.composer label,.flabel{font-weight:700;font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fld{display:grid;gap:4px}
+textarea,input,select{width:100%;font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+select{min-height:44px;padding:8px 10px}
 textarea{resize:vertical;min-height:64px}
 input{min-height:44px}
-textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--sales) 55%,transparent);outline-offset:2px}
+textarea:focus,input:focus,select:focus,button:focus-visible,iframe:focus-visible{outline:3px solid color-mix(in srgb,var(--sales) 55%,transparent);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.rowb{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.chip,.tm{font:600 14px/1 Figtree,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:0 12px;min-height:36px;cursor:pointer}
-.chip:hover,.tm:hover{border-color:var(--ink)}
-.tm{display:inline-flex;align-items:center;gap:7px}
-.tm::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
-.tm[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
-.tm[aria-pressed=false]::before{background:transparent;border:2px solid var(--line)}
-.tm:disabled{cursor:default;opacity:.6}
+.rowb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chip{font:600 14px/1 Figtree,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:0 12px;min-height:36px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
-.seg button{font:700 14px Figtree,sans-serif;border:0;background:none;color:var(--ink);min-width:44px;min-height:36px;cursor:pointer}
+.seg button{font:700 14px Figtree,sans-serif;border:0;background:none;color:var(--ink);min-width:44px;min-height:38px;padding:0 11px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:disabled{opacity:.5;cursor:default}
 .lbl{font-size:13px;color:var(--mute);font-weight:600}
-.btn{font:800 16px/1 Figtree,sans-serif;border:0;border-radius:12px;padding:0 20px;min-height:46px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn{font:800 16px/1 Figtree,sans-serif;border:0;border-radius:12px;padding:0 20px;min-height:46px;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
 .btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
-.btn.sm{font-size:14px;min-height:38px;padding:0 14px;border-radius:10px}
+.btn.sm{font-size:14px;min-height:40px;padding:0 14px;border-radius:10px}
+.btn.go{background:var(--ok);color:#fff}
+.btn.warn{background:var(--bad);color:#fff}
 .btn:disabled{opacity:.4;cursor:default}
 .mode{font-size:14px;color:var(--mute)}
 .mode b{color:var(--ink)}
-.hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center;margin:4px 0 12px}
-.stats{display:flex;flex-wrap:wrap;gap:4px 24px}
+.vtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vtop select{flex:1 1 220px;width:auto}
+.vcard{display:grid;gap:8px}
+.vcard h2{font-size:30px}
+.videa{color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:700;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:3px 10px}
+.tags .goal{border-color:var(--ink)}
+/* stage track */
+.pipe{display:flex;gap:0;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px;scroll-snap-type:x proximity}
+.stg{flex:1 0 138px;scroll-snap-align:start;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 8px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:5px solid var(--line);margin-right:6px;padding:9px 6px 4px 0;cursor:pointer}
+.stg:last-child{margin-right:0}
+.stg .n{grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px Figtree,sans-serif;background:var(--card);border:2px solid var(--line);color:var(--mute)}
+.stg b{font-size:15px;font-weight:800;line-height:1.15}
+.stg small{font-size:12.5px;color:var(--mute);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stg.done{border-top-color:var(--ok)}.stg.active{border-top-color:var(--ink)}.stg.gate{border-top-color:var(--warn)}.stg.kill{border-top-color:var(--bad)}
+.stg.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.stg.active .n{background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 18%,transparent)}
+.stg.gate .n{background:var(--warn);border-color:var(--warn);color:#14161a}
+.stg.kill .n{background:var(--bad);border-color:var(--bad);color:#fff}
+.stg[aria-current=true] b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center;margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:4px 22px}
 .stat{white-space:nowrap}
 .stat b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--mute);margin-left:6px}
-.cam{display:flex;gap:6px}
+.cam{display:flex;gap:6px;flex-wrap:wrap}
 .icb{min-width:44px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:700 15px Figtree,sans-serif;color:var(--ink);cursor:pointer;padding:0 12px}
 .icb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px}
 .stage{position:relative;height:var(--sh);border-radius:20px;overflow:hidden;background:var(--stage);touch-action:none;user-select:none;-webkit-user-select:none}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .stage svg.drag{cursor:grabbing}
 .stage svg.pt{cursor:pointer}
 .ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .hint{position:absolute;left:12px;bottom:12px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--card) 88%,transparent);padding:5px 10px;border-radius:8px;pointer-events:none}
+.gatebar{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:12px 14px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:3}
+.gatebar .gh{display:flex;align-items:center;gap:10px}
+.score{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 19px Figtree,sans-serif;color:#fff;background:var(--c,var(--ink))}
+.dec{display:inline-block;font:800 12px/1 Figtree,sans-serif;padding:4px 8px;border-radius:6px;background:var(--c);color:#fff;vertical-align:2px}
+.dec.go{--c:var(--ok)}.dec.pivot{--c:#c98a00}.dec.kill{--c:var(--bad)}.dec.wait{--c:var(--mute)}
+.gatebar p{font-size:14px;line-height:1.4}
+.gatebar textarea{min-height:44px;font-size:15px}
 .tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;font:700 13px/1 Figtree,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--c);border-radius:99px;padding:3px 8px;white-space:nowrap;transition:opacity .2s}
 .tag.hide{opacity:0}
 .tag.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent)}
-.tag.off{opacity:.4}
 .ic{display:none;gap:2px;align-items:center}
 .ic i{width:4px;height:4px;border-radius:50%;background:var(--c);animation:hop 1s ease-in-out infinite}
 .ic i:nth-child(2){animation-delay:.15s}.ic i:nth-child(3){animation-delay:.3s}
-.s-working .ic,.s-thinking .ic,.s-writing .ic,.s-talking .ic,.s-briefing .ic,.s-done .ic,.s-queued .ic,.s-stopped .ic,.s-review .ic,.s-error .ic{display:inline-flex}
+.s-working .ic,.s-thinking .ic,.s-writing .ic,.s-talking .ic,.s-briefing .ic,.s-judging .ic,.s-done .ic,.s-queued .ic,.s-stopped .ic,.s-review .ic,.s-error .ic{display:inline-flex}
 .s-done .ic i,.s-queued .ic i,.s-stopped .ic i,.s-review .ic i,.s-error .ic i{display:none}
-.s-done .ic::before{content:"✓";color:var(--growth);font-weight:800}
+.s-done .ic::before{content:"✓";color:var(--ok);font-weight:800}
 .s-queued .ic::before,.s-stopped .ic::before{content:"";width:6px;height:6px;border-radius:50%;border:2px solid var(--c)}
 .s-review .ic::before{content:"";width:7px;height:9px;background:#fff;border:1.5px solid #14161a;border-radius:1px}
-.s-error .ic::before{content:"!";color:var(--mkt);font-weight:800}
-.bub{position:absolute;z-index:2;left:0;top:0;max-width:230px;width:max-content;font:500 13px/1.35 Figtree,sans-serif;background:var(--ink);color:var(--bg);padding:7px 11px;border-radius:12px;opacity:0;transition:opacity .25s}
+.s-error .ic::before{content:"!";color:var(--bad);font-weight:800}
+.bub{position:absolute;z-index:2;left:0;top:0;max-width:240px;width:max-content;font:500 13px/1.35 Figtree,sans-serif;background:var(--ink);color:var(--bg);padding:7px 11px;border-radius:12px;opacity:0;transition:opacity .25s}
 .bub.on{opacity:1}
 .bub::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
-.rl{position:absolute;left:0;top:0;font:800 14px Figtree,sans-serif;padding:5px 10px;border-radius:9px;background:color-mix(in srgb,var(--c) 26%,var(--card));color:var(--ink);border:1.5px solid var(--c);white-space:nowrap;transition:opacity .2s}
-.rl.off{opacity:.4}
+.rl{position:absolute;left:0;top:0;font:800 13px Figtree,sans-serif;padding:4px 9px;border-radius:9px;background:color-mix(in srgb,var(--c) 26%,var(--card));color:var(--ink);border:1.5px solid var(--c);white-space:nowrap}
 .insp{border:1.5px solid var(--line);border-radius:20px;background:var(--card);height:var(--sh);overflow:auto;--c:var(--suit)}
-.strip{display:flex;gap:6px;padding:12px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--card);z-index:1}
-.mini{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid transparent;padding:0;background:none;cursor:pointer}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.mini{position:relative;aspect-ratio:1;border-radius:50%;border:2.5px solid transparent;padding:0;background:none;cursor:pointer;max-width:40px}
 .mini[aria-current=true]{border-color:var(--c)}
-.mini .dot{position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;border:2px solid var(--card);background:var(--line)}
-.mini.s-working .dot,.mini.s-writing .dot,.mini.s-thinking .dot,.mini.s-talking .dot,.mini.s-briefing .dot{background:var(--c)}
-.mini.s-done .dot{background:var(--growth)}.mini.s-review .dot{background:var(--ink)}.mini.s-error .dot{background:var(--mkt)}
+.mini .dot{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;border:2px solid var(--card);background:var(--line)}
+.mini.s-working .dot,.mini.s-writing .dot,.mini.s-thinking .dot,.mini.s-talking .dot,.mini.s-briefing .dot,.mini.s-judging .dot{background:var(--c)}
+.mini.s-done .dot{background:var(--ok)}.mini.s-review .dot{background:var(--ink)}.mini.s-error .dot{background:var(--bad)}
 .mini.s-queued .dot,.mini.s-stopped .dot{background:var(--card);border-color:var(--c)}
 .av{display:block;border-radius:50%;overflow:hidden;width:100%;height:100%}
 .av svg{display:block;width:100%;height:100%}
-.ihead{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:16px 16px 12px}
+.ihead{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:14px 16px 10px}
 .ihead .av{width:64px;height:64px}
 .ihead h3{font-size:22px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);margin-top:6px}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.skills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.skills span{font-size:13px;background:var(--soft);border-radius:99px;padding:2px 9px}
+.kn{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.kn button{font:600 13px/1.2 Figtree,sans-serif;background:var(--soft);color:var(--ink);border:1.5px solid transparent;border-radius:99px;padding:4px 10px;cursor:pointer;text-align:left}
+.kn button:hover{border-color:var(--c)}
 .isec{padding:12px 16px;border-top:1px solid var(--line)}
 .isec h4{margin:0 0 6px;font-size:14px;font-weight:800}
-.revf{display:grid;gap:8px;margin-top:10px}
+.dlist{display:grid;gap:6px}
+.dl{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;font:inherit;font-size:14px;color:inherit;background:var(--soft);border:1.5px solid transparent;border-radius:10px;padding:7px 10px;cursor:pointer}
+.dl:hover{border-color:var(--c)}
+.dl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl small{color:var(--mute);white-space:nowrap}
 .thread{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
 .msg{max-width:88%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.45;background:var(--soft);white-space:pre-wrap}
 .msg.you{align-self:flex-end;background:var(--ink);color:var(--bg)}
 .chatf{display:flex;gap:8px}
-.md{font-size:15px;line-height:1.5}
-.md h4{font-size:15px;margin:12px 0 2px;font-weight:800}
+.md{font-size:15px;line-height:1.55}
+.md h4{font-size:16px;margin:14px 0 2px;font-weight:800}
 .md p{margin:6px 0}
-.md ul,.md ol{margin:4px 0;padding-left:20px}
+.md ul,.md ol{margin:4px 0;padding-left:22px}
 .md li{margin:2px 0}
-.sec{margin-top:30px}
-.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.md table{border-collapse:collapse;margin:8px 0;font-size:14px;width:100%}
+.md th,.md td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.md th{font-weight:800}
+.md .tw{overflow-x:auto}
+.md code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}
+/* workspace */
+.sec{margin-top:28px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1.5px solid var(--line);margin-bottom:16px}
+.tab{flex:none;font:800 15px Figtree,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:10px 12px;min-height:44px;cursor:pointer;margin-bottom:-1.5px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab .ct{font-weight:600;color:var(--mute);margin-left:4px}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:12px}
+.phead p{max-width:72ch}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .col{background:var(--soft);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:150px}
 .col h3{display:flex;justify-content:space-between;font-size:15px;padding:4px 4px 2px}
@@ -140,37 +186,92 @@ textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in s
 .card:hover{border-color:var(--c)}
 .card .av{width:36px;height:36px}
 .card b{font-weight:800}.card i{font-style:normal;color:var(--mute);font-size:13px}
-.card .tk{display:block;font-size:14px;line-height:1.35;margin-top:3px}
-.card .mt{display:block;font-size:13px;color:var(--mute);margin-top:5px}
+.card .tk{display:block;font-size:14.5px;font-weight:700;line-height:1.3;margin-top:3px}
+.card .mt{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.card .sk{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
 .card.enter{animation:pop .7s ease-out}
-.card.cmp .tk{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .empty{font-size:13px;color:var(--mute);padding:2px 4px}
-.lower{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
-.report{border:3px solid var(--ink);border-radius:20px;background:var(--card);padding:clamp(16px,3vw,28px)}
-.report .md{font-size:16px;max-width:76ch;margin-top:8px}
-.report .md h4{font-size:19px;margin-top:18px}
-.state{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--soft)}
-.feedbox{border:1.5px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
-.feedbox header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
-.feed{list-style:none;margin:0;padding:6px 0;max-height:560px;overflow-y:auto}
+.room{display:grid;gap:18px}
+.rstage h3{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.drow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:9px 12px;cursor:pointer;margin-bottom:6px}
+.drow:hover{border-color:var(--c)}
+.drow .av{width:34px;height:34px}
+.drow b{display:block;font-weight:800;line-height:1.25}
+.drow small{color:var(--mute);font-size:13px}
+.drow .r{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.prodwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.frame{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;height:min(78vh,760px);display:flex;justify-content:center}
+.frame iframe{border:0;width:100%;height:100%;background:#fff;transition:width .3s}
+.frame.phone iframe{width:390px;border-inline:1.5px solid var(--line)}
+.code{margin:0;height:100%;width:100%;overflow:auto;background:#14161a;color:#c9d1dc;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px;white-space:pre-wrap;word-break:break-all}
+.side{display:grid;gap:12px}
+.box{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:14px}
+.box h3{margin-bottom:8px}
+.vers{display:grid;gap:6px}
+.vers button{text-align:left;font:inherit;font-size:14px;color:inherit;background:var(--soft);border:1.5px solid transparent;border-radius:10px;padding:7px 10px;cursor:pointer}
+.vers button[aria-pressed=true]{border-color:var(--ink)}
+.score2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.ich{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;align-items:center}
+.ich .bar{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.ich .bar i{display:block;height:100%;background:var(--c);border-radius:6px}
+.ich .hl{grid-column:2;font-size:13.5px;color:var(--mute);margin:-2px 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kpi{background:var(--soft);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:22px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.kpi span{font-size:13px;color:var(--mute)}
+.facts{margin:0;padding-left:20px}
+.facts li{margin:3px 0}
+.evf{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:end}
+.evl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.evl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:7px 10px;font-size:14px}
+.evl button{font:700 13px Figtree,sans-serif;border:0;background:none;color:var(--mute);cursor:pointer;min-height:32px;padding:0 6px}
+.evsum{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+.evsum span{font-size:14px}.evsum b{font-size:20px;font-weight:800;margin-right:4px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-top:12px}
+.kc{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
+.kc h3{font-size:16px}
+.kc .by{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.kc p{font-size:14px;line-height:1.45}
+.kc details{margin-top:8px;font-size:14px}
+.kc summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.kc ul{margin:4px 0 6px;padding-left:18px}
+.kc li{margin:3px 0}
+.users{display:flex;gap:4px;margin-top:8px}
+.users .av{width:26px;height:26px}
+.feed{list-style:none;margin:0;padding:6px 0;max-height:560px;overflow-y:auto;border:1.5px solid var(--line);border-radius:16px}
 .feed li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;padding:7px 16px;font-size:14px;line-height:1.4}
 .feed li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--k);margin-top:5px}
 .feed time{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.honest{margin-top:22px;font-size:13px;color:var(--mute);max-width:90ch}
+/* reader */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,12,16,.55);display:grid;place-items:center;padding:16px}
+.sheet{background:var(--card);color:var(--ink);border-radius:20px;width:min(900px,100%);max-height:calc(100vh - 32px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;--c:var(--suit)}
+.sheet.wide{width:min(1200px,100%);height:calc(100vh - 32px)}
+.shead{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-bottom:4px solid var(--c)}
+.shead .av{width:48px;height:48px}
+.shead h2{font-size:22px}
+.sbody{overflow:auto;padding:16px 20px}
+.sbody .md{max-width:78ch}
+.sbody .frame{height:100%;min-height:420px}
+.sfoot{border-top:1px solid var(--line);padding:12px 16px;display:grid;gap:8px}
+.revf{display:grid;gap:8px}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 20px Figtree,sans-serif;cursor:pointer}
 /* scene */
 .flr{fill:var(--floor)}.grd{stroke:var(--grid);stroke-width:1;fill:none}
 .sl1{fill:var(--slab1)}.sl2{fill:var(--slab2)}
-.carpet{fill:color-mix(in srgb,var(--c) 20%,var(--floor));stroke:color-mix(in srgb,var(--c) 55%,var(--floor));stroke-width:2;transition:fill .3s}
-.carpet.off{fill:var(--floor);stroke:var(--wallT)}
+.carpet{fill:color-mix(in srgb,var(--c) 18%,var(--floor));stroke:color-mix(in srgb,var(--c) 55%,var(--floor));stroke-width:2;transition:fill .3s}
+.carpet.hot{fill:color-mix(in srgb,var(--c) 34%,var(--floor))}
 .rug{fill:color-mix(in srgb,var(--ink) 6%,var(--floor))}
+.pad{fill:color-mix(in srgb,var(--growth) 14%,var(--floor));stroke:color-mix(in srgb,var(--growth) 50%,var(--floor));stroke-width:2;stroke-dasharray:6 5}
 .wa{fill:var(--wallA)}.wb{fill:var(--wallB)}.wt{fill:var(--wallT)}.wc{fill:var(--wallC)}
 .win{fill:var(--sky);stroke:var(--wallT);stroke-width:3}.refl{fill:#fff;opacity:.35}.mul{stroke:var(--wallT);stroke-width:2.5}
 .star{fill:#fff;display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .star{display:inline}:root:not([data-theme=light]) .refl{opacity:.08}}
 :root[data-theme=dark] .star{display:inline}:root[data-theme=dark] .refl{opacity:.08}
-.brd{fill:var(--board)}.cork{fill:var(--cork)}.scr{fill:#1b1f27}.trk{fill:#3a404c}.bar{fill:var(--sales)}
-.gline{fill:none;stroke:var(--growth);stroke-width:3.5;stroke-linejoin:round}
-.wtxt{font:600 11px Figtree,sans-serif;fill:#c9ced8}.wnum{font:800 20px Figtree,sans-serif;fill:#fff}.wlbl{font:700 12px Figtree,sans-serif;fill:var(--ink)}
-.logo{font:800 21px Figtree,sans-serif;fill:var(--ink)}
+.brd{fill:var(--board)}.cork{fill:var(--cork)}.scr{fill:#1b1f27}.trk{fill:#3a404c}.bar{fill:var(--ok)}
+.gline{fill:none;stroke:var(--strat);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.wtxt{font:600 11px Figtree,sans-serif;fill:#c9ced8}.wnum{font:800 19px Figtree,sans-serif;fill:#fff}.wlbl{font:700 12px Figtree,sans-serif;fill:var(--ink)}
+.logo{font:800 22px Figtree,sans-serif;fill:var(--ink)}
 .wdt{fill:var(--wd1)}.wdl{fill:var(--wd2)}.wdr{fill:var(--wd3)}
 .stt{fill:var(--st1)}.stl{fill:var(--st2)}.str{fill:var(--st3)}
 .mnt{fill:#3a3f49}.mnl{fill:#23262d}.mnr{fill:#17191e}
@@ -183,6 +284,8 @@ textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in s
 .rkt{fill:#3a3f49}.rkl{fill:#272a31}.rkr{fill:#1c1e23}
 .prt{fill:#f2f3f5}.prl{fill:#d6d9de}.prr{fill:#c1c5cb}
 .dpt{fill:color-mix(in srgb,var(--c) 60%,#fff)}.dpl{fill:var(--c)}.dpr{fill:color-mix(in srgb,var(--c) 72%,#000)}
+.cbt{fill:color-mix(in srgb,var(--growth) 55%,#fff)}.cbl{fill:var(--growth)}.cbr{fill:color-mix(in srgb,var(--growth) 70%,#000)}
+.cube{opacity:.25;transition:opacity .5s}.cube.on{opacity:1}
 .leaf1{fill:#2e9d5b}.leaf2{fill:#49b875}
 .led{fill:#3ee08a;animation:blink 1.6s steps(2) infinite}
 .tbt{fill:var(--tb1)}.tbs{fill:var(--tb2)}
@@ -190,7 +293,6 @@ textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in s
 .per .ring{display:none}.per.sel .ring{display:inline}
 .selr{fill:none;stroke:var(--c);stroke-width:3;animation:ringp 1.4s ease-in-out infinite}
 .per .doc{display:none}.per.carry .doc{display:inline}
-.per.off{opacity:.45}
 .shd{fill:#000;opacity:.16}
 .gly{font:800 15px Figtree,sans-serif;animation:rise 1.5s ease-out forwards}
 @keyframes hop{50%{transform:translateY(-3px)}}
@@ -200,55 +302,79 @@ textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in s
 @keyframes rise{from{opacity:0;transform:translateY(0)}20%{opacity:1}to{opacity:0;transform:translateY(-36px)}}
 @keyframes pop{from{transform:translateY(-6px);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}.insp{height:auto}.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}.insp{height:auto;max-height:none}.prodwrap,.score2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.tophead{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.board{grid-template-columns:repeat(4,minmax(230px,80%));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.col{scroll-snap-align:start}}
-@media(max-width:600px){:root{--sh:440px}.hint{display:none}.stat b{font-size:20px}}
+@media(max-width:760px){.board{grid-template-columns:repeat(4,minmax(230px,80%));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.col{scroll-snap-align:start}.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2 .fld:first-child{grid-column:span 2}}
+@media(max-width:600px){:root{--sh:400px}.hint{display:none}.stat b{font-size:20px}.strip{grid-template-columns:repeat(7,minmax(0,1fr))}.frame.phone iframe{width:100%}.modal{padding:0}.sheet,.sheet.wide{border-radius:0;max-height:100vh;height:100vh}.gatebar{top:8px}.ich{grid-template-columns:90px minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header class="band" style="padding-bottom:20px"><div class="wrap tophead">
+<header class="band" style="padding-bottom:18px"><div class="wrap tophead">
   <div>
-    <h1>Agentic Agency</h1>
-    <p class="lede">Twelve AI specialists and a director share one office. Give them a brief and watch them huddle, split the work, hand it off and deliver. Click anyone to talk to them.</p>
-    <div class="legend"><span style="--c:var(--mkt)">Marketing</span><span style="--c:var(--sales)">Sales</span><span style="--c:var(--growth)">Growth</span><span style="--c:var(--dev)">Development</span></div>
+    <h1>Venture Lab</h1>
+    <p class="lede">An AI venture studio. Bring one idea and one goal. Eighteen specialists and a managing partner take it from investment thesis to a shipped product, a launch and a plan to scale. You hold the final say at every gate.</p>
+    <div class="legend" id="legend"></div>
+    <p class="proof">Each agent works from condensed playbooks of 40 business classics, from <i>The Mom Test</i> and <i>Obviously Awesome</i> to <i>$100M Offers</i> and <i>Lean Analytics</i>.</p>
   </div>
-  <form class="composer" id="form">
-    <div class="rowb" style="align-items:center;flex-wrap:wrap"><label for="brief">Client brief</label><div class="row" id="presets"></div></div>
-    <textarea id="brief" rows="2">Launch FitLoop, a class-booking app for boutique gyms in Casablanca, and land the first 30 paying studios in 90 days.</textarea>
-    <div class="row" style="justify-content:space-between;row-gap:10px">
-      <div class="row"><button class="btn" id="run" type="submit">Run the agency</button><button class="btn ghost" id="stop" type="button" disabled>Stop</button></div>
-      <div class="row"><span class="lbl">Teams</span><span class="row" id="teams" role="group" aria-label="Teams on this brief"></span><span class="seg" id="speed" role="group" aria-label="Speed"><button type="button" data-s="1" aria-pressed="true">1×</button><button type="button" data-s="2" aria-pressed="false">2×</button><button type="button" data-s="4" aria-pressed="false">4×</button></span></div>
+  <div class="composer">
+    <div class="vtop"><select id="vsel" aria-label="Your ventures" hidden></select><button class="btn ghost sm" id="newV" type="button" hidden>New venture</button></div>
+    <form id="intake" class="vcard">
+      <div class="rowb" style="align-items:center"><label for="idea">The idea</label><div class="row" id="presets"></div></div>
+      <textarea id="idea" rows="2" placeholder="What do you want to build, and for whom?"></textarea>
+      <div class="grid2">
+        <div class="fld"><label for="goal">The goal</label><input id="goal" placeholder="e.g. $30k monthly revenue in 12 months"></div>
+        <div class="fld"><label for="model">Business model</label><select id="model"></select></div>
+        <div class="fld"><label for="market">Market</label><input id="market" placeholder="Region, language"></div>
+      </div>
+      <div class="row" style="justify-content:space-between;row-gap:10px">
+        <div class="row"><span class="lbl">For</span><span class="seg" id="forSeg" role="group" aria-label="Who the work is for"><button type="button" data-v="venture" aria-pressed="true">My venture</button><button type="button" data-v="client" aria-pressed="false">A client</button></span><input id="client" placeholder="Client name" style="width:170px;min-height:40px" hidden aria-label="Client name"></div>
+        <div class="row"><span class="lbl">Gates</span><span class="seg" id="pilotSeg" role="group" aria-label="How gates are decided"><button type="button" data-v="auto" aria-pressed="true">Autopilot</button><button type="button" data-v="gate" aria-pressed="false">I approve</button></span></div>
+      </div>
+      <div class="row" style="justify-content:space-between;row-gap:10px">
+        <button class="btn" id="launch" type="submit">Launch the venture</button>
+        <div class="row"><span class="lbl">Brainpower</span><span class="seg" id="brainSeg" role="group" aria-label="Brainpower"><button type="button" data-v="fast" aria-pressed="false">Fast</button><button type="button" data-v="balanced" aria-pressed="true">Balanced</button><button type="button" data-v="deep" aria-pressed="false">Deep</button></span></div>
+      </div>
+      <span class="mode" id="modeLine">Connecting the studio…</span>
+    </form>
+    <div id="vcard" class="vcard" hidden>
+      <div class="rowb"><h2 id="vName"></h2><span class="state" id="vPhase"></span></div>
+      <p class="videa" id="vIdea"></p>
+      <div class="tags" id="vTags"></div>
+      <div class="row" style="justify-content:space-between;row-gap:10px">
+        <div class="row"><button class="btn sm" id="vGo" type="button">Resume</button><button class="btn ghost sm" id="vStop" type="button">Pause</button><button class="btn ghost sm" id="vExport" type="button">Export</button><button class="btn ghost sm" id="vDel" type="button">Delete</button></div>
+        <div class="row"><span class="seg" id="pilotSeg2" role="group" aria-label="How gates are decided"><button type="button" data-v="auto">Autopilot</button><button type="button" data-v="gate">I approve</button></span></div>
+      </div>
+      <div class="row" id="delAsk" hidden><span class="note">Delete this venture and its data room for good?</span><button class="btn warn sm" id="delYes" type="button">Delete</button><button class="btn ghost sm" id="delNo" type="button">Keep</button></div>
+      <span class="mode" id="modeLine2"></span>
     </div>
-    <span class="mode" id="mode">Connecting the agents…</span>
-  </form>
+  </div>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
+  <nav class="pipe" id="pipe" aria-label="Venture stages"></nav>
   <div class="hud">
     <div class="stats">
-      <span class="stat"><b id="sTasks">0 / 0</b><span>tasks delivered</span></span>
-      <span class="stat"><b id="sActive">0</b><span>working now</span></span>
-      <span class="stat"><b id="sWords">0</b><span>words written</span></span>
+      <span class="stat"><b id="sStage">0 / 7</b><span>stages passed</span></span>
+      <span class="stat"><b id="sScore">–</b><span>IC score</span></span>
+      <span class="stat"><b id="sDocs">0</b><span>docs in data room</span></span>
+      <span class="stat"><b id="sShip">0</b><span>product builds</span></span>
+      <span class="stat"><b id="sEv">0</b><span>evidence logged</span></span>
       <span class="stat"><b id="sTime">0:00</b><span>elapsed</span></span>
     </div>
-    <div class="cam"><button class="icb" id="zOut" type="button" aria-label="Zoom out">−</button><button class="icb" id="zIn" type="button" aria-label="Zoom in">+</button><button class="icb" id="zFit" type="button">Fit</button><button class="icb" id="follow" type="button" aria-pressed="false">Follow</button></div>
+    <div class="cam"><span class="seg" id="speed" role="group" aria-label="Animation speed"><button type="button" data-s="1" aria-pressed="true">1×</button><button type="button" data-s="2" aria-pressed="false">2×</button><button type="button" data-s="4" aria-pressed="false">4×</button></span><button class="icb" id="zOut" type="button" aria-label="Zoom out">−</button><button class="icb" id="zIn" type="button" aria-label="Zoom in">+</button><button class="icb" id="zFit" type="button">Fit</button><button class="icb" id="follow" type="button" aria-pressed="false">Follow</button></div>
   </div>
   <div class="main">
     <div class="stage" id="stage">
-      <svg id="svg" role="img" aria-label="Isometric view of the agency office with agents at work"><g id="floor"></g><g id="under"></g><g id="ents"></g><g id="fx"></g></svg>
+      <svg id="svg" role="img" aria-label="Isometric view of the venture studio with agents at work"><g id="floor"></g><g id="under"></g><g id="ents"></g><g id="fx"></g></svg>
       <div class="ov" id="ov"></div>
+      <div class="gatebar" id="gatebar" hidden></div>
       <div class="hint">Drag to look around · pinch or Ctrl + scroll to zoom · click anyone</div>
     </div>
     <aside class="insp" id="insp" aria-label="Agent inspector">
       <div class="strip" id="strip"></div>
       <div class="ihead" id="ihead"></div>
-      <div class="isec"><h4>Assignment</h4><p id="iTask"></p></div>
-      <div class="isec">
-        <div class="rowb"><h4 id="outH">Deliverable</h4><span class="note" id="iWords"></span></div>
-        <div class="md" id="iOut"></div>
-        <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="revBtn" type="button">Request changes</button><span class="note" id="revNote"></span></div>
-        <form id="revForm" class="revf" hidden><label for="revIn" class="note">What should change?</label><textarea id="revIn" rows="2"></textarea><div class="row"><button class="btn sm" type="submit" id="revSend">Send</button><button class="btn ghost sm" type="button" id="revCancel">Cancel</button></div></form>
-      </div>
+      <div class="isec"><h4>Knowledge</h4><div class="kn" id="iKn"></div></div>
+      <div class="isec"><h4>Now</h4><p id="iNow"></p></div>
+      <div class="isec"><h4 id="iWorkH">Work in the data room</h4><div class="dlist" id="iWork"></div></div>
       <div class="isec">
         <h4 id="chatH">Talk to Atlas</h4>
         <div class="thread" id="thread"></div>
@@ -258,650 +384,24 @@ textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in s
     </aside>
   </div>
   <section class="sec">
-    <div class="sechead"><h2>Task board</h2><span class="note">Cards move as the agents work. Click one to open that agent.</span></div>
-    <div class="board" id="board"></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="p-board" role="tabpanel"><div class="phead"><div><h2 id="bTitle">Stage board</h2><p class="note" id="bSub" style="margin-top:4px"></p></div><span class="note" id="bGate"></span></div><div class="board" id="board"></div></div>
+    <div id="p-room" role="tabpanel" hidden><div class="phead"><div><h2>Data room</h2><p class="note" style="margin-top:4px">Every memo, plan and build the studio has produced, filed by stage. Open any document to read, revise, copy or download it.</p></div><div class="row"><button class="btn ghost sm" id="roomCopy" type="button">Copy all</button><button class="btn ghost sm" id="roomDl" type="button">Download .md</button></div></div><div class="room" id="room"></div></div>
+    <div id="p-prod" role="tabpanel" hidden><div class="phead"><div><h2>Product</h2><p class="note" style="margin-top:4px">The working web product the engineering room ships in the Build stage. It runs right here; download it and host it anywhere.</p></div><div class="row"><span class="seg" id="devSeg" role="group" aria-label="Preview size"><button type="button" data-v="desk" aria-pressed="true">Desktop</button><button type="button" data-v="phone" aria-pressed="false">Phone</button></span></div></div><div class="prodwrap"><div class="frame" id="frame"></div><div class="side" id="pside"></div></div></div>
+    <div id="p-score" role="tabpanel" hidden><div class="score2"><div class="side"><div class="box"><h3>Investment committee</h3><div id="ich"></div></div><div class="box"><h3>Headline numbers</h3><p class="note" style="margin-bottom:8px">From the latest gate. Model estimates unless marked as evidence.</p><div class="kpis" id="kpis"></div></div></div><div class="side"><div class="box"><h3>Evidence ledger</h3><p class="note" style="margin-bottom:8px">Only real results you log here count as customer evidence. The agents never invent interviews, users or sales; every gate reads this ledger.</p><div class="evsum" id="evsum"></div><form class="evf" id="evForm"><div class="fld"><label class="flabel" for="evType">Type</label><select id="evType"></select></div><div class="fld"><label class="flabel" for="evVal">How many</label><input id="evVal" inputmode="decimal" placeholder="1"></div><div class="fld"><label class="flabel" for="evNote">What happened</label><input id="evNote" placeholder="e.g. 3 studio owners said they lose 5 bookings a week"></div><button class="btn sm" type="submit">Log</button></form><ul class="evl" id="evl"></ul></div><div class="box"><h3>Fact sheet</h3><p class="note" style="margin-bottom:6px">Decisions the partner has locked in. Every agent works from these.</p><ul class="facts" id="facts"></ul></div></div></div></div>
+    <div id="p-know" role="tabpanel" hidden><div class="phead"><div><h2>Knowledge library</h2><p class="note" style="margin-top:4px">The playbooks the agents work from, condensed from the open-source <a href="https://github.com/wondelai/skills">wondelai/skills</a> collection (MIT License, © 2025 Wondel.ai; the full licence ships with this page). Each one is loaded into an agent's brief whenever they use it.</p></div><input id="kq" type="search" placeholder="Search frameworks, books, ideas" style="max-width:320px" aria-label="Search the knowledge library"></div><div class="row" id="kfil"></div><div class="kgrid" id="kgrid"></div></div>
+    <div id="p-feed" role="tabpanel" hidden><div class="phead"><h2>Activity</h2><span class="note" id="feedCount"></span></div><ol class="feed" id="feed"></ol></div>
+    <p class="honest">Venture Lab writes plans, documents and working code. It does not sell, spend or contact anyone for you, and market sizes, prices and forecasts are model estimates until your own evidence says otherwise. The studio works while this page is open; your ventures are saved to your account when it allows it.</p>
   </section>
-  <div class="lower sec">
-    <section class="report">
-      <div class="sechead" style="margin:0"><h2>Client report</h2><div class="row"><span class="state" id="rState"></span><button class="btn ghost sm" id="rUpd" type="button" hidden>Update report</button><button class="btn ghost sm" id="rCopy" type="button">Copy</button></div></div>
-      <p class="note" id="rNote" style="margin-top:8px"></p>
-      <div class="md" id="rBody"></div>
-    </section>
-    <aside class="feedbox"><header><h3>Live feed</h3><span class="note" id="feedCount">0 events</span></header><ol class="feed" id="feed"></ol></aside>
-  </div>
 </div></main>
-<script>
-{
-const NS='http://www.w3.org/2000/svg';
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const clip=(s,n)=>{s=String(s).replace(/[#*_`>]+/g,'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const words=t=>(String(t||'').match(/\S+/g)||[]).length;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- team ---------- */
-const DEPTS={mkt:{name:'Marketing'},sales:{name:'Sales'},growth:{name:'Growth'},dev:{name:'Development'}};
-const SK=['#f1c7a5','#d9a27b','#a86b48','#6e4430','#ffd9bd','#c08a62'];
-const ROSTER=[
- {id:'maya',name:'Maya',role:'Brand strategist',dept:'mkt',skills:['Positioning','Audience research','Messaging','Naming'],look:[0,'#2b1d16','long',0]},
- {id:'leo',name:'Leo',role:'Content writer',dept:'mkt',skills:['Landing copy','Email','Blog & SEO content','Ad copy'],look:[2,'#151515','curly',0]},
- {id:'iris',name:'Iris',role:'Social media manager',dept:'mkt',skills:['Instagram & TikTok','Content calendars','Influencers','Community'],look:[4,'#b5452b','bun',0]},
- {id:'omar',name:'Omar',role:'Head of sales',dept:'sales',skills:['Pricing','Sales playbooks','Closing','Objection handling'],look:[1,'#1c1c1c','short',1]},
- {id:'nadia',name:'Nadia',role:'Outbound SDR',dept:'sales',skills:['Prospect lists','Cold outreach','Sequences','Qualification'],look:[3,'#0f0f0f','long',0]},
- {id:'theo',name:'Theo',role:'Proposal writer',dept:'sales',skills:['Proposals','Case studies','Pitch decks','RFPs'],look:[0,'#c9a25a','short',0]},
- {id:'sami',name:'Sami',role:'Growth lead',dept:'growth',skills:['Experiments','Funnels','Referral loops','Activation'],look:[5,'#2a1a10','buzz',0]},
- {id:'zoe',name:'Zoe',role:'Data analyst',dept:'growth',skills:['Market sizing','KPIs','Forecasts','Dashboards'],look:[4,'#3b2a20','bun',1]},
- {id:'kai',name:'Kai',role:'SEO & paid acquisition',dept:'growth',skills:['SEO','Google & Meta ads','Keyword research','CAC'],look:[2,'#121212','short',0]},
- {id:'ada',name:'Ada',role:'Tech lead',dept:'dev',skills:['Architecture','MVP scoping','APIs','Roadmaps'],look:[1,'#5a2e1a','long',1]},
- {id:'finn',name:'Finn',role:'Frontend developer',dept:'dev',skills:['Web apps','Landing pages','UI systems','Performance'],look:[0,'#e0b96a','curly',0]},
- {id:'rhea',name:'Rhea',role:'QA & DevOps',dept:'dev',skills:['Testing','CI/CD','Hosting','Security'],look:[3,'#1a1a1a','buzz',0]}];
-const DIRA={id:'atlas',name:'Atlas',role:'Agency director',dept:null,skills:['Planning','Delegation','Quality review','Client reports'],look:[1,'#3a3a3a','short',0]};
-const AG=[DIRA,...ROSTER];
-const AGM=Object.fromEntries(AG.map(a=>[a.id,a]));
-const col=a=>a.dept?`var(--${a.dept})`:'var(--suit)';
-
-function face(a){
-  const [sk,hc,hs,gl]=a.look,s=SK[sk];
-  const back=hs==='long'?`<path d="M19 27C18 11 46 11 45 27L46 45H39L40 27C36 21 28 21 24 27L25 45H18Z" fill="${hc}"/>`:'';
-  const front={short:`<path d="M20.5 26C20 12 44 12 43.5 26C40 19.5 25 19.5 20.5 26Z" fill="${hc}"/>`,long:`<path d="M21 25C21 13 43 13 43 25C38 18 26 18 21 25Z" fill="${hc}"/>`,
-    bun:`<circle cx="32" cy="11" r="6" fill="${hc}"/><path d="M21 25C21 13 43 13 43 25C38 18.5 26 18.5 21 25Z" fill="${hc}"/>`,
-    curly:[[22,21],[26,15.5],[32,13.5],[38,15.5],[42,21]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.6" fill="${hc}"/>`).join(''),
-    buzz:`<path d="M21 24C22 14 42 14 43 24C38 19.5 26 19.5 21 24Z" fill="${hc}" opacity=".8"/>`}[hs];
-  const g=gl?`<g fill="none" stroke="#121417" stroke-width="1.6"><circle cx="27.5" cy="27" r="3.6"/><circle cx="36.5" cy="27" r="3.6"/><path d="M31.1 27h1.8"/></g>`:'';
-  return {back,head:`<rect x="28" y="34" width="8" height="9" rx="3" fill="${s}"/><ellipse cx="32" cy="27" rx="11" ry="12.5" fill="${s}"/><ellipse cx="21.5" cy="28" rx="2" ry="3" fill="${s}"/><ellipse cx="42.5" cy="28" rx="2" ry="3" fill="${s}"/>${front}<circle cx="27.5" cy="27.5" r="1.4" fill="#121417"/><circle cx="36.5" cy="27.5" r="1.4" fill="#121417"/><path d="M28.5 32.5Q32 35.5 35.5 32.5" fill="none" stroke="#121417" stroke-width="1.5" stroke-linecap="round"/>${g}`};
-}
-function avatar(a){const f=face(a),c=col(a);return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="color-mix(in srgb,${c} 24%,var(--card))"/>${f.back}<path d="M9 66C11 47 21 42 32 42S53 47 55 66Z" fill="${c}"/><path d="M26 42L32 50L38 42Z" fill="#fff" opacity=".85"/>${f.head}</svg>`}
-function sprite(a){
-  const f=face(a),c=col(a),s=SK[a.look[0]];
-  return `<g class="ring"><ellipse rx="20" ry="10" class="selr"/></g><ellipse class="shd" rx="11" ry="5"/>
-  <g class="legs"><rect class="l1" x="-5.6" y="-17" width="4.8" height="17" rx="2.2" fill="#2b2f3a"/><rect class="l2" x="0.8" y="-17" width="4.8" height="17" rx="2.2" fill="#2b2f3a"/></g>
-  <g class="up"><rect x="-13.6" y="-33" width="4.6" height="16" rx="2.3" fill="${c}"/><rect x="9" y="-33" width="4.6" height="16" rx="2.3" fill="${c}"/>
-  <path d="M-10 -14L-10.5 -28Q-10.5 -35.5 -3.5 -35.5H3.5Q10.5 -35.5 10.5 -28L10 -14Z" fill="${c}"/><path d="M-10 -14L-10.2 -19H10.2L10 -14Z" fill="#000" opacity=".14"/>
-  <path d="M-3.4 -35.5L0 -30.5L3.4 -35.5Z" fill="#fff" opacity=".9"/>${a.dept?'':'<path d="M-1.3 -31L0 -21L1.3 -31Z" fill="var(--mkt)"/>'}
-  <circle cx="-11.3" cy="-16.5" r="2.5" fill="${s}"/><circle cx="11.3" cy="-16.5" r="2.5" fill="${s}"/>
-  <g transform="translate(0 -44.5) scale(.72) translate(-32 -27)">${f.back}${f.head}</g>
-  <g class="doc"><rect x="-7" y="-29" width="14" height="17" rx="1.5" fill="#fff" stroke="#14161a" stroke-width="1"/><path d="M-4 -25H4M-4 -21.5H4M-4 -18H1.5" stroke="${c}" stroke-width="1.6"/></g></g>`;
-}
-
-/* ---------- isometric geometry ---------- */
-const TW=28,TH=14,WH=96;
-const P=(x,y,z=0)=>[(x-y)*TW,(x+y)*TH-z];
-const pp=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-const poly=(a,c,st)=>`<polygon class="${c}" points="${pp(a)}"${st?` style="${st}"`:''}/>`;
-const quad=(x0,y0,x1,y1,z=0)=>[P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)];
-const box=(x,y,w,d,h,m,z0=0)=>poly([P(x,y+d,z0),P(x+w,y+d,z0),P(x+w,y+d,z0+h),P(x,y+d,z0+h)],m+'l')+poly([P(x+w,y,z0),P(x+w,y+d,z0),P(x+w,y+d,z0+h),P(x+w,y,z0+h)],m+'r')+poly(quad(x,y,x+w,y+d,z0+h),m+'t');
-const wB=(x0,x1,z0,z1)=>[P(x0,0,z0),P(x1,0,z0),P(x1,0,z1),P(x0,0,z1)];
-const wA=(y0,y1,z0,z1)=>[P(0,y1,z0),P(0,y0,z0),P(0,y0,z1),P(0,y1,z1)];
-const mB=(x,z)=>{const [a,b]=P(x,0,z);return `matrix(.8944 .4472 0 1 ${a.toFixed(1)} ${b.toFixed(1)})`};
-const mA=(y,z)=>{const [a,b]=P(0,y,z);return `matrix(.8944 -.4472 0 1 ${a.toFixed(1)} ${b.toFixed(1)})`};
-const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
-function win(q){const [bl,br,tr,tl]=q,bi=(u,v)=>lerp(lerp(bl,br,u),lerp(tl,tr,u),v);
-  return poly(q,'win')+poly([bi(.12,0),bi(.3,0),bi(.62,1),bi(.44,1)],'refl')+`<path class="mul" d="M${lerp(bl,br,.5)}L${lerp(tl,tr,.5)}"/>`+[[.2,.7],[.7,.82],[.82,.45],[.35,.4]].map(([u,v])=>{const p=bi(u,v);return `<circle class="star" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.3"/>`}).join('')}
-
-const ROOMS={mkt:[0,0,1],sales:[13,0,1],growth:[0,13,0],dev:[13,13,0]};
-for(const d in ROOMS){const [ox,oy,back]=ROOMS[d];ROSTER.filter(a=>a.dept===d).forEach((a,i)=>{
-  const dx=ox+2+i*2.6,deskY=back?oy+2.7:oy+6.3,sx=dx-.35,sy=deskY-.95;
-  const leave=back?[[dx+1.3,sy],[dx+1.3,oy+4.3]]:[[sx,oy+3.9]];
-  a.desk={dx,deskY};a.home={x:sx,y:sy,sit:true,leave,approach:[...leave].reverse()};
-  a.visit=back?{x:dx-.2,y:oy+3.8}:{x:dx+.7,y:oy+4.3};
-})}
-DIRA.home={x:9.35,y:9.35};
-const RING=[185,265,145,305,105,345,65,25].map(d=>({x:11+3*Math.cos(d*Math.PI/180),y:11+3*Math.sin(d*Math.PI/180)}));
-const SPOTS=[
- {x:10,y:1.95,leave:[[10,4.4]],approach:[[10,4.4]],say:['Coffee time.','Who finished the oat milk?','Refuelling.']},
- {x:11.1,y:1.95,leave:[[11.1,4.4]],approach:[[11.1,4.4]],say:['One espresso, then back to it.','Quick coffee.']},
- {x:12.2,y:1.95,leave:[[12.2,4.4]],approach:[[12.2,4.4]],say:['Fresh beans today.','Caffeine first.']},
- {x:1.8,y:11,say:['Quick break.','Thinking on the sofa.']},
- {x:3.3,y:11,say:['Stretching my legs.','Back in five.']},
- {x:17.65,y:10.55,say:['Printing the deck.','Fresh off the printer.']}];
-
-/* ---------- build the office ---------- */
-function buildFloor(){
-  let h=poly([P(0,22,0),P(22,22,0),P(22,22,-16),P(0,22,-16)],'sl1')+poly([P(22,0,0),P(22,22,0),P(22,22,-16),P(22,0,-16)],'sl2')+poly(quad(0,0,22,22),'flr');
-  let d='';for(let i=1;i<22;i++)d+=`M${P(i,0)}L${P(i,22)}M${P(0,i)}L${P(22,i)}`;
-  h+=`<path class="grd" d="${d}"/>`;
-  for(const k in ROOMS){const [ox,oy]=ROOMS[k];h+=`<polygon id="cp-${k}" class="carpet" style="--c:var(--${k})" points="${pp(quad(ox+.25,oy+.25,ox+8.75,oy+8.75))}"/>`}
-  const [tx,ty]=P(11,11);h+=`<ellipse class="rug" cx="${tx}" cy="${ty}" rx="${(2.9*39.6).toFixed(1)}" ry="${(2.9*19.8).toFixed(1)}"/>`;
-  h+=poly(wA(0,22,0,WH),'wa')+poly(wB(0,22,0,WH),'wb');
-  h+=poly([P(0,0,WH),P(22,0,WH),P(22,-.4,WH),P(-.4,-.4,WH)],'wt')+poly([P(0,0,WH),P(0,22,WH),P(-.4,22,WH),P(-.4,-.4,WH)],'wt');
-  h+=poly([P(22,0,-16),P(22,-.4,-16),P(22,-.4,WH),P(22,0,WH)],'wc')+poly([P(0,22,-16),P(-.4,22,-16),P(-.4,22,WH),P(0,22,WH)],'wc');
-  [[6.2,8.6,34,84],[9.5,12.5,42,86],[20.1,21.6,34,84]].forEach(w=>h+=win(wB(...w)));
-  [[1.2,3.6,34,84],[4.8,7.8,34,84]].forEach(w=>h+=win(wA(...w)));
-  h+=poly(wB(1,5.4,30,80),'cork');
-  const nc=['var(--mkt)','var(--dev)','#ffffff','var(--sales)'];
-  for(let i=0;i<4;i++)for(let j=0;j<3;j++)h+=poly(wB(1.3+i*1.02,1.3+i*1.02+.72,36+j*14,47+j*14),'',`fill:${nc[(i+j)%4]}`);
-  h+=poly(wB(14.2,19.6,28,80),'scr')+`<text class="wtxt" transform="${mB(14.6,66)}">Tasks delivered</text><text class="wnum" id="salesNum" transform="${mB(14.6,40)}">0 / 0</text>`+poly(wB(17,19.2,40,50),'trk')+`<polygon id="salesBar" class="bar" points="${pp(wB(17,17,40,50))}"/>`;
-  h+=poly(wA(14.2,20.6,28,80),'brd')+`<text class="wlbl" transform="${mA(20.3,68)}">New customers</text>`;
-  const gp=[];for(let k=0;k<8;k++)gp.push(P(0,20-k*.75,34+28*Math.pow(k/7,1.7)));
-  h+=`<polyline class="gline" points="${pp(gp)}"/><circle cx="${gp[7][0].toFixed(1)}" cy="${gp[7][1].toFixed(1)}" r="4" fill="var(--growth)"/>`;
-  h+=`<text class="logo" transform="${mA(12.8,66)}">Agentic</text><text class="logo" transform="${mA(12.8,42)}">Agency</text>`;
-  $('floor').innerHTML=h;
-}
-buildFloor();
-
-const ENTS=[];let ORDER=[];
-function ent(markup,k){const g=document.createElementNS(NS,'g');g.innerHTML=markup;$('ents').appendChild(g);ENTS.push({el:g,k});return g}
-let under='';
-for(const a of ROSTER){const {dx,deskY}=a.desk,s=a.home;
-  const g=ent(box(dx-.8,deskY-.4,1.6,.8,17,'wd')+box(s.x-.32,deskY-.34,.62,.24,1.5,'kb',17)+box(dx-.6,deskY+.08,.12,.12,2,'mn',17)+box(dx-.9,deskY+.1,.72,.08,15,'mn',19)+box(dx+.42,deskY-.12,.16,.16,6,'mg',17),dx+deskY);
-  g.setAttribute('class','desk');g.id='dk-'+a.id;g.style.setProperty('--c',col(a));
-  ent(box(s.x-.06,s.y-.06,.12,.12,9,'st')+box(s.x-.3,s.y-.28,.6,.56,4,'st',9)+box(s.x-.3,s.y-.44,.6,.12,18,'st',12),s.x+s.y-.3);
-  const [gx,gy]=P(s.x+.2,deskY-.3);under+=`<ellipse id="gw-${a.id}" class="glow" style="--c:${col(a)}" cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" rx="60" ry="30"/>`;
-}
-{const [gx,gy]=P(10.2,10.2);under+=`<ellipse id="gw-atlas" class="glow" style="--c:var(--suit)" cx="${gx}" cy="${gy}" rx="70" ry="35"/>`}
-$('under').innerHTML=under;
-{const [tx,ty]=P(11,11),rx=1.3*39.6,ry=1.3*19.8,th=17;
- ent(`<path class="tbs" d="M${(tx-rx).toFixed(1)} ${ty-th}V${ty}A${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 0 ${(tx+rx).toFixed(1)} ${ty}V${ty-th}Z"/><ellipse class="tbt" cx="${tx}" cy="${ty-th}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"/>`+box(10.35,10.25,.62,.42,1.5,'mn',th)+box(11.3,10.75,.5,.36,3,'pa',th),22)}
-const PLANT=box(-.25,-.25,.5,.5,13,'pt')+'<ellipse class="leaf1" cx="0" cy="-26" rx="13" ry="11"/><ellipse class="leaf2" cx="-7" cy="-33" rx="9" ry="8"/><ellipse class="leaf1" cx="7" cy="-37" rx="8" ry="8"/><ellipse class="leaf2" cx="1" cy="-45" rx="7" ry="6"/>';
-for(const [x,y] of [[.6,8.4],[21.4,8.4],[.6,21.4],[21.4,21.4],[9.5,21.4],[12.5,21.4],[8.6,.6],[13.4,.6]]){const [sx,sy]=P(x,y);ent(`<g transform="translate(${sx} ${sy})">${PLANT}</g>`,x+y)}
-ent(box(9.4,.35,3.2,.85,30,'ct')+box(9.7,.42,.7,.5,17,'mn',30)+box(11.3,.6,.16,.16,6,'mg',30)+box(11.7,.55,.16,.16,6,'mg',30),11.8);
-{const g=ent(box(1.1,9.35,2.8,.95,10,'dp')+box(1.1,9.35,2.8,.28,24,'dp')+box(1.1,9.35,.28,.95,16,'dp')+box(3.62,9.35,.28,.95,16,'dp'),12.3);g.style.setProperty('--c','var(--sales)')}
-ent(box(17.2,9.25,.9,.7,18,'pr')+box(17.35,9.4,.6,.4,2,'pa',18),27.2);
-{let l='';for(let r=0;r<6;r++)for(let c=0;c<3;c++){const p=P(21.2+c*.22,15.3,14+r*7.5);l+=`<circle class="led" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.8" style="animation-delay:${((r*3+c)*.37%1.6).toFixed(2)}s"/>`}
- ent(box(21.05,13.4,.8,1.9,60,'rk')+l,35.8)}
-
-/* ---------- state ---------- */
-const S={tasks:[],summary:'',final:'',brief:'',live:false,running:false,start:0,speed:1,report:'empty',atlas:'idle',feed:[],teams:{mkt:true,sales:true,growth:true,dev:true}};
-let sample=null,runTok=0,ctrl=null,sel='atlas',hov=null,follow=false,clock=0;
-const taskOf=id=>S.tasks.find(t=>t.agent===id);
-function stateOf(a){if(a.talking)return 'talking';if(!a.dept)return S.atlas;const t=taskOf(a.id);return t?t.status:'idle'}
-const LABEL={idle:'Available',queued:'Assigned, waiting',working:'Working',review:'With Atlas for review',done:'Delivered',error:'Blocked',stopped:'Stopped',thinking:'Planning the work',briefing:'Running the huddle',coordinating:'Coordinating the team',writing:'Writing the report',talking:'Talking to you'};
-
-const ov=$('ov');
-for(const a of AG){
-  Object.assign(a,{x:a.home.x,y:a.home.y,route:[],at:a.home,sitting:!!a.home.sit,ph:0,carry:false,busy:false,wander:false,talking:false,revising:false,chat:[],sayUntil:0,lastG:0,_st:''});
-  const g=document.createElementNS(NS,'g');g.setAttribute('class','per');g.style.setProperty('--c',col(a));g.innerHTML=sprite(a);$('ents').appendChild(g);
-  a.g=g;a.legs=g.querySelector('.legs');a.l1=g.querySelector('.l1');a.l2=g.querySelector('.l2');a.up=g.querySelector('.up');
-  ENTS.push({el:g,a});
-  a.tag=document.createElement('div');a.tag.className='tag';a.tag.style.setProperty('--c',col(a));a.tag.innerHTML=`<span>${esc(a.name)}</span><span class="ic"><i></i><i></i><i></i></span>`;ov.appendChild(a.tag);
-  a.bub=document.createElement('div');a.bub.className='bub';ov.appendChild(a.bub);
-}
-const RLAB=[['mkt',P(0,4.5,WH+18)],['sales',P(17.5,0,WH+18)],['growth',P(0,17.5,WH+18)],['dev',P(23.2,17.5,0)]].map(([d,p])=>{const e=document.createElement('div');e.className='rl';e.style.setProperty('--c',`var(--${d})`);e.textContent=DEPTS[d].name;ov.appendChild(e);return {d,p,e}});
-
-/* ---------- camera ---------- */
-const stage=$('stage'),svg=$('svg');
-const cam={cx:0,cy:262,s:1,goal:null};let W=800,H=500,fitS=1,camInit=false,camDirty=true;
-function fit(){fitS=Math.min(W/1300,H/790);cam.s=W<620?Math.max(fitS,W/820):fitS;cam.cx=0;cam.cy=W<620?280:262;cam.goal=null;camDirty=true}
-function applyCam(){cam.s=Math.min(2.6,Math.max(fitS*.8,cam.s));cam.cx=Math.min(640,Math.max(-640,cam.cx));cam.cy=Math.min(650,Math.max(-110,cam.cy));svg.setAttribute('viewBox',`${(cam.cx-W/2/cam.s).toFixed(1)} ${(cam.cy-H/2/cam.s).toFixed(1)} ${(W/cam.s).toFixed(1)} ${(H/cam.s).toFixed(1)}`)}
-const toScreen=(x,y)=>[(x-cam.cx)*cam.s+W/2,(y-cam.cy)*cam.s+H/2];
-function zoomAt(px,py,ns){const wx=(px-W/2)/cam.s+cam.cx,wy=(py-H/2)/cam.s+cam.cy;cam.s=Math.min(2.6,Math.max(fitS*.8,ns));cam.cx=wx-(px-W/2)/cam.s;cam.cy=wy-(py-H/2)/cam.s;cam.goal=null;camDirty=true}
-const stageRO=new ResizeObserver(()=>{W=stage.clientWidth;H=stage.clientHeight;if(!camInit){fit();camInit=true}else fitS=Math.min(W/1300,H/790);camDirty=true});stageRO.observe(stage);
-function glideTo(a){const [sx,sy]=P(a.x,a.y);cam.goal=[sx,sy-30]}
-function hit(px,py){let best=null,bd=1e9;for(const a of AG){const [sx,sy]=P(a.x,a.y),[x,y]=toScreen(sx,sy-28),d=Math.hypot(x-px,y-py);if(d<bd){bd=d;best=a}}return bd<Math.max(22,32*cam.s)?best:null}
-const ptrs=new Map();let drag=null,pinch=null,moved=false;
-const rel=e=>{const r=svg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,rel(e));if(ptrs.size===2){const [p,q]=[...ptrs.values()];pinch={d:Math.hypot(p[0]-q[0],p[1]-q[1]),s:cam.s};moved=true}else{moved=false;drag={p:rel(e),cx:cam.cx,cy:cam.cy}}});
-svg.addEventListener('pointermove',e=>{const p=rel(e);
-  if(!ptrs.has(e.pointerId)){const h=hit(...p);hov=h?h.id:null;svg.classList.toggle('pt',!!h);return}
-  ptrs.set(e.pointerId,p);
-  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,pinch.s*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d);return}
-  if(drag){const dx=p[0]-drag.p[0],dy=p[1]-drag.p[1];if(!moved&&Math.hypot(dx,dy)>5){moved=true;svg.classList.add('drag');setFollow(false)}if(moved){cam.cx=drag.cx-dx/cam.s;cam.cy=drag.cy-dy/cam.s;cam.goal=null;camDirty=true}}});
-const endPtr=e=>{const p=rel(e);ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){if(!moved&&e.type==='pointerup'){const h=hit(...p);if(h)select(h.id,false)}drag=null;svg.classList.remove('drag')}};
-svg.addEventListener('pointerup',endPtr);svg.addEventListener('pointercancel',endPtr);
-svg.addEventListener('pointerleave',()=>{hov=null});
-svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const p=rel(e);zoomAt(p[0],p[1],cam.s*Math.exp(-e.deltaY*.002))},{passive:false});
-$('zIn').onclick=()=>zoomAt(W/2,H/2,cam.s*1.25);
-$('zOut').onclick=()=>zoomAt(W/2,H/2,cam.s/1.25);
-$('zFit').onclick=()=>{setFollow(false);fit()};
-function setFollow(on){follow=on;$('follow').setAttribute('aria-pressed',on);if(!on)cam.goal=null}
-$('follow').onclick=()=>{setFollow(!follow);if(follow&&cam.s<.8)zoomAt(W/2,H/2,1.1)};
-
-/* ---------- movement ---------- */
-function detour(p,q){const vx=q[0]-p[0],vy=q[1]-p[1],L=vx*vx+vy*vy;if(L<.01)return null;let t=((11-p[0])*vx+(11-p[1])*vy)/L;t=Math.max(0,Math.min(1,t));let nx=p[0]+vx*t-11,ny=p[1]+vy*t-11,n=Math.hypot(nx,ny);if(n>=2.05)return null;if(n<.05){nx=-vy;ny=vx;n=Math.hypot(nx,ny)}return [11+nx/n*2.55,11+ny/n*2.55]}
-function goTo(a,tg){
-  if(a.resolve){const r=a.resolve;a.resolve=null;r(false)}
-  if(a.at===tg&&!a.route.length)return Promise.resolve(true);
-  const pts=[...((a.at&&a.at.leave)||[]),...(tg.approach||[]),[tg.x,tg.y]],route=[];let cur=[a.x,a.y];
-  for(const p of pts){const d=detour(cur,p);if(d)route.push(d);route.push(p);cur=p}
-  a.at=null;a.target=tg;a.sitting=false;
-  if(reduce){a.x=tg.x;a.y=tg.y;a.route=[];a.at=tg;a.sitting=!!tg.sit;return Promise.resolve(true)}
-  a.route=route;return new Promise(r=>{a.resolve=r});
-}
-function arrive(a){a.at=a.target;a.sitting=!!(a.target&&a.target.sit);const r=a.resolve;a.resolve=null;if(r)r(true)}
-const nap=ms=>new Promise(r=>setTimeout(r,reduce?0:ms/S.speed));
-function say(a,text,ms=2800){a.bub.textContent=clip(text,110);a.sayUntil=performance.now()+ms}
-setInterval(()=>{
-  if(reduce||document.hidden)return;
-  const free=ROSTER.filter(a=>!a.busy&&!a.wander&&!a.talking&&!a.route.length&&a.at===a.home);
-  if(!free.length||Math.random()<.4)return;
-  const sp=pick(SPOTS.filter(s=>!s.taken));if(!sp)return;
-  const a=pick(free);sp.taken=true;a.wander=true;
-  goTo(a,sp).then(r=>{if(!r){sp.taken=false;a.wander=false;return}if(Math.random()<.5)say(a,pick(sp.say),2200);
-    setTimeout(()=>{sp.taken=false;if(a.wander&&a.at===sp)goTo(a,a.home).then(()=>{a.wander=false});else a.wander=false},(3500+Math.random()*4500)/S.speed)});
-},2600);
-
-/* ---------- frame loop ---------- */
-const GLY={mkt:['Aa','¶','#','“ ”'],sales:['$','%','+1','€'],growth:['↑','%','×2','∑'],dev:['</>','{ }','01','=>'],dir:['¶','→','§']};
-function glyph(a){const b=a.desk?P(a.desk.dx-.4,a.desk.deskY-.2,46):P(10.2,10.2,52),t=document.createElementNS(NS,'text');
-  t.setAttribute('x',(b[0]+Math.random()*36-18).toFixed(1));t.setAttribute('y',b[1].toFixed(1));t.setAttribute('class','gly');t.setAttribute('text-anchor','middle');t.setAttribute('fill',a.dept?col(a):'var(--ink)');
-  t.textContent=pick(GLY[a.dept||'dir']);$('fx').appendChild(t);setTimeout(()=>t.remove(),1500)}
-function pose(a){
-  const [sx,sy]=P(a.x,a.y),walking=a.route.length>0,sit=!walking&&a.sitting;
-  const tr=`translate(${sx.toFixed(1)} ${sy.toFixed(1)})`;if(tr!==a._tr){a.g.setAttribute('transform',tr);a._tr=tr}
-  const ang=walking?Math.sin(a.ph)*26:0,bob=walking?-Math.abs(Math.cos(a.ph))*1.6:0,k=`${sit}${ang.toFixed(0)}${bob.toFixed(1)}`;
-  if(k!==a._pk){a._pk=k;a.legs.setAttribute('display',sit?'none':'inline');a.l1.setAttribute('transform',`rotate(${ang.toFixed(1)} -3.2 -17)`);a.l2.setAttribute('transform',`rotate(${(-ang).toFixed(1)} 3.2 -17)`);a.up.setAttribute('transform',`translate(0 ${sit?5:bob.toFixed(1)})`)}
-  if(a.carry!==a._carry){a._carry=a.carry;a.g.classList.toggle('carry',a.carry)}
-}
-function onState(a,st){
-  const gw=$('gw-'+a.id);if(gw)gw.classList.toggle('on',st==='working'||st==='writing');
-  const dk=$('dk-'+a.id);if(dk)dk.classList.toggle('on',st==='working');
-  tagClass(a);sched('strip');if(a.id===sel)sched('insp');
-}
-function tagClass(a){const off=a.dept&&!S.teams[a.dept];a.tag.className=`tag s-${a._st}${a.id===sel?' sel':''}${off?' off':''}`;a.g.classList.toggle('off',!!off);a.g.classList.toggle('sel',a.id===sel)}
-let last=0;
-function frame(t){
-  const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
-  for(const a of AG){
-    if(a.route.length){const [tx,ty]=a.route[0],dx=tx-a.x,dy=ty-a.y,d=Math.hypot(dx,dy),st=2.5*S.speed*dt;
-      if(d<=st){a.x=tx;a.y=ty;a.route.shift();if(!a.route.length)arrive(a)}else{a.x+=dx/d*st;a.y+=dy/d*st}
-      a.ph+=dt*12*Math.min(S.speed,2)}
-    pose(a);
-    const st=stateOf(a);if(st!==a._st){a._st=st;onState(a,st)}
-    if(!reduce&&(st==='working'||st==='writing')&&t-a.lastG>560/S.speed){a.lastG=t;glyph(a)}
-  }
-  for(const e of ENTS)e.kv=e.a?e.a.x+e.a.y+.05:e.k;
-  const sorted=[...ENTS].sort((p,q)=>p.kv-q.kv);
-  if(sorted.some((e,i)=>e!==ORDER[i])){ORDER=sorted;const box=$('ents');for(const e of sorted)box.appendChild(e.el)}
-  if(follow&&AGM[sel])glideTo(AGM[sel]);
-  if(cam.goal){cam.cx+=(cam.goal[0]-cam.cx)*.1;cam.cy+=(cam.goal[1]-cam.cy)*.1;camDirty=true;if(!follow&&Math.hypot(cam.goal[0]-cam.cx,cam.goal[1]-cam.cy)<1)cam.goal=null}
-  if(camDirty){applyCam();camDirty=false}
-  for(const a of AG){
-    const [sx,sy]=P(a.x,a.y),sit=a.sitting&&!a.route.length,[x,y]=toScreen(sx,sy-(sit?54:60));
-    const vis=x>-60&&x<W+60&&y>-10&&y<H+70,show=vis&&(cam.s>=.6||a._st!=='idle'||a.id===sel||a.id===hov);
-    const tf=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
-    if(tf!==a._tf){a._tf=tf;a.tag.style.transform=tf;a.bub.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,calc(-100% - 30px))`}
-    a.tag.classList.toggle('hide',!show);a.bub.classList.toggle('on',vis&&t<a.sayUntil);
-  }
-  for(const r of RLAB){const [x,y]=toScreen(...r.p);r.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;r.e.classList.toggle('off',!S.teams[r.d])}
-  requestAnimationFrame(frame);
-}
-
-/* ---------- rendering ---------- */
-const RENDER={},dirty=new Set();let rq=0;
-function sched(...ks){ks.forEach(k=>dirty.add(k));if(!rq)rq=requestAnimationFrame(()=>{rq=0;const d=[...dirty];dirty.clear();d.forEach(k=>RENDER[k]())})}
-const schedAll=()=>sched('board','insp','strip','stats','report','feed');
-function md(t){
-  const out=[];let list=null;
-  const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|\s)\*(\S.*?)\*/g,'$1<em>$2</em>');
-  for(const raw of String(t).split('\n')){const l=raw.trim();let m;
-    if(m=l.match(/^[-*•]\s+(.*)/)){if(list!=='ul'){if(list)out.push(`</${list}>`);out.push('<ul>');list='ul'}out.push(`<li>${inl(m[1])}</li>`);continue}
-    if(m=l.match(/^\d+[.)]\s+(.*)/)){if(list!=='ol'){if(list)out.push(`</${list}>`);out.push('<ol>');list='ol'}out.push(`<li>${inl(m[1])}</li>`);continue}
-    if(list){out.push(`</${list}>`);list=null}
-    if(!l)continue;
-    out.push((m=l.match(/^#{1,6}\s+(.*)/))?`<h4>${inl(m[1])}</h4>`:`<p>${inl(l)}</p>`)}
-  if(list)out.push(`</${list}>`);return out.join('');
-}
-RENDER.strip=()=>{$('strip').innerHTML=AG.map(a=>`<button type="button" class="mini s-${stateOf(a)}" data-id="${a.id}" style="--c:${col(a)}" aria-label="${esc(a.name)}, ${esc(LABEL[stateOf(a)])}" aria-current="${a.id===sel}"><span class="av">${avatar(a)}</span><span class="dot"></span></button>`).join('')};
-let iKey='';
-RENDER.insp=()=>{
-  const a=AGM[sel],t=taskOf(a.id),st=stateOf(a),isDir=!a.dept;
-  $('insp').style.setProperty('--c',col(a));
-  const k=sel+st;if(k!==iKey){iKey=k;$('ihead').innerHTML=`<span class="av">${avatar(a)}</span><div><h3>${esc(a.name)}</h3><p class="note">${esc(a.role)} · ${isDir?'Runs the agency':DEPTS[a.dept].name}</p><span class="pill">${LABEL[st]}</span><div class="skills">${a.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>`}
-  $('iTask').textContent=isDir?(S.summary?'Strategy: '+S.summary:'Waiting for a brief. Atlas reads it, picks the specialists and runs the huddle.'):t?`Wave ${t.wave}${t.from&&AGM[t.from]?`, builds on ${AGM[t.from].name}`:''}: ${t.task}`:(a.dept&&!S.teams[a.dept]?'Their team is switched off for this brief.':'Not on this brief. Atlas picks who each brief needs.');
-  $('outH').textContent=isDir?'Client report':'Deliverable';
-  const out=isDir?S.final:(t&&t.out)||'';
-  $('iOut').innerHTML=out?md(out):`<p class="note">${t&&t.status==='error'?esc(t.err||'Blocked'):'Nothing yet.'}</p>`;
-  $('iWords').textContent=out?`${words(out).toLocaleString()} words${t&&t.rev?`, revised ${t.rev}×`:''}`:'';
-  const canRev=!!out&&!!sample&&!S.running&&!a.revising&&st!=='working'&&st!=='writing';
-  $('revBtn').hidden=!out;$('revBtn').disabled=!canRev;$('revBtn').textContent=isDir?'Request changes to the report':'Request changes';
-  $('revNote').textContent=!out?'':!sample?'Needs live agents.':S.running?'Available when the run finishes.':a.revising?'Revising now…':'';
-  if(!canRev)$('revForm').hidden=true;
-  $('revSend').textContent=`Send to ${a.name}`;
-  $('chatH').textContent=`Talk to ${a.name}`;
-  $('thread').innerHTML=a.chat.length?a.chat.map(m=>`<div class="msg ${m.who}">${esc(m.text)}</div>`).join(''):`<p class="note">${isDir?'Ask Atlas about the plan, the team or the report.':`Ask ${esc(a.name)} about their work or their field.`}</p>`;
-  $('chatIn').disabled=!sample;$('chatSend').disabled=!sample||a.talking;$('chatIn').placeholder=sample?`Message ${a.name}`:'Chat needs live agents';
-  $('chatNote').textContent=sample?'':'Chat and revisions need Claude access on this page. The demo run works without it.';
-};
-const COLS=[['Queued',['queued','stopped','error']],['Working',['working']],['With Atlas',['review']],['Done',['done']]];
-RENDER.board=()=>{
-  $('board').innerHTML=COLS.map(([name,sts],ci)=>{const list=S.tasks.filter(t=>sts.includes(t.status));
-    return `<div class="col"><h3>${name}<span>${list.length}</span></h3>${list.map(t=>{const a=AGM[t.agent],enter=t._c!==ci;t._c=ci;
-      const meta=t.status==='error'?'Blocked: '+esc(clip(t.err||'request failed',60)):t.status==='stopped'?'Stopped':t.status==='queued'?`Wave ${t.wave}${t.from&&AGM[t.from]?` · waits for ${AGM[t.from].name}`:''}`:t.status==='working'?`${words(t.out)} words so far`:t.status==='review'?'Walking it over to Atlas':`${words(t.out)} words${t.rev?` · revised ${t.rev}×`:''}`;
-      return `<button type="button" class="card${enter?' enter':''}${t.status==='done'?' cmp':''}" data-id="${a.id}" style="--c:${col(a)}"><span class="av">${avatar(a)}</span><span><b>${esc(a.name)}</b> <i>${esc(a.role)}</i><span class="tk">${esc(t.task)}</span><span class="mt">${meta}</span></span></button>`}).join('')||`<p class="empty">${ci===0&&!S.tasks.length?'Atlas fills this when you run a brief.':'Nothing here.'}</p>`}</div>`}).join('');
-};
-RENDER.stats=()=>{
-  const done=S.tasks.filter(t=>t.status==='done').length,n=S.tasks.length;
-  $('sTasks').textContent=`${done} / ${n}`;
-  $('sActive').textContent=AG.filter(a=>['working','writing','thinking','talking'].includes(stateOf(a))).length;
-  $('sWords').textContent=(S.tasks.reduce((s,t)=>s+words(t.out),0)+words(S.final)).toLocaleString();
-  if(S.start){const s=Math.floor(((S.running?Date.now():S.end||Date.now())-S.start)/1000);$('sTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
-  $('salesNum').textContent=`${done} / ${n}`;$('salesBar').setAttribute('points',pp(wB(17,17+2.2*(n?done/n:0),40,50)));
-};
-RENDER.report=()=>{
-  $('rState').textContent={empty:'Waiting for the team',writing:'Atlas is writing',ready:'Ready',stale:'Out of date'}[S.report];
-  $('rBody').innerHTML=S.final?md(S.final):'<p class="note" style="margin-top:6px">When the specialists finish, Atlas combines their work into one report for the client.</p>';
-  $('rNote').textContent=S.report==='stale'?'A deliverable changed after this report was written.':S.final?(S.live?'Written live by the agents for your brief.':'Demo run: scripted sample output showing how the agency works. Run it with live agents for a real answer to your brief.'):'';
-  $('rUpd').hidden=!(S.report==='stale'&&sample&&!S.running);$('rCopy').disabled=!S.final;
-};
-RENDER.feed=()=>{$('feed').innerHTML=S.feed.length?S.feed.slice(0,150).map(e=>`<li style="--k:${col(AGM[e.id])}"><span><b>${esc(AGM[e.id].name)}</b> ${esc(e.text)}</span><time>${e.t}</time></li>`).join(''):'<li style="--k:transparent"><span class="note">Run a brief to see the director assign work.</span></li>';$('feedCount').textContent=S.feed.length+' events'};
-function log(id,text){S.feed.unshift({id,text,t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})});sched('feed')}
-function setTask(t,st){t.status=st;sched('board','insp','stats','strip','report')}
-const touch=()=>sched('board','insp','stats');
-function setAtlas(st){S.atlas=st;sched('insp','strip','stats')}
-function select(id,glide){sel=id;AG.forEach(tagClass);iKey='';$('revForm').hidden=true;sched('insp','strip');if(glide&&!follow)glideTo(AGM[id])}
-
-/* ---------- Claude calls ---------- */
-async function ask(prompt,{onText,json,tier='default',signal}={}){
-  for(let k=0;k<2;k++){
-    try{
-      if(json){if(typeof sample.json==='function')return await sample.json(prompt,{signal,modelTier:tier});
-        const r=await sample(prompt,{signal,modelTier:tier});const m=r.text.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:r.text)}
-      const r=await sample(prompt,{signal,cache:false,modelTier:tier,onText:onText?({text})=>onText(text):undefined});return r.text;
-    }catch(e){if(e&&e.code==='rate_limited'&&k===0){await new Promise(r=>setTimeout(r,5000));continue}throw e}
-  }
-}
-function apiFail(e){if(e&&e.code==='not_granted'){sample=null;setMode()}}
-const rosterText=()=>ROSTER.filter(a=>S.teams[a.dept]).map(a=>`- ${a.id}: ${a.name}, ${a.role} (${DEPTS[a.dept].name}): ${a.skills.join(', ')}`).join('\n');
-async function planLive(brief,signal){
-  const v=await ask(`You are Atlas, director of a virtual agency. Plan the work for this client brief.
-
-Brief: ${brief}
-
-Specialists available:
-${rosterText()}
-
-Choose the 5 to 8 specialists whose skills matter most (fewer if fewer are available), one task each.
-Wave 1 tasks start right away. Wave 2 tasks build on wave 1 results: give each wave 2 task a "builds_on" naming the wave 1 specialist whose work it needs most.
-Each task is one concrete deliverable in one sentence.
-Reply with JSON only: {"summary":"one-sentence strategy","tasks":[{"agent":"id","wave":1,"task":"..."},{"agent":"id","wave":2,"builds_on":"id","task":"..."}]}`,{json:true,signal});
-  const seen=new Set(),tasks=[];
-  for(const t of (v&&v.tasks)||[]){const a=AGM[t.agent];if(a&&a.dept&&S.teams[a.dept]&&!seen.has(a.id)&&t.task){seen.add(a.id);tasks.push({agent:a.id,wave:t.wave==2?2:1,from:t.builds_on?String(t.builds_on):null,task:String(t.task)})}}
-  if(!tasks.length)throw new Error('The director returned no usable plan.');
-  if(!tasks.some(t=>t.wave===1))tasks.forEach(t=>t.wave=1);
-  const w1=new Set(tasks.filter(t=>t.wave===1).map(t=>t.agent));tasks.forEach(t=>{if(t.wave!==2||!w1.has(t.from))t.from=null});
-  return {summary:String(v.summary||''),tasks:tasks.slice(0,8)};
-}
-function workPrompt(a,t,brief){
-  const prior=S.tasks.filter(x=>x.wave<t.wave&&x.status==='done').sort((p,q)=>(q.agent===t.from)-(p.agent===t.from)).map(x=>`### ${AGM[x.agent].name} (${AGM[x.agent].role})\n${x.out.slice(0,900)}`).join('\n\n');
-  return `You are ${a.name}, ${a.role} at a virtual agency. Your strengths: ${a.skills.join(', ')}.
-Client brief: ${brief}
-Director's strategy: ${S.summary}
-Your assignment: ${t.task}
-${prior?`Teammates' finished work to build on${t.from?` (mainly ${AGM[t.from].name}'s)`:''}:\n${prior}\n`:''}
-Write your deliverable in Markdown: short ### headings, bullets, numbered steps. Be concrete and specific to this client: names, numbers, channels, copy lines. 150 to 230 words. No tables, no preamble. Mark any figure you estimate as an estimate.`;
-}
-async function finalLive(brief,note,on){
-  const all=S.tasks.filter(t=>t.status==='done').map(t=>`### ${AGM[t.agent].name}, ${AGM[t.agent].role}\n${t.out}`).join('\n\n');
-  return ask(`You are Atlas, agency director. Combine your team's work into one client deliverable.
-Brief: ${brief}
-Team work:
-${all}
-${note&&S.final?`\nYour previous report:\n${S.final}\n\nClient feedback to address: ${note}\n`:''}
-Write Markdown with these ### sections: The plan in one paragraph; What each team delivers (one bullet per specialist, naming them); 30/60/90-day roadmap; KPIs to track; Next three actions for the client. Under 380 words. No tables, no preamble.`,{onText:on});
-}
-
-/* ---------- demo script ---------- */
-const DEMO={summary:'Position FitLoop as the no-chasing booking desk for studios, prove it with a fast MVP, and sell it in person with founding-studio pricing.',
-tasks:[
-{agent:'maya',wave:1,task:'Define FitLoop\'s positioning, target studios and message pillars.',out:`### Positioning
-FitLoop is the booking desk boutique studios never had to hire: classes fill themselves, members pay upfront, and nobody chases anyone on WhatsApp.
-### Who we sell to first
-- Yoga, pilates, boxing and HIIT studios with 1 to 3 locations
-- Owners who still take bookings by WhatsApp or Instagram DMs
-- Pain: no-shows, cash at the door, a full-time job managing schedules
-### Message pillars
-1. **Full classes**: waitlists auto-fill dropped spots
-2. **Paid upfront**: packs and memberships paid online
-3. **Live in an afternoon**: we import your schedule for you
-### Tagline options
-- "Full classes. Zero chasing."
-- "Your studio, booked solid."`},
-{agent:'zoe',wave:1,task:'Size the Casablanca opportunity and set the KPIs for the 90-day goal.',out:`### Market model (estimates, to verify)
-- Boutique studios in Casablanca: about 120 to 180 (count via Google Maps and Instagram)
-- Reachable in 90 days: about 100
-- Target: 30 paying = roughly 30% of reachable studios
-### Funnel needed
-1. 100 studios contacted
-2. 60 conversations (60%)
-3. 40 demos (two in three)
-4. 30 paid after a 14-day trial (75%)
-### KPIs
-- Weekly demos booked (goal: 4 or more)
-- Trial-to-paid rate (goal: 70% or more)
-- Bookings per studio per week (shows real usage)
-- Member no-show rate, before vs after FitLoop`},
-{agent:'ada',wave:1,task:'Scope the MVP and a six-week build plan.',out:`### MVP scope
-- Studio dashboard: classes, capacity, instructors
-- Member booking page per studio (mobile web, no app install)
-- Payments: card via CMI and class packs
-- WhatsApp reminders 2 hours before class
-- Waitlist that auto-promotes when someone cancels
-### Stack
-Next.js, Postgres (Supabase), WhatsApp Business API, CMI payment gateway.
-### Six-week plan
-1. Weeks 1 to 2: data model, studio setup, booking page
-2. Weeks 3 to 4: payments, packs, waitlist
-3. Week 5: reminders, schedule import from a spreadsheet
-4. Week 6: pilot with 3 friendly studios, fix and harden`},
-{agent:'nadia',wave:1,task:'Build the prospect list and a three-touch outreach sequence.',out:`### Prospect list
-- Pull studios from Google Maps and Instagram hashtags (#yogacasablanca, #pilatescasa)
-- Score by followers, class count, and whether they book by DM
-- Start with the 40 highest-scoring in Maarif, Gauthier and Anfa
-### Sequence
-1. **Day 1, Instagram DM** (French): "Bonjour ! Combien de places restent vides à cause des absences ? FitLoop remplit vos cours automatiquement. 10 min pour vous montrer ?"
-2. **Day 3, visit**: drop by during a busy class slot with a one-page sheet
-3. **Day 6, WhatsApp follow-up** with a 40-second screen video of their own schedule loaded in FitLoop
-### Qualify on
-Bookings per week, current tool, who decides.`},
-{agent:'leo',wave:2,from:'maya',task:'Write the landing page copy using Maya\'s pillars.',out:`### Hero
-**Full classes. Zero chasing.**
-FitLoop fills your classes, takes payment upfront and reminds members on WhatsApp, so you can teach instead of texting.
-Button: *Start your free 14 days*
-### Three blocks
-- **Waitlists that fill themselves**: when someone cancels, the next member gets the spot automatically.
-- **Paid before they arrive**: packs and memberships paid online by card.
-- **Live this afternoon**: send us your schedule, we set it up.
-### Founding studios
-The first 30 studios lock in founder pricing for life.
-### Closing line
-"Your studio, booked solid." Button: *Book a 10-minute demo*`},
-{agent:'sami',wave:2,from:'zoe',task:'Design growth experiments that hit Zoe\'s funnel targets.',out:`### Experiments, ranked
-1. **Member-side referral**: every booking page shows "Powered by FitLoop, own a studio?" Low cost, compounding.
-2. **Founding studio wall**: public list of the first 30 studios; creates urgency and social proof.
-3. **Done-for-you setup**: we load the schedule before the demo. Expect higher demo-to-trial.
-4. **Instructor ambassadors**: freelance instructors teach at several studios; one month free per studio they introduce.
-5. **No-show report**: free audit of last month's no-shows as the outreach hook.
-### Rule
-One experiment a week, judged on demos booked and trial-to-paid.`},
-{agent:'finn',wave:2,from:'ada',task:'Plan the landing page build on Ada\'s stack.',out:`### Page sections
-1. Hero with phone mock-up of a studio's booking page
-2. Three benefit blocks with short looping screen clips
-3. Founding studio wall (live from the database)
-4. Pricing, FAQ, demo booking form
-### Build
-- Next.js page in the same repo as the app, shared design tokens
-- French first, English toggle
-- Demo form writes to the CRM and pings Nadia on WhatsApp
-### Performance budget
-- Under 1.5 s to first content on 4G
-- Images in WebP, clips under 400 KB each
-### Done when
-The form is tested end to end on a real phone.`},
-{agent:'omar',wave:2,from:'nadia',task:'Set pricing and the sales playbook to close 30 studios.',out:`### Pricing (estimates to test)
-- **Starter**: 390 MAD a month, up to 100 members
-- **Studio**: 690 MAD a month, unlimited members, waitlists, packs
-- **Founding offer**: Studio plan at 490 MAD for life, first 30 only
-### Demo script, 10 minutes
-1. Show their own schedule already loaded
-2. Book a class as a member on their phone
-3. Cancel it and watch the waitlist fill
-4. Ask: "What would it change if no one chased bookings?"
-### Objections
-- *"Members like WhatsApp"*: reminders still arrive on WhatsApp.
-- *"Too expensive"*: one recovered no-show a week pays for it.
-### Close
-Start the trial on the spot; follow up on day 10.`}],
-final:`### The plan in one paragraph
-FitLoop wins Casablanca's boutique studios by solving one pain everyone feels: empty spots and chasing bookings. We ship a focused booking MVP in six weeks, sell it in person with a founding-studio offer, and let every booking page recruit the next studio.
-### What each team delivers
-- **Maya (Marketing)**: positioning and the "Full classes. Zero chasing." message
-- **Leo (Marketing)**: landing page copy in French and English
-- **Zoe (Growth)**: market model and a funnel of 100 contacts to 30 paid
-- **Sami (Growth)**: five ranked growth experiments, one a week
-- **Ada (Development)**: MVP scope and six-week build plan
-- **Finn (Development)**: landing page build with a live founding-studio wall
-- **Nadia (Sales)**: 40-studio first list and a three-touch sequence
-- **Omar (Sales)**: pricing, demo script and objection handling
-### 30/60/90-day roadmap
-1. **Days 1 to 30**: build the MVP, launch the landing page, book 15 demos
-2. **Days 31 to 60**: pilot with 3 studios, open trials, sign the first 12
-3. **Days 61 to 90**: referral loop and instructor ambassadors live, reach 30 paying
-### KPIs to track
-- Demos booked per week, trial-to-paid rate, bookings per studio, no-show rate
-### Next three actions for the client
-1. Approve the founding-studio pricing
-2. Introduce three friendly studios for the pilot
-3. Open the WhatsApp Business and CMI accounts this week`};
-async function typeOut(full,on,ok){if(reduce){on(full);return}let i=0;while(i<full.length){if(!ok())return;i=Math.min(full.length,i+Math.ceil((4+Math.random()*6)*S.speed));on(full.slice(0,i));await new Promise(r=>setTimeout(r,30))}}
-
-/* ---------- orchestration ---------- */
-async function pool(items,n,fn){let i=0;const w=async()=>{while(i<items.length){const it=items[i++];await fn(it)}};await Promise.all(Array.from({length:Math.min(n,items.length)},w))}
-function setRunning(on){S.running=on;$('run').disabled=on;$('stop').disabled=!on;document.querySelectorAll('.tm').forEach(b=>b.disabled=on);clearInterval(clock);if(on)clock=setInterval(()=>sched('stats'),500);else S.end=Date.now();schedAll()}
-function finish(){setRunning(false);AG.forEach(a=>{a.busy=false})}
-function fail(e,ok){if(!ok())return;runTok++;apiFail(e);const msg=e&&e.code==='not_granted'?'Live agents were not allowed on this page.':(e&&e.message)||'Something went wrong.';
-  log('atlas','stopped: '+msg);say(DIRA,'We hit a problem: '+msg,4000);S.tasks.forEach(t=>{if(t.status!=='done'&&t.status!=='error')t.status='stopped'});
-  if(S.report==='writing')S.report=S.final?'ready':'empty';setAtlas('idle');S.tasks.forEach(t=>{const a=AGM[t.agent];a.carry=false;goTo(a,a.home)});finish()}
-
-async function run(){
-  if(S.running)return;
-  const brief=$('brief').value.trim();if(!brief){$('brief').focus();return}
-  const tok=++runTok,ok=()=>tok===runTok;ctrl=new AbortController();
-  Object.assign(S,{tasks:[],summary:'',final:'',brief,live:!!sample,start:Date.now(),end:0,report:'empty',feed:[]});
-  AG.forEach(a=>{a.carry=false;a.busy=false});
-  setRunning(true);setAtlas('thinking');
-  log('atlas','received a new brief');say(DIRA,'New brief! Let me plan this.',2600);
-  let plan;
-  try{plan=S.live?await planLive(brief,ctrl.signal):(await nap(1500),{summary:DEMO.summary,tasks:DEMO.tasks.filter(t=>S.teams[AGM[t.agent].dept])})}catch(e){fail(e,ok);return}
-  if(!ok())return;
-  S.summary=plan.summary;
-  const ids=new Set(plan.tasks.map(t=>t.agent));
-  S.tasks=plan.tasks.map((t,i)=>({agent:t.agent,wave:t.wave,from:t.from&&ids.has(t.from)?t.from:null,task:t.task,demo:t.out||'',slot:i,status:'queued',out:'',rev:0}));
-  log('atlas','strategy: '+plan.summary);sched('board','stats','insp');
-  setAtlas('briefing');say(DIRA,`Huddle up: ${S.tasks.length} of you are on this one.`,3000);
-  const crew=S.tasks.map(t=>AGM[t.agent]);crew.forEach(a=>{a.busy=true;a.wander=false});
-  await Promise.all(crew.map((a,i)=>goTo(a,RING[i])));if(!ok())return;
-  say(DIRA,plan.summary,4200);S.tasks.forEach(t=>log('atlas',`assigned ${AGM[t.agent].name}: ${t.task}`));
-  await nap(2800);if(!ok())return;
-  [...crew].sort(()=>Math.random()-.5).slice(0,3).forEach((a,i)=>setTimeout(()=>say(a,pick(['On it.','Got it.','Starting now.','Leave it with me.']),1800),i*500));
-  setAtlas('coordinating');
-  S.tasks.filter(t=>t.wave===2).forEach(t=>{const a=AGM[t.agent];goTo(a,a.home)});
-  try{
-    for(const w of [1,2]){const wave=S.tasks.filter(t=>t.wave===w);if(!wave.length)continue;
-      if(w===2){log('atlas','opened wave 2: specialists build on wave 1');say(DIRA,'Wave 2: build on what the first wave delivered.',3000)}
-      await pool(wave,S.live?3:4,t=>doTask(t,ok,brief));if(!ok())return}
-    if(!S.tasks.some(t=>t.status==='done'))throw new Error('No work was delivered.');
-    await writeReport(ok,brief);if(!ok())return;
-  }catch(e){fail(e,ok);return}
-  const done=S.tasks.filter(t=>t.status==='done');
-  await Promise.all(done.map(t=>goTo(AGM[t.agent],RING[t.slot])));if(!ok())return;
-  say(DIRA,'Report delivered. Great work, team!',3200);
-  [...done].sort(()=>Math.random()-.5).slice(0,3).forEach((t,i)=>setTimeout(()=>say(AGM[t.agent],pick(['Nice!','Great teamwork.','Ready for the next brief.','Ship it!']),2200),900+i*700));
-  await nap(2800);if(!ok())return;
-  done.forEach(t=>{const a=AGM[t.agent];goTo(a,a.home)});setAtlas('idle');finish();
-}
-async function doTask(t,ok,brief){
-  const a=AGM[t.agent],src=t.from&&AGM[t.from],st=src&&taskOf(src.id);
-  if(src&&st&&st.status==='done'){
-    src.carry=true;log(src.id,`walked their work over to ${a.name}`);
-    await Promise.all([goTo(a,a.home),goTo(src,a.visit)]);if(!ok())return;
-    say(src,`${a.name}, here's my work to build on.`,2600);await nap(1200);if(!ok())return;
-    src.carry=false;say(a,'Thanks, building on it now.',2400);goTo(src,src.home);
-  }else{await goTo(a,a.home);if(!ok())return}
-  setTask(t,'working');log(a.id,'started: '+t.task);
-  try{
-    if(S.live)t.out=await ask(workPrompt(a,t,brief),{signal:ctrl.signal,onText:x=>{t.out=x;touch()}});
-    else{await nap(300+Math.random()*700);await typeOut(t.demo,x=>{t.out=x;touch()},ok)}
-  }catch(e){if(!ok())return;if(e&&e.code==='not_granted')throw e;t.err=(e&&e.message)||'Request failed';setTask(t,'error');log(a.id,'is blocked: '+t.err);say(a,'I hit a problem with this one.',3000);return}
-  if(!ok())return;
-  await deliver(a,t,ok);
-}
-async function deliver(a,t,ok){
-  setTask(t,'review');a.carry=true;log(a.id,'is bringing their work to Atlas');
-  await goTo(a,RING[t.slot]);if(!ok())return;
-  say(a,'Done: '+clip(t.task,64),2600);await nap(1300);if(!ok())return;
-  say(DIRA,pick(['Approved. Nice work.','Great, approved.','Solid. On to the next.','Exactly what we needed.']),2200);
-  a.carry=false;setTask(t,'done');log(a.id,`delivered ${words(t.out)} words, approved by Atlas`);goTo(a,a.home);
-}
-async function writeReport(ok,brief,note){
-  S.report='writing';setAtlas('writing');sched('report');
-  say(DIRA,note?'Updating the report with your notes.':'Writing the client report…',3000);log('atlas',note?'is updating the report: '+clip(note,80):'is writing the client report');
-  if(S.live)S.final=await finalLive(brief,note,x=>{S.final=x;sched('report','insp','stats')});
-  else await typeOut(DEMO.final,x=>{S.final=x;sched('report','insp','stats')},ok);
-  if(!ok())return;
-  S.report='ready';setAtlas('idle');log('atlas','delivered the client report');sched('report','insp');
-}
-function stop(){
-  if(!S.running)return;runTok++;try{ctrl&&ctrl.abort()}catch(_){}
-  S.tasks.forEach(t=>{if(t.status!=='done'&&t.status!=='error')t.status='stopped'});
-  if(S.report==='writing')S.report=S.final?'ready':'empty';
-  setAtlas('idle');say(DIRA,'Stopping here. Everyone back to your desks.',2800);log('atlas','work stopped by you');
-  S.tasks.forEach(t=>{const a=AGM[t.agent];a.carry=false;goTo(a,a.home)});finish();
-}
-async function revise(a,note){
-  if(!sample||S.running||a.revising)return;
-  const tok=runTok,ok=()=>tok===runTok;a.revising=true;sched('insp');
-  if(!a.dept){try{S.live=true;await writeReport(ok,S.brief,note)}catch(e){apiFail(e);S.report='ready';setAtlas('idle');log('atlas','could not update the report')}a.revising=false;sched('insp','report');return}
-  const t=taskOf(a.id),prev=t.out;a.busy=true;a.wander=false;t.rev=(t.rev||0)+1;
-  log(a.id,'is revising after your notes: '+clip(note,80));say(a,'Good note. Revising now.',2400);
-  await goTo(a,a.home);setTask(t,'working');
-  try{t.out=await ask(`You are ${a.name}, ${a.role} at a virtual agency.
-Client brief: ${S.brief}
-Your assignment: ${t.task}
-Your previous deliverable:
-${prev}
-
-Client feedback: ${note}
-
-Rewrite the deliverable to address the feedback. Markdown with short ### headings and bullets, 150 to 230 words, no tables, no preamble.`,{onText:x=>{t.out=x;touch()}})}
-  catch(e){t.out=prev;t.rev--;apiFail(e);setTask(t,'done');log(a.id,'could not revise: '+((e&&e.message)||'request failed'));a.revising=false;a.busy=false;return}
-  await deliver(a,t,()=>true);
-  if(S.final)S.report='stale';a.revising=false;a.busy=false;sched('report','insp');
-}
-async function chat(a,msg){
-  if(!sample||a.talking)return;
-  a.chat.push({who:'you',text:msg});const rep={who:'agent',text:'…'};a.chat.push(rep);a.talking=true;sched('insp');
-  const t=taskOf(a.id);
-  const ctx=!a.dept?`Your strategy: ${S.summary||'no brief yet'}\nYour client report so far:\n${(S.final||'(not written yet)').slice(0,2500)}`:`Your assignment: ${t?t.task:'none on this brief yet'}\nYour deliverable so far:\n${t&&t.out?t.out.slice(0,2000):'(nothing yet)'}`;
-  const hist=a.chat.slice(0,-1).slice(-10).map(m=>`${m.who==='you'?'Client':a.name}: ${m.text}`).join('\n');
-  try{const r=await ask(`You are ${a.name}, ${a.role} at a virtual agency${a.dept?` in the ${DEPTS[a.dept].name} team`:''}. Strengths: ${a.skills.join(', ')}.
-Client brief: ${S.brief||$('brief').value}
-${ctx}
-Conversation:
-${hist}
-Reply as ${a.name} to the client's last message in 2 to 5 sentences: friendly, specific, practical. Plain text only.`,{tier:'quick',onText:x=>{rep.text=x;say(a,x,4500);if(a.id===sel)sched('insp')}});rep.text=r}
-  catch(e){apiFail(e);rep.text=e&&e.code==='rate_limited'?'I\'m swamped right now. Ask me again in a moment.':'Sorry, I could not answer just now.'}
-  say(a,rep.text,5000);a.talking=false;sched('insp');
-}
-
-/* ---------- controls ---------- */
-const PRESETS=[['Gym booking app','Launch FitLoop, a class-booking app for boutique gyms in Casablanca, and land the first 30 paying studios in 90 days.'],['Rug e-shop','Grow an online store selling handmade Moroccan rugs to €50k in monthly sales, mostly to buyers in Europe.'],['B2B AI tool','Get the first 20 B2B customers for an AI tool that reads supplier invoices and books them into accounting software.'],['Dental clinic','Rebuild a dental clinic\'s website with online booking and double its new-patient appointments.']];
-$('presets').innerHTML=PRESETS.map(([n],i)=>`<button class="chip" type="button" data-p="${i}">${n}</button>`).join('');
-$('presets').onclick=e=>{const b=e.target.closest('[data-p]');if(b)$('brief').value=PRESETS[b.dataset.p][1]};
-$('teams').innerHTML=Object.entries(DEPTS).map(([d,v])=>`<button type="button" class="tm" data-d="${d}" aria-pressed="true" style="--c:var(--${d})">${v.name}</button>`).join('');
-$('teams').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||S.running)return;const d=b.dataset.d;if(S.teams[d]&&Object.values(S.teams).filter(Boolean).length===1)return;
-  S.teams[d]=!S.teams[d];b.setAttribute('aria-pressed',S.teams[d]);$('cp-'+d).classList.toggle('off',!S.teams[d]);AG.forEach(tagClass);sched('insp')};
-$('speed').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.speed=+b.dataset.s;$('speed').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('form').addEventListener('submit',e=>{e.preventDefault();run()});
-$('brief').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();run()}});
-$('stop').onclick=stop;
-$('strip').onclick=e=>{const b=e.target.closest('[data-id]');if(b)select(b.dataset.id,true)};
-$('board').onclick=e=>{const b=e.target.closest('[data-id]');if(b){select(b.dataset.id,true);if(innerWidth<1100)stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}};
-$('revBtn').onclick=()=>{$('revForm').hidden=false;$('revIn').focus()};
-$('revCancel').onclick=()=>{$('revForm').hidden=true};
-$('revForm').addEventListener('submit',e=>{e.preventDefault();const v=$('revIn').value.trim();if(!v)return;$('revIn').value='';$('revForm').hidden=true;revise(AGM[sel],v)});
-$('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatIn').value.trim();if(!v)return;$('chatIn').value='';chat(AGM[sel],v)});
-$('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(S.final);$('rCopy').textContent='Copied'}catch(_){$('rCopy').textContent='Copy blocked'}setTimeout(()=>$('rCopy').textContent='Copy',1600)};
-$('rUpd').onclick=()=>revise(DIRA,'Update the report so it reflects the revised deliverables.');
-function setMode(){$('mode').innerHTML=sample?'<b>Live agents on.</b> Each agent is a real Claude call.':'<b>Demo mode.</b> A scripted sample run; live agents switch on when this page has Claude access.';sched('insp','report')}
-
-/* ---------- boot ---------- */
-AG.forEach(a=>{a._st=stateOf(a);tagClass(a)});
-setMode();schedAll();
-requestAnimationFrame(frame);
-(async()=>{try{sample=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(_){sample=null}setMode()})();
-setTimeout(run,600);
-}
-</script>
+<div class="modal" id="reader" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="shead"><span class="av" id="rAv"></span><div><h2 id="rTitle"></h2><p class="note" id="rBy"></p></div><button class="x" id="rClose" type="button" aria-label="Close">×</button></div>
+  <div class="sbody" id="rBody"></div>
+  <div class="sfoot"><div class="kn" id="rKn"></div><div class="row" style="justify-content:space-between"><div class="row"><button class="btn ghost sm" id="rCopy" type="button">Copy</button><button class="btn ghost sm" id="rDl" type="button">Download</button></div><div class="row"><span class="note" id="rNote"></span><button class="btn sm" id="rRev" type="button">Request changes</button></div></div>
+    <form id="rForm" class="revf" hidden><label for="rIn" class="note">What should change?</label><textarea id="rIn" rows="2"></textarea><div class="row"><button class="btn sm" type="submit" id="rSend">Send</button><button class="btn ghost sm" type="button" id="rCancel">Cancel</button></div></form></div>
+</div></div>
+<script src="skills.js"></script>
+<script src="demo.js"></script>
+<script src="lab.js"></script>
 </body>
 </html>
