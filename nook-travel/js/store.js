@@ -70,9 +70,12 @@
 
     const it = (day, type, title, supplierId, net, sell, extra = {}) => Object.assign({ id: uid('it'), day, type, title, supplierId, net, sell, status: 'confirmed', detail: '', ref: '', nights: 0, optionExpires: '', payBy: '', paid: true }, extra);
     const trips = [];
-    const trip = (t) => { trips.push(Object.assign({ fee: 0, visas: {}, checklist: {}, items: [], notes: '', proposalIntro: '', budget: 0, children: 0, source: 'website', tripType: 'leisure' }, t)); };
+    const trip = (t) => { trips.push(Object.assign({ fee: 0, visas: {}, checklist: {}, items: [], offers: [], origin: '', notes: '', proposalIntro: '', budget: 0, children: 0, source: 'website', tripType: 'leisure' }, t)); };
+    // A price watch entry as the deal finder saves it.
+    const offer = (kind, title, detail, source, prices, ageDays, lastAgo = 0) => ({ id: uid('of'), kind, title, detail, source, url: '', price: prices[prices.length - 1], status: 'watching', live: false, createdAt: daysAgo(ageDays),
+      checks: prices.map((p, i) => ({ at: daysFromNow(-ageDays + Math.round(((ageDays - lastAgo) * i) / Math.max(1, prices.length - 1))), price: p })) });
 
-    trip({ id: 'tr_1', title: 'Tokyo & Kyoto honeymoon', destination: 'Japan', leadId: 'tv_1', travelerIds: ['tv_1', 'tv_2'], adults: 2, start: daysFromNow(12), end: daysFromNow(22), stage: 'booked', ownerId: 'u_maya', tripType: 'honeymoon', source: 'repeat', budget: 15000, fee: 450, createdAt: daysAgo(46), stageChangedAt: daysAgo(38), bookedAt: daysAgo(38), balanceDue: daysFromNow(-3),
+    trip({ id: 'tr_1', origin: 'SFO', title: 'Tokyo & Kyoto honeymoon', destination: 'Japan', leadId: 'tv_1', travelerIds: ['tv_1', 'tv_2'], adults: 2, start: daysFromNow(12), end: daysFromNow(22), stage: 'booked', ownerId: 'u_maya', tripType: 'honeymoon', source: 'repeat', budget: 15000, fee: 450, createdAt: daysAgo(46), stageChangedAt: daysAgo(38), bookedAt: daysAgo(38), balanceDue: daysFromNow(-3),
       visas: { tv_1: 'not_needed', tv_2: 'not_needed' }, checklist: { insurance: true },
       notes: 'Anniversary dinner on day 8. Marco wants a sunrise photo spot in Kyoto.',
       items: [
@@ -86,7 +89,7 @@
         it(10, 'activity', 'Arashiyama sunrise photo walk', null, 190, 260, { paid: false, payBy: daysFromNow(8) }),
         it(1, 'insurance', 'Comprehensive cover, 2 travelers', 's_guard', 210, 280),
       ] });
-    trip({ id: 'tr_2', title: 'Kenya family safari', destination: 'Kenya', leadId: 'tv_4', travelerIds: ['tv_4'], adults: 2, children: 2, start: daysFromNow(120), end: daysFromNow(129), stage: 'proposal', ownerId: 'u_ines', tripType: 'family', source: 'referral', budget: 34000, fee: 600, createdAt: daysAgo(20), stageChangedAt: daysAgo(8),
+    trip({ id: 'tr_2', origin: 'London', title: 'Kenya family safari', destination: 'Kenya', leadId: 'tv_4', travelerIds: ['tv_4'], adults: 2, children: 2, start: daysFromNow(120), end: daysFromNow(129), stage: 'proposal', ownerId: 'u_ines', tripType: 'family', source: 'referral', budget: 34000, offers: [offer('flight', 'LHR → NBO, Kenya Airways nonstop', '2 adults + 2 children, economy', 'Google Flights', [3960, 4120], 8, 5)], fee: 600, createdAt: daysAgo(20), stageChangedAt: daysAgo(8),
       visas: { tv_4: 'required' }, notes: 'Kids 9 and 12. Wants a private vehicle and a pool at each camp.',
       items: [
         it(1, 'flight', 'London → Nairobi, round trip ×4', 's_sora', 4400, 4800, { status: 'idea', paid: false }),
@@ -94,7 +97,7 @@
         it(2, 'transfer', 'Private 4x4 with guide, 8 days', 's_mara', 3600, 4200, { status: 'option', optionExpires: daysFromNow(9), paid: false }),
         it(6, 'hotel', 'Diani beach villa', null, 5200, 6100, { nights: 4, status: 'idea', paid: false }),
       ] });
-    trip({ id: 'tr_3', title: 'Iceland northern lights', destination: 'Iceland', leadId: 'tv_5', travelerIds: ['tv_5'], adults: 1, start: daysFromNow(-2), end: daysFromNow(3), stage: 'traveling', ownerId: 'u_leo', tripType: 'adventure', source: 'instagram', budget: 5500, fee: 200, createdAt: daysAgo(80), stageChangedAt: daysAgo(2), bookedAt: daysAgo(72),
+    trip({ id: 'tr_3', origin: 'Toronto', title: 'Iceland northern lights', destination: 'Iceland', leadId: 'tv_5', travelerIds: ['tv_5'], adults: 1, start: daysFromNow(-2), end: daysFromNow(3), stage: 'traveling', ownerId: 'u_leo', tripType: 'adventure', source: 'instagram', budget: 5500, fee: 200, createdAt: daysAgo(80), stageChangedAt: daysAgo(2), bookedAt: daysAgo(72),
       visas: { tv_5: 'not_needed' }, checklist: { insurance: true, docsSent: true, preTripCall: true },
       items: [
         it(1, 'flight', 'Toronto → Reykjavík, round trip', 's_sora', 980, 1080, { ref: 'SQ2LM8' }),
@@ -104,7 +107,7 @@
         it(4, 'activity', 'Glacier hike & ice cave', 's_nordlys', 310, 390),
         it(1, 'insurance', 'Adventure cover', 's_guard', 95, 130),
       ] });
-    trip({ id: 'tr_4', title: 'Lisbon & Porto by rail', destination: 'Portugal', leadId: 'tv_6', travelerIds: ['tv_6'], adults: 2, start: daysFromNow(-14), end: daysFromNow(-5), stage: 'completed', ownerId: 'u_leo', tripType: 'culture', source: 'website', budget: 8000, fee: 300, createdAt: daysAgo(120), stageChangedAt: daysAgo(5), bookedAt: daysAgo(100),
+    trip({ id: 'tr_4', origin: 'Amsterdam', title: 'Lisbon & Porto by rail', destination: 'Portugal', leadId: 'tv_6', travelerIds: ['tv_6'], adults: 2, start: daysFromNow(-14), end: daysFromNow(-5), stage: 'completed', ownerId: 'u_leo', tripType: 'culture', source: 'website', budget: 8000, fee: 300, createdAt: daysAgo(120), stageChangedAt: daysAgo(5), bookedAt: daysAgo(100),
       visas: { tv_6: 'not_needed' }, checklist: { insurance: true, docsSent: true, preTripCall: true },
       items: [
         it(1, 'hotel', 'Alfama boutique hotel', null, 1900, 2250, { nights: 4 }),
@@ -113,7 +116,7 @@
         it(5, 'hotel', 'Douro river suite', null, 2300, 2700, { nights: 4 }),
         it(7, 'activity', 'Douro valley wine day', null, 480, 620),
       ] });
-    trip({ id: 'tr_5', title: 'Herrera family reunion, Amalfi', destination: 'Italy', leadId: 'tv_8', travelerIds: ['tv_8'], adults: 8, start: daysFromNow(30), end: daysFromNow(39), stage: 'ready', ownerId: 'u_leo', tripType: 'group', source: 'referral', budget: 52000, fee: 1200, createdAt: daysAgo(160), stageChangedAt: daysAgo(14), bookedAt: daysAgo(150),
+    trip({ id: 'tr_5', origin: 'Boston', title: 'Herrera family reunion, Amalfi', destination: 'Italy', leadId: 'tv_8', travelerIds: ['tv_8'], adults: 8, start: daysFromNow(30), end: daysFromNow(39), stage: 'ready', ownerId: 'u_leo', tripType: 'group', source: 'referral', budget: 52000, fee: 1200, createdAt: daysAgo(160), stageChangedAt: daysAgo(14), bookedAt: daysAgo(150),
       visas: { tv_8: 'not_needed' }, checklist: { insurance: true },
       notes: 'Grandma Lucía turns 80 on day 4: cake and a table on the terrace.',
       items: [
@@ -124,7 +127,7 @@
         it(6, 'activity', 'Pasta class for 8', null, 720, 960),
         it(1, 'insurance', 'Group cover ×8', 's_guard', 820, 1100),
       ] });
-    trip({ id: 'tr_6', title: 'Cherry blossom Japan', destination: 'Japan', leadId: 'tv_9', travelerIds: ['tv_9'], adults: 1, start: daysFromNow(110), end: daysFromNow(121), stage: 'booked', ownerId: 'u_maya', tripType: 'culture', source: 'referral', budget: 11000, fee: 350, createdAt: daysAgo(40), stageChangedAt: daysAgo(25), bookedAt: daysAgo(25),
+    trip({ id: 'tr_6', origin: 'Portland', title: 'Cherry blossom Japan', destination: 'Japan', leadId: 'tv_9', travelerIds: ['tv_9'], adults: 1, start: daysFromNow(110), end: daysFromNow(121), stage: 'booked', ownerId: 'u_maya', tripType: 'culture', source: 'referral', budget: 11000, fee: 350, createdAt: daysAgo(40), stageChangedAt: daysAgo(25), bookedAt: daysAgo(25),
       visas: { tv_9: 'not_needed' }, checklist: {},
       items: [
         it(1, 'flight', 'Portland → Tokyo, round trip', 's_sora', 1500, 1650, { status: 'confirmed', ref: 'SQ9PL1' }),
@@ -133,9 +136,9 @@
         it(6, 'activity', 'Philosopher\'s Path & temple gardens, private guide', null, 280, 380, { status: 'idea', paid: false }),
         it(9, 'hotel', 'Hakone ryokan with private onsen', null, 1600, 1950, { nights: 2, status: 'option', optionExpires: daysFromNow(12), paid: false }),
       ] });
-    trip({ id: 'tr_7', title: 'Maldives escape', destination: 'Maldives', leadId: 'tv_7', travelerIds: ['tv_7'], adults: 2, start: daysFromNow(75), end: daysFromNow(82), stage: 'inquiry', ownerId: 'u_me', tripType: 'beach', source: 'instagram', budget: 18000, createdAt: daysAgo(1), stageChangedAt: daysAgo(1), notes: 'Overwater villa, yoga, gluten-free dining.' });
-    trip({ id: 'tr_8', title: 'Amalfi coast in June', destination: 'Italy', leadId: 'tv_3', travelerIds: ['tv_3'], adults: 2, start: daysFromNow(185), end: daysFromNow(193), stage: 'inquiry', ownerId: 'u_leo', tripType: 'leisure', source: 'website', budget: 9000, createdAt: daysAgo(3), stageChangedAt: daysAgo(3), notes: 'Website form: "Somewhere on the coast with great food, not too touristy."' });
-    trip({ id: 'tr_9', title: 'Bali on a budget', destination: 'Indonesia', leadId: 'tv_10', travelerIds: ['tv_10'], adults: 2, start: daysFromNow(20), end: daysFromNow(30), stage: 'lost', ownerId: 'u_maya', tripType: 'beach', source: 'website', budget: 4000, createdAt: daysAgo(70), stageChangedAt: daysAgo(40), notes: 'Booked direct online. Price-led.' });
+    trip({ id: 'tr_7', origin: 'Copenhagen', title: 'Maldives escape', destination: 'Maldives', leadId: 'tv_7', travelerIds: ['tv_7'], adults: 2, start: daysFromNow(75), end: daysFromNow(82), stage: 'inquiry', ownerId: 'u_me', tripType: 'beach', source: 'instagram', budget: 18000, offers: [offer('flight', 'CPH → MLE via Doha, Qatar Airways', 'Economy, 1 stop, 23 kg bags', 'Skyscanner', [2380, 2290, 2210], 6), offer('hotel', 'Coralline Island Resort · Overwater villa', '7 nights, half board, seaplane extra', 'Coralline direct', [9800, 9800], 9, 4)], createdAt: daysAgo(1), stageChangedAt: daysAgo(1), notes: 'Overwater villa, yoga, gluten-free dining.' });
+    trip({ id: 'tr_8', origin: 'Berlin', title: 'Amalfi coast in June', destination: 'Italy', leadId: 'tv_3', travelerIds: ['tv_3'], adults: 2, start: daysFromNow(185), end: daysFromNow(193), stage: 'inquiry', ownerId: 'u_leo', tripType: 'leisure', source: 'website', budget: 9000, offers: [offer('flight', 'BER → NAP, nonstop', 'Economy, 2 adults, cabin bags only', 'Kayak', [420, 465], 3)], createdAt: daysAgo(3), stageChangedAt: daysAgo(3), notes: 'Website form: "Somewhere on the coast with great food, not too touristy."' });
+    trip({ id: 'tr_9', origin: 'Boston', title: 'Bali on a budget', destination: 'Indonesia', leadId: 'tv_10', travelerIds: ['tv_10'], adults: 2, start: daysFromNow(20), end: daysFromNow(30), stage: 'lost', ownerId: 'u_maya', tripType: 'beach', source: 'website', budget: 4000, createdAt: daysAgo(70), stageChangedAt: daysAgo(40), notes: 'Booked direct online. Price-led.' });
 
     // history for reports
     const past = [
@@ -204,7 +207,7 @@
     ];
     return {
       version: 1,
-      settings: { companyName: 'Wildflower Travel Co.', userName: '', currency: 'USD', theme: 'auto', apiKey: '', model: 'claude-opus-5-5', confirmAI: true, density: 'cozy', goal: 400000, markup: 18, depositPct: 30, balanceDays: 45 },
+      settings: { companyName: 'Wildflower Travel Co.', userName: '', currency: 'USD', theme: 'auto', apiKey: '', model: 'claude-opus-5-5', confirmAI: true, density: 'cozy', goal: 400000, homeAirport: 'San Francisco', markup: 18, depositPct: 30, balanceDays: 45 },
       team, travelers, suppliers, trips, payments, activities, tasks, docs, automations,
       notifications: [],
     };
@@ -222,7 +225,7 @@
     const base = seed();
     for (const c of COLLECTIONS) if (!Array.isArray(data[c])) data[c] = base[c];
     data.settings = Object.assign({}, base.settings, data.settings || {});
-    for (const t of data.trips) { t.items = Array.isArray(t.items) ? t.items : []; t.visas = t.visas || {}; t.checklist = t.checklist || {}; t.travelerIds = t.travelerIds || (t.leadId ? [t.leadId] : []); }
+    for (const t of data.trips) { t.items = Array.isArray(t.items) ? t.items : []; t.offers = Array.isArray(t.offers) ? t.offers : []; t.origin = t.origin || ''; t.visas = t.visas || {}; t.checklist = t.checklist || {}; t.travelerIds = t.travelerIds || (t.leadId ? [t.leadId] : []); }
     return data;
   }
   function load() {

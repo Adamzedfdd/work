@@ -144,9 +144,9 @@
           <form class="card stack-form" id="set-general">
             <div class="card-head"><h2>Agency</h2></div>
             ${U.field('Agency name', U.input('companyName', s.companyName))}
-            ${U.field('Your name', U.input('userName', s.userName, 'text', 'placeholder="So we can greet you properly"'))}
+            <div class="form-2">${U.field('Your name', U.input('userName', s.userName, 'text', 'placeholder="So we can greet you properly"'))}${U.field('Home airport', `<input class="input" name="homeAirport" value="${U.esc(s.homeAirport || '')}" list="nook-cities" placeholder="City or code">`, 'Default origin for deal searches')}</div>
             <div class="form-2">${U.field('Currency', U.select('currency', ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'NZD', 'CHF', 'AED', 'SAR', 'MAD', 'ZAR', 'JPY', 'INR', 'MXN', 'BRL'], s.currency))}${U.field('Yearly sales goal', U.input('goal', s.goal, 'number', 'min="0" step="1000"'))}</div>
-            <div class="form-2">${U.field('Theme', U.select('theme', [['auto', 'Follow system'], ['light', 'Morning (light)'], ['dark', 'Evening (dark)']], s.theme))}${U.field('Density', U.select('density', [['cozy', 'Cozy'], ['compact', 'Compact']], s.density))}</div>
+            <div class="form-2">${U.field('Theme', U.select('theme', [['auto', 'Follow system'], ['light', 'Light'], ['dark', 'Dark']], s.theme))}${U.field('Density', U.select('density', [['cozy', 'Comfortable'], ['compact', 'Compact']], s.density))}</div>
             <div class="row end"><button class="btn btn-primary" type="submit">Save</button></div>
           </form>
           <form class="card stack-form" id="set-policy">
@@ -204,7 +204,7 @@
       root.querySelector('#set-general').addEventListener('submit', (e) => {
         e.preventDefault();
         const v = Object.fromEntries(new FormData(e.target).entries());
-        S.setSettings({ companyName: v.companyName.trim() || 'My Travel Agency', userName: v.userName.trim(), currency: v.currency, goal: +v.goal || 0, theme: v.theme, density: v.density });
+        S.setSettings({ companyName: v.companyName.trim() || 'My Travel Agency', userName: v.userName.trim(), homeAirport: (v.homeAirport || '').trim(), currency: v.currency, goal: +v.goal || 0, theme: v.theme, density: v.density });
         document.documentElement.setAttribute('data-density', v.density);
         if (v.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', v.theme);
         U.toast('Saved');

@@ -6,10 +6,24 @@ No build step, no server: open `index.html` in a browser. Data stays in your bro
 
 ## What it does
 
-**The Desk** opens with a morning brief and four numbers: booked this year, gross profit, travelers on the road, and what clients owe. Below them:
-- **Needs you**: every urgent thing across the agency, ranked by urgency and value (overdue balances, inquiries waiting, supplier holds about to expire, passport problems, supplier payments, birthdays).
+**The Desk** opens with quick actions (inquiry, find deals, new trip, copilot), a black balance card (booked this year, this month, progress to goal, a 12-month sales line, gross profit, what clients owe, what is due to suppliers) and a Today panel with the brief. Below them:
+- **Needs you**: every urgent thing across the agency, ranked by urgency and value (overdue balances, inquiries waiting, supplier holds about to expire, passport problems, supplier payments, birthdays, prices that need a recheck).
 - **On the road**: who is traveling right now, which day of the trip they're on, and today's bookings.
 - **Departing soon**: each departure with a readiness score.
+- **Price watch**: the fares and rates you're tracking, with their last change.
+
+**Find deals** (`F`, or the Deals tab on any trip) prices flights and stays against the client's offer:
+- Enter the route, dates, party, cabin, hotel class and board, or pick a trip to fill them in.
+- **Offer fit**: the client's budget split at your markup into flights, stays, experiences and your margin, with a verdict (fits, tight, over) and the most you can pay per room-night.
+- **Cheapest dates**: a grid of departure and return dates around yours, shaded by price. Click a cell to move the search.
+- **Hotel class compare**: 3, 4 and 5 star nightly rates side by side, each marked within or over the offer.
+- **Search live**: one click opens the same search on Google Flights, Skyscanner, Kayak, Booking.com, Expedia and Hotels.com.
+- **Your partners**: airlines and hotels from your supplier list that serve the destination, with the commission each would earn.
+- **Claude**: with an API key, Claude searches the web for current fares and rates and links each source. Inside the artifact, Claude suggests specific airlines and hotels from what it knows; those are labeled as not live.
+- **Paste a quote** from a GDS, booking site or supplier email. Claude (or a built-in reader) pulls out the price, route and source.
+- **Price watch**: watch any fare, rate or quote on a trip, recheck it as prices move (each check is kept, with a sparkline and the change), and add it to the itinerary at your markup when you're ready to book.
+
+Fares and rates in the finder are **estimates** from distance, season, lead time, weekday, cabin, hotel class and board. Use them to qualify an offer quickly, then confirm real prices through the live search buttons before quoting.
 
 **Paste an inquiry** (or press `I`) to turn an email, web form or DM into a traveler, a trip and a "reply within 24 hours" task.
 - With Claude connected, it reads the dates, party size, budget and interests, and drafts your first reply.
@@ -60,7 +74,7 @@ No build step, no server: open `index.html` in a browser. Data stays in your bro
 - Welcome-home call and review request.
 - Birthday notes.
 
-**Copilot** (`⌘J`): reads the whole agency and can act through 13 tools: search, read records, create trips and travelers, add itinerary items, update items, record payments, set visa status, create and complete tasks, log activity, and write docs. "Ask me before the copilot changes anything" is on by default. Without Claude, a built-in assistant answers the common questions.
+**Copilot** (`⌘J`): reads the whole agency and can act through 15 tools: search, read records, create trips and travelers, add itinerary items, update items, record payments, set visa status, create and complete tasks, log activity, write docs, find deals against an offer, and save an offer to a trip's price watch. With an API key it can also search the web. "Ask me before the copilot changes anything" is on by default. Without Claude, a built-in assistant answers the common questions.
 
 ## Running it
 
@@ -72,12 +86,14 @@ No build step, no server: open `index.html` in a browser. Data stays in your bro
 ```
 index.html               shell + script order
 css/nook.css             design tokens: Ledger palette, light + dark
-css/ledger.css           fintech component finish (dark nav rail, hairlines, tabular figures)
+css/ledger.css           fintech component finish (hairlines, tabular figures, monochrome stages)
+css/premium.css          final shell and sizes, Desk balance card, deal finder components
 css/travel.css           travel components
 js/store.js              data, demo agency, undo, automations engine
+js/deals.js              fare and rate estimates, offer fit, cheapest dates, live search links, price watch
 js/insights.js           money, schedules, readiness, passports, next actions, reports
 js/ai.js                 copilot: tools, both backends, offline assistant
-js/views/*.js            desk, trips, travelers (+ intake), suppliers (+ calendar), tasks, finance (+ reports), more
+js/views/*.js            desk, finder, trips, travelers (+ intake), suppliers (+ calendar), tasks, finance (+ reports), more
 js/app.js                router, sidebar, palette, shortcuts
 js/sync.js               artifact-only: private per-user save
 tools/build-artifact.js  single-file bundle

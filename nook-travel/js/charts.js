@@ -19,8 +19,36 @@
 
   function bars(data, opts = {}) {
     const id = 'ch' + (++seq);
-    registry.set(id, { data, opts });
+    registry.set(id, { data, opts, draw: barsSVG });
     return `<div class="chart-wrap" data-chart="${id}">${barsSVG(data, opts)}<div class="chart-tip" hidden></div></div>`;
+  }
+
+  /** Smooth area line (one series), month labels under it, hover per point. data: [{label, value, tip}] */
+  function area(data, opts = {}) {
+    const id = 'ch' + (++seq);
+    registry.set(id, { data, opts, draw: areaSVG });
+    return `<div class="chart-wrap area-wrap" data-chart="${id}">${areaSVG(data, opts)}<div class="chart-tip" hidden></div></div>`;
+  }
+  function areaSVG(data, opts = {}) {
+    const W = opts.width || 560, H = opts.height || 140, padB = 24, padT = 12, padX = 6;
+    const max = Math.max(...data.map((d) => d.value), 1) * 1.08;
+    const n = data.length;
+    const x = (i) => padX + (n === 1 ? (W - 2 * padX) / 2 : (i * (W - 2 * padX)) / (n - 1));
+    const y = (v) => padT + (H - padT - padB) * (1 - v / max);
+    const pts = data.map((d, i) => [x(i), y(d.value)]);
+    // Monotone-ish smoothing with short horizontal control handles.
+    const line = pts.map((p, i) => (i === 0 ? `M${p[0]},${p[1]}` : `C${pts[i - 1][0] + (p[0] - pts[i - 1][0]) / 2},${pts[i - 1][1]} ${pts[i - 1][0] + (p[0] - pts[i - 1][0]) / 2},${p[1]} ${p[0]},${p[1]}`)).join(' ');
+    const base = H - padB;
+    const gid = 'ag' + Math.random().toString(36).slice(2, 7);
+    const slot = (W - 2 * padX) / Math.max(1, n - 1);
+    return `
+      <svg class="chart area" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${U.esc(opts.label || 'Trend')}">
+        <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="area-stop-a"/><stop offset="1" class="area-stop-b"/></linearGradient></defs>
+        <line x1="${padX}" x2="${W - padX}" y1="${base}" y2="${base}" class="area-base"/>
+        <path d="${line} L${pts[n - 1][0]},${base} L${pts[0][0]},${base} Z" fill="url(#${gid})"/>
+        <path d="${line}" class="area-line"/>
+        ${data.map((d, i) => `<g class="bar-g area-pt" data-tip="${U.esc(d.tip || d.label + ': ' + d.value)}"><rect class="hit" x="${x(i) - slot / 2}" y="0" width="${slot}" height="${H}"/><line class="area-guide" x1="${x(i)}" x2="${x(i)}" y1="${padT}" y2="${base}"/><circle cx="${x(i)}" cy="${pts[i][1]}" r="4" class="area-dot ${i === n - 1 ? 'last' : ''}"/>${(i % Math.ceil(n / 7) === 0 && n - 1 - i >= Math.ceil(n / 7)) || i === n - 1 ? `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}" class="axis">${U.esc(d.label)}</text>` : ''}</g>`).join('')}
+      </svg>`;
   }
 
   /** Redraw every chart in `root` at its real pixel width so text stays crisp and legible. */
@@ -32,7 +60,7 @@
       entry.w = w;
       const svg = el.querySelector('svg');
       const tmp = document.createElement('div');
-      tmp.innerHTML = barsSVG(entry.data, Object.assign({}, entry.opts, { width: w }));
+      tmp.innerHTML = (entry.draw || barsSVG)(entry.data, Object.assign({}, entry.opts, { width: w }));
       if (svg) svg.replaceWith(tmp.firstElementChild);
     });
     if (registry.size > 200) { const keep = new Set([...document.querySelectorAll('[data-chart]')].map((e) => e.dataset.chart)); for (const k of registry.keys()) if (!keep.has(k)) registry.delete(k); }
@@ -76,9 +104,10 @@
   }
 
   /** Tiny sparkline for stat tiles. */
-  function spark(values) {
+  function spark(values, opts = {}) {
     const W = 120, H = 32;
-    const max = Math.max(...values, 1), min = Math.min(...values, 0);
+    // Prices hug their own range (a $80 drop on $2,300 should show); counts start at zero.
+    const max = Math.max(...values, opts.fit ? -Infinity : 1), min = Math.min(...values, opts.fit ? Infinity : 0);
     const pts = values.map((v, i) => [(i / Math.max(1, values.length - 1)) * (W - 4) + 2, H - 3 - ((v - min) / Math.max(1, max - min)) * (H - 6)]);
     const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
     const last = pts[pts.length - 1];
@@ -110,5 +139,5 @@
 
   let rt;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => fit(), 120); });
-  Nook.charts = { bars, spark, ring, fit };
+  Nook.charts = { bars, area, spark, ring, fit };
 })();

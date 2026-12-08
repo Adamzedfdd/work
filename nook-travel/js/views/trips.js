@@ -90,7 +90,7 @@
   }
 
   // ---------- trip room ----------
-  const TABS = [['itinerary', 'Itinerary'], ['money', 'Money'], ['ready', 'Readiness'], ['proposal', 'Proposal'], ['activity', 'Activity']];
+  const TABS = [['itinerary', 'Itinerary'], ['deals', 'Deals'], ['money', 'Money'], ['ready', 'Readiness'], ['proposal', 'Proposal'], ['activity', 'Activity']];
 
   function tripRoom(id) {
     const t = S.get('trips', id);
@@ -102,8 +102,8 @@
     const owner = S.get('team', t.ownerId);
     const stageIdx = S.STAGES.findIndex((x) => x.id === t.stage);
     const tasks = S.where('tasks', (x) => x.tripId === t.id);
-    const counts = { itinerary: t.items.length, ready: r.checks.filter((c) => !c.ok).length, activity: S.where('activities', (a) => a.refId === t.id).length };
-    const body = { itinerary: itineraryTab, money: moneyTab, ready: readyTab, proposal: proposalTab, activity: activityTab }[tab](t);
+    const counts = { itinerary: t.items.length, ready: r.checks.filter((c) => !c.ok).length, activity: S.where('activities', (a) => a.refId === t.id).length, deals: (t.offers || []).filter((o) => o.status === 'watching').length };
+    const body = { itinerary: itineraryTab, deals: dealsTab, money: moneyTab, ready: readyTab, proposal: proposalTab, activity: activityTab }[tab](t);
     const html = `
       <a class="back" href="#/trips">${U.icon('arrowRight', 14, 'flip')} Trips</a>
       <div class="page-head">
@@ -163,6 +163,28 @@
       <span class="it-status">${i.status === 'confirmed' ? `<span class="chip chip-sm chip-good">${U.icon('check', 11)} Confirmed</span>` : i.status === 'option' ? `<span class="chip chip-sm ${exp != null && exp <= 3 ? 'chip-bad' : 'chip-warn'}" title="Hold expires ${U.esc(i.optionExpires || 'date not set')}">${U.icon('clock', 11)} Hold${exp != null ? ' · ' + (exp < 0 ? 'expired' : exp === 0 ? 'today' : exp + 'd') : ''}</span>` : '<span class="chip chip-sm">Idea</span>'}</span>
       <span class="it-price"><b>${U.money(i.sell)}</b><small class="muted">${i.sell ? Math.round(((i.sell - i.net) / i.sell) * 100) + '% margin' : ''}</small></span>
     </li>`;
+  }
+
+  function dealsTab(t) {
+    const D = Nook.deals;
+    const p = D.fromTrip(t);
+    const f = D.flight(p), h = D.stay(p);
+    const fit = D.fit({ budget: p.budget, markup: p.markup, tripType: p.tripType, flight: f, stay: h });
+    const tone = { fits: 'good', tight: 'warn', over: 'bad' };
+    return `
+      <div class="card">
+        <div class="card-head"><h2>${U.icon('radar', 18)} Flights & stays</h2><a class="btn btn-primary btn-sm" href="#/finder/${t.id}">${U.icon('search', 14)} Open deal finder</a></div>
+        <div class="deal-sum">
+          <div><small>Flights${f.ok ? ` · ${U.esc(f.from.code)} → ${U.esc(f.to.code)}` : ''}</small><b>${f.ok ? '≈ ' + U.money(f.total.typical) : '—'}</b><span class="muted small">${f.ok ? `${U.esc(f.cabinName)}, ${f.adults + f.children} seats` : U.esc(f.reason)}</span></div>
+          <div><small>Stay${h.ok ? ` · ${U.esc(h.city.name)}` : ''}</small><b>${h.ok ? '≈ ' + U.money(h.total.typical) : '—'}</b><span class="muted small">${h.ok ? `${h.nights} nights, ${h.stars}-star, ${h.rooms} room${h.rooms > 1 ? 's' : ''}` : U.esc(h.reason)}</span></div>
+          <div><small>Against the offer</small><b>${fit.budget ? U.money(fit.budget) : '—'}</b>${fit.overall ? `<span class="chip chip-sm chip-${tone[fit.overall]}">${fit.overall === 'fits' ? 'Fits' : fit.overall === 'tight' ? 'Tight' : 'Over'} · max ${U.money(fit.stays.maxNight)}/night</span>` : '<span class="muted small">Add a budget to the trip</span>'}</div>
+        </div>
+        <p class="muted small mt-12">Estimates from typical fares and rates. Open the deal finder for the cheapest dates, partner hotels and live searches.</p>
+      </div>
+      <div class="card flush">
+        <div class="card-head pad"><h2>${U.icon('eye', 18)} Price watch</h2><span class="muted small">Recheck before you quote</span></div>
+        ${(t.offers || []).some((o) => o.status === 'watching') ? Nook.views.watchRows(t) : `<div class="pad">${U.empty('No prices watched', 'Watch a fare or a hotel from the deal finder, or paste a quote there.', `<a class="btn btn-ghost" href="#/finder/${t.id}">${U.icon('radar', 15)} Find deals</a>`)}</div>`}
+      </div>`;
   }
 
   function itineraryTab(t) {
@@ -348,7 +370,8 @@
         ${U.field('Destination', U.input('destination', t.destination || '', 'text', 'required placeholder="Country or region"'))}
         ${U.field('Lead traveler', U.select('leadId', [['', '—'], ...st.travelers.map((c) => [c.id, c.name])], t.leadId || ''))}
       </div>
-      <div class="form-2">
+      <div class="form-3">
+        ${U.field('Flying from', U.input('origin', t.origin != null ? t.origin : st.settings.homeAirport || '', 'text', 'list="nook-cities" placeholder="City or airport code"'))}
         ${U.field('Departure', U.input('start', t.start || S.daysFromNow(60), 'date', 'required'))}
         ${U.field('Return', U.input('end', t.end || S.daysFromNow(67), 'date', 'required'))}
       </div>
@@ -366,7 +389,7 @@
       ${U.field('Notes', U.textarea('notes', t.notes || '', 'placeholder="Must-haves, dislikes, special occasions"'))}`;
   }
   function readTripForm(v) {
-    return { title: v.title, destination: v.destination, leadId: v.leadId || null, start: v.start, end: v.end < v.start ? v.start : v.end, adults: Math.max(1, +v.adults || 1), children: Math.max(0, +v.children || 0), budget: +v.budget || 0, stage: v.stage, tripType: v.tripType, source: v.source, ownerId: v.ownerId, notes: v.notes };
+    return { title: v.title, destination: v.destination, origin: (v.origin || '').trim(), leadId: v.leadId || null, start: v.start, end: v.end < v.start ? v.start : v.end, adults: Math.max(1, +v.adults || 1), children: Math.max(0, +v.children || 0), budget: +v.budget || 0, stage: v.stage, tripType: v.tripType, source: v.source, ownerId: v.ownerId, notes: v.notes };
   }
 
   function itemForm(t, i = {}) {

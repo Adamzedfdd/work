@@ -168,6 +168,13 @@
           out.push({ weight: 120 - n * 15 + (Number(i.sell) || 0) / 500, icon: 'clock', tone: 'bad', title: `Hold ${n < 0 ? 'expired' : n === 0 ? 'expires today' : 'expires in ' + n + ' day' + (n > 1 ? 's' : '')}: ${i.title}`, detail: `${t.title} · confirm or release`, link });
         }
       }
+      if (['inquiry', 'proposal', 'booked'].includes(t.stage)) {
+        for (const o of (t.offers || []).filter((x) => x.status === 'watching')) {
+          const last = o.checks && o.checks.length ? o.checks[o.checks.length - 1].at : (o.createdAt || '').slice(0, 10);
+          const age = daysSince(last);
+          if (age >= 4) out.push({ weight: 35 + age * 2 + (Number(o.price) || 0) / 1000, icon: o.kind === 'hotel' ? 'bed' : 'plane', tone: 'info', title: `Recheck price: ${o.title}`, detail: `${t.title} · ${U().money(o.price)} ${age} days ago`, link: '#/finder/' + t.id });
+        }
+      }
       if (isUpcoming(t)) {
         const s = schedule(t);
         if (s.next && daysTo(s.next.date) <= 7) out.push({ weight: (s.next.overdue ? 110 : 70) + s.next.amount / 1000, icon: 'wallet', tone: s.next.overdue ? 'bad' : 'warn', title: `${s.next.overdue ? 'Chase' : 'Collect'} ${first}'s ${s.next.label.toLowerCase()}: ${U().money(s.next.amount)}`, detail: `${t.title} · ${s.next.overdue ? 'overdue since ' + U().date(s.next.date) : 'due ' + U().dueLabel(s.next.date)}`, link, ai: `Draft a friendly, clear payment reminder to ${lead ? lead.name : 'the client'} for the ${s.next.label.toLowerCase()} of ${U().money(s.next.amount)} on ${t.title} (trip ${t.id}), due ${s.next.date}.` });

@@ -6,7 +6,7 @@
 
   const NAV = [
     { group: 'Today', items: [{ id: 'home', label: 'Desk', icon: 'home' }, { id: 'inbox', label: 'Inbox', icon: 'bell' }] },
-    { group: 'Travel', items: [{ id: 'trips', label: 'Trips', icon: 'map' }, { id: 'travelers', label: 'Travelers', icon: 'users' }, { id: 'suppliers', label: 'Suppliers', icon: 'building' }] },
+    { group: 'Travel', items: [{ id: 'trips', label: 'Trips', icon: 'map' }, { id: 'finder', label: 'Find deals', icon: 'radar' }, { id: 'travelers', label: 'Travelers', icon: 'users' }, { id: 'suppliers', label: 'Suppliers', icon: 'building' }] },
     { group: 'Work', items: [{ id: 'calendar', label: 'Calendar', icon: 'calendar' }, { id: 'tasks', label: 'Tasks', icon: 'checkSquare' }, { id: 'docs', label: 'Docs', icon: 'doc' }] },
     { group: 'Business', items: [{ id: 'finance', label: 'Finance', icon: 'wallet' }, { id: 'reports', label: 'Reports', icon: 'chart' }, { id: 'automations', label: 'Automations', icon: 'zap' }] },
   ];
@@ -41,7 +41,6 @@
         <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M10 22V10l12 12V10" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div><div class="brand-name">Nook <span class="brand-tag">Travel</span></div><div class="brand-sub">${U.esc(st.settings.companyName)}</div></div>
       </div>
-      <button class="search-trigger" data-action="palette">${U.icon('search', 16)}<span>Search or jump to…</span><kbd>⌘K</kbd></button>
       <nav class="nav" aria-label="Main">
         ${NAV.map((g) => `<div class="nav-group"><div class="nav-label">${g.group}</div>${g.items.map((it) => `<a href="#/${it.id}" class="nav-item ${route.view === it.id ? 'active' : ''}" ${route.view === it.id ? 'aria-current="page"' : ''}>${U.icon(it.icon, 18)}<span>${it.label}</span>${counts[it.id] ? `<span class="nav-count">${counts[it.id]}</span>` : ''}</a>`).join('')}</div>`).join('')}
       </nav>
@@ -56,6 +55,7 @@
     return `
       <button class="icon-btn only-mobile" data-action="menu" aria-label="Open menu">${U.icon('menu')}</button>
       <div class="crumbs">${title}</div>
+      <button class="top-search" data-action="palette" aria-label="Search">${U.icon('search', 16)}<span>Search trips, travelers, suppliers…</span><kbd>⌘K</kbd></button>
       <div class="top-actions">
         <button class="icon-btn" data-action="undo" title="Undo (⌘Z)" aria-label="Undo" ${S.canUndo() ? '' : 'disabled'}>${U.icon('undo', 18)}</button>
         <button class="icon-btn" data-action="focus" title="Focus mode" aria-label="Focus mode">${U.icon('focus', 18)}</button>
@@ -135,12 +135,13 @@
     const commands = [
       ...NAV.flatMap((g) => g.items).map((it) => ({ label: 'Go to ' + it.label, icon: it.icon, run: () => (location.hash = '#/' + it.id) })),
       { label: 'Paste an inquiry', icon: 'inbox', run: () => Nook.actions.intake() },
+      { label: 'Find cheap flights & hotels', icon: 'radar', run: () => (location.hash = '#/finder') },
       { label: 'New trip', icon: 'plus', run: () => Nook.actions['new-trip']() },
       { label: 'New traveler', icon: 'plus', run: () => Nook.actions['new-traveler']() },
       { label: 'New supplier', icon: 'plus', run: () => Nook.actions['new-supplier']() },
       { label: 'New task', icon: 'plus', run: () => Nook.actions['new-task']() },
       { label: 'New doc', icon: 'plus', run: () => Nook.actions['new-doc']() },
-      { label: 'Toggle lamp (theme)', icon: 'lamp', run: () => Nook.actions.theme() },
+      { label: 'Toggle light/dark', icon: 'moon', run: () => Nook.actions.theme() },
       { label: 'Focus mode', icon: 'focus', run: () => Nook.actions.focus() },
       { label: 'Settings', icon: 'settings', run: () => (location.hash = '#/settings') },
     ];
@@ -203,7 +204,7 @@
     const existing = document.getElementById('qmenu'); if (existing) { existing.remove(); return; }
     const m = document.createElement('div');
     m.className = 'menu'; m.id = 'qmenu'; m.setAttribute('role', 'menu');
-    const opts = [['intake', 'Paste an inquiry', 'inbox'], ['new-trip', 'Trip', 'map'], ['new-traveler', 'Traveler', 'users'], ['new-supplier', 'Supplier', 'building'], ['new-task', 'Task', 'checkSquare'], ['new-doc', 'Doc', 'doc']];
+    const opts = [['intake', 'Paste an inquiry', 'inbox'], ['go-finder', 'Find flights & hotels', 'radar'], ['new-trip', 'Trip', 'map'], ['new-traveler', 'Traveler', 'users'], ['new-supplier', 'Supplier', 'building'], ['new-task', 'Task', 'checkSquare'], ['new-doc', 'Doc', 'doc']];
     m.innerHTML = opts.map(([a, l, i]) => `<button class="menu-item" data-action="${a}" role="menuitem">${U.icon(i, 16)} ${l}</button>`).join('');
     document.body.appendChild(m);
     m.addEventListener('click', (e) => { if (e.target.closest('.menu-item')) setTimeout(() => m.remove(), 0); });
@@ -225,6 +226,7 @@
     undo() { if (S.undo()) U.toast('Undone'); },
     menu() { document.body.classList.toggle('nav-open'); },
     'quick-menu': (el) => quickMenu(el),
+    'go-finder': (el) => { location.hash = '#/finder' + (el && el.dataset && el.dataset.id ? '/' + el.dataset.id : ''); },
     'ai-toggle': () => setCopilot(!copilotOpen),
     'ai-close': () => setCopilot(false),
     'ai-clear': () => { Nook.ai.clear(); setCopilot(true); },
@@ -256,11 +258,13 @@
     if (document.getElementById('modal') || document.getElementById('palette')) return;
     if (e.key === 'c' && !mod && !e.altKey) { e.preventDefault(); Nook.actions['new-task'](); }
     if (e.key === 'i' && !mod && !e.altKey) { e.preventDefault(); Nook.actions.intake(); }
+    if (e.key === 'f' && !mod && !e.altKey) { e.preventDefault(); location.hash = '#/finder'; }
   });
 
   // ---------- boot ----------
   function boot() {
     applyTheme();
+    if (Nook.deals && !document.getElementById('nook-cities')) document.body.insertAdjacentHTML('beforeend', `<datalist id="nook-cities">${Nook.deals.CITIES.map((c) => `<option value="${U.esc(c.name)}">${U.esc(c.code + ' · ' + c.country)}</option>`).join('')}</datalist>`);
     if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render());
     S.runScheduledAutomations();
     S.subscribe((ch) => {

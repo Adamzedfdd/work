@@ -12,11 +12,20 @@
       <li class="action-item">
         <span class="action-ic ${a.tone ? 'tone-ic-' + a.tone : ''}">${U.icon(a.icon, 16)}</span>
         <a class="action-main" href="${a.link}"><b>${U.esc(a.title)}</b><small>${U.esc(a.detail)}</small></a>
-        ${a.ai ? `<button class="btn btn-soft btn-sm" data-action="ask-ai" data-q="${U.esc(a.ai)}" title="Draft with AI">${U.icon('sparkle', 14)} Draft</button>` : ''}
+        ${a.ai ? `<button class="btn btn-ghost btn-sm" data-action="ask-ai" data-q="${U.esc(a.ai)}" title="Draft with AI">${U.icon('sparkle', 14)} Draft</button>` : ''}
         ${a.taskId ? `<button class="btn btn-ghost btn-sm" data-action="task-done" data-id="${a.taskId}" title="Mark done">${U.icon('check', 14)}</button>` : ''}
       </li>`).join('')}</ul>` : U.empty('All calm', 'Nothing needs you right now. Plan something lovely.');
   }
   Nook.views.homeActions = actionList;
+
+  function watchMini(list) {
+    return `<ul class="watch-mini">${list.map((o) => `
+      <li><a href="#/finder/${o.trip.id}">
+        <span class="offer-ic">${U.icon(o.kind === 'hotel' ? 'bed' : o.kind === 'flight' ? 'plane' : 'tag', 15)}</span>
+        <span class="grow"><b>${U.esc(o.title)}</b><small class="muted">${U.esc(o.trip.title)} · checked ${o.d.stale === 0 ? 'today' : o.d.stale + 'd ago'}</small></span>
+        <span class="offer-price"><b>${U.money(o.price)}</b>${o.d.change ? `<span class="delta ${o.d.change < 0 ? 'down' : 'up'}">${o.d.change < 0 ? '▼' : '▲'} ${U.money(Math.abs(o.d.change))}</span>` : '<span class="delta flat">steady</span>'}</span>
+      </a></li>`).join('')}</ul>`;
+  }
 
   Nook.views.home = {
     render() {
@@ -31,44 +40,74 @@
       const goalPct = goal ? Math.round((k.sales / goal) * 100) : 0;
       const today = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 
+      const year = new Date().getFullYear();
+      const trend = I.salesByMonth(12);
+      const thisMonth = trend[trend.length - 1];
+      const watch = Nook.deals.watchlist();
+      const openInq = st.trips.filter((t) => t.stage === 'inquiry').length;
+      const qa = (action, iconName, label, attrs = '') => `<button class="qa" data-action="${action}" ${attrs}><span class="qa-ic">${U.icon(iconName, 19)}</span><span>${label}</span></button>`;
+
       const html = `
-        <section class="hero">
-          <div class="hero-text">
+        <section class="desk-head">
+          <div>
             <p class="eyebrow">${U.esc(today)}</p>
-            <h1 class="display">${I.greeting()}${name ? ', ' + U.esc(name) : ''}.</h1>
-            <div class="brief">${U.md(I.brief())}</div>
-            <div class="row gap-8 wrap mt-12">
-              <button class="btn btn-primary" data-action="intake">${U.icon('inbox', 16)} Paste an inquiry</button>
-              <button class="btn btn-ghost" data-action="ask-ai" data-q="Give me my morning brief: who is traveling, what departs soon, what money is due in or out, and the three things I should do today.">${U.icon('sparkle', 16)} ${Nook.ai.online ? 'Brief me with AI' : 'Ask the copilot'}</button>
-            </div>
+            <h1 class="display">${I.greeting()}${name ? ', ' + U.esc(name) : ''}</h1>
+          </div>
+          <div class="qa-row" role="group" aria-label="Quick actions">
+            ${qa('intake', 'inbox', 'Inquiry')}
+            ${qa('go-finder', 'radar', 'Find deals')}
+            ${qa('new-trip', 'plus', 'New trip')}
+            ${qa('ai-toggle', 'sparkle', 'Copilot')}
           </div>
         </section>
 
-        <section class="tiles">
-          ${tile('Booked this year', U.money(k.sales, { compact: true }), goal ? `${goalPct}% of ${U.money(goal, { compact: true })} goal · ${k.bookings} trips` : `${k.bookings} trips`, 'suitcase', `<div class="tile-spark">${C.spark(sales.map((r) => r.sell))}</div>`)}
-          ${tile('Gross profit', U.money(k.profit, { compact: true }), `${k.margin}% average margin`, 'coin')}
-          ${tile('On the road', String(k.onRoadTravelers), `${k.onRoadTrips} trip${k.onRoadTrips === 1 ? '' : 's'} · ${k.departing30} departing in 30 days`, 'plane')}
-          ${tile('Clients owe', U.money(k.receivable, { compact: true }), k.overdue ? `<span class="tone-bad">${U.money(k.overdue, { compact: true })} overdue</span>` : 'nothing overdue', 'wallet')}
+        <section class="desk-top">
+          <div class="balance-card">
+            <div class="bc-head">
+              <span class="bc-label">Booked in ${year}</span>
+              <span class="bc-pill">${k.bookings} trips</span>
+            </div>
+            <div class="bc-amount">${U.money(k.sales)}</div>
+            <div class="bc-sub">${thisMonth.sell ? `<span class="bc-up">+${U.money(thisMonth.sell, { compact: true })}</span> this month` : 'Nothing booked yet this month'}${goal ? ` · ${goalPct}% of the ${U.money(goal, { compact: true })} goal` : ''}</div>
+            ${goal ? `<div class="bc-goal"><span style="width:${Math.min(100, goalPct)}%"></span></div>` : ''}
+            ${C.area(trend.map((m) => ({ label: m.label, value: Math.round(m.sell), tip: `${m.label}: ${U.money(m.sell)} booked · ${m.count} trip${m.count === 1 ? '' : 's'}` })), { label: 'Sales booked by month, last 12 months', height: 130 })}
+            <div class="bc-stats">
+              <a href="#/reports"><small>Gross profit</small><b>${U.money(k.profit, { compact: true })}</b><span>${k.margin}% margin</span></a>
+              <a href="#/finance"><small>Clients owe</small><b>${U.money(k.receivable, { compact: true })}</b><span class="${k.overdue ? 'bc-bad' : ''}">${k.overdue ? U.money(k.overdue, { compact: true }) + ' overdue' : 'nothing overdue'}</span></a>
+              <a href="#/finance"><small>Due to suppliers</small><b>${U.money(k.payable30, { compact: true })}</b><span>next 30 days</span></a>
+            </div>
+          </div>
+
+          <div class="card today-card">
+            <div class="card-head"><h2>Today</h2><button class="link" data-action="ask-ai" data-q="Give me my morning brief: who is traveling, what departs soon, what money is due in or out, and the three things I should do today.">${U.icon('sparkle', 14)} ${Nook.ai.online ? 'Brief me' : 'Ask'}</button></div>
+            <div class="today-stats">
+              <a href="#/calendar"><b>${k.onRoadTravelers}</b><span>on the road</span></a>
+              <a href="#/calendar"><b>${k.departing30}</b><span>departing in 30 days</span></a>
+              <a href="#/trips"><b>${openInq}</b><span>open inquir${openInq === 1 ? 'y' : 'ies'}</span></a>
+              <a href="#/finder"><b>${watch.length}</b><span>prices watched</span></a>
+            </div>
+            <div class="brief">${U.md(I.brief())}</div>
+          </div>
         </section>
 
-        <section class="grid-2">
+        <section class="grid-desk">
           <div class="card">
-            <div class="card-head"><h2>${U.icon('sparkle', 18)} Needs you</h2><span class="muted small">Ranked by urgency and value</span></div>
+            <div class="card-head"><h2>Needs you</h2><span class="muted small">Ranked by urgency and value</span></div>
             ${actionList(acts)}
           </div>
           <div class="stack">
             <div class="card">
-              <div class="card-head"><h2>${U.icon('plane', 18)} On the road now</h2><a class="link" href="#/calendar">Calendar ${U.icon('arrowRight', 14)}</a></div>
+              <div class="card-head"><h2>On the road</h2><a class="link" href="#/calendar">Calendar ${U.icon('arrowRight', 14)}</a></div>
               ${road.length ? road.map((r) => `
                 <a class="road-card" href="#/trips/${r.trip.id}">
-                  <div class="road-top"><b>${U.esc(r.trip.destination)}</b><span class="chip chip-sm">Day ${r.day} of ${r.of}</span></div>
+                  <div class="road-top"><b>${U.esc(r.trip.destination)}</b><span class="chip chip-sm chip-accent">Day ${r.day} of ${r.of}</span></div>
                   <div class="muted small">${U.esc(travelerNames(r.trip).join(', '))} · home ${U.dueLabel(r.trip.end)}</div>
                   <div class="road-progress"><span style="width:${Math.min(100, Math.round((r.day / r.of) * 100))}%"></span></div>
                   ${r.todayItems.length ? `<ul class="road-today">${r.todayItems.map((i) => `<li>${U.icon(S.itemType(i.type).icon, 13)} ${U.esc(i.title)}${i.detail ? ` <span class="muted">· ${U.esc(i.detail)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="muted small">A free day. No bookings today.</p>'}
                 </a>`).join('') : U.empty('Everyone is home', 'No one is traveling today.')}
             </div>
             <div class="card">
-              <div class="card-head"><h2>${U.icon('calendar', 18)} Departing soon</h2><span class="muted small">Next 45 days</span></div>
+              <div class="card-head"><h2>Departing soon</h2><span class="muted small">Next 45 days</span></div>
               ${deps.length ? `<ul class="dep-list">${deps.map((t) => { const r = I.readiness(t); return `
                 <li><a href="#/trips/${t.id}" class="dep-row">
                   <span class="dep-date"><b>${U.date(t.start, { day: 'numeric' })}</b><small>${U.date(t.start, { month: 'short' })}</small></span>
@@ -80,9 +119,9 @@
         </section>
 
         <section class="grid-2">
-          <div class="card">
-            <div class="card-head"><h2>${U.icon('trend', 18)} Bookings by month</h2><span class="legend"><i class="lg lg-solid"></i>Gross profit<i class="lg lg-ghost"></i>Sales</span></div>
-            ${C.bars(sales.map((m) => ({ label: m.label, value: Math.round(m.profit), ghost: Math.round(m.sell) })), { label: 'Sales and gross profit by booking month', height: 200, tip: (d) => `${d.label}: ${U.money(d.ghost)} sales · ${U.money(d.value)} profit` })}
+          <div class="card flush">
+            <div class="card-head pad"><h2>Price watch</h2><a class="link" href="#/finder">Find deals ${U.icon('arrowRight', 14)}</a></div>
+            ${watch.length ? Nook.views.watchRows ? watchMini(watch.slice(0, 5)) : '' : `<div class="pad">${U.empty('No prices watched', 'Watch fares and hotel rates from Find deals and they show up here with every change.')}</div>`}
           </div>
           <div class="card">
             <div class="card-head"><h2>Recently</h2></div>

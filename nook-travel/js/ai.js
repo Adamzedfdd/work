@@ -20,7 +20,7 @@
   const STAGE_IDS = ['inquiry', 'proposal', 'booked', 'ready', 'traveling', 'completed', 'lost'];
   const ITEM_TYPES = ['flight', 'hotel', 'transfer', 'activity', 'cruise', 'insurance', 'other'];
   const DATE = { type: 'string', description: 'YYYY-MM-DD' };
-  const WRITE_TOOLS = new Set(['create_task', 'complete_task', 'create_traveler', 'create_trip', 'update_trip', 'add_itinerary_items', 'update_itinerary_item', 'record_payment', 'set_visa_status', 'log_activity', 'create_doc']);
+  const WRITE_TOOLS = new Set(['create_task', 'complete_task', 'create_traveler', 'create_trip', 'update_trip', 'add_itinerary_items', 'update_itinerary_item', 'record_payment', 'set_visa_status', 'log_activity', 'create_doc', 'save_offer']);
   const tools = [
     { name: 'search_workspace', description: 'Search trips, travelers, suppliers, tasks and docs by words. Returns matches with ids. Use it to find an id before reading or changing a record.', input_schema: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] } },
     { name: 'get_record', description: 'Read one record in full. For trips this includes the itinerary items, pricing, payment schedule and readiness checks.', input_schema: { type: 'object', properties: { collection: { type: 'string', enum: ['trips', 'travelers', 'suppliers', 'tasks', 'docs'] }, id: { type: 'string' } }, required: ['collection', 'id'] } },
@@ -34,6 +34,8 @@
     { name: 'create_task', description: 'Create a to-do, optionally linked to a trip.', input_schema: { type: 'object', properties: { title: { type: 'string' }, due: DATE, priority: { type: 'string', enum: ['low', 'medium', 'high'] }, assignee_id: { type: 'string', description: 'Team member id, e.g. u_me' }, trip_id: { type: 'string' } }, required: ['title'] } },
     { name: 'log_activity', description: 'Log a call, email, meeting or note on a trip.', input_schema: { type: 'object', properties: { trip_id: { type: 'string' }, type: { type: 'string', enum: ['call', 'email', 'meeting', 'note'] }, text: { type: 'string' } }, required: ['trip_id', 'type', 'text'] } },
     { name: 'complete_task', description: 'Mark a task as done.', input_schema: { type: 'object', properties: { task_id: { type: 'string' } }, required: ['task_id'] } },
+    { name: 'find_deals', description: 'Estimate flight fares and hotel rates for a trip or an ad-hoc search, check them against the client\'s budget at the agency markup, list partner suppliers that fit, and return links that open live searches (Google Flights, Skyscanner, Kayak, Booking.com, Expedia, Hotels.com). Estimates come from a model of typical prices, not live inventory: say so when you quote them. Pass trip_id to start from a trip\'s dates, party and budget; any other field overrides it.', input_schema: { type: 'object', properties: { trip_id: { type: 'string' }, from: { type: 'string', description: 'City, country or IATA code' }, to: { type: 'string', description: 'City, country or IATA code' }, depart: DATE, return: DATE, adults: { type: 'integer' }, children: { type: 'integer' }, cabin: { type: 'string', enum: ['economy', 'premium', 'business', 'first'] }, city: { type: 'string', description: 'Where to stay' }, checkin: DATE, checkout: DATE, rooms: { type: 'integer' }, stars: { type: 'integer', enum: [3, 4, 5] }, board: { type: 'string', enum: ['room', 'breakfast', 'half', 'all'] }, budget: { type: 'number', description: 'The client\'s total budget (the offer)' } } } },
+    { name: 'save_offer', description: 'Save a fare or hotel offer to a trip\'s price watchlist so the team can recheck it and add it to the itinerary later. Price is the total for the whole party in the agency currency.', input_schema: { type: 'object', properties: { trip_id: { type: 'string' }, kind: { type: 'string', enum: ['flight', 'hotel', 'other'] }, title: { type: 'string' }, price: { type: 'number' }, detail: { type: 'string' }, source: { type: 'string', description: 'Where it was found, e.g. Skyscanner' }, url: { type: 'string', description: 'https link to the offer' } }, required: ['trip_id', 'kind', 'title', 'price'] } },
     { name: 'create_doc', description: 'Save a markdown document to the team wiki (proposals, packing lists, destination notes).', input_schema: { type: 'object', properties: { title: { type: 'string' }, body: { type: 'string' } }, required: ['title', 'body'] } },
   ];
 
@@ -175,6 +177,31 @@
         const tk = S().update('tasks', input.task_id, { status: 'done' });
         return tk ? { text: 'ok', summary: `Completed "${tk.title}"`, link: '#/tasks' } : { text: 'Task not found', error: true };
       }
+      case 'find_deals': {
+        const D = Nook.deals;
+        const t = input.trip_id ? trip(input.trip_id) : null;
+        const base = t ? D.fromTrip(t) : { from: S().state.settings.homeAirport, adults: 2, children: 0, cabin: 'economy', rooms: 1, stars: 4, board: 'breakfast', markup: S().state.settings.markup };
+        const p = Object.assign({}, base, ...Object.entries(input).filter(([k, v]) => k !== 'trip_id' && v != null && v !== '').map(([k, v]) => ({ [k]: v })));
+        if (!p.city && p.to) p.city = p.to;
+        if (!p.checkin) p.checkin = p.depart;
+        if (!p.checkout) p.checkout = p.return;
+        const f = D.flight(p), h = D.stay(p);
+        const fit = D.fit({ budget: p.budget, markup: p.markup, tripType: p.tripType, flight: f, stay: h });
+        const out = {
+          note: 'Estimates from typical fares and rates, not live prices. Use the links to check live availability.',
+          flight: f.ok ? { route: `${f.from.name} (${f.from.code}) → ${f.to.name} (${f.to.code})`, km: f.km, cabin: f.cabinName, round_trip: f.roundTrip, per_adult: f.per, party_total: f.total } : { unavailable: f.reason },
+          stay: h.ok ? { city: h.city.name, nights: h.nights, rooms: h.rooms, stars: h.stars, board: h.boardName, per_night: h.per, total: h.total, per_night_by_stars: h.byStars } : { unavailable: h.reason },
+          budget_fit: fit.budget ? { offer: fit.budget, markup_pct: fit.markup, net_to_spend: Math.round(fit.net), flights_target: Math.round(fit.target.flights), stays_target: Math.round(fit.target.stays), flights: fit.flights.verdict, stays: fit.stays.verdict, max_per_night: Math.round(fit.stays.maxNight), overall: fit.overall } : 'no budget given',
+          live_search: [...(f.ok || p.to ? D.flightLinks(p) : []), ...(p.city ? D.stayLinks(p) : [])],
+          partners: [...D.partners('airline', p), ...D.partners('hotel', Object.assign({}, p, { est: h.ok ? h.total.typical : 0 }))].map((x) => ({ id: x.supplier.id, name: x.supplier.name, type: x.supplier.type, commission: x.supplier.commission, est_commission: x.earn })),
+        };
+        return { text: JSON.stringify(out), summary: `Priced ${f.ok ? f.from.code + '→' + f.to.code : ''}${f.ok && h.ok ? ' + ' : ''}${h.ok ? h.nights + ' nights in ' + h.city.name : ''}`.trim() || 'Ran the deal finder', link: '#/finder' + (t ? '/' + t.id : '') };
+      }
+      case 'save_offer': {
+        const t = trip(input.trip_id);
+        const o = Nook.deals.addOffer(t.id, input);
+        return { text: JSON.stringify({ ok: true, id: o.id }), summary: `Watching "${o.title}" at ${U().money(o.price)}`, link: '#/trips/' + t.id };
+      }
       case 'create_doc': {
         const d = S().add('docs', { title: input.title, body: input.body, pinned: false, updatedAt: now });
         return { text: JSON.stringify({ ok: true, id: d.id }), summary: `Saved doc "${d.title}"`, link: '#/docs/' + d.id };
@@ -194,6 +221,7 @@ How to work:
 - Itineraries: realistic pacing, travel time between places, a rest day on long trips, specific named experiences. Price items as totals for the whole party. Prefer suppliers already in the workspace when they fit.
 - Entry rules, visas and health requirements change: give your best understanding, then tell the user to confirm on the official government source before advising the client.
 - Client messages: personal and specific (names, dates, the trip's highlights). No sales templates.
+- Flights and hotels: find_deals gives modelled estimates, budget fit and live-search links; never present an estimate as a live price.${MODE === 'api' ? ' You can also use web_search for current fares and hotel rates: cite the source and the date, and note prices change.' : ''} Save promising offers with save_offer.
 - Money is in ${st.settings.currency}. Today is ${new Date().toISOString().slice(0, 10)}. The current user is team member "u_me".
 
 Workspace snapshot (JSON):
@@ -215,6 +243,8 @@ ${JSON.stringify(I().contextSnapshot())}`;
       if (signal) signal.addEventListener('abort', () => done(false, '<span class="chip">Stopped</span>'));
     });
   }
+
+  const WEB_SEARCH = { type: 'web_search_20260209', name: 'web_search', max_uses: 6 };
 
   // ---------- backends ----------
   let samplePromise = null, sampleFn = null, sdk = null;
@@ -279,7 +309,7 @@ ${JSON.stringify(I().contextSnapshot())}`;
     for (let round = 0; round < 8; round++) {
       const stream = client.beta.messages.stream({
         model: st.settings.model || 'claude-opus-5-5', max_tokens: 16000, system: systemPrompt(),
-        tools: tools.map((t) => Object.assign({ eager_input_streaming: true }, t)), messages: msgs,
+        tools: [...tools.map((t) => Object.assign({ eager_input_streaming: true }, t)), WEB_SEARCH], messages: msgs,
         output_config: { effort: 'medium' }, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
       });
       const abort = () => stream.abort();
@@ -343,6 +373,63 @@ ${JSON.stringify(I().contextSnapshot())}`;
       return (await sample(prompt, { signal, onText, cache: false })).text;
     }
     return chat([{ role: 'user', content: prompt }], { signal, onText });
+  }
+
+  /** Offers for a search. API key: Claude searches the web (live, with sources).
+   *  Artifact: Claude suggests specific places and routings from its knowledge (not live). */
+  async function liveOffers(p, { signal } = {}) {
+    const st = S().state;
+    const cur = st.settings.currency;
+    const brief = `Flights: ${p.from || '?'} → ${p.to || '?'}, depart ${p.depart || '?'}${p.return ? ', return ' + p.return : ', one way'}, ${p.adults} adult(s)${p.children ? ' + ' + p.children + ' child(ren)' : ''}, ${p.cabin || 'economy'}.
+Stay: ${p.city || p.to || '?'}, ${p.checkin || p.depart} to ${p.checkout || p.return}, ${p.rooms || 1} room(s), ${p.stars || 4}-star, ${p.board || 'any board'}.
+Client budget for the whole trip: ${p.budget ? p.budget + ' ' + cur : 'not given'}. Agency markup ${p.markup || 0}%, so keep net costs well inside it.`;
+    const shape = `Reply with only this JSON: {"offers":[{"kind":"flight"|"hotel","title":"airline + routing, or hotel name + room","detail":"times, stops, baggage, board, area, cancellation","price":number (total for the whole party in ${cur}; convert if needed),"price_note":"e.g. per person x2, taxes included","source":"site or company name","url":"https:// link to the page"}],"note":"one sentence on how fresh and reliable these prices are"}. 3 to 6 offers, cheapest sensible ones first, at least one flight and one hotel when both were asked for.`;
+    const clean = (v) => ({ live: MODE === 'api', note: String((v && v.note) || ''), offers: (Array.isArray(v && v.offers) ? v.offers : []).filter((o) => o && o.title && isFinite(+o.price) && +o.price > 0).slice(0, 8).map((o) => ({ kind: o.kind === 'hotel' ? 'hotel' : 'flight', title: String(o.title).slice(0, 140), detail: String(o.detail || '').slice(0, 240), price: Math.round(+o.price), price_note: String(o.price_note || '').slice(0, 80), source: String(o.source || '').slice(0, 60), url: /^https:\/\//.test(o.url || '') ? String(o.url) : '' })) });
+    if (MODE === 'artifact') {
+      const v = await json(`You help a travel agent shortlist options to check. You cannot browse, so suggest specific, real airlines/routings and named hotels that suit this brief, with a realistic typical price from your knowledge. Use "url" only for the official site of the airline or hotel, otherwise "". Set "source" to "Claude estimate".\n\n${brief}\n\n${shape}`, { signal });
+      return clean(v);
+    }
+    let A;
+    try { A = (await loadSDK()).default; } catch (e) { throw bad('network', 'Couldn\'t load the Anthropic SDK.'); }
+    const client = new A({ apiKey: st.settings.apiKey, dangerouslyAllowBrowser: true });
+    const msgs = [{ role: 'user', content: `Search the web now for current, bookable prices that match this brief. Prefer the airline or hotel's own site and the big booking engines. Today is ${new Date().toISOString().slice(0, 10)}.\n\n${brief}\n\n${shape}` }];
+    let text = '';
+    for (let round = 0; round < 5; round++) {
+      let m;
+      try { m = await client.messages.stream({ model: st.settings.model || 'claude-opus-5-5', max_tokens: 16000, tools: [WEB_SEARCH], messages: msgs, output_config: { effort: 'medium' } }, { signal }).finalMessage(); }
+      catch (err) {
+        if (signal && signal.aborted) throw bad('cancelled');
+        throw bad(err instanceof A.AuthenticationError ? 'auth' : err instanceof A.RateLimitError ? 'rate_limited' : err instanceof A.APIConnectionError ? 'network' : 'upstream_error', err.message);
+      }
+      if (m.stop_reason === 'pause_turn') { msgs.push({ role: 'assistant', content: m.content }); continue; }
+      if (m.stop_reason === 'refusal') throw bad('refused');
+      text = m.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+      break;
+    }
+    const at = text.lastIndexOf('{"offers"');
+    const raw = at >= 0 ? text.slice(at) : (text.match(/\{[\s\S]*\}/) || [''])[0];
+    try { return clean(JSON.parse(raw.slice(0, raw.lastIndexOf('}') + 1))); } catch (e) { throw bad('invalid_json'); }
+  }
+
+  /** Read a pasted fare or hotel quote into {kind, title, detail, price, source}. */
+  function readQuoteLocally(text) {
+    const src = String(text || '');
+    const lines = src.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+    const amounts = [...src.matchAll(/(?:(USD|EUR|GBP|CAD|AUD|CHF|JPY|AED|\$|€|£)\s?([\d.,]+\d)|([\d.,]+\d)\s?(USD|EUR|GBP|CAD|AUD|CHF|JPY|AED|€|£))/gi)].map((m) => {
+      let n = (m[2] || m[3]).replace(/[.,](?=\d{3}(\D|$))/g, '');
+      n = n.replace(',', '.');
+      return +n;
+    }).filter((n) => isFinite(n) && n > 0);
+    const total = /total|grand|price for|all travel/i.test(src) ? Math.max(...amounts, 0) : amounts[0] || 0;
+    const kind = /\b(flight|fare|depart|arriv|airline|economy|business class|non-?stop|layover|[A-Z]{3}\s*[-–→>]\s*[A-Z]{3})\b/i.test(src) ? 'flight' : /hotel|room|night|check-?in|resort|suite|villa|breakfast/i.test(src) ? 'hotel' : 'other';
+    const source = (src.match(/\b(Skyscanner|Kayak|Google Flights|Expedia|Booking\.com|Hotels\.com|Agoda|Trip\.com|Amadeus|Sabre)\b/i) || [])[1] || '';
+    return { kind, title: (lines[0] || 'Pasted quote').slice(0, 100), detail: lines.slice(1, 3).join(' · ').slice(0, 200), price: Math.round(total), source };
+  }
+  async function readQuote(text, { signal } = {}) {
+    if (!(await available())) return Object.assign(readQuoteLocally(text), { by: 'rules' });
+    const cur = S().state.settings.currency;
+    const v = await json(`Read this travel quote that a travel agent pasted (from a GDS, a booking site or a supplier email). Reply with only JSON: {"kind":"flight"|"hotel"|"other","title":"short name, e.g. 'SFO → HND, ANA, nonstop' or 'Hotel name · room'","detail":"dates, times, stops, baggage, board, cancellation terms","price":number (total for everyone in ${cur}; convert at a typical rate if the quote is in another currency),"source":"site or supplier name or empty"}.\n\nQuote:\n${String(text).slice(0, 6000)}`, { signal });
+    return { kind: ['flight', 'hotel'].includes(v.kind) ? v.kind : 'other', title: String(v.title || 'Quote').slice(0, 140), detail: String(v.detail || '').slice(0, 240), price: Math.round(+v.price || 0), source: String(v.source || '').slice(0, 60), by: 'claude' };
   }
 
   function errorCopy(err) {
@@ -535,6 +622,6 @@ ${JSON.stringify(I().contextSnapshot())}`;
   function stop() { if (ctl) ctl.abort(); }
   function clear() { history = []; transcript.length = 0; }
 
-  Nook.ai = { MODE, ask, stop, renderPanel, clear, search, localAnswer, available, json, text, errorCopy, priceItem, validate, get busy() { return busy; }, get online() { return online(); } };
+  Nook.ai = { MODE, liveOffers, readQuote, readQuoteLocally, ask, stop, renderPanel, clear, search, localAnswer, available, json, text, errorCopy, priceItem, validate, get busy() { return busy; }, get online() { return online(); } };
   if (MODE === 'artifact') getSample();
 })();
