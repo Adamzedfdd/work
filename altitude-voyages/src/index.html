@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Altitude Voyages & Événementiel · La signature de vos émotions</title>
+  <meta name="description" content="Altitude Voyages & Événementiel, agence de voyages et d'organisation d'événements à Rabat depuis 1997 : billetterie, tourisme sur-mesure, congrès, galas, transport et catering, au Maroc et dans le monde.">
+  <meta name="theme-color" content="#070b18">
+  <meta property="og:title" content="Altitude Voyages & Événementiel · La signature de vos émotions">
+  <meta property="og:description" content="Voyages sur-mesure, billetterie aérienne et événements d'exception, au Maroc et dans le monde, depuis 1997.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/og.jpg">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="is-loading">
+  <!-- loader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="loader-mark" viewBox="0 0 64 64"><path d="M6 54 L32 10 L58 54" /><path d="M20 54 L36 28 L46 44" /><circle cx="46" cy="18" r="4" /></svg>
+      <div class="loader-word">ALTITUDE</div>
+      <div class="loader-bar"><span></span></div>
+      <div class="loader-status"><span>Préparation au décollage</span><b class="loader-pct">0 %</b></div>
+    </div>
+  </div>
+
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="cloud-pass" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- navigation -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#accueil" aria-label="Altitude Voyages & Événementiel, retour en haut">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 54 L32 10 L58 54" /><path d="M20 54 L36 28 L46 44" /><circle cx="46" cy="18" r="4" /></svg>
+      <span class="brand-word"><b>ALTITUDE</b><small>Voyages · Événementiel</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#maison">La maison</a>
+      <a href="#services">Services</a>
+      <a href="#maroc">Maroc</a>
+      <a href="#billetterie">Billetterie</a>
+      <a href="#evenements">Événements</a>
+      <a href="#monde">Le monde</a>
+    </nav>
+    <div class="nav-right">
+      <button class="sound" type="button" aria-pressed="false" aria-label="Activer l'ambiance sonore"><i></i><i></i><i></i><i></i><span>Son</span></button>
+      <a class="btn btn-sand btn-sm magnetic" href="#contact">Demander un devis</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu mobile">
+      <a href="#maison"><small>01</small>La maison</a>
+      <a href="#services"><small>02</small>Services</a>
+      <a href="#maroc"><small>03</small>Signature Maroc</a>
+      <a href="#billetterie"><small>04</small>Billetterie</a>
+      <a href="#evenements"><small>05</small>Événements</a>
+      <a href="#monde"><small>06</small>Le monde</a>
+      <a href="#contact"><small>08</small>Contact</a>
+    </nav>
+    <p class="menu-foot"><a href="tel:+212537778400">+212 537 77 84 00</a> · <a href="mailto:altitude@altitudevoyages.ma">altitude@altitudevoyages.ma</a></p>
+  </div>
+
+  <!-- altimeter -->
+  <aside class="alti" aria-hidden="true">
+    <div class="alti-scale"><div class="alti-ticks"></div><div class="alti-fill"></div></div>
+    <div class="alti-read">
+      <small>Altitude</small>
+      <b class="alti-val">0 m</b>
+      <span class="alti-place">Décollage · Erg Chebbi</span>
+      <span class="alti-coord">31.15° N · 3.97° W</span>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- 0 · HERO -->
+    <section id="accueil" class="sec hero" data-alt="0" data-place="Décollage · Erg Chebbi" data-coord="31.15° N · 3.97° W">
+      <div class="hero-inner">
+        <p class="kicker reveal"><span class="pulse"></span>Depuis 1997 · Rabat, Maroc</p>
+        <h1 class="hero-title">
+          <span class="line"><span>La signature</span></span>
+          <span class="line"><span>de vos <em>émotions</em></span></span>
+        </h1>
+        <p class="hero-sub reveal">Voyages sur-mesure, billetterie aérienne et événements d'exception, au Maroc et dans le monde entier.</p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-sand btn-lg magnetic" href="#maroc">Composer mon voyage <span class="arrow">→</span></a>
+          <a class="btn btn-glass btn-lg magnetic" href="#evenements">Organiser un événement</a>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <a class="scroll-cue" href="#maison"><span class="cue-line"><i></i></span>Défilez pour prendre de l'altitude</a>
+        <div class="hero-meta"><span>En direct · procédural</span><b>Coucher de soleil sur l'Erg Chebbi</b></div>
+      </div>
+    </section>
+
+    <!-- 1 · MAISON -->
+    <section id="maison" class="sec maison" data-alt="450" data-place="Survol des dunes" data-coord="31.20° N · 4.10° W">
+      <div class="wrap">
+        <p class="eyebrow">01 — La maison</p>
+        <p class="manifesto" data-words>Depuis 1997, Altitude compose des voyages et des événements qui portent une signature : la vôtre. Billetterie, tourisme, congrès, galas. Une seule équipe, de l'idée jusqu'au dernier détail.</p>
+        <div class="stats">
+          <div class="stat glass"><b data-count="1997" data-raw>1997</b><span>Année de création, à Rabat</span></div>
+          <div class="stat glass"><b data-count="1303">1 303</b><span>Clients satisfaits</span></div>
+          <div class="stat glass"><b data-count="56000" data-suffix="+">56 000+</b><span>Projets réalisés</span></div>
+          <div class="stat glass"><b data-count="5">5</b><span>Continents, un seul interlocuteur</span></div>
+        </div>
+        <div class="values">
+          <h3 class="values-title">Cinq valeurs guident chacune de nos décisions</h3>
+          <ol class="values-list">
+            <li><span class="v-n">01</span><b>Respect</b><p>Le fondement de toutes nos interactions.</p></li>
+            <li><span class="v-n">02</span><b>Esprit d'équipe</b><p>La synergie au service de l'excellence.</p></li>
+            <li><span class="v-n">03</span><b>Satisfaction client</b><p>Notre objectif et notre priorité absolue.</p></li>
+            <li><span class="v-n">04</span><b>Intégrité</b><p>Transparence et honnêteté dans nos actions.</p></li>
+            <li><span class="v-n">05</span><b>Innovation</b><p>Oser la créativité pour se démarquer.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · SERVICES (horizontal) -->
+    <section id="services" class="sec services" data-alt="1200" data-place="Vallée du Drâa" data-coord="30.33° N · 5.84° W">
+      <div class="services-pin">
+        <div class="wrap services-head">
+          <div>
+            <p class="eyebrow">02 — Services</p>
+            <h2 class="h2">L'expertise d'une organisation <em>sur-mesure</em></h2>
+          </div>
+          <p class="lead">Cinq métiers réunis sous un même toit, avec une attention méticuleuse portée à chaque détail.</p>
+        </div>
+        <div class="services-track">
+          <article class="svc tilt">
+            <div class="svc-top"><span class="svc-n">01</span><svg class="svc-ic" viewBox="0 0 48 48"><path d="M6 30 L42 14 M42 14 L30 36 L24 26 L14 24 Z" /><path d="M24 26 L42 14" /><path d="M8 40 H40" /></svg></div>
+            <h3>Billetterie</h3>
+            <p class="svc-tag">Partez au meilleur trajet.</p>
+            <p>Quelle que soit votre destination, nous étudions votre projet de voyage, de séjour ou de déplacement, examinons toutes les opportunités et trouvons ce qui correspond le mieux à vos souhaits et impératifs.</p>
+            <ul class="chips"><li>Vols nationaux & internationaux</li><li>Comptes entreprises</li><li>Suivi rigoureux</li></ul>
+            <a class="svc-link" href="#billetterie">Préparer un billet →</a>
+          </article>
+          <article class="svc tilt">
+            <div class="svc-top"><span class="svc-n">02</span><svg class="svc-ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" /><path d="M24 7 V12 M24 36 V41 M7 24 H12 M36 24 H41" /><path d="M30 18 L26.5 26.5 L18 30 L21.5 21.5 Z" /></svg></div>
+            <h3>Tourisme</h3>
+            <p class="svc-tag">Rêvez, nous réalisons.</p>
+            <p>Notre solide réseau nous permet de disposer de tarifs préférentiels pour une gamme très large d'établissements, au Maroc et sur les cinq continents. Des circuits sur-mesure, hors des sentiers battus.</p>
+            <ul class="chips"><li>Hôtels, riads, bivouacs</li><li>Circuits privés</li><li>Tarifs préférentiels</li></ul>
+            <a class="svc-link" href="#maroc">Composer un circuit →</a>
+          </article>
+          <article class="svc tilt">
+            <div class="svc-top"><span class="svc-n">03</span><svg class="svc-ic" viewBox="0 0 48 48"><path d="M6 40 H42" /><path d="M10 40 V22 H38 V40" /><path d="M16 22 L24 8 L32 22" /><path d="M20 40 V30 H28 V40" /></svg></div>
+            <h3>Événementiel</h3>
+            <p class="svc-tag">Conseil, créativité, logistique, coordination.</p>
+            <p>Conférences internationales, congrès, séminaires, lancements de produits, team building, mais aussi festivals et événements sportifs grand public.</p>
+            <ul class="chips"><li>Congrès & conférences</li><li>Séminaires & incentives</li><li>Festivals & sport</li></ul>
+            <a class="svc-link" href="#evenements">Voir nos réalisations →</a>
+          </article>
+          <article class="svc tilt">
+            <div class="svc-top"><span class="svc-n">04</span><svg class="svc-ic" viewBox="0 0 48 48"><path d="M6 30 L10 20 H34 L40 28 H42 V34 H6 Z" /><circle cx="14" cy="35" r="4" /><circle cx="34" cy="35" r="4" /><path d="M14 20 L16 14 H30 L33 20" /></svg></div>
+            <h3>Transport</h3>
+            <p class="svc-tag">Choisissez, nous vous transportons.</p>
+            <p>Véhicules de luxe pour les déplacements prestigieux, 4x4 pour les raids ou les chantiers, minivans et autocars pour les excursions. Nos chauffeurs professionnels garantissent sécurité, confort et ponctualité.</p>
+            <ul class="chips"><li>Véhicules de luxe</li><li>4x4 & raids</li><li>Minivans & autocars</li></ul>
+            <a class="svc-link" href="#contact">Réserver un transport →</a>
+          </article>
+          <article class="svc tilt">
+            <div class="svc-top"><span class="svc-n">05</span><svg class="svc-ic" viewBox="0 0 48 48"><path d="M6 34 H42" /><path d="M9 34 A15 15 0 0 1 39 34" /><path d="M24 19 V15 M21 15 H27" /><path d="M10 40 H38" /></svg></div>
+            <h3>Catering</h3>
+            <p class="svc-tag">Du cocktail au dîner de gala.</p>
+            <p>Des mets délicieux, une mise en place luxueuse et un service courtois. Nous gérons la totalité de l'organisation pour que vous vous consacriez entièrement à vos invités.</p>
+            <ul class="chips"><li>Cocktails & réceptions</li><li>Dîners de gala</li><li>Service complet</li></ul>
+            <a class="svc-link" href="#contact">Planifier une réception →</a>
+          </article>
+          <article class="svc svc-promise">
+            <p class="eyebrow">Notre promesse</p>
+            <p class="promise">La plus grande réactivité et un suivi rigoureux de vos dossiers, <em>partout dans le monde.</em></p>
+            <a class="btn btn-sand magnetic" href="#contact">Parlons de votre projet →</a>
+          </article>
+        </div>
+        <div class="wrap services-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- 3 · MAROC -->
+    <section id="maroc" class="sec maroc" data-alt="4167" data-place="Toubkal · Haut Atlas" data-coord="31.06° N · 7.92° W">
+      <div class="wrap maroc-head">
+        <div>
+          <p class="eyebrow">03 — Signature Maroc</p>
+          <h2 class="h2">Le Maroc, <em>vu d'en haut</em></h2>
+        </div>
+        <p class="lead">Touchez une étape pour la découvrir, ajoutez-la à votre circuit : Altitude réserve les riads, les bivouacs, les chauffeurs et les guides privés.</p>
+      </div>
+      <div class="wrap maroc-stage">
+        <div class="map3d" id="map3d">
+          <div class="map-labels"></div>
+          <p class="map-hint"><span class="hint-ic"></span>Glissez pour faire pivoter la carte</p>
+          <p class="map-sea map-sea-1">Océan Atlantique</p>
+          <p class="map-sea map-sea-2">Méditerranée</p>
+        </div>
+        <aside class="city glass" aria-live="polite"></aside>
+      </div>
+      <div class="wrap">
+        <div class="circuit glass">
+          <div class="circuit-left">
+            <p class="circuit-title">Votre circuit <span class="circuit-count">0 étape</span></p>
+            <ol class="circuit-steps"><li class="empty">Ajoutez des étapes depuis la carte pour tracer votre route.</li></ol>
+          </div>
+          <div class="circuit-right">
+            <div class="circuit-meta">
+              <div><small>Distance</small><b class="c-km">—</b></div>
+              <div><small>Route</small><b class="c-h">—</b></div>
+              <div><small>Durée conseillée</small><b class="c-n">—</b></div>
+            </div>
+            <div class="circuit-style" role="group" aria-label="Style de voyage">
+              <button type="button" class="pill on" data-style="Découverte">Découverte</button>
+              <button type="button" class="pill" data-style="Lune de miel">Lune de miel</button>
+              <button type="button" class="pill" data-style="Famille">Famille</button>
+              <button type="button" class="pill" data-style="Aventure">Aventure</button>
+              <button type="button" class="pill" data-style="Luxe">Luxe</button>
+            </div>
+            <div class="circuit-actions">
+              <button type="button" class="btn btn-glass btn-sm" data-act="circuit-clear">Effacer</button>
+              <button type="button" class="btn btn-glass btn-sm" data-act="circuit-classic">Circuit impérial</button>
+              <button type="button" class="btn btn-sand btn-sm magnetic" data-act="circuit-quote">Demander ce circuit →</button>
+            </div>
+          </div>
+        </div>
+        <p class="fine">Distances et temps de route indicatifs, calculés à vol d'oiseau avec un coefficient routier. Votre conseiller confirme l'itinéraire exact.</p>
+      </div>
+    </section>
+
+    <!-- 4 · BILLETTERIE -->
+    <section id="billetterie" class="sec billet" data-alt="11000" data-place="Altitude de croisière" data-coord="Au-dessus de l'Atlas">
+      <div class="wrap billet-grid">
+        <div class="billet-copy">
+          <p class="eyebrow">04 — Billetterie</p>
+          <h2 class="h2">Vos billets, <em>au meilleur trajet</em></h2>
+          <p class="lead">Billetterie nationale et internationale pour les particuliers et les entreprises. Nous comparons les compagnies, optimisons les correspondances et restons joignables en cas de changement.</p>
+          <ul class="ticks">
+            <li>Toutes compagnies, vols domestiques et internationaux</li>
+            <li>Comptes entreprises : facturation et suivi centralisés</li>
+            <li>Groupes, délégations et équipes sportives</li>
+            <li>Modifications et assistance en cas d'imprévu</li>
+          </ul>
+        </div>
+        <div class="billet-widget">
+          <form class="ticket glass" id="ticket" autocomplete="off">
+            <div class="t-row">
+              <label class="t-field"><span>Départ</span><select name="from"></select></label>
+              <button type="button" class="t-swap" aria-label="Inverser départ et destination">⇄</button>
+              <label class="t-field t-to"><span>Destination</span><input name="to" placeholder="Paris, Dubaï, Djeddah…" value="Paris" aria-autocomplete="list" aria-controls="t-sugg"><ul class="t-sugg" id="t-sugg" role="listbox" hidden></ul></label>
+            </div>
+            <div class="t-row">
+              <label class="t-field"><span>Aller</span><input type="date" name="out" required></label>
+              <label class="t-field"><span>Retour</span><input type="date" name="back"></label>
+            </div>
+            <div class="t-row">
+              <div class="t-field"><span>Passagers</span><div class="stepper"><button type="button" data-step="-1" aria-label="Moins">−</button><output name="pax">1</output><button type="button" data-step="1" aria-label="Plus">+</button></div></div>
+              <div class="t-field"><span>Classe</span><div class="seg" role="radiogroup"><label><input type="radio" name="cabin" value="Économie" checked><span>Éco</span></label><label><input type="radio" name="cabin" value="Affaires"><span>Affaires</span></label><label><input type="radio" name="cabin" value="Première"><span>Première</span></label></div></div>
+            </div>
+            <button class="btn btn-sand btn-block magnetic" type="submit">Préparer ma demande →</button>
+          </form>
+          <div class="pass-wrap">
+            <div class="pass tilt" id="pass">
+              <div class="pass-shine"></div>
+              <div class="pass-head"><span class="pass-brand"><svg viewBox="0 0 64 64"><path d="M6 54 L32 10 L58 54" /><path d="M20 54 L36 28 L46 44" /></svg>ALTITUDE</span><span>Carte d'embarquement</span><b class="p-cabin">Économie</b></div>
+              <div class="pass-route">
+                <div><b class="p-from">RBA</b><span class="p-from-city">Rabat</span></div>
+                <svg class="pass-path" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M4 50 Q100 -10 196 50" /><circle class="pass-plane" r="4" cx="4" cy="50" /></svg>
+                <div class="right"><b class="p-to">CDG</b><span class="p-to-city">Paris</span></div>
+              </div>
+              <div class="pass-grid">
+                <div><small>Aller</small><b class="p-out">—</b></div>
+                <div><small>Retour</small><b class="p-back">Aller simple</b></div>
+                <div><small>Passagers</small><b class="p-pax">1</b></div>
+                <div><small>Distance</small><b class="p-km">—</b></div>
+                <div><small>Vol estimé</small><b class="p-time">—</b></div>
+                <div><small>Réf.</small><b class="p-ref">ALT-0000</b></div>
+              </div>
+              <div class="pass-stub"><svg class="barcode" viewBox="0 0 200 40" preserveAspectRatio="none"></svg><span class="stamp">Demande prête</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · ÉVÉNEMENTS -->
+    <section id="evenements" class="sec events" data-alt="20000" data-place="Stratosphère · crépuscule" data-coord="Au-dessus des nuages">
+      <div class="wrap events-head">
+        <div>
+          <p class="eyebrow">05 — Événementiel</p>
+          <h2 class="h2">Des événements <em>dont on parle encore</em></h2>
+        </div>
+        <p class="lead">Institutionnels, corporate, grand public, luxe et sportifs : conseil, créativité, logistique et coordination, du premier brief à la dernière bougie.</p>
+      </div>
+      <div class="names" aria-label="Quelques références">
+        <div class="names-track">
+          <span>COP 22</span><i>✦</i><span>World Economic Forum</span><i>✦</i><span>Clinton Global Initiative</span><i>✦</i><span>Louis Vuitton</span><i>✦</i><span>Rallye Aïcha des Gazelles</span><i>✦</i><span>MedCop Climat</span><i>✦</i><span>Amadeus</span><i>✦</i><span>Women's Forum</span><i>✦</i>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Filtrer les réalisations">
+          <button type="button" class="pill on" data-cat="all">Tout</button>
+          <button type="button" class="pill" data-cat="institutionnel">Institutionnels</button>
+          <button type="button" class="pill" data-cat="corporate">Corporate</button>
+          <button type="button" class="pill" data-cat="public">Grand public</button>
+          <button type="button" class="pill" data-cat="luxe">Luxe</button>
+          <button type="button" class="pill" data-cat="sport">Sportifs</button>
+        </div>
+      </div>
+      <div class="ring-stage" id="ring" tabindex="0" aria-label="Galerie des réalisations : glissez ou utilisez les flèches">
+        <div class="ring"></div>
+        <button type="button" class="ring-nav prev" aria-label="Précédent">←</button>
+        <button type="button" class="ring-nav next" aria-label="Suivant">→</button>
+      </div>
+      <p class="ring-caption"><b class="ring-title">COP 22</b><span class="ring-cat">Institutionnel</span></p>
+    </section>
+
+    <!-- 6 · MONDE -->
+    <section id="monde" class="sec monde" data-alt="35786000" data-place="Orbite géostationnaire" data-coord="Le monde entier">
+      <div class="globe-stage" id="globe-stage"><div class="globe-labels"></div></div>
+      <div class="wrap monde-head">
+        <p class="eyebrow">06 — Le monde</p>
+        <h2 class="h2">Le Maroc est notre terrain de jeu. <em>Le monde, notre promesse.</em></h2>
+      </div>
+      <div class="wrap monde-ui">
+        <aside class="dest glass" aria-live="polite"></aside>
+        <div class="dest-bar" role="group" aria-label="Destinations"></div>
+      </div>
+    </section>
+
+    <!-- 7 · PARTENAIRES -->
+    <section id="partenaires" class="sec partners" data-alt="35786000" data-place="Orbite géostationnaire" data-coord="Le monde entier">
+      <div class="wrap partners-head">
+        <div>
+          <p class="eyebrow">07 — Partenaires</p>
+          <h2 class="h2">Ils nous font <em>confiance</em></h2>
+        </div>
+        <p class="lead">Organisations internationales, institutions, ambassades et grandes marques : Nations Unies, PNUD, OSCE, OTAN, Conseil de l'Europe, Banque européenne d'investissement, Amadeus, Louis Vuitton, Bertelsmann Stiftung…</p>
+      </div>
+      <div class="marquee">
+        <div class="marquee-row" data-row="0"></div>
+        <div class="marquee-row reverse" data-row="1"></div>
+      </div>
+    </section>
+
+    <!-- 8 · CONTACT -->
+    <section id="contact" class="sec contact" data-alt="0" data-place="Atterrissage · Rabat Agdal" data-coord="34.00° N · 6.85° W">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">08 — Atterrissage</p>
+          <h2 class="h2">Votre prochain départ <em>commence ici</em></h2>
+          <p class="lead">Dites-nous où vous voulez aller, ou ce que vous voulez célébrer. Un conseiller vous répond avec une proposition sur-mesure.</p>
+          <ul class="coords">
+            <li><small>Agence</small><a href="https://www.google.com/maps/search/?api=1&query=Altitude+Voyages+Avenue+de+France+Agdal+Rabat" target="_blank" rel="noopener">M6, Résidence Rif, avenue de France<br>Agdal, Rabat 10106</a></li>
+            <li><small>Téléphone</small><a href="tel:+212537778400">+212 537 77 84 00</a></li>
+            <li><small>E-mail</small><a href="mailto:altitude@altitudevoyages.ma">altitude@altitudevoyages.ma</a></li>
+          </ul>
+        </div>
+        <form class="contact-form glass" id="contact-form">
+          <div class="tabs" role="tablist" aria-label="Type de projet">
+            <button type="button" role="tab" class="tab on" data-type="Voyage sur-mesure" aria-selected="true">Voyage</button>
+            <button type="button" role="tab" class="tab" data-type="Événement" aria-selected="false">Événement</button>
+            <button type="button" role="tab" class="tab" data-type="Billetterie" aria-selected="false">Billet</button>
+            <button type="button" role="tab" class="tab" data-type="Transport / Catering" aria-selected="false">Transport · Catering</button>
+          </div>
+          <div class="f-row">
+            <label class="f"><input name="name" required placeholder=" " autocomplete="name"><span>Nom complet</span></label>
+            <label class="f"><input name="phone" type="tel" placeholder=" " autocomplete="tel"><span>Téléphone</span></label>
+          </div>
+          <label class="f"><input name="email" type="email" required placeholder=" " autocomplete="email"><span>E-mail</span></label>
+          <div class="f-row f-extra" data-for="Événement" hidden>
+            <label class="f"><input name="guests" type="number" min="1" placeholder=" "><span>Nombre d'invités</span></label>
+            <label class="f"><input name="city" placeholder=" "><span>Ville ou lieu</span></label>
+          </div>
+          <label class="f"><textarea name="message" rows="5" required placeholder=" "></textarea><span>Votre projet</span></label>
+          <button class="btn btn-sand btn-block magnetic" type="submit">Préparer ma demande →</button>
+          <div class="sent" hidden>
+            <p><b>Votre demande est prête.</b> Envoyez-la par e-mail en un clic, ou appelez-nous : un conseiller vous répond.</p>
+            <div class="sent-actions"><a class="btn btn-sand btn-sm" data-mail href="#">Envoyer l'e-mail</a><a class="btn btn-glass btn-sm" href="tel:+212537778400">Appeler l'agence</a><button type="button" class="btn btn-glass btn-sm" data-copy>Copier</button></div>
+          </div>
+        </form>
+      </div>
+      <footer class="foot wrap">
+        <div class="foot-brand"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 54 L32 10 L58 54" /><path d="M20 54 L36 28 L46 44" /><circle cx="46" cy="18" r="4" /></svg><span><b>ALTITUDE</b> Voyages & Événementiel</span></div>
+        <p>© 2026 Altitude Voyages & Événementiel · Rabat, depuis 1997</p>
+        <p class="foot-note">Concept de refonte · prototype interactif</p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="lightbox" hidden>
+    <button type="button" class="lb-close" aria-label="Fermer">×</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </div>
+
+  <noscript><p class="noscript">Cette expérience utilise JavaScript et WebGL. Appelez-nous au +212 537 77 84 00.</p></noscript>
+  <script src="assets/app.js"></script>
+</body>
+</html>

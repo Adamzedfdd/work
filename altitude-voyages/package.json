@@ -1,0 +1,24 @@
+{
+  "name": "altitude-voyages-concept",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Altitude Voyages & Événementiel — interactive 3D website concept",
+  "scripts": {
+    "geo": "node tools/geo.mjs",
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch",
+    "serve": "npx --yes serve dist -l 5173"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "lenis": "1.1.13",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "5.1.0",
+    "@fontsource/instrument-serif": "5.1.0",
+    "esbuild": "0.24.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}
