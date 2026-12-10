@@ -71,6 +71,7 @@ document.addEventListener('click', (e) => {
 let world = null;
 try {
   world = createWorld($('#world'), { lowPower, reducedMotion });
+  document.body.classList.add('cabin');
 } catch (err) {
   console.warn('WebGL indisponible', err);
   document.body.classList.add('no-webgl');
@@ -134,6 +135,13 @@ burger.addEventListener('click', () => {
 });
 const partners = $('#partenaires');
 let lastY = 0, behind = false, docHidden = false, paused = false;
+const light = { navP: false, altiP: false, cabin: !!world };
+const cursorEl = $('.cursor');
+function applyLight() {
+  nav.classList.toggle('light', light.navP || light.cabin);
+  alti.classList.toggle('light', light.altiP || light.cabin);
+  cursorEl.classList.toggle('dark', light.cabin);
+}
 function syncPause() { const p = behind || docHidden; if (p !== paused) { paused = p; world?.pause(p); } }
 function onScroll() {
   const y = scrollY;
@@ -142,8 +150,10 @@ function onScroll() {
   if (y < lastY - 2) nav.classList.remove('hide');
   lastY = y;
   const r = partners.getBoundingClientRect();
-  nav.classList.toggle('light', r.top < 40 && r.bottom > 40);
-  alti.classList.toggle('light', r.top < innerHeight / 2 && r.bottom > innerHeight / 2);
+  light.navP = r.top < 40 && r.bottom > 40;
+  light.altiP = r.top < innerHeight / 2 && r.bottom > innerHeight / 2;
+  applyLight();
+  world?.setWindow(y / (innerHeight * 0.78));
   behind = r.top <= 0 && r.bottom >= innerHeight; // the flight is fully hidden behind the ivory section
   syncPause();
   const s = stageAt(y);
@@ -161,6 +171,12 @@ function setupReveals() {
     .from('.hero-foot', { opacity: 0, duration: 1 }, 0.8)
     .from('.nav', { opacity: 0, y: -20, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.2)
     .from('.alti', { opacity: 0, duration: 1.2, ease: 'power2.out', clearProps: 'opacity' }, 0.5);
+
+  // hero copy drifts up and fades as we lean into the window
+  if (world) {
+    gsap.to('.hero-inner', { y: -110, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#accueil', start: 'top top', end: () => `+=${innerHeight * 0.62}`, scrub: true } });
+    gsap.to('.hero-foot', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '#accueil', start: 'top top', end: () => `+=${innerHeight * 0.25}`, scrub: true } });
+  }
 
   // headings: word masks
   $$('.sec:not(.hero) .h2').forEach((h) => {
@@ -223,6 +239,56 @@ function setupSound() {
   return amb;
 }
 
+// ---------------------------------------------------------------- the cabin window
+function setupWindow() {
+  if (!world) return { open() {} };
+  const hit = $('.win-hit'), hint = $('.win-hint');
+  const shade = { v: 1 };
+  const set = (v) => { shade.v = Math.max(0, Math.min(1, v)); world.setShade(shade.v); };
+  const animateTo = (v, d = 1.1) => gsap.to(shade, { v, duration: d, ease: 'power3.inOut', overwrite: true, onUpdate: () => set(shade.v) });
+  let hinted = false;
+  const dismiss = () => { if (!hinted) { hinted = true; hint.classList.remove('show'); } };
+  function layout() {
+    const r = world.windowRect, pad = r.bez * 0.5;
+    Object.assign(hit.style, { left: `${r.cx - r.hw - pad}px`, top: `${r.cy - r.hh - pad}px`, width: `${(r.hw + pad) * 2}px`, height: `${(r.hh + pad) * 2}px`, borderRadius: `${r.r + pad}px` });
+    Object.assign(hint.style, { left: `${r.cx}px`, top: `${r.cy + r.hh + r.bez + (innerWidth < 900 ? -16 : 16)}px` });
+    document.documentElement.style.setProperty('--win-bottom', `${Math.round(r.cy + r.hh + r.bez)}px`);
+  }
+  layout();
+  window.addEventListener('resize', layout);
+  let drag = null;
+  hit.addEventListener('pointerdown', (e) => {
+    drag = { y: e.clientY, v: shade.v, moved: false, mouse: e.pointerType === 'mouse', id: e.pointerId };
+    if (drag.mouse) { hit.setPointerCapture(e.pointerId); gsap.killTweensOf(shade); }
+  });
+  hit.addEventListener('pointermove', (e) => {
+    if (!drag || !drag.mouse) return;
+    const dy = e.clientY - drag.y;
+    if (Math.abs(dy) > 4) drag.moved = true;
+    if (drag.moved) { set(drag.v + dy / (world.windowRect.hh * 1.9)); dismiss(); }
+  });
+  const end = () => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (!d.moved) { animateTo(shade.v > 0.5 ? 0.05 : 1); dismiss(); } else if (shade.v < 0.04) animateTo(0, 0.3);
+  };
+  hit.addEventListener('pointerup', end);
+  hit.addEventListener('pointercancel', () => { drag = null; });
+  hit.addEventListener('click', (e) => { if (e.detail === 0) { animateTo(shade.v > 0.5 ? 0.05 : 1); dismiss(); } }); // keyboard
+  return {
+    open() {
+      if (reducedMotion) set(0.05); else gsap.to(shade, { v: 0.05, duration: 1.9, delay: 0.45, ease: 'power3.inOut', onUpdate: () => set(shade.v) });
+      setTimeout(() => { if (!hinted && scrollY < 40) hint.classList.add('show'); }, 2600);
+      window.addEventListener('scroll', dismiss, { once: true, passive: true });
+    },
+    sync(win) {
+      const live = win < 0.12;
+      hit.classList.toggle('off', !live);
+      hit.tabIndex = live ? 0 : -1;
+    },
+  };
+}
+
 // ---------------------------------------------------------------- pointer → camera
 function setupPointer() {
   if (!world) return;
@@ -251,14 +317,24 @@ async function boot() {
   const amb = setupSound();
   setupPointer();
 
-  const cloud = $('.cloud-pass');
+  const cloud = $('.cloud-pass'), vignette = $('.vignette');
+  const cabinWindow = setupWindow();
   if (world) {
     const mondeUpdate = initMonde({ world, prefill });
+    let lastWin = -1;
     world.onFrame((k, s) => {
       updateHud(s);
       mondeUpdate(k);
-      cloud.style.opacity = (Math.max(0, 1 - Math.abs(s - 3.55) / 0.2) * 0.7).toFixed(3);
+      // white-out whenever the camera passes through the cloud deck
+      cloud.style.opacity = (s < 5.8 && k.win > 0.9 ? Math.max(0, 1 - Math.abs(k.y - 1900) / 170) * 0.72 : 0).toFixed(3);
       amb.setStage(s);
+      if (Math.abs(k.win - lastWin) > 0.002 || (k.win === 1 && lastWin !== 1)) {
+        lastWin = k.win;
+        vignette.style.opacity = Math.min(1, k.win * 1.4).toFixed(3);
+        const c = k.win < 0.5;
+        if (c !== light.cabin) { light.cabin = c; applyLight(); }
+        cabinWindow.sync(k.win);
+      }
     });
     world.start();
   }
@@ -281,6 +357,7 @@ async function boot() {
   await loader.finished;
   document.body.classList.remove('is-loading');
   intro.play();
+  if (scrollY < 40) cabinWindow.open(); else world?.setShade(0.05);
   lenis?.start();
   ScrollTrigger.refresh();
   measure(); onScroll();

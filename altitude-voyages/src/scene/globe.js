@@ -38,7 +38,7 @@ export function createGlobe(renderer, { lowPower = false } = {}) {
         float f = 1.0 - max(dot(vN, vV), 0.0);
         float light = clamp(dot(vN, normalize(vec3(-0.6, 0.5, 0.8))) * 0.5 + 0.5, 0.0, 1.0);
         vec3 c = mix(vec3(0.016, 0.03, 0.07), vec3(0.05, 0.1, 0.2), light);
-        c += vec3(0.95, 0.66, 0.38) * pow(f, 3.2) * 0.55 + vec3(0.3, 0.5, 1.0) * pow(f, 6.0) * 0.4;
+        c += vec3(0.42, 0.6, 1.0) * pow(f, 3.2) * 0.55 + vec3(0.7, 0.82, 1.0) * pow(f, 6.0) * 0.35;
         gl_FragColor = vec4(c, uAlpha);
       }`,
   }));
@@ -49,7 +49,7 @@ export function createGlobe(renderer, { lowPower = false } = {}) {
     uniforms: { uAlpha }, transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
     vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
     fragmentShader: /* glsl */ `uniform float uAlpha; varying vec3 vN; varying vec3 vV;
-      void main(){ float i = pow(max(0.0, 0.62 + dot(vN, vV)), 3.0); gl_FragColor = vec4(mix(vec3(0.35,0.55,1.0), vec3(0.98,0.7,0.42), 0.35) * i * 1.4, i * uAlpha); }`,
+      void main(){ float i = pow(max(0.0, 0.62 + dot(vN, vV)), 3.0); gl_FragColor = vec4(mix(vec3(0.35,0.55,1.0), vec3(0.75,0.85,1.0), 0.3) * i * 1.4, i * uAlpha); }`,
   }));
   root.add(halo);
 
@@ -72,7 +72,7 @@ export function createGlobe(renderer, { lowPower = false } = {}) {
           gl_PointSize = (kind > 0.5 ? 3.6 + sin(uTime * 2.0) * 0.4 : 2.1) * uPR * (3.4 / -mv.z); }`,
       fragmentShader: /* glsl */ `uniform float uAlpha; varying float vK; varying float vF;
         void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; float a = 1.0 - smoothstep(0.3, 0.5, d);
-          vec3 c = vK > 0.5 ? vec3(1.0, 0.72, 0.38) : vec3(0.86, 0.84, 0.8);
+          vec3 c = vK > 0.5 ? vec3(1.0, 0.3, 0.38) : vec3(0.8, 0.86, 0.96);
           gl_FragColor = vec4(c, a * uAlpha * vF * (vK > 0.5 ? 1.0 : 0.55)); }`,
     })));
   }
@@ -113,7 +113,7 @@ export function createGlobe(renderer, { lowPower = false } = {}) {
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
         g.setAttribute('t', new THREE.BufferAttribute(t, 1));
-        const line = new THREE.Line(g, arcMat(d.ma ? '#ffbe7a' : '#f3dcc0'));
+        const line = new THREE.Line(g, arcMat(d.ma ? '#ff5a6a' : '#cfe0ff'));
         line.userData.id = d.id;
         pinGroup.add(line); arcs.push(line);
       }
@@ -134,7 +134,7 @@ export function createGlobe(renderer, { lowPower = false } = {}) {
       fragmentShader: /* glsl */ `uniform float uAlpha, uTime; varying float vH; varying float vF;
         void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; float core = 1.0 - smoothstep(0.12, 0.26, d);
           float ring = fract(uTime * 0.6 + vH * 0.5); float r = (1.0 - smoothstep(0.0, 0.08, abs(d - ring))) * (1.0 - ring);
-          vec3 c = vH > 0.5 ? vec3(1.0, 0.6, 0.32) : vec3(1.0, 0.86, 0.66);
+          vec3 c = vH > 0.5 ? vec3(1.0, 0.26, 0.34) : vec3(0.85, 0.92, 1.0);
           gl_FragColor = vec4(c, (core + r * 0.9) * uAlpha * vF); }`,
     })));
   }

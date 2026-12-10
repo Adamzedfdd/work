@@ -15,6 +15,7 @@ export function initCursor() {
     const drag = !hover && !!t?.closest('.map3d, .ring-stage, .globe-stage');
     el.classList.toggle('hover', hover);
     el.classList.toggle('drag', drag);
+    el.classList.toggle('shade', !!t?.closest('.win-hit'));
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => el.classList.remove('live'));
   gsap.ticker.add(() => {

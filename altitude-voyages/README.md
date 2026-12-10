@@ -1,16 +1,16 @@
 # Altitude Voyages & Événementiel · concept interactif
 
 A website redesign concept for Altitude Voyages & Événementiel (Rabat, since 1997).
-The idea is **"Prenez de l'altitude"**: a single WebGL flight sits behind the whole page, and scrolling is the climb.
+The idea is **"Prenez de l'altitude"**: the visit opens in a plane cabin, seat 12A, looking out of the window. Scrolling carries you through the window, then a single WebGL flight runs behind the whole page.
 
 | Section | Altitude | Scene | What visitors can do |
 |---|---|---|---|
-| Accueil | 0 m | Erg Chebbi dunes at sunset | Animated intro, magnetic buttons |
-| La maison | 450 m | Flying over the dunes | Manifesto that lights up word by word, counters, the five values |
-| Services | 1 200 m | Drâa valley, Atlas on the horizon | Five services in a horizontal, pinned scroll with 3D-tilt cards |
+| Accueil | 10 670 m | A modern cabin wall and window: blue sky, sea of clouds, the wing with a red Altitude winglet | **Window shade** that opens on arrival; drag it, or click/tap the window to raise or lower it. Scrolling zooms through the window into the open sky |
+| La maison | 11 000 m | Above the clouds, deepening blue | Manifesto that lights up word by word, counters, the five values |
+| Services | 6 200 m | Descending through the clouds | Five services in a horizontal, pinned scroll with 3D-tilt cards |
 | Signature Maroc | 4 167 m | Snow-capped Atlas peaks | **3D relief map of Morocco (Sahara included)**. Tap a stop and add it to a **circuit**: road distance, drive time and length are computed, plus a quote request |
 | Billetterie | 11 000 m | Above a sea of clouds | Flight form with autocomplete, **live boarding pass** (distance, estimated flight time, barcode, stamp) |
-| Événements | 20 000 m | Dusk in the stratosphere | **3D carousel** of real events (COP 22, WEF, Clinton GI…), filters, drag with inertia, lightbox |
+| Événements | 20 000 m | Crimson dusk above the clouds | **3D carousel** of real events (COP 22, WEF, Clinton GI…), filters, drag with inertia, lightbox |
 | Le monde | 35 786 km | Orbit, dotted globe | Flight arcs from Rabat, a destination card (Omra, Dubaï, Maldives…) |
 | Partenaires | — | — | Marquee of the 61 partner logos |
 | Contact | Landing in Rabat | Globe centred on Morocco | Project tabs, ready-to-send e-mail (mailto / copy) |
@@ -44,9 +44,10 @@ Or import the repo into Vercel with **Root Directory = `altitude-voyages`**.
 ```
 src/
   index.html            page content (French)
-  styles.css            design (night navy, sand, ember; Manrope + Instrument Serif)
+  styles.css            design (Altitude navy, white, signal red, sky blue; Manrope)
   main.js               orchestration: loader, scroll → stage → altitude, reveals
-  scene/world.js        the flight: dunes, Atlas, clouds, sky, stars (one WebGL canvas)
+  scene/world.js        the flight: wing, clouds, Atlas, sky, stars (one WebGL canvas)
+  scene/cabin.js        the cabin wall, window well, glass and shade (full-screen shader)
   scene/globe.js        dotted globe, arcs from Rabat
   scene/morocco.js      3D relief map, pins, circuit
   scene/noise.js        GLSL noise

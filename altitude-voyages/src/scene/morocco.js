@@ -100,11 +100,11 @@ export function createMoroccoMap(container, { lowPower = false } = {}) {
         vec3 n = normalize(vN);
         vec3 L = normalize(vec3(-0.55, 0.75, 0.35));
         float dif = clamp(dot(n, L) * 0.75 + 0.42, 0.0, 1.25);
-        vec3 north = vec3(0.47, 0.46, 0.29), mid = vec3(0.78, 0.5, 0.29), south = vec3(0.95, 0.72, 0.45);
+        vec3 north = vec3(0.04, 0.085, 0.12), mid = vec3(0.055, 0.085, 0.15), south = vec3(0.085, 0.11, 0.19);
         vec3 col = mix(north, mid, smoothstep(-6.0, -2.5, vP.y));
         col = mix(col, south, smoothstep(-1.5, 3.0, vP.y));
         float hh = vH / max(uH, 0.001);
-        col = mix(col, vec3(0.5, 0.34, 0.27), smoothstep(0.3, 0.7, hh));
+        col = mix(col, vec3(0.2, 0.25, 0.36), smoothstep(0.3, 0.7, hh));
         float snowN = sin(vP.x * 9.0 + sin(vP.y * 7.0)) * 0.03;
         col = mix(col, vec3(0.93, 0.93, 0.95), smoothstep(0.92 + snowN, 0.98 + snowN, hh) * smoothstep(0.3, 0.75, n.y));
         col *= dif;
@@ -115,9 +115,9 @@ export function createMoroccoMap(container, { lowPower = false } = {}) {
         float lon = vP.x / ${KX.toFixed(4)} + ${LON_C.toFixed(2)}, lat = -vP.y + ${LAT_C.toFixed(2)};
         float gl = max(1.0 - smoothstep(0.0, fwidth(lon) * 1.2, min(fract(lon * 0.5), 1.0 - fract(lon * 0.5)) * 2.0),
                        1.0 - smoothstep(0.0, fwidth(lat) * 1.2, min(fract(lat * 0.5), 1.0 - fract(lat * 0.5)) * 2.0));
-        col += vec3(1.0, 0.85, 0.6) * gl * 0.08;
+        col += vec3(0.7, 0.82, 1.0) * gl * 0.08;
         float edge = 1.0 - smoothstep(0.5, 0.6, m);
-        col = mix(col, vec3(1.0, 0.82, 0.55), edge * 0.85);
+        col = mix(col, vec3(0.72, 0.84, 1.0), edge * 0.85);
         gl_FragColor = vec4(col, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -136,7 +136,7 @@ export function createMoroccoMap(container, { lowPower = false } = {}) {
     const side = new THREE.ShaderMaterial({
       vertexShader: `varying float vY; void main(){ vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
       fragmentShader: /* glsl */ `varying float vY; void main(){ float t = clamp((vY + ${D.toFixed(3)}) / ${D.toFixed(3)}, 0.0, 1.0);
-        vec3 c = mix(vec3(0.05, 0.08, 0.17), vec3(0.62, 0.42, 0.26), pow(t, 2.2)); c += vec3(1.0, 0.8, 0.5) * smoothstep(0.9, 1.0, t) * 0.7; gl_FragColor = vec4(c, 1.0);
+        vec3 c = mix(vec3(0.04, 0.07, 0.16), vec3(0.3, 0.38, 0.56), pow(t, 2.2)); c += vec3(0.7, 0.82, 1.0) * smoothstep(0.9, 1.0, t) * 0.6; gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
       }`,
     });
@@ -167,7 +167,7 @@ export function createMoroccoMap(container, { lowPower = false } = {}) {
   const pinGroup = new THREE.Group();
   map.add(pinGroup);
   const beamMat = new THREE.ShaderMaterial({
-    uniforms: { uColor: { value: new THREE.Color('#ffc07a') }, uTime: U.uTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: { uColor: { value: new THREE.Color('#9cc0ff') }, uTime: U.uTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     vertexShader: `varying float vY; void main(){ vY = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
     fragmentShader: `uniform vec3 uColor; varying float vY; void main(){ gl_FragColor = vec4(uColor, pow(1.0 - vY, 2.2) * 0.85); }`,
   });
@@ -182,8 +182,8 @@ export function createMoroccoMap(container, { lowPower = false } = {}) {
       const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 10, 1, true).translate(0, 0.5, 0), beamMat.clone());
       beam.material.uniforms.uTime = U.uTime;
       beam.scale.y = 0.8;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), new THREE.MeshBasicMaterial({ color: c.id === 'rabat' ? '#ff9a5a' : '#ffe2b8' }));
-      const ringM = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.15, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffd29a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), new THREE.MeshBasicMaterial({ color: c.id === 'rabat' ? '#ff3d50' : '#ffffff' }));
+      const ringM = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.15, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#9cc0ff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
       ringM.position.y = 0.01;
       grp.add(beam, head, ringM);
       pinGroup.add(grp);
@@ -194,7 +194,7 @@ export function createMoroccoMap(container, { lowPower = false } = {}) {
   // ---- route (circuit) arcs with travelling dashes + a moving traveller
   const routeGroup = new THREE.Group();
   map.add(routeGroup);
-  const traveller = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff4e6' }));
+  const traveller = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
   traveller.visible = false;
   map.add(traveller);
   let routeCurve = null, routeLen = 0;
@@ -219,7 +219,7 @@ export function createMoroccoMap(container, { lowPower = false } = {}) {
     routeGroup.add(new THREE.Line(geo, new THREE.ShaderMaterial({
       uniforms: { uTime: U.uTime, uLen: { value: routeLen } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       vertexShader: `attribute float t; varying float vT; void main(){ vT = t; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-      fragmentShader: `uniform float uTime, uLen; varying float vT; void main(){ float dash = step(0.5, fract(vT * uLen * 2.2 - uTime * 1.4)); gl_FragColor = vec4(vec3(1.0, 0.62, 0.34), 0.35 + dash * 0.65); }`,
+      fragmentShader: `uniform float uTime, uLen; varying float vT; void main(){ float dash = step(0.5, fract(vT * uLen * 2.2 - uTime * 1.4)); gl_FragColor = vec4(vec3(1.0, 0.28, 0.36), 0.35 + dash * 0.65); }`,
     })));
     routeCurve = path;
   }
