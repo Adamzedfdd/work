@@ -299,7 +299,7 @@ Reply with only JSON: {"name": string, "email": string, "phone": string, "nation
     const s = document.getElementById('intake-sample');
     if (s) s.addEventListener('click', () => {
       const ta = document.querySelector('.modal textarea[name="raw"]');
-      if (ta) ta.value = 'Hello Wildflower team!\n\nMy husband and I want to take our two kids (ages 8 and 11) somewhere special next summer. We\'re thinking Costa Rica for about 12 nights in July: rainforest, a zipline or two, and a few lazy beach days at the end. Budget is around $18,000 all in. Our son has a nut allergy.\n\nCould you put something together?\n\nThanks so much,\nJulia Bennett\njulia.bennett@mail.com · +1 312 555 0176';
+      if (ta) ta.value = 'Hello Altitude Voyages team!\n\nMy husband and I want to take our two kids (ages 8 and 11) somewhere special next summer. We\'re thinking Costa Rica for about 12 nights in July: rainforest, a zipline or two, and a few lazy beach days at the end. Budget is around $18,000 all in. Our son has a nut allergy.\n\nCould you put something together?\n\nThanks so much,\nJulia Bennett\njulia.bennett@mail.com · +1 312 555 0176';
     });
   };
 

@@ -409,3 +409,8 @@ textarea.input { min-height: 0; line-height: 1.5; }
   .watch-list li { gap: 10px; }
   .watch-list .btn-sm { width: 32px; padding: 0; justify-content: center; }
 }
+
+/* Agency brand in the sidebar */
+.brand-text { min-width: 0; }
+.brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 168px; }
+.brand-sub { text-transform: uppercase; letter-spacing: 0.08em; font-size: 10.5px; font-weight: 600; }

@@ -38,8 +38,8 @@
     const counts = { trips: st.trips.filter(Nook.insights.isOpen).length, tasks: st.tasks.filter((t) => t.status !== 'done' && t.assigneeId === 'u_me').length, inbox: unread };
     return `
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M10 22V10l12 12V10" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><div class="brand-name">Nook <span class="brand-tag">Travel</span></div><div class="brand-sub">${U.esc(st.settings.companyName)}</div></div>
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="#0d1f3c"/><g fill="none" stroke="#efbb76" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 25 16 8l10.5 17"/><path d="M11.5 25 18 15l4 6"/></g><circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/></svg></div>
+        <div class="brand-text"><div class="brand-name" title="${U.esc(U.brand())}">${U.esc(U.brand())}</div><div class="brand-sub">Agency OS</div></div>
       </div>
       <nav class="nav" aria-label="Main">
         ${NAV.map((g) => `<div class="nav-group"><div class="nav-label">${g.group}</div>${g.items.map((it) => `<a href="#/${it.id}" class="nav-item ${route.view === it.id ? 'active' : ''}" ${route.view === it.id ? 'aria-current="page"' : ''}>${U.icon(it.icon, 18)}<span>${it.label}</span>${counts[it.id] ? `<span class="nav-count">${counts[it.id]}</span>` : ''}</a>`).join('')}</div>`).join('')}
@@ -80,7 +80,7 @@
     main.dataset.view = route.view;
     if (view.mount) view.mount(main, route.id);
     requestAnimationFrame(() => Nook.charts.fit(main));
-    document.title = (out.plainTitle || stripTags(out.title) || 'Nook Travel') + ' · Nook Travel';
+    document.title = (out.plainTitle || stripTags(out.title) || 'Desk') + ' · ' + U.brand();
   }
   const stripTags = (s) => String(s || '').replace(/<[^>]+>/g, '').trim();
 

@@ -243,7 +243,7 @@
         S.remove('team', m.id); U.toast('Removed. Their trips and tasks moved to you.', { undo: true });
       } } });
     },
-    export: () => U.download(`nook-travel-backup-${new Date().toISOString().slice(0, 10)}.json`, S.exportJSON()),
+    export: () => U.download(`${U.brand().toLowerCase().replace(/[^a-z0-9]+/g, '-')}-backup-${new Date().toISOString().slice(0, 10)}.json`, S.exportJSON()),
     import: () => {
       const inp = document.createElement('input');
       inp.type = 'file'; inp.accept = '.json,application/json';

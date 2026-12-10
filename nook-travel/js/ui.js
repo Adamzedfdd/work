@@ -224,7 +224,7 @@
       if (!dl) { toast('Saving files isn\'t available in this view.', { kind: 'bad' }); return; }
       dl.save({ filename: name, data: text }).then(() => toast('Saved ' + name), (e) => {
         if (e && e.code === 'declined') return;
-        toast(e && e.code === 'host_unavailable' ? 'Open Nook in a browser to save files.' : 'Couldn\'t save that file.', { kind: 'bad' });
+        toast(e && e.code === 'host_unavailable' ? 'Open the workspace in a browser to save files.' : 'Couldn\'t save that file.', { kind: 'bad' });
       });
       return;
     }
@@ -240,6 +240,10 @@
   /** A small segmented control. options: [[value, label]] */
   const seg = (action, options, value, extra = '') => `<div class="seg" role="group">${options.map(([v, l]) => `<button class="seg-btn ${String(v) === String(value) ? 'on' : ''}" data-action="${action}" data-v="${esc(v)}" ${extra}>${esc(l)}</button>`).join('')}</div>`;
 
+  // The agency's own name brands the workspace; the first word names the copilot.
+  const brand = () => String((Nook.store && Nook.store.state.settings.companyName) || 'Your agency').replace(/\.+$/, '').trim() || 'Your agency';
+  const brandShort = () => brand().split(/\s+/)[0];
+
   window.Nook = window.Nook || {};
-  Nook.ui = { esc, money, date, ago, daysUntil, dueLabel, initials, icon, avatar, toast, modal, closeModal, field, input, textarea, select, md, empty, download, seg };
+  Nook.ui = { brand, brandShort, esc, money, date, ago, daysUntil, dueLabel, initials, icon, avatar, toast, modal, closeModal, field, input, textarea, select, md, empty, download, seg };
 })();

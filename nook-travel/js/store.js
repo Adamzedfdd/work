@@ -38,10 +38,10 @@
   function seed() {
     const team = [
       { id: 'u_me', name: 'You', role: 'Founder', email: '', color: 'clay', specialty: 'Everything', status: 'active' },
-      { id: 'u_maya', name: 'Maya Okafor', role: 'Senior travel designer', email: 'maya@wildflower.travel', color: 'sage', specialty: 'Japan & Asia', status: 'active' },
-      { id: 'u_leo', name: 'Leo Brandt', role: 'Travel designer', email: 'leo@wildflower.travel', color: 'sky', specialty: 'Europe & rail', status: 'active' },
-      { id: 'u_ines', name: 'Inès Laurent', role: 'Travel designer', email: 'ines@wildflower.travel', color: 'plum', specialty: 'Africa & safaris', status: 'active' },
-      { id: 'u_sam', name: 'Sam Whitaker', role: 'Operations', email: 'sam@wildflower.travel', color: 'honey', specialty: 'Ticketing & documents', status: 'active' },
+      { id: 'u_maya', name: 'Maya Okafor', role: 'Senior travel designer', email: 'maya@altitude.demo', color: 'sage', specialty: 'Japan & Asia', status: 'active' },
+      { id: 'u_leo', name: 'Leo Brandt', role: 'Travel designer', email: 'leo@altitude.demo', color: 'sky', specialty: 'Europe & rail', status: 'active' },
+      { id: 'u_ines', name: 'Inès Laurent', role: 'Travel designer', email: 'ines@altitude.demo', color: 'plum', specialty: 'Africa & safaris', status: 'active' },
+      { id: 'u_sam', name: 'Sam Whitaker', role: 'Operations', email: 'sam@altitude.demo', color: 'honey', specialty: 'Ticketing & documents', status: 'active' },
     ];
     const suppliers = [
       { id: 's_ginza', name: 'Lantern House Ginza', type: 'hotel', location: 'Tokyo, Japan', email: 'groups@lanternhouse.jp', commission: 10, rating: 5, notes: 'Ask for high floor, Tokyo Tower side.' },
@@ -207,7 +207,7 @@
     ];
     return {
       version: 1,
-      settings: { companyName: 'Wildflower Travel Co.', userName: '', currency: 'USD', theme: 'auto', apiKey: '', model: 'claude-opus-5-5', confirmAI: true, density: 'cozy', goal: 400000, homeAirport: 'San Francisco', markup: 18, depositPct: 30, balanceDays: 45 },
+      settings: { companyName: 'Altitude Voyages', userName: '', currency: 'USD', theme: 'auto', apiKey: '', model: 'claude-opus-5-5', confirmAI: true, density: 'cozy', goal: 400000, homeAirport: 'San Francisco', markup: 18, depositPct: 30, balanceDays: 45 },
       team, travelers, suppliers, trips, payments, activities, tasks, docs, automations,
       notifications: [],
     };
@@ -231,7 +231,7 @@
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) return normalize(JSON.parse(raw));
+      if (raw) { const d = normalize(JSON.parse(raw)); if (d.settings && d.settings.companyName === 'Wildflower Travel Co.') d.settings.companyName = 'Altitude Voyages'; return d; }
     } catch (e) { /* storage blocked or corrupt: fall back to demo data */ }
     return seed();
   }
@@ -359,7 +359,7 @@
     },
     importJSON(text) {
       const data = JSON.parse(text);
-      if (!data || typeof data !== 'object' || !Array.isArray(data.trips)) throw new Error('This file does not look like a Nook Travel workspace.');
+      if (!data || typeof data !== 'object' || !Array.isArray(data.trips)) throw new Error('This file does not look like a workspace backup.');
       snapshot();
       const key = state.settings.apiKey;
       state = normalize(data);

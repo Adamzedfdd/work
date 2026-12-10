@@ -73,7 +73,7 @@
 
   function fitCard(fit, f, h) {
     if (!fit.budget) {
-      return `<section class="fit-card fit-empty"><div>${U.icon('target', 20)}</div><div><b>Add the client's offer to see what it buys.</b><p>Nook splits the budget at your markup, checks these fares and rates against it, and tells you the most you can pay per night.</p></div></section>`;
+      return `<section class="fit-card fit-empty"><div>${U.icon('target', 20)}</div><div><b>Add the client's offer to see what it buys.</b><p>We split the budget at your markup, checks these fares and rates against it, and tells you the most you can pay per night.</p></div></section>`;
     }
     const fl = f && f.ok ? fit.flights.est : 0, st = h && h.ok ? fit.stays.est : 0;
     const left = Math.max(0, fit.left), over = Math.max(0, -fit.left);
@@ -306,7 +306,7 @@
       } });
     });
   }
-  A['finder-watch'] = (el) => watch({ kind: el.dataset.kind, title: el.dataset.title, detail: el.dataset.detail, price: +el.dataset.price, source: 'Nook estimate' });
+  A['finder-watch'] = (el) => watch({ kind: el.dataset.kind, title: el.dataset.title, detail: el.dataset.detail, price: +el.dataset.price, source: 'Estimate' });
   A['finder-ai-watch'] = (el) => { const o = ai.result && ai.result.offers[+el.dataset.i]; if (o) watch(Object.assign({ live: ai.result.live }, o)); };
   A['finder-quote-watch'] = () => { if (quote) watch(Object.assign({ source: quote.source || 'Pasted quote' }, quote)); };
 

@@ -212,7 +212,7 @@
 
   function systemPrompt() {
     const st = S().state;
-    return `You are Nook, the AI copilot inside ${st.settings.companyName}, a travel agency. The workspace holds trips (with day-by-day itineraries, supplier costs and client prices), travelers, suppliers, payments, tasks and docs.
+    return `You are the AI copilot inside ${st.settings.companyName}, a travel agency. The workspace holds trips (with day-by-day itineraries, supplier costs and client prices), travelers, suppliers, payments, tasks and docs.
 
 How to work:
 - Be warm, calm and brief. Lead with the answer. Use short markdown lists; no headings for short replies.
@@ -234,7 +234,7 @@ ${JSON.stringify(I().contextSnapshot())}`;
       const id = 'ap_' + Math.random().toString(36).slice(2, 8);
       const show = (v) => Array.isArray(v) ? `${v.length} item${v.length === 1 ? '' : 's'}: ${v.slice(0, 6).map((x) => (x && typeof x === 'object' ? `day ${x.day} ${x.title}` : x)).join(' · ')}${v.length > 6 ? ' …' : ''}` : (typeof v === 'string' && v.length > 140 ? v.slice(0, 140) + '…' : String(v));
       const rows = Object.entries(input).map(([k, v]) => `<div class="kv"><span>${U().esc(k.replace(/_/g, ' '))}</span><b>${U().esc(show(v))}</b></div>`).join('');
-      push('tool', `<div class="approve" id="${id}"><div class="approve-head">${U().icon('zap', 15)} Nook wants to <b>${U().esc(name.replace(/_/g, ' '))}</b></div>${rows}<div class="row gap-8 mt-8"><button class="btn btn-primary btn-sm" data-ok>Allow</button><button class="btn btn-ghost btn-sm" data-no>Skip</button></div></div>`);
+      push('tool', `<div class="approve" id="${id}"><div class="approve-head">${U().icon('zap', 15)} ${U().esc(U().brandShort())} copilot wants to <b>${U().esc(name.replace(/_/g, ' '))}</b></div>${rows}<div class="row gap-8 mt-8"><button class="btn btn-primary btn-sm" data-ok>Allow</button><button class="btn btn-ghost btn-sm" data-no>Skip</button></div></div>`);
       const el = document.getElementById(id);
       if (!el) return resolve(true);
       const done = (ok, label) => { if (el.classList.contains('resolved')) return; el.classList.add('resolved'); el.querySelector('.row').innerHTML = label; resolve(ok); };
@@ -558,7 +558,7 @@ Client budget for the whole trip: ${p.budget ? p.budget + ' ' + cur : 'not given
     const suggestions = ['What should I focus on today?', 'Any passport or visa issues?', 'Draft an itinerary for the Maldives inquiry', 'What do clients owe us?'];
     return `
       <div class="copilot-head">
-        <div class="row gap-8"><span class="copilot-orb"></span><div><b>Nook copilot</b><div class="muted small" id="copilot-status">${statusText()}</div></div></div>
+        <div class="row gap-8"><span class="copilot-orb"></span><div><b>${U().esc(U().brandShort())} copilot</b><div class="muted small" id="copilot-status">${statusText()}</div></div></div>
         <div class="row gap-4"><button class="icon-btn" data-action="ai-clear" title="New conversation" aria-label="New conversation">${U().icon('undo', 16)}</button><button class="icon-btn" data-action="ai-close" aria-label="Close copilot">${U().icon('x', 18)}</button></div>
       </div>
       <div class="chat-log" id="chat-log">
@@ -566,7 +566,7 @@ Client budget for the whole trip: ${p.budget ? p.budget + ' ' + cur : 'not given
       </div>
       <div class="chat-suggest">${transcript.length ? '' : suggestions.map((s) => `<button class="chip chip-btn" data-action="ai-suggest" data-q="${U().esc(s)}">${U().esc(s)}</button>`).join('')}</div>
       <form class="chat-input" id="chat-form">
-        <textarea id="chat-text" rows="1" placeholder="Ask or tell Nook…" aria-label="Message the copilot"></textarea>
+        <textarea id="chat-text" rows="1" placeholder="Ask or tell your copilot…" aria-label="Message the copilot"></textarea>
         <button class="btn btn-primary btn-icon" type="submit" aria-label="Send">${U().icon('send', 16)}</button>
       </form>`;
   }
