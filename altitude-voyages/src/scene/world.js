@@ -399,7 +399,8 @@ export function createWorld(canvas, { lowPower = false, reducedMotion = false } 
     }
     // the plane (and its wing) falls away as we leave it
     wing.visible = win < 0.995 && stage < 1.2;
-    if (wing.visible) wing.position.set(0, k.y - wE * 16, wE * 26);
+    const drop = smooth(0.4, 1, win);
+    if (wing.visible) wing.position.set(0, k.y - drop * 16, drop * 26);
 
     const el = THREE.MathUtils.degToRad(k.sunElev), az = THREE.MathUtils.degToRad(k.sunAz);
     U.uSunDir.value.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
