@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The EN Foundation · Diplomacy, by youth, for youth</title>
+  <meta name="description" content="The EN Foundation is an international diplomatic organization led by youth, for youth. Step inside the House: dialogue, youth empowerment, women in diplomacy and cultural exchange.">
+  <meta name="theme-color" content="#080b45">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The EN Foundation · Diplomacy, by youth, for youth">
+  <meta property="og:description" content="Step inside the House of the EN Foundation and take your seat at the table.">
+  <meta property="og:image" content="images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="brand/seal-256.png" alt="" width="96" height="96">
+    <p>Opening the House</p>
+    <span class="loader-bar"><i></i></span>
+  </div>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="The EN Foundation, home">
+      <img src="brand/seal-96.png" alt="" width="40" height="40">
+      <span><b>The EN Foundation</b><small>By youth · For youth</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#house">The House</a>
+      <a href="#programme">Programme</a>
+      <a href="#partners">Partners</a>
+      <a href="#team">Team</a>
+      <a class="btn btn-gold btn-sm" href="#join">Take your seat</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span class="sr">Menu</span></button>
+  </header>
+
+  <main id="main">
+    <!-- 1. Arrival -->
+    <section id="top" class="hero" data-shot="hero">
+      <div class="wrap">
+        <p class="kicker reveal">International diplomatic organization · Est. 2026</p>
+        <h1 class="display reveal">Diplomacy,<br>by youth,<br><span class="gold">for youth.</span></h1>
+        <p class="lead reveal">Step inside the House of the EN Foundation, where young people take their seat at the table with diplomats, embassies and cultures.</p>
+        <div class="ctas reveal">
+          <a class="btn btn-light" href="#house">Enter the House <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#join">Take your seat</a>
+        </div>
+      </div>
+      <div class="ticker" aria-label="ENcourage, ENable, ENvision, ENgage">
+        <div class="ticker-track" aria-hidden="true">
+          <span><b>EN</b>courage</span><span><b>EN</b>able</span><span><b>EN</b>vision</span><span><b>EN</b>gage</span>
+          <span><b>EN</b>courage</span><span><b>EN</b>able</span><span><b>EN</b>vision</span><span><b>EN</b>gage</span>
+          <span><b>EN</b>courage</span><span><b>EN</b>able</span><span><b>EN</b>vision</span><span><b>EN</b>gage</span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span>Scroll to enter</a>
+    </section>
+
+    <!-- 2. Who we are (courtyard) -->
+    <section id="about" class="about" data-shot="about">
+      <div class="wrap">
+        <div class="glass about-card reveal">
+          <p class="kicker dark">Who we are</p>
+          <h2 class="display-md">A new generation at the table of diplomacy.</h2>
+          <p>The EN Foundation is an international diplomatic organization built on a simple conviction: young people should not wait on the sidelines of world affairs. They belong in the room where dialogue happens.</p>
+          <p>Through public events, embassy partnerships and hands-on workshops, we connect youth with diplomats, institutions and cultures.</p>
+          <dl class="stats">
+            <div><dt>4</dt><dd>Pillars</dd></div>
+            <div><dt>6</dt><dd>Partner institutions</dd></div>
+            <div><dt>3</dt><dd>Flagship events in 2026</dd></div>
+            <div><dt>100%</dt><dd>Youth-led</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The House explorer -->
+    <section id="house" class="explore" data-shot="explore">
+      <div class="explore-ui">
+        <div class="explore-head reveal">
+          <p class="kicker">The House</p>
+          <h2 class="display-md">Explore the House.</h2>
+          <p>Every room is one of our pillars. Hover a room, open it and look around.</p>
+        </div>
+        <aside class="glass rooms-panel" id="roomsPanel" aria-label="Rooms of the House"></aside>
+        <aside class="glass room-card" id="roomCard" aria-live="polite" hidden></aside>
+      </div>
+      <div class="tags" id="roomTags" aria-hidden="true"></div>
+      <p class="drag-hint" id="dragHint" aria-hidden="true">Drag to look around</p>
+    </section>
+
+    <!-- 4. Programme -->
+    <section id="programme" class="programme solid">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker dark">Programme</p>
+          <h2 class="display-md">Moments that moved the conversation.</h2>
+          <div class="chips" id="eventFilters" role="group" aria-label="Filter by pillar"></div>
+        </div>
+        <div class="events" id="events"></div>
+        <div class="moments reveal" id="moments" aria-label="Moments"></div>
+      </div>
+    </section>
+
+    <!-- 5. Partners at the table -->
+    <section id="partners" class="partners" data-shot="table">
+      <div class="wrap">
+        <div class="glass partners-card reveal">
+          <p class="kicker dark">At the table</p>
+          <h2 class="display-md">Who sits with us.</h2>
+          <p>We work alongside embassies, consulates and youth organizations to bring diplomacy closer to the next generation.</p>
+          <ul class="partner-list" id="partnerList"></ul>
+        </div>
+      </div>
+      <div class="tags" id="seatTags" aria-hidden="true"></div>
+    </section>
+
+    <!-- 6. Team + voices -->
+    <section id="team" class="team solid dark-solid">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">Leadership</p>
+          <h2 class="display-md">The team behind the mission.</h2>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+        <div class="sec-head small reveal">
+          <p class="kicker">Voices we've hosted</p>
+          <h3 class="display-sm">Distinguished guests, shared stages.</h3>
+        </div>
+        <ul class="voices" id="voices"></ul>
+        <blockquote class="quote reveal">
+          <p>“Diplomacy is not only built in institutions, but also through people, conversations, and the next generation willing to carry them forward.”</p>
+          <cite>The EN Foundation</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 7. Join: your seat -->
+    <section id="join" class="join" data-shot="seat">
+      <div class="wrap">
+        <div class="glass join-card reveal">
+          <p class="kicker dark">Join us</p>
+          <h2 class="display-md">Take your seat.</h2>
+          <p>Type your name and watch it appear on your seat at the table. It stays on this page; nothing is sent.</p>
+          <label class="name-field">
+            <span>Your name</span>
+            <input id="yourName" type="text" maxlength="26" autocomplete="name" placeholder="Your name">
+          </label>
+          <div class="paths" id="paths"></div>
+          <ul class="contact" id="contact"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer solid dark-solid">
+    <div class="wrap footer-in">
+      <div class="footer-brand">
+        <img src="brand/seal-96.png" alt="" width="56" height="56">
+        <div>
+          <b>The EN Foundation</b>
+          <p>International diplomatic organization. By youth, for youth.</p>
+        </div>
+      </div>
+      <p class="footer-words"><span><b>EN</b>courage</span> · <span><b>EN</b>able</span> · <span><b>EN</b>vision</span> · <span><b>EN</b>gage</span></p>
+      <p class="footer-copy">© 2026 The EN Foundation</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

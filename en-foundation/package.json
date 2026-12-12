@@ -1,0 +1,19 @@
+{
+  "name": "en-foundation-house",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The EN Foundation: interactive 3D website",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch",
+    "serve": "npx --yes serve dist -l 5174"
+  },
+  "dependencies": {
+    "lenis": "1.1.13",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "5.1.0",
+    "esbuild": "0.24.0"
+  }
+}
