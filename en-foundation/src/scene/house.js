@@ -22,6 +22,33 @@ export const TABLE = { x: -3.5, z: -7.5, R: 2.0, r: 1.05, seatR: 2.6, top: 0.74 
 
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...o });
 
+// Shared clock for vertex/fragment animation (flags, water).
+export const TIME = { value: 0 };
+
+// Flags: a segmented plane whose free end ripples; the pole sits at uv.x = 1.
+function waveMaterial(map, width) {
+  const m = new THREE.MeshStandardMaterial({ map, side: THREE.DoubleSide, roughness: 0.82 });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uT = TIME;
+    sh.uniforms.uW = { value: width };
+    sh.vertexShader = 'uniform float uT;\nuniform float uW;\n' + sh.vertexShader
+      .replace('#include <beginnormal_vertex>', `
+        float fx = 1.0 - uv.x;
+        float ph = fx * 8.0 - uT * 5.2 + uv.y * 1.3;
+        float gust = 0.75 + 0.25 * sin(uT * 0.63 + uW * 9.0);
+        float amp = uW * 0.1 * pow(fx, 1.2) * gust;
+        float dz = sin(ph) * amp + sin(ph * 1.9 + 1.3) * amp * 0.28;
+        float dd = (cos(ph) * 8.0 * amp + cos(ph * 1.9 + 1.3) * 1.9 * 8.0 * amp * 0.28) / uW;
+        vec3 objectNormal = normalize(vec3(dd, 0.0, 1.0));
+        #ifdef USE_TANGENT
+          vec3 objectTangent = vec3(tangent.xyz);
+        #endif`)
+      .replace('#include <begin_vertex>', `vec3 transformed = vec3(position); transformed.z += dz; transformed.y -= fx * fx * uW * 0.05;`);
+  };
+  m.customProgramCacheKey = () => 'flagwave';
+  return m;
+}
+
 export function buildHouse({ seats }) {
   const M = {
     plaster: std('#f3ede3', { roughness: 0.93 }),
@@ -41,7 +68,11 @@ export function buildHouse({ seats }) {
     leafDark: std('#2d5536', { roughness: 0.85, flatShading: true }),
     orange: std('#ef8a22', { roughness: 0.6 }),
     pot: std('#1f5f52', { roughness: 0.4 }),
-    water: new THREE.MeshStandardMaterial({ color: '#2a8ea8', roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.9 }),
+    water: new THREE.MeshStandardMaterial({ color: '#1f87a3', roughness: 0.04, metalness: 0.1, envMapIntensity: 1.4 }),
+    lantern: std('#fff1d6', { roughness: 0.5, emissive: new THREE.Color('#ffb458'), emissiveIntensity: 0.15 }),
+    bulb: std('#fff6e2', { roughness: 0.4, emissive: new THREE.Color('#ffc373'), emissiveIntensity: 0 }),
+    wire: std('#3a3328', { roughness: 0.8 }),
+    brass: std('#b8913f', { roughness: 0.35, metalness: 0.8 }),
     screen: std('#15171f', { roughness: 0.3, metalness: 0.3 }),
     paper: std('#faf7f0', { roughness: 0.9 }),
     blush: std('#d9a48f', { roughness: 0.95 }),
@@ -75,6 +106,13 @@ export function buildHouse({ seats }) {
   // ---------- plinth + soft shadow ----------
   box(23.4, 0.5, 23.4, M.plinth, 0, -0.5, 0);
   box(23.5, 0.9, 23.5, M.plinthSide, 0, -1.4, 0);
+  box(23.56, 0.05, 23.56, M.gold, 0, -0.53, 0);
+  {
+    const pt = TX.plaque('The House', 'The EN Foundation · By youth, for youth');
+    const pm = new THREE.MeshStandardMaterial({ map: pt, roughness: 0.35, metalness: 0.6 });
+    const p1 = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.7), pm); p1.position.set(0, -0.95, 11.756); root.add(p1);
+    const p2 = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.7), pm); p2.position.set(11.756, -0.95, 0); p2.rotation.y = Math.PI / 2; root.add(p2);
+  }
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ map: TX.softShadow(), transparent: true, depthWrite: false, opacity: 0.8 }));
   sh.rotation.x = -Math.PI / 2; sh.position.y = -3.2; root.add(sh);
 
@@ -190,26 +228,39 @@ export function buildHouse({ seats }) {
       m.rotation.set(i, i * 2, 0); m.updateMatrixWorld(); add(m);
     }
   };
+  // orange tree: a canopy of small faceted clusters that sways from the top of the trunk
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const trees = [];
   const tree = (x, z) => {
     cyl(0.48, 0.38, 0.62, 20, M.pot, x, 0, z);
     cyl(0.44, 0.44, 0.02, 20, std('#5a4330'), x, 0.6, z);
-    cyl(0.06, 0.08, 1.0, 8, M.woodDark, x, 0.6, z);
-    const blobs = [[0, 1.95, 0, 0.72], [0.38, 1.7, 0.2, 0.5], [-0.35, 1.75, -0.18, 0.52], [0.05, 2.35, -0.1, 0.45]];
-    blobs.forEach(([bx, by, bz, r], i) => {
-      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), i % 2 ? M.leaf : M.leafDark);
-      m.position.set(x + bx, by, z + bz); m.rotation.y = i; m.updateMatrixWorld(); add(m);
-    });
-    for (let i = 0; i < 9; i++) {
-      const a = i * 2.4, yy = 1.6 + (i % 3) * 0.3;
-      const m = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), M.orange);
-      m.position.set(x + Math.cos(a) * 0.62, yy, z + Math.sin(a) * 0.62); m.updateMatrixWorld(); add(m);
+    const g = new THREE.Group(); g.position.set(x, 0.62, z);
+    const trunk = new THREE.CylinderGeometry(0.05, 0.08, 1.05, 8); trunk.translate(0, 0.52, 0);
+    const lists = [[], []], fruit = [];
+    for (let i = 0; i < 30; i++) {
+      const u = rnd() * Math.PI * 2, v = Math.acos(2 * rnd() - 1), rr = 0.35 + rnd() * 0.5;
+      const px = Math.sin(v) * Math.cos(u) * rr * 0.95, py = 1.32 + Math.cos(v) * rr * 0.62, pz = Math.sin(v) * Math.sin(u) * rr * 0.95;
+      const ico = new THREE.IcosahedronGeometry(0.2 + rnd() * 0.16, 0);
+      ico.rotateX(rnd() * 3); ico.rotateY(rnd() * 3); ico.translate(px, py, pz);
+      lists[py > 1.3 ? 0 : 1].push(ico);
     }
+    for (let i = 0; i < 13; i++) {
+      const u = rnd() * Math.PI * 2, v = 0.5 + rnd() * 1.6;
+      const sp = new THREE.SphereGeometry(0.068, 10, 8);
+      sp.translate(Math.sin(v) * Math.cos(u) * 0.82, 1.3 + Math.cos(v) * 0.5, Math.sin(v) * Math.sin(u) * 0.82);
+      fruit.push(sp);
+    }
+    [[mergeGeometries([trunk]), M.woodDark], [mergeGeometries(lists[0]), M.leaf], [mergeGeometries(lists[1]), M.leafDark], [mergeGeometries(fruit), M.orange]].forEach(([geo, mat]) => {
+      const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; g.add(m);
+    });
+    g.userData.ph = rnd() * 6; root.add(g); trees.push(g);
   };
   const floorFlag = (x, z, kind, ry) => {
     cyl(0.12, 0.14, 0.05, 16, M.gold, x, 0, z);
     cyl(0.018, 0.018, 2.05, 8, M.gold, x, 0.05, z);
     const s = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), M.gold); s.position.set(x, 2.12, z); s.updateMatrixWorld(); add(s);
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.5), new THREE.MeshStandardMaterial({ map: TX.flag(kind), side: THREE.DoubleSide, roughness: 0.8 }));
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.5, 16, 6), waveMaterial(TX.flag(kind), 0.75));
     f.position.set(x + Math.sin(ry) * 0.39, 1.8, z + Math.cos(ry) * 0.39); f.rotation.y = ry + Math.PI / 2;
     f.castShadow = true; root.add(f);
   };
@@ -224,6 +275,37 @@ export function buildHouse({ seats }) {
     const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 24), mat); m.position.set(x, 0, z); m.updateMatrixWorld(); return add(m);
   };
 
+  // floor lantern: brass base and dome around a glowing glass body (glows at dusk)
+  const lanterns = [];
+  const lantern = (x, z, s = 1) => {
+    const base = [[0, 0], [0.16, 0], [0.17, 0.03], [0.12, 0.06], [0.12, 0.09], [0, 0.09]].map(([a, b]) => new THREE.Vector2(a * s, b * s));
+    const top = [[0, 0], [0.15, 0], [0.16, 0.03], [0.12, 0.12], [0.05, 0.22], [0.02, 0.3], [0.03, 0.33], [0, 0.36]].map(([a, b]) => new THREE.Vector2(a * s, b * s));
+    const b = new THREE.Mesh(new THREE.LatheGeometry(base, 6), M.brass); b.position.set(x, 0, z); b.updateMatrixWorld(); add(b);
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * s, 0.12 * s, 0.34 * s, 6), M.lantern);
+    glass.position.set(x, 0.26 * s, z); glass.updateMatrixWorld(); add(glass);
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2 + Math.PI / 6;
+      const r = new THREE.Mesh(new THREE.BoxGeometry(0.014 * s, 0.34 * s, 0.014 * s), M.brass);
+      r.position.set(x + Math.cos(a) * 0.12 * s, 0.26 * s, z + Math.sin(a) * 0.12 * s); r.updateMatrixWorld(); add(r);
+    }
+    const t = new THREE.Mesh(new THREE.LatheGeometry(top, 6), M.brass); t.position.set(x, 0.43 * s, z); t.updateMatrixWorld(); add(t);
+    lanterns.push(new THREE.Vector3(x, 0.3 * s, z));
+  };
+  // string of bulbs hung between two points with a soft sag
+  const stringLights = (a, b, n, sag) => {
+    const pts = [];
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      pts.push(new THREE.Vector3(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * sag, a[2] + (b[2] - a[2]) * t));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const w = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.008, 4, false), M.wire); w.castShadow = false; statics.push(w);
+    for (let i = 1; i < n; i++) {
+      const p = curve.getPoint(i / n);
+      const bl = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), M.bulb); bl.position.set(p.x, p.y - 0.05, p.z); bl.updateMatrixWorld(); statics.push(bl);
+    }
+  };
+
   // ---------- courtyard ----------
   {
     const basin = new THREE.Mesh(new THREE.CylinderGeometry(1.32, 1.4, 0.42, 8), M.plaster);
@@ -236,8 +318,33 @@ export function buildHouse({ seats }) {
     rim.rotation.set(Math.PI / 2, 0, Math.PI / 8); rim.position.set(0, 0.44, 0); rim.updateMatrixWorld(); add(rim); water.rotation.y = Math.PI / 8; root.add(water);
     const pts = [[0, 0], [0.12, 0], [0.08, 0.35], [0.1, 0.5], [0.42, 0.62], [0.46, 0.68], [0.06, 0.7], [0.04, 0.9], [0, 0.92]].map(([a, b]) => new THREE.Vector2(a, b));
     const bowl = new THREE.Mesh(new THREE.LatheGeometry(pts, 24), M.plaster); bowl.position.set(0, 0.38, 0); bowl.updateMatrixWorld(); add(bowl);
-    const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.03, 0.4, 8), new THREE.MeshStandardMaterial({ color: '#cfeffa', transparent: true, opacity: 0.7, roughness: 0.1 }));
+    const bowlWater = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.012, 24), M.water); bowlWater.position.set(0, 1.035, 0); root.add(bowlWater);
+    M.water.onBeforeCompile = (sh) => {
+      sh.uniforms.uT = TIME;
+      sh.vertexShader = 'varying vec3 vLoc;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLoc = position;');
+      sh.fragmentShader = 'uniform float uT;\nvarying vec3 vLoc;\n' + sh.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        float d = length(vLoc.xz) + 1e-4;
+        float w = sin(d * 24.0 - uT * 3.4) * exp(-d * 0.9) + 0.4 * sin(d * 41.0 - uT * 5.1 + 1.7) * exp(-d * 1.4);
+        vec2 gr = (vLoc.xz / d) * w * 0.16;
+        normal = normalize((viewMatrix * vec4(normalize(vec3(-gr.x, 1.0, -gr.y)), 0.0)).xyz);`);
+    };
+    const jetMat = new THREE.MeshStandardMaterial({ color: '#e6f7ff', transparent: true, opacity: 0.75, roughness: 0.05, depthWrite: false });
+    const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.034, 0.46, 8, 1, true), jetMat);
     jet.position.set(0, 1.5, 0); root.add(jet);
+    // overflow: a thin curtain of water from the bowl into the basin
+    const streak = TX.streaks();
+    const curtain = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.6, 0.62, 32, 1, true),
+      new THREE.MeshStandardMaterial({ color: '#dff4ff', alphaMap: streak, transparent: true, opacity: 0.85, roughness: 0.1, depthWrite: false, side: THREE.DoubleSide }));
+    curtain.position.set(0, 0.76, 0); root.add(curtain);
+    // droplets arcing from the jet into the bowl
+    const dropN = 36;
+    const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.018, 6, 4), jetMat, dropN);
+    drops.frustumCulled = false; root.add(drops);
+    var fountain = { jet, streak, drops, dropN, dir: Array.from({ length: dropN }, (_, i) => [(i / dropN) * Math.PI * 2 + rnd() * 0.3, 0.75 + rnd() * 0.3, rnd()]) };
+    // lanterns flanking the benches, strings of lights across the courtyard
+    [[-1.3, -3.45], [1.3, -3.45], [-1.3, 3.45], [1.3, 3.45]].forEach(([x, z]) => lantern(x, z, 0.9));
+    stringLights([-3.85, 2.32, -3.85], [3.85, 2.32, 3.85], 22, 0.45);
+    stringLights([3.85, 2.32, -3.85], [-3.85, 2.32, 3.85], 22, 0.45);
     [[-2.75, -2.75], [2.75, -2.75], [-2.75, 2.75], [2.75, 2.75]].forEach(([x, z]) => tree(x, z));
     // two low benches
     box(1.6, 0.42, 0.45, M.cream, 0, 0, -3.35); box(1.6, 0.42, 0.45, M.cream, 0, 0, 3.35);
@@ -290,7 +397,7 @@ export function buildHouse({ seats }) {
         const fx = cx + Math.cos(fa) * fr, fz = cz + Math.sin(fa) * fr;
         cyl(0.04, 0.05, 0.02, 12, M.gold, fx, top + 0.02, fz);
         cyl(0.006, 0.006, 0.36, 6, M.gold, fx, top + 0.02, fz);
-        const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.16), new THREE.MeshStandardMaterial({ map: TX.flag(s.flag), side: THREE.DoubleSide }));
+        const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.16, 10, 4), waveMaterial(TX.flag(s.flag), 0.24));
         const fry = facing(cx, cz, fx, fz) + Math.PI / 2;
         fl.position.set(fx + Math.sin(fry) * 0.125, top + 0.28, fz + Math.cos(fry) * 0.125); fl.rotation.y = fry + Math.PI / 2;
         fl.castShadow = true; root.add(fl);
@@ -309,6 +416,7 @@ export function buildHouse({ seats }) {
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0), new THREE.MeshBasicMaterial({ map: TX.image('brand/seal-256.png'), transparent: true }));
     scr.position.set(-3.5, 1.47, -10.66); root.add(scr);
     plant(-9.0, -10.3, 1.2); plant(2.2, -10.3, 1.2); plant(-9.8, -7.5, 1.0, M.pot);
+    lantern(-5.75, -10.45, 1.25); lantern(-1.25, -10.45, 1.25); lantern(2.9, -4.9, 1.1);
   }
 
   // ---------- Youth Studio ----------
@@ -340,6 +448,7 @@ export function buildHouse({ seats }) {
     box(0.4, 1.8, 2.4, M.woodLight, 10.6, 0, 0.6);
     [0.45, 0.95, 1.45].forEach((y, i) => { for (let k = 0; k < 6; k++) box(0.22, 0.28, 0.07, notebookCols[(k + i) % 4], 10.5, y, -0.3 + k * 0.32); });
     plant(10.2, -10.2, 1.2); plant(4.8, -10.2, 1.0, M.pot); plant(9.0, 3.3, 1.1);
+    lantern(10.3, -7.05, 1.1); lantern(4.75, 3.4, 1.0);
   }
 
   // ---------- The Salon (Women in Diplomacy) ----------
@@ -372,9 +481,10 @@ export function buildHouse({ seats }) {
     box(0.9, 0.06, 0.3, M.metal, 9.9, 0, 5.2, -0.5);
     const bn = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 2.0), new THREE.MeshStandardMaterial({ map: TX.banner(['Women', 'shape', 'diplomacy'], 'The EN Foundation'), roughness: 0.7 }));
     bn.position.set(9.9, 1.06, 5.2); bn.rotation.y = -0.5 + Math.PI; bn.castShadow = true; root.add(bn);
-    const lamp = () => { cyl(0.15, 0.15, 0.03, 16, M.gold, 9.8, 0, 9.9); cyl(0.012, 0.012, 1.5, 6, M.gold, 9.8, 0, 9.9); cyl(0.16, 0.24, 0.3, 20, M.cream, 9.8, 1.45, 9.9); };
+    const lamp = () => { cyl(0.15, 0.15, 0.03, 16, M.gold, 9.8, 0, 9.9); cyl(0.012, 0.012, 1.5, 6, M.gold, 9.8, 0, 9.9); cyl(0.16, 0.24, 0.3, 20, M.lantern, 9.8, 1.45, 9.9); };
     lamp();
     plant(-3.3, 10.3, 1.1); plant(3.0, 10.3, 1.2, M.pot); plant(10.3, 10.3, 1.0);
+    lantern(4.2, 10.2, 1.1); lantern(-3.4, 5.0, 1.0);
   }
 
   // ---------- The Gallery (Cultural Exchange) ----------
@@ -395,6 +505,7 @@ export function buildHouse({ seats }) {
     // entrance mat
     box(1.6, 0.012, 0.8, M.navy, -7.5, 0, 10.35);
     plant(-10.3, 10.3, 1.1); plant(-4.8, -3.3, 1.0, M.pot);
+    lantern(-10.3, -3.35, 1.1); lantern(-6.4, 9.9, 1.0);
   }
 
   // ---------- merge statics by material ----------
@@ -415,5 +526,33 @@ export function buildHouse({ seats }) {
     root.add(mesh);
   }
 
-  return { root, floors, seats: seatObjs, materials: M };
+  // pools of warm light that switch on at dusk
+  const lights = [[0, 2.1, 0], [-3.5, 2.3, -7.5], [7.4, 2.3, -4.5], [5.6, 2.2, 7.6], [-7.6, 2.3, 3.4]].map((p) => new THREE.Vector3(...p));
+
+  const shadowCatcher = sh;
+  function update(t, dt) {
+    TIME.value = t;
+    for (const g of trees) {
+      const p = g.userData.ph;
+      g.rotation.x = Math.sin(t * 0.8 + p) * 0.02;
+      g.rotation.z = Math.cos(t * 0.63 + p * 1.3) * 0.02;
+    }
+    const f = fountain;
+    f.jet.scale.y = 1 + Math.sin(t * 9.0) * 0.05 + Math.sin(t * 13.7) * 0.04;
+    f.streak.offset.y = (t * 0.55) % 1;
+    const m = _m, p = _p;
+    for (let i = 0; i < f.dropN; i++) {
+      const [a, sp, o] = f.dir[i];
+      const k = ((t * 0.85 + o) % 1);
+      const tt = k * 0.89;   // lands on the bowl's water line (y ≈ 1.04)
+      const r = 0.05 + sp * 0.37 * tt;
+      p.set(Math.cos(a) * r, 1.72 + 0.62 * tt - 1.55 * tt * tt, Math.sin(a) * r);
+      m.makeTranslation(p.x, p.y, p.z);
+      f.drops.setMatrixAt(i, m);
+    }
+    f.drops.instanceMatrix.needsUpdate = true;
+  }
+  const _m = new THREE.Matrix4(), _p = new THREE.Vector3();
+
+  return { root, floors, seats: seatObjs, materials: M, lanterns, lights, update, shadowCatcher };
 }

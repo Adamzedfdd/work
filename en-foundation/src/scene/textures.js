@@ -237,3 +237,34 @@ export function softShadow() {
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   return tex(c, { srgb: false });
 }
+
+// Brass plaque on the plinth, like the label on an architect's model.
+export function plaque(title, sub) {
+  const [c, g] = canvas(1024, 128);
+  const gr = g.createLinearGradient(0, 0, 0, 128);
+  gr.addColorStop(0, '#e2c482'); gr.addColorStop(0.5, '#c9a457'); gr.addColorStop(1, '#a8843f');
+  g.fillStyle = gr; g.fillRect(0, 0, 1024, 128);
+  g.strokeStyle = 'rgba(70,48,12,.55)'; g.lineWidth = 3; g.strokeRect(10, 10, 1004, 108);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1b1d52';
+  g.font = '800 46px Archivo, Arial, sans-serif';
+  g.fillText(title.toUpperCase().split('').join(String.fromCharCode(8202)), 512, 52);
+  g.font = '600 20px Archivo, Arial, sans-serif'; g.fillStyle = '#3d2e12';
+  g.fillText(sub.toUpperCase().split('').join(String.fromCharCode(8202)), 512, 94);
+  return tex(c);
+}
+
+// Falling-water streaks for the fountain overflow (alpha map, scrolled at runtime).
+export function streaks() {
+  const [c, g] = canvas(128, 128);
+  g.fillStyle = '#000'; g.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 70; i++) {
+    const x = Math.random() * 128, w = 1 + Math.random() * 2.5, l = 20 + Math.random() * 70, y = Math.random() * 128;
+    const a = 0.25 + Math.random() * 0.6;
+    const gr = g.createLinearGradient(0, y, 0, y + l);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(x, y, w, l); g.fillRect(x, y - 128, w, l);
+  }
+  const t = tex(c, { srgb: false, repeat: [5, 1] });
+  return t;
+}
+

@@ -21,9 +21,15 @@
   <div class="veil" aria-hidden="true"></div>
 
   <div class="loader" id="loader" aria-hidden="true">
-    <img src="brand/seal-256.png" alt="" width="96" height="96">
-    <p>Opening the House</p>
-    <span class="loader-bar"><i></i></span>
+    <div class="loader-mid">
+      <div class="loader-seal">
+        <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="57"/><circle class="ring" id="loadRing" cx="60" cy="60" r="57" pathLength="100"/></svg>
+        <img src="brand/seal-256.png" alt="" width="104" height="104">
+      </div>
+      <p class="loader-label">Opening the House</p>
+    </div>
+    <p class="loader-count"><span id="loadNum">0</span><small>%</small></p>
+    <p class="loader-foot">The EN Foundation · Diplomacy, by youth, for youth</p>
   </div>
 
   <a class="skip" href="#main">Skip to content</a>
@@ -40,21 +46,38 @@
       <a href="#team">Team</a>
       <a class="btn btn-gold btn-sm" href="#join">Take your seat</a>
     </nav>
+    <button class="sound-btn" id="soundBtn" aria-pressed="false" aria-label="Ambient sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-l">Sound</span></button>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span class="sr">Menu</span></button>
   </header>
+
+  <nav class="rail" id="rail" aria-label="Chapters">
+    <span class="rail-line"><i id="railFill"></i></span>
+    <a href="#top" data-for="top"><b>01</b><span>Arrival</span></a>
+    <a href="#about" data-for="about"><b>02</b><span>Who we are</span></a>
+    <a href="#house" data-for="house"><b>03</b><span>The House</span></a>
+    <a href="#programme" data-for="programme"><b>04</b><span>Programme</span></a>
+    <a href="#partners" data-for="partners"><b>05</b><span>At the table</span></a>
+    <a href="#team" data-for="team"><b>06</b><span>The team</span></a>
+    <a href="#join" data-for="join"><b>07</b><span>Your seat</span></a>
+  </nav>
 
   <main id="main">
     <!-- 1. Arrival -->
     <section id="top" class="hero" data-shot="hero">
       <div class="wrap">
-        <p class="kicker reveal">International diplomatic organization · Est. 2026</p>
-        <h1 class="display reveal">Diplomacy,<br>by youth,<br><span class="gold">for youth.</span></h1>
-        <p class="lead reveal">Step inside the House of the EN Foundation, where young people take their seat at the table with diplomats, embassies and cultures.</p>
-        <div class="ctas reveal">
+        <p class="kicker intro-up">International diplomatic organization · Est. 2026</p>
+        <h1 class="display lines" aria-label="Diplomacy, by youth, for youth.">
+          <span class="ln" aria-hidden="true"><span>Diplomacy,</span></span>
+          <span class="ln" aria-hidden="true"><span>by youth,</span></span>
+          <span class="ln" aria-hidden="true"><span class="gold">for youth.</span></span>
+        </h1>
+        <p class="lead intro-up">Step inside the House of the EN Foundation, where young people take their seat at the table with diplomats, embassies and cultures.</p>
+        <div class="ctas intro-up">
           <a class="btn btn-light" href="#house">Enter the House <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#join">Take your seat</a>
         </div>
       </div>
+      <a class="next-card intro-up" id="nextCard" href="#programme"></a>
       <div class="ticker" aria-label="ENcourage, ENable, ENvision, ENgage">
         <div class="ticker-track" aria-hidden="true">
           <span><b>EN</b>courage</span><span><b>EN</b>able</span><span><b>EN</b>vision</span><span><b>EN</b>gage</span>
@@ -62,7 +85,7 @@
           <span><b>EN</b>courage</span><span><b>EN</b>able</span><span><b>EN</b>vision</span><span><b>EN</b>gage</span>
         </div>
       </div>
-      <a class="scroll-cue" href="#about"><span></span>Scroll to enter</a>
+      <a class="scroll-cue intro-up" href="#about"><span></span>Scroll to enter</a>
     </section>
 
     <!-- 2. Who we are (courtyard) -->
@@ -70,14 +93,14 @@
       <div class="wrap">
         <div class="glass about-card reveal">
           <p class="kicker dark">Who we are</p>
-          <h2 class="display-md">A new generation at the table of diplomacy.</h2>
+          <h2 class="display-md words">A new generation at the table of diplomacy.</h2>
           <p>The EN Foundation is an international diplomatic organization built on a simple conviction: young people should not wait on the sidelines of world affairs. They belong in the room where dialogue happens.</p>
           <p>Through public events, embassy partnerships and hands-on workshops, we connect youth with diplomats, institutions and cultures.</p>
           <dl class="stats">
-            <div><dt>4</dt><dd>Pillars</dd></div>
-            <div><dt>6</dt><dd>Partner institutions</dd></div>
-            <div><dt>3</dt><dd>Flagship events in 2026</dd></div>
-            <div><dt>100%</dt><dd>Youth-led</dd></div>
+            <div><dt data-count="4">4</dt><dd>Pillars</dd></div>
+            <div><dt data-count="6">6</dt><dd>Partner institutions</dd></div>
+            <div><dt data-count="3">3</dt><dd>Flagship events in 2026</dd></div>
+            <div><dt data-count="100" data-suffix="%">100%</dt><dd>Youth-led</dd></div>
           </dl>
         </div>
       </div>
@@ -88,8 +111,8 @@
       <div class="explore-ui">
         <div class="explore-head reveal">
           <p class="kicker">The House</p>
-          <h2 class="display-md">Explore the House.</h2>
-          <p>Every room is one of our pillars. Hover a room, open it and look around.</p>
+          <h2 class="display-md words">Explore the House.</h2>
+          <p>Every room is one of our pillars. Pick a room, open it and look around.</p>
         </div>
         <aside class="glass rooms-panel" id="roomsPanel" aria-label="Rooms of the House"></aside>
         <aside class="glass room-card" id="roomCard" aria-live="polite" hidden></aside>
@@ -101,14 +124,17 @@
     <!-- 4. Programme -->
     <section id="programme" class="programme solid">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <p class="kicker dark">Programme</p>
-          <h2 class="display-md">Moments that moved the conversation.</h2>
-          <div class="chips" id="eventFilters" role="group" aria-label="Filter by pillar"></div>
+        <div class="sec-head prog-head">
+          <div class="reveal">
+            <p class="kicker dark">Programme</p>
+            <h2 class="display-lg words">Moments that moved the conversation.</h2>
+          </div>
+          <div class="chips reveal" id="eventFilters" role="group" aria-label="Filter by pillar"></div>
         </div>
-        <div class="events" id="events"></div>
-        <div class="moments reveal" id="moments" aria-label="Moments"></div>
+        <ol class="agenda" id="events"></ol>
+        <div class="moments" id="moments" aria-label="Moments"></div>
       </div>
+      <div class="agenda-preview" id="agendaPreview" aria-hidden="true"><img alt=""></div>
     </section>
 
     <!-- 5. Partners at the table -->
@@ -116,7 +142,7 @@
       <div class="wrap">
         <div class="glass partners-card reveal">
           <p class="kicker dark">At the table</p>
-          <h2 class="display-md">Who sits with us.</h2>
+          <h2 class="display-md words">Who sits with us.</h2>
           <p>We work alongside embassies, consulates and youth organizations to bring diplomacy closer to the next generation.</p>
           <ul class="partner-list" id="partnerList"></ul>
         </div>
@@ -129,15 +155,16 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <p class="kicker">Leadership</p>
-          <h2 class="display-md">The team behind the mission.</h2>
+          <h2 class="display-lg words">The team behind the mission.</h2>
         </div>
         <div class="team-grid" id="teamGrid"></div>
-        <div class="sec-head small reveal">
-          <p class="kicker">Voices we've hosted</p>
-          <h3 class="display-sm">Distinguished guests, shared stages.</h3>
-        </div>
-        <ul class="voices" id="voices"></ul>
-        <blockquote class="quote reveal">
+      </div>
+      <div class="voices-head wrap reveal">
+        <p class="kicker">Voices we've hosted</p>
+      </div>
+      <div class="marquee" id="voices"></div>
+      <div class="wrap">
+        <blockquote class="quote" id="quote">
           <p>“Diplomacy is not only built in institutions, but also through people, conversations, and the next generation willing to carry them forward.”</p>
           <cite>The EN Foundation</cite>
         </blockquote>
@@ -149,32 +176,47 @@
       <div class="wrap">
         <div class="glass join-card reveal">
           <p class="kicker dark">Join us</p>
-          <h2 class="display-md">Take your seat.</h2>
-          <p>Type your name and watch it appear on your seat at the table. It stays on this page; nothing is sent.</p>
-          <label class="name-field">
-            <span>Your name</span>
-            <input id="yourName" type="text" maxlength="26" autocomplete="name" placeholder="Your name">
-          </label>
+          <h2 class="display-md words">Take your seat.</h2>
+          <p>Write your name on the empty gold seat at the table, then sit down. It stays on this page; nothing is sent.</p>
+          <div class="name-row">
+            <label class="name-field">
+              <span>Your name</span>
+              <input id="yourName" type="text" maxlength="26" autocomplete="name" placeholder="Your name" enterkeyhint="go">
+            </label>
+            <button class="btn btn-navy sit-btn" id="sitBtn" type="button">Sit at the table <span aria-hidden="true">→</span></button>
+          </div>
           <div class="paths" id="paths"></div>
           <ul class="contact" id="contact"></ul>
         </div>
+      </div>
+      <div class="seated" id="seated" hidden>
+        <p class="kicker">Your seat at the table</p>
+        <h2 class="seated-title" id="welcomeTitle"></h2>
+        <p class="seated-sub">Seven delegations, one table, and a seat with your name on it. This is where the EN Foundation begins: with you.</p>
+        <div class="seated-actions" id="seatedActions"></div>
+        <button class="stand-btn" id="standBtn" type="button">Stand up <span aria-hidden="true">· Esc</span></button>
       </div>
     </section>
   </main>
 
   <footer class="footer solid dark-solid">
-    <div class="wrap footer-in">
-      <div class="footer-brand">
-        <img src="brand/seal-96.png" alt="" width="56" height="56">
-        <div>
-          <b>The EN Foundation</b>
-          <p>International diplomatic organization. By youth, for youth.</p>
+    <div class="wrap">
+      <p class="footer-big" aria-label="ENcourage, ENable, ENvision, ENgage"><span><b>EN</b>courage</span> <span><b>EN</b>able</span> <span><b>EN</b>vision</span> <span><b>EN</b>gage</span></p>
+      <div class="footer-in">
+        <div class="footer-brand">
+          <img src="brand/seal-96.png" alt="" width="56" height="56">
+          <div>
+            <b>The EN Foundation</b>
+            <p>International diplomatic organization. By youth, for youth.</p>
+          </div>
         </div>
+        <ul class="footer-links" id="footerLinks"></ul>
       </div>
-      <p class="footer-words"><span><b>EN</b>courage</span> · <span><b>EN</b>able</span> · <span><b>EN</b>vision</span> · <span><b>EN</b>gage</span></p>
       <p class="footer-copy">© 2026 The EN Foundation</p>
     </div>
   </footer>
+
+  <div class="cursor idle" id="cursor" aria-hidden="true"><span class="c-ring"><b class="c-label" id="cursorLabel"></b></span><span class="c-dot"></span></div>
 
   <script src="assets/app.js" defer></script>
 </body>
