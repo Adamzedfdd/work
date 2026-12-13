@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mécanique du point matériel, version facile</title>
+<meta name="claude:search" content="Fiche de révision en français qui réexplique simplement un cours de mécanique du point matériel : coordonnées, cinématique, changement de référentiel, dynamique, travail et énergie, forces centrales, lois de Kepler, satellites et chocs. Page illustrée façon cahier quadrillé bleu, avec une orbite animée réglable par l'excentricité, des schémas, des pièges signalés en rouge, un formulaire et un quiz à réponses cachées. Aussi appelée résumé de cours, antisèche ou fiche de physique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#151a33,#e6e9f7);--mut:light-dark(#4a5175,#aab1d6);--blue:light-dark(#1f3fc4,#93a6ff);--red:light-dark(#cc2222,#ff8585);--hl:light-dark(#fff1a0,#4a4214);--soft:light-dark(#f0f3fc,#151c40);--line:light-dark(#d5dbf0,#2b3468);--card:light-dark(#ffffff,#10173a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(30px,4.6vw,44px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.8em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:#1b34a8;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"t s" "c s";gap:0 28px;align-items:center;padding-top:40px;padding-bottom:36px}
+.ht{grid-area:t;align-self:end}.hc{grid-area:c;align-self:start}#orb{grid-area:s}
+.hero p{color:#dfe5ff;max-width:34em}
+.hero .lead{font-size:19px}
+#orb{width:100%;height:min(60vh,470px);display:block;background:rgba(10,20,80,.35);border-radius:16px}
+#orb .traj{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 5}
+#orb .w1{fill:rgba(255,228,92,.55)}#orb .w2{fill:rgba(150,180,255,.4)}
+#orb .sun{fill:#ffe45c}#orb .pt{fill:#fff}
+#orb .av{stroke:#ffe45c;stroke-width:3.5}#orb .ag{stroke:#ff7b7b;stroke-width:3.5}
+#orb text{font:600 16px "Source Sans 3",sans-serif;fill:#fff}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:14px}
+.ctrl label{font-weight:600}
+input[type=range]{width:min(260px,100%);accent-color:#ffe45c;height:44px}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.kind{font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c;margin:10px 0 0}
+.legend{font-size:15px;color:#dfe5ff}
+.legend b.y{color:#ffe45c}.legend b.r{color:#ff9d9d}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:44em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+figure{margin:12px 0}
+svg.fig{width:100%;height:auto;max-width:440px;display:block;margin:0 auto}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+svg .k{stroke:var(--ink);stroke-width:2;fill:none}
+svg .b{stroke:var(--blue);stroke-width:2.6;fill:none}
+svg .r{stroke:var(--red);stroke-width:2.6;fill:none}
+svg .d{stroke:var(--mut);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+svg .f{fill:var(--hl);stroke:none}
+svg .fs{fill:var(--soft);stroke:var(--line)}
+svg .tb{fill:var(--blue);font-weight:700}svg .tr{fill:var(--red);font-weight:700}
+svg .dot{fill:var(--ink)}svg .bdot{fill:var(--blue)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;margin:18px 0}
+.chain>span{max-width:100%;background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:6px 14px;font-weight:700}
+.chain i{font-style:normal;color:var(--mut);font-size:15px}
+ol.map{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;counter-reset:m}
+ol.map li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+ol.map b{display:block;font-family:Archivo,sans-serif;color:var(--blue);font-size:18px}
+ol.map a{text-decoration:none;color:inherit}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:16px 0}
+.steps>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.steps svg{width:100%;height:90px;display:block}
+.steps b{display:block;font-family:Archivo,sans-serif;font-size:19px}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.tag.g{color:var(--blue)}.tag.n{color:var(--red)}
+.bar{position:relative;height:44px;border-radius:10px;overflow:hidden;display:flex;margin:30px 0 40px;font-weight:700;font-size:15px}
+.bar>div{display:flex;align-items:center;padding:0 12px;color:#fff}
+.bar .mk{position:absolute;top:-24px;font-size:14px;color:var(--ink);transform:translateX(-50%);white-space:nowrap}
+.bar .tick{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
+.calc label{display:flex;flex-direction:column;font-weight:600;font-size:15px}
+.calc input[type=number]{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.calc input[type=range]{accent-color:var(--blue);width:100%}
+.res{margin-top:12px}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.row .fill{height:18px;border-radius:6px;background:var(--blue)}
+.row .fill.r{background:var(--red)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.err s{color:var(--red)}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "c";padding-top:28px}#orb{height:min(46vh,360px)}.hero .lead{font-size:17px}}
+@media(max-width:600px){body{font-size:16px}.row{grid-template-columns:6em minmax(0,1fr) 4.5em}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+</defs></svg>
+
+<header class="hero">
+<div class="wrap">
+<div class="ht">
+<h1>Mécanique du point matériel, en version facile</h1>
+<p class="lead">Tout le cours (64 pages) réexpliqué simplement. Pour chaque notion : l'idée en une phrase, un schéma, puis la formule à retenir.</p>
+</div>
+<div class="hc">
+<div class="ctrl">
+<label for="ecc">Excentricité e = <span id="eccv">0.50</span></label>
+<input id="ecc" type="range" min="0" max="1.5" step="0.05" value="0.5">
+<button id="pause" type="button">Pause</button>
+</div>
+<p class="kind" id="kind">Ellipse</p>
+<p class="legend" id="info"></p>
+<p class="legend">L'animation résume le cours en un seul dessin : un point <b>M</b> attiré par <b>O</b>. La <b class="y">vitesse V</b> est toujours tangente à la trajectoire ; l'<b class="r">accélération γ</b> pointe toujours vers O. Les secteurs colorés sont balayés pendant des durées égales et ont la même aire (loi des aires).</p>
+</div>
+<svg id="orb" role="img" aria-label="Trajectoire d'un point M autour d'un foyer O, avec vecteurs vitesse et accélération"></svg>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#carte">Carte du cours</a><a href="#rappels">Rappels</a><a href="#coord">Coordonnées</a><a href="#cine">Cinématique</a><a href="#ref">Référentiels</a><a href="#dyn">Dynamique</a><a href="#energie">Énergie</a><a href="#centrale">Force centrale</a><a href="#chocs">Chocs</a><a href="#pieges">Coquilles du poly</a><a href="#formules">Formulaire</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<main>
+<!-- CARTE -->
+<section id="carte"><div class="wrap">
+<h2>La carte du cours</h2>
+<p class="intro">Tout le cours suit une seule chaîne. On part de la position, on dérive deux fois, puis on relie le résultat aux forces :</p>
+<div class="chain"><span>\(\overrightarrow{OM}\) position</span><i>dériver →</i><span>\(\vec V\) vitesse</span><i>dériver →</i><span>\(\vec\gamma\) accélération</span><i>× m →</i><span>\(\sum\vec F\) forces</span></div>
+<ol class="map">
+<li><a href="#rappels"><b>Rappels</b>Les outils de maths : produit vectoriel, produit mixte, gradient, divergence, rotationnel.</a></li>
+<li><a href="#coord"><b>Ch. 1A · Coordonnées</b>Où est le point ? Trois « adresses » possibles : cartésiennes, cylindriques, sphériques.</a></li>
+<li><a href="#cine"><b>Ch. 1B · Cinématique</b>Comment il bouge : vitesse et accélération, sans chercher pourquoi.</a></li>
+<li><a href="#ref"><b>Ch. 1C · Référentiels</b>Le même mouvement vu par deux observateurs (le quai et le train).</a></li>
+<li><a href="#dyn"><b>Ch. 2 · Dynamique</b>Pourquoi il bouge : les forces, les lois de Newton, le moment cinétique.</a></li>
+<li><a href="#energie"><b>Ch. 3 · Travail et énergie</b>Puissance, travail, énergies cinétique, potentielle et mécanique, équilibre.</a></li>
+<li><a href="#centrale"><b>Ch. 4 · Force centrale</b>Planètes et satellites : coniques, lois de Kepler, vitesse de libération.</a></li>
+<li><a href="#chocs"><b>Ch. 6 · Chocs</b>Collisions entre deux particules : élastiques, inélastiques, chocs mous.</a></li>
+</ol>
+</div></section>
+
+<!-- RAPPELS -->
+<section id="rappels" class="alt"><div class="wrap">
+<h2>Rappels : les outils de maths</h2>
+<p class="intro">Ce ne sont que des outils. On s'en sert partout ensuite, donc il faut savoir les manier.</p>
+
+<div class="grid">
+<div>
+<h3>1. Le produit vectoriel \(\vec u\wedge\vec v\)</h3>
+<div class="clair"><strong>En clair</strong>Une « machine » qui prend deux vecteurs et fabrique un troisième vecteur, perpendiculaire aux deux.</div>
+<ul>
+<li><b>Direction :</b> perpendiculaire à \(\vec u\) et à \(\vec v\).</li>
+<li><b>Sens :</b> règle de la main droite (pouce = \(\vec u\), index = \(\vec v\), majeur = \(\vec u\wedge\vec v\)).</li>
+<li><b>Longueur :</b> \(\|\vec u\wedge\vec v\|=\|\vec u\|\,\|\vec v\|\,\sin(\vec u,\vec v)\), qui est l'<b>aire du parallélogramme</b> construit sur \(\vec u\) et \(\vec v\).</li>
+</ul>
+</div>
+<figure>
+<svg class="fig" viewBox="0 0 300 210" role="img" aria-label="Parallélogramme formé par u et v, et u vectoriel v perpendiculaire">
+<polygon class="f" points="70,170 230,170 290,90 130,90"/>
+<line class="b" x1="70" y1="170" x2="226" y2="170" marker-end="url(#mb)"/>
+<line class="r" x1="70" y1="170" x2="128" y2="93" marker-end="url(#mr)"/>
+<line class="k" x1="70" y1="170" x2="70" y2="28" marker-end="url(#mk)"/>
+<text x="150" y="194" class="tb">u</text><text x="80" y="122" class="tr">v</text>
+<text x="80" y="30">u ∧ v</text><text x="160" y="140">aire = ‖u ∧ v‖</text>
+</svg>
+<figcaption>\(\vec u\wedge\vec v\) « sort » du plan formé par \(\vec u\) et \(\vec v\).</figcaption>
+</figure>
+</div>
+
+<div class="grid">
+<div>
+<p><b>Les propriétés à connaître :</b></p>
+<ul>
+<li>Il change de signe si on inverse l'ordre : \(\vec u\wedge\vec v=-\vec v\wedge\vec u\).</li>
+<li>Il se distribue : \(\vec u\wedge(\vec v+\vec w)=\vec u\wedge\vec v+\vec u\wedge\vec w\).</li>
+<li>Si \(\vec u\wedge\vec v=\vec 0\) avec \(\vec u,\vec v\neq\vec0\), alors \(\vec u\parallel\vec v\) (ils sont parallèles). Donc <b>\(\vec u\wedge\vec u=\vec0\)</b> toujours.</li>
+</ul>
+<p><b>Calcul en composantes</b> (même méthode que le déterminant du rotationnel) :</p>
+<div class="key">\[\vec u\wedge\vec v=\begin{pmatrix}u_2v_3-u_3v_2\\ u_3v_1-u_1v_3\\ u_1v_2-u_2v_1\end{pmatrix}\]</div>
+</div>
+<figure>
+<svg class="fig" viewBox="0 0 200 160" style="max-width:240px" role="img" aria-label="Cycle i vers j vers k vers i">
+<text x="92" y="28" style="font-size:22px;font-weight:700">i</text><text x="160" y="135" style="font-size:22px;font-weight:700">j</text><text x="25" y="135" style="font-size:22px;font-weight:700">k</text>
+<path class="b" d="M108 30 Q160 55 162 110" marker-end="url(#mb)"/>
+<path class="b" d="M150 140 Q100 158 48 140" marker-end="url(#mb)"/>
+<path class="b" d="M30 110 Q36 55 84 30" marker-end="url(#mb)"/>
+<text x="88" y="98" class="tb" style="font-size:24px">+</text>
+</svg>
+<figcaption>Base directe : on tourne dans le sens de la flèche.<br>\(\vec i\wedge\vec j=\vec k\), \(\vec j\wedge\vec k=\vec i\), \(\vec k\wedge\vec i=\vec j\). À contre-sens, on ajoute un signe −.</figcaption>
+</figure>
+</div>
+
+<h3>2. Le produit mixte \(\vec u\cdot(\vec v\wedge\vec w)\)</h3>
+<div class="grid">
+<div>
+<p>C'est un <b>nombre</b>, que l'on calcule avec un déterminant 3×3 :</p>
+<div class="key">\[\vec u\cdot(\vec v\wedge\vec w)=\begin{vmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\\w_1&w_2&w_3\end{vmatrix}\]</div>
+</div>
+<div>
+<ul>
+<li>En valeur absolue, c'est le <b>volume</b> du parallélépipède construit sur les trois vecteurs (le poly dit « aire » : c'est une coquille).</li>
+<li>Échanger deux vecteurs change le signe : \(\vec u\cdot(\vec v\wedge\vec w)=-\vec v\cdot(\vec u\wedge\vec w)\).</li>
+<li>Tourner les trois en rond ne change rien : \(\vec u\cdot(\vec v\wedge\vec w)=\vec w\cdot(\vec u\wedge\vec v)=\vec v\cdot(\vec w\wedge\vec u)\).</li>
+</ul>
+</div>
+</div>
+
+<h3>3. Dérivée partielle, gradient, divergence, rotationnel</h3>
+<div class="clair"><strong>La dérivée partielle en une phrase</strong>Pour calculer \(\partial f/\partial x\), on dérive par rapport à \(x\) en faisant comme si \(y\) et \(z\) étaient des nombres fixes.<br>Exemple : \(f=x^2y+z\) donne \(\partial f/\partial x=2xy\), \(\partial f/\partial y=x^2\) et \(\partial f/\partial z=1\).</div>
+<p>On utilise le vecteur « nabla » : \(\vec\nabla=\dfrac{\partial}{\partial x}\vec i+\dfrac{\partial}{\partial y}\vec j+\dfrac{\partial}{\partial z}\vec k\). Il sert de trois façons :</p>
+<div class="grid3">
+<div class="card"><b>Gradient</b> \(\overrightarrow{\text{grad}}\,f=\vec\nabla f\)<br><span class="tag g">vecteur</span>
+<p>\(\vec\nabla f=\dfrac{\partial f}{\partial x}\vec i+\dfrac{\partial f}{\partial y}\vec j+\dfrac{\partial f}{\partial z}\vec k\)</p>
+<p><b>Image :</b> la « pente ». Il pointe vers l'endroit où \(f\) augmente le plus vite.</p></div>
+<div class="card"><b>Divergence</b> \(\text{div}\,\vec V=\vec\nabla\cdot\vec V\)<br><span class="tag n">scalaire</span>
+<p>\(\text{div}\,\vec V=\dfrac{\partial V_x}{\partial x}+\dfrac{\partial V_y}{\partial y}+\dfrac{\partial V_z}{\partial z}\)</p>
+<p><b>Image :</b> est-ce que « ça sort » (une source) ou « ça rentre » ?</p></div>
+<div class="card"><b>Rotationnel</b> \(\overrightarrow{\text{rot}}\,\vec V=\vec\nabla\wedge\vec V\)<br><span class="tag g">vecteur</span>
+<p>\(\begin{pmatrix}\partial_yV_z-\partial_zV_y\\ -(\partial_xV_z-\partial_zV_x)\\ \partial_xV_y-\partial_yV_x\end{pmatrix}\)</p>
+<p><b>Image :</b> est-ce que « ça tourne » ?</p></div>
+</div>
+<div class="clair"><strong>Astuce mémoire</strong>Un point « · » donne un nombre (scalaire). Un « ∧ » donne un vecteur. C'est pour ça que div est un scalaire et rot un vecteur.</div>
+</div></section>
+
+<!-- COORDONNEES -->
+<section id="coord"><div class="wrap">
+<h2>Ch. 1A · Systèmes de coordonnées</h2>
+<p class="intro">Les coordonnées sont « l'adresse » du point M. On choisit le système qui colle le mieux à la forme du mouvement : les calculs deviennent beaucoup plus simples.</p>
+<div class="steps">
+<div><b>Cartésiennes</b>\((x,y,z)\)<br>Mouvement en ligne droite ou quelconque</div>
+<div><b>Cylindriques</b>\((\rho,\varphi,z)\)<br>Symétrie autour d'un <b>axe</b> : cercle, hélice, cylindre</div>
+<div><b>Polaires</b>\((\rho,\varphi)\)<br>Cylindriques avec \(z=0\) : mouvement dans un <b>plan</b></div>
+<div><b>Sphériques</b>\((r,\theta,\varphi)\)<br>Symétrie autour d'un <b>point</b> : sphère, planète</div>
+</div>
+
+<h3>1. Cartésiennes (x, y, z)</h3>
+<div class="key">\[\overrightarrow{OM}=x\,\vec i+y\,\vec j+z\,\vec k\qquad d\overrightarrow{OM}=dx\,\vec i+dy\,\vec j+dz\,\vec k\]</div>
+<p>\(x\), \(y\) et \(z\) sont les projections de \(\overrightarrow{OM}\) sur les trois axes. Les vecteurs \(\vec i,\vec j,\vec k\) sont <b>fixes</b>, donc leurs dérivées sont nulles : \(d\vec i=d\vec j=d\vec k=\vec 0\). C'est le système le plus simple.</p>
+
+<h3>2. Cylindriques (ρ, φ, z) et polaires</h3>
+<div class="grid">
+<div>
+<ul>
+<li>\(\rho=\|\overrightarrow{Om}\|\) : la distance entre M et l'axe Oz (m est la projection de M sur le plan xOy).</li>
+<li>\(\varphi\) : l'angle entre Ox et \(\overrightarrow{Om}\).</li>
+<li>\(z\) : la hauteur, comme en cartésiennes.</li>
+</ul>
+<p>Intervalles : \(0\le\rho&lt;+\infty\), \(0\le\varphi\le2\pi\), \(-\infty&lt;z&lt;+\infty\).</p>
+<p>La base \((\vec e_\rho,\vec e_\varphi,\vec k)\) <b>tourne avec M</b>. Bouge le curseur pour le voir :</p>
+<div class="key">\[\vec e_\rho=\cos\varphi\,\vec i+\sin\varphi\,\vec j\qquad \vec e_\varphi=-\sin\varphi\,\vec i+\cos\varphi\,\vec j\]</div>
+<div class="key">\[\frac{d\vec e_\rho}{d\varphi}=\vec e_\varphi\qquad\frac{d\vec e_\varphi}{d\varphi}=-\vec e_\rho\]</div>
+<div class="clair"><strong>Ce qui sert vraiment</strong>Dériver par rapport à φ fait tourner le vecteur de 90°. Par rapport au temps, on multiplie par \(\dot\varphi\) :<br>\(\dfrac{d\vec e_\rho}{dt}=\dot\varphi\,\vec e_\varphi\) et \(\dfrac{d\vec e_\varphi}{dt}=-\dot\varphi\,\vec e_\rho\). Ces deux lignes servent à calculer V et γ.</div>
+</div>
+<figure>
+<svg id="polar" class="fig" viewBox="0 0 300 300" role="img" aria-label="Base polaire e rho et e phi qui tourne avec l'angle phi"></svg>
+<div class="ctrl" style="justify-content:center"><label for="phi">φ = <span id="phiv">40°</span></label><input id="phi" type="range" min="0" max="360" step="1" value="40" style="accent-color:var(--blue)"></div>
+<figcaption id="polcap"></figcaption>
+</figure>
+</div>
+<div class="key">\[\overrightarrow{OM}=\rho\,\vec e_\rho+z\,\vec k\qquad d\overrightarrow{OM}=d\rho\,\vec e_\rho+\rho\,d\varphi\,\vec e_\varphi+dz\,\vec k\]</div>
+<div class="piege"><strong>Piège</strong>\(\overrightarrow{OM}\) n'a <b>pas</b> de composante sur \(\vec e_\varphi\) : la direction de M est déjà contenue dans \(\vec e_\rho\). Et le dernier terme de \(d\overrightarrow{OM}\) est bien \(dz\,\vec k\) (le poly écrit « z k » à la page 8 : c'est une coquille).</div>
+<div class="clair"><strong>Astuce pour retrouver \(d\overrightarrow{OM}\) sans calcul</strong>On fait bouger une seule coordonnée à la fois. Si ρ change, M avance de \(d\rho\). Si φ change, M parcourt un petit arc de cercle de longueur \(\rho\,d\varphi\). Si z change, M monte de \(dz\).</div>
+
+<h3>3. Sphériques (r, θ, φ)</h3>
+<div class="grid">
+<div>
+<ul>
+<li>\(r=\|\overrightarrow{OM}\|\) : la distance au centre O.</li>
+<li>\(\theta\) : l'angle entre Oz et \(\overrightarrow{OM}\), avec \(0\le\theta\le\pi\) (comme une « latitude » mesurée depuis le pôle Nord).</li>
+<li>\(\varphi\) : l'angle entre Ox et \(\overrightarrow{Om}\), avec \(0\le\varphi\le2\pi\) (la « longitude »).</li>
+</ul>
+<div class="key">\[\begin{aligned}\vec e_r&=\sin\theta\cos\varphi\,\vec i+\sin\theta\sin\varphi\,\vec j+\cos\theta\,\vec k\\ \vec e_\theta&=\cos\theta\cos\varphi\,\vec i+\cos\theta\sin\varphi\,\vec j-\sin\theta\,\vec k\\ \vec e_\varphi&=-\sin\varphi\,\vec i+\cos\varphi\,\vec j\end{aligned}\]</div>
+</div>
+<figure>
+<svg class="fig" viewBox="0 0 300 260" role="img" aria-label="Coordonnées sphériques r theta phi">
+<line class="k" x1="120" y1="170" x2="120" y2="22" marker-end="url(#mk)"/><line class="k" x1="120" y1="170" x2="282" y2="170" marker-end="url(#mk)"/><line class="k" x1="120" y1="170" x2="48" y2="236" marker-end="url(#mk)"/>
+<text x="126" y="26">z</text><text x="278" y="190">y</text><text x="30" y="240">x</text><text x="100" y="168">O</text>
+<line class="d" x1="210" y1="70" x2="210" y2="200"/><line class="d" x1="120" y1="170" x2="210" y2="200"/>
+<line class="k" x1="120" y1="170" x2="210" y2="70"/>
+<circle class="dot" cx="210" cy="70" r="5"/><circle class="dot" cx="210" cy="200" r="4"/>
+<text x="214" y="64">M</text><text x="214" y="216">m</text><text x="150" y="112">r</text>
+<path class="r" d="M120 135 A35 35 0 0 1 143.4 144"/><text x="128" y="124" class="tr">θ</text>
+<path class="r" d="M98.1 190.5 A30 30 0 0 0 148.5 179.5"/><text x="112" y="222" class="tr">φ</text>
+<line class="b" x1="210" y1="70" x2="236" y2="41" marker-end="url(#mb)"/><text x="240" y="40" class="tb">e_r</text>
+<line class="b" x1="210" y1="70" x2="238" y2="95" marker-end="url(#mb)"/><text x="242" y="104" class="tb">e_θ</text>
+</svg>
+<figcaption>θ part de l'axe Oz, φ part de l'axe Ox.</figcaption>
+</figure>
+</div>
+<div class="key">\[\overrightarrow{OM}=r\,\vec e_r\qquad d\overrightarrow{OM}=dr\,\vec e_r+r\,d\theta\,\vec e_\theta+r\sin\theta\,d\varphi\,\vec e_\varphi\]</div>
+<div class="clair"><strong>Même astuce</strong>Si θ change, M glisse sur un grand cercle de rayon \(r\) : l'arc vaut \(r\,d\theta\). Si φ change, M tourne sur un cercle horizontal de rayon \(r\sin\theta\) : l'arc vaut \(r\sin\theta\,d\varphi\).</div>
+</div></section>
+
+<!-- CINEMATIQUE -->
+<section id="cine" class="alt"><div class="wrap">
+<h2>Ch. 1B · Cinématique : comment le point bouge</h2>
+<p class="intro">La cinématique décrit le mouvement <b>sans s'occuper de ses causes</b>. On utilise trois vecteurs : position, vitesse et accélération. L'objet est un <b>point matériel</b> : on néglige sa taille. Sa vitesse reste très petite devant celle de la lumière (mécanique classique).</p>
+
+<h3>1. Vitesse moyenne et vitesse instantanée</h3>
+<div class="grid">
+<div class="key">\[\vec V_m=\frac{\overrightarrow{OM_2}-\overrightarrow{OM_1}}{t_2-t_1}\qquad \vec V(M/R)=\lim_{\Delta t\to0}\vec V_m=\left.\frac{d\overrightarrow{OM}}{dt}\right|_R\]</div>
+<div class="clair"><strong>En clair</strong>La vitesse moyenne est calculée sur tout le trajet. La vitesse instantanée, c'est ce qu'indique le compteur à l'instant t : la dérivée de la position. Le « |R » rappelle qu'on dérive <b>dans le repère R</b>.</div>
+</div>
+
+<h3>2. Abscisse curviligne et repère de Frenet</h3>
+<div class="grid">
+<div>
+<p>L'abscisse curviligne \(s\) est la distance parcourue <b>le long de la trajectoire</b>, comme les bornes kilométriques sur une route. On a :</p>
+<div class="key">\[v=\frac{ds}{dt}\qquad\vec V=v\,\vec\tau\qquad \vec\gamma=\underbrace{\frac{dv}{dt}}_{\gamma_t}\vec\tau+\underbrace{\frac{v^2}{R_c}}_{\gamma_n}\vec n\]</div>
+<ul>
+<li>\(\vec\tau\) : vecteur unitaire <b>tangent</b> à la trajectoire (dans le sens du mouvement).</li>
+<li>\(\vec n\) : vecteur unitaire <b>normal</b>, qui pointe vers le centre de courbure.</li>
+<li>\(R_c\) : le rayon de courbure (grand si la courbe est presque droite, petit si le virage est serré).</li>
+<li>\(\vec b=\vec\tau\wedge\vec n\) : la binormale. \((M;\vec\tau,\vec n,\vec b)\) forme le <b>repère de Frenet-Serret</b>.</li>
+</ul>
+</div>
+<figure>
+<svg class="fig" viewBox="0 0 300 230" role="img" aria-label="Repère de Frenet : tau tangent, n vers le centre de courbure">
+<path class="k" d="M20 180 Q150 20 280 150"/>
+<line class="d" x1="150" y1="92.5" x2="162.7" y2="201.7"/><circle class="dot" cx="162.7" cy="201.7" r="4"/><text x="170" y="214">centre de courbure</text><text x="166" y="176">R_c</text>
+<line class="b" x1="150" y1="92.5" x2="207" y2="86" marker-end="url(#mb)"/><text x="212" y="86" class="tb">τ</text>
+<line class="b" x1="150" y1="92.5" x2="156" y2="144" marker-end="url(#mb)"/><text x="132" y="146" class="tb">n</text>
+<line class="r" x1="150" y1="92.5" x2="189" y2="140" marker-end="url(#mr)"/><text x="194" y="146" class="tr">γ</text>
+<circle class="dot" cx="150" cy="92.5" r="5"/><text x="136" y="82">M</text>
+</svg>
+<figcaption>γ se décompose en une partie le long de τ (accélérer ou freiner) et une partie le long de n (tourner).</figcaption>
+</figure>
+</div>
+<div class="clair"><strong>À retenir</strong>\(\gamma_t\) change la <b>valeur</b> de la vitesse. \(\gamma_n=v^2/R_c\) change sa <b>direction</b>. En ligne droite, \(\gamma_n=0\). À vitesse constante, \(\gamma_t=0\).</div>
+<p><b>Hodographe :</b> on trace tous les vecteurs vitesse à partir d'un même point O (le pôle). La courbe formée par leurs pointes P, avec \(\overrightarrow{OP}=\vec V(M/R)\), s'appelle l'hodographe. Pour un mouvement circulaire uniforme, c'est un cercle.</p>
+
+<h3>3. Vitesse et accélération dans chaque système</h3>
+<div class="grid3">
+<div class="card"><b>Cartésiennes</b>
+<p>\(\vec V=\dot x\,\vec i+\dot y\,\vec j+\dot z\,\vec k\)</p>
+<p>\(\vec\gamma=\ddot x\,\vec i+\ddot y\,\vec j+\ddot z\,\vec k\)</p>
+<p style="color:var(--mut);font-size:15px">Le point au-dessus veut dire « dérivée par rapport au temps » (deux points : dérivée seconde).</p></div>
+<div class="card"><b>Cylindriques / polaires</b>
+<p>\(\vec V=\dot\rho\,\vec e_\rho+\rho\dot\varphi\,\vec e_\varphi+\dot z\,\vec k\)</p>
+<p>\(\vec\gamma=(\ddot\rho-\rho\dot\varphi^2)\,\vec e_\rho+(\rho\ddot\varphi+2\dot\rho\dot\varphi)\,\vec e_\varphi+\ddot z\,\vec k\)</p>
+<p style="color:var(--mut);font-size:15px">Partie sur \(\vec e_\rho\) : composante <b>radiale</b>. Partie sur \(\vec e_\varphi\) : composante <b>orthoradiale</b>.</p></div>
+<div class="card"><b>Sphériques</b>
+<p>\(\vec V=\dot r\,\vec e_r+r\dot\theta\,\vec e_\theta+r\sin\theta\,\dot\varphi\,\vec e_\varphi\)</p>
+<p style="font-size:15px">\(\gamma_r=\ddot r-r\dot\theta^2-r\dot\varphi^2\sin^2\theta\)<br>\(\gamma_\theta=2\dot r\dot\theta+r\ddot\theta-r\dot\varphi^2\sin\theta\cos\theta\)<br>\(\gamma_\varphi=2\dot r\dot\varphi\sin\theta+2r\dot\theta\dot\varphi\cos\theta+r\ddot\varphi\sin\theta\)</p></div>
+</div>
+<div class="clair"><strong>Comment retrouver la vitesse en polaires (à savoir refaire)</strong>On part de \(\overrightarrow{OM}=\rho\,\vec e_\rho\) et on dérive un produit : \(\vec V=\dot\rho\,\vec e_\rho+\rho\,\dfrac{d\vec e_\rho}{dt}=\dot\rho\,\vec e_\rho+\rho\dot\varphi\,\vec e_\varphi\). On redérive de la même façon pour obtenir γ. Note : \(\gamma_\varphi=\rho\ddot\varphi+2\dot\rho\dot\varphi=\dfrac1\rho\dfrac{d(\rho^2\dot\varphi)}{dt}\). On s'en sert juste après.</div>
+
+<h3>4. Mouvement circulaire</h3>
+<div class="grid">
+<div>
+<p>Le point tourne sur un cercle de rayon R, donc \(\rho=R\) reste constant (\(\dot\rho=\ddot\rho=0\)). En polaires :</p>
+<div class="key">\[\overrightarrow{OM}=R\,\vec e_\rho\quad \vec V=R\dot\varphi\,\vec e_\varphi\quad \vec\gamma=-R\dot\varphi^2\,\vec e_\rho+R\ddot\varphi\,\vec e_\varphi\]</div>
+<p><b>S'il est uniforme</b> (\(\varphi=\omega t\), donc \(\dot\varphi=\omega\) est constant) :</p>
+<div class="key">\[\vec V=R\omega\,\vec e_\varphi\qquad\vec\gamma=-R\omega^2\,\vec e_\rho\]</div>
+<p>L'accélération pointe <b>vers le centre</b> : elle est normale et vaut \(R\omega^2=v^2/R\). L'accélération tangentielle est nulle car la valeur de la vitesse ne change pas.</p>
+<p>Lien avec Frenet : \(s=R\varphi\), \(\vec e_\varphi=\vec\tau\) et \(\vec e_\rho=-\vec n\). On peut aussi écrire \(\vec V=\vec\omega\wedge\overrightarrow{OM}\) avec \(\vec\omega=\omega\,\vec k\).</p>
+</div>
+<figure>
+<svg class="fig" viewBox="0 0 260 240" role="img" aria-label="Mouvement circulaire uniforme : vitesse tangente, accélération vers le centre">
+<line class="d" x1="20" y1="125" x2="245" y2="125"/><line class="d" x1="130" y1="230" x2="130" y2="15"/>
+<circle class="k" cx="130" cy="125" r="85"/>
+<circle class="dot" cx="130" cy="125" r="4"/><text x="112" y="145">O</text>
+<line class="b" x1="195.1" y1="70.4" x2="157" y2="25" marker-end="url(#mb)"/><text x="114" y="26" class="tb">V = Rω</text>
+<line class="r" x1="195.1" y1="70.4" x2="158" y2="101.5" marker-end="url(#mr)"/><text x="150" y="88" class="tr">γ</text>
+<circle class="dot" cx="195.1" cy="70.4" r="5"/><text x="202" y="66">M</text>
+<path class="k" d="M150 125 A20 20 0 0 0 145.3 112.1"/><text x="156" y="118" style="font-size:13px">φ</text>
+</svg>
+<figcaption>Mouvement circulaire uniforme : V est tangente, γ pointe vers le centre.</figcaption>
+</figure>
+</div>
+
+<h3>5. Mouvement à accélération centrale et loi des aires</h3>
+<div class="grid">
+<div>
+<p><b>Définition :</b> l'accélération est toujours parallèle à \(\overrightarrow{OM}\), autrement dit dirigée vers O (ou à l'opposé). Le raisonnement tient en quatre étapes :</p>
+<ol>
+<li>\(\vec\gamma\parallel\overrightarrow{OM}\), donc \(\overrightarrow{OM}\wedge\vec\gamma=\vec0\).</li>
+<li>Or \(\overrightarrow{OM}\wedge\vec\gamma=\dfrac{d}{dt}\big(\overrightarrow{OM}\wedge\vec V\big)\), donc \(\overrightarrow{OM}\wedge\vec V=\vec C\) est un vecteur <b>constant</b>.</li>
+<li>\(\overrightarrow{OM}\) et \(\vec V\) restent perpendiculaires au vecteur fixe \(\vec C\) : le <b>mouvement est plan</b>. On passe donc en polaires.</li>
+<li>La composante orthoradiale de γ est nulle, donc \(\dfrac1\rho\dfrac{d(\rho^2\dot\varphi)}{dt}=0\).</li>
+</ol>
+<div class="key">\[\rho^2\dot\varphi=C=\big\|\overrightarrow{OM}\wedge\vec V\big\|\quad\text{(constante des aires)}\]</div>
+</div>
+<div>
+<p><b>Loi des aires.</b> Pendant \(dt\), le rayon OM balaie un petit triangle d'aire \(dS=\tfrac12\|\overrightarrow{OM}\wedge\overrightarrow{MM'}\|=\tfrac12\rho^2d\varphi\). Donc :</p>
+<div class="key">\[\frac{dS}{dt}=\frac C2\quad\Rightarrow\quad S=\frac C2\,t\]</div>
+<p>\(C/2\) est la <b>vitesse aréolaire</b> (en m²/s). Le rayon balaie <b>des aires égales en des temps égaux</b> : c'est la 2<sup>e</sup> loi de Kepler. Les secteurs colorés de l'animation en haut de page la montrent.</p>
+<div class="clair"><strong>Conséquence visible</strong>Près de O, le rayon est court : M doit aller <b>plus vite</b> pour balayer la même aire. Loin de O, il va plus lentement.</div>
+</div>
+</div>
+
+<h3>6. Formules de Binet</h3>
+<p>On pose \(u=1/\rho\) et on remplace le temps par l'angle φ. On utilise \(\dot\varphi=Cu^2\) et \(\dot\rho=-C\dfrac{du}{d\varphi}\).</p>
+<div class="grid">
+<div class="key">\[\textbf{1re formule :}\quad V^2=C^2\left[\left(\frac{du}{d\varphi}\right)^2+u^2\right]\]</div>
+<div class="key">\[\textbf{2e formule :}\quad \gamma=-C^2u^2\left[\frac{d^2u}{d\varphi^2}+u\right]\]</div>
+</div>
+<div class="clair"><strong>À quoi ça sert ?</strong>Si on connaît la trajectoire \(\rho(\varphi)\), on en déduit la vitesse et l'accélération. Et inversement : si on connaît l'accélération (donc la force), on retrouve la forme de la trajectoire. C'est ce qu'on fait au chapitre 4.</div>
+</div></section>
+
+<!-- REFERENTIELS -->
+<section id="ref"><div class="wrap">
+<h2>Ch. 1C · Changement de référentiel</h2>
+<p class="intro">Le même mouvement n'a pas l'air pareil selon l'observateur. Prenons l'image d'un passager qui marche dans un train.</p>
+<div class="grid">
+<figure>
+<svg class="fig" viewBox="0 0 340 200" role="img" aria-label="Passager qui marche dans un train : vitesse relative, d'entraînement et absolue">
+<line class="k" x1="5" y1="152" x2="335" y2="152"/>
+<rect class="fs" x="60" y="62" width="190" height="74" rx="10"/>
+<circle class="k" cx="95" cy="142" r="9"/><circle class="k" cx="215" cy="142" r="9"/>
+<circle class="k" cx="140" cy="80" r="8"/><line class="k" x1="140" y1="88" x2="140" y2="112"/><line class="k" x1="140" y1="112" x2="132" y2="128"/><line class="k" x1="140" y1="112" x2="150" y2="128"/><line class="k" x1="140" y1="96" x2="152" y2="104"/>
+<line class="b" x1="158" y1="100" x2="222" y2="100" marker-end="url(#mb)"/><text x="170" y="92" class="tb">V_r</text>
+<line class="r" x1="80" y1="44" x2="210" y2="44" marker-end="url(#mr)"/><text x="96" y="36" class="tr">V_e (le train avance)</text>
+<line class="k" x1="80" y1="178" x2="290" y2="178" marker-end="url(#mk)"/><text x="88" y="196">V_a = V_r + V_e (vu du quai)</text>
+<text x="262" y="80">R' = train</text><text x="262" y="146">R = quai</text>
+</svg>
+</figure>
+<div>
+<ul>
+<li><b>R</b> : le repère <b>absolu</b>, considéré fixe (le quai).</li>
+<li><b>R'</b> : le repère <b>relatif</b>, qui bouge par rapport à R (le train). Il peut avancer (translation), tourner avec une vitesse angulaire \(\vec\omega(R'/R)\), ou les deux.</li>
+</ul>
+<p><b>La formule de base</b> (dériver un vecteur dans un repère qui tourne) :</p>
+<div class="key">\[\left.\frac{d\vec A}{dt}\right|_R=\left.\frac{d\vec A}{dt}\right|_{R'}+\vec\omega(R'/R)\wedge\vec A\]</div>
+<p>Elle vient du fait que les vecteurs de R' tournent : \(\left.\dfrac{d\vec i'}{dt}\right|_R=\vec\omega\wedge\vec i'\), et de même pour \(\vec j'\) et \(\vec k'\).</p>
+</div>
+</div>
+
+<h3>1. Composition des vitesses</h3>
+<div class="key">\[\vec V_a=\vec V_r+\vec V_e\qquad \vec V_e=\left.\frac{d\overrightarrow{OO'}}{dt}\right|_R+\vec\omega\wedge\overrightarrow{O'M}\]</div>
+<div class="grid3">
+<div class="card"><b>\(\vec V_a\) : vitesse absolue</b><p>La vitesse de M vue depuis R (le quai).</p></div>
+<div class="card"><b>\(\vec V_r\) : vitesse relative</b><p>La vitesse de M vue depuis R' (dans le train) : \(\left.\dfrac{d\overrightarrow{O'M}}{dt}\right|_{R'}\).</p></div>
+<div class="card"><b>\(\vec V_e\) : vitesse d'entraînement</b><p>La vitesse qu'aurait M s'il était « collé » à R' à cet instant (le passager assis sur son siège).</p></div>
+</div>
+
+<h3>2. Composition des accélérations</h3>
+<div class="key">\[\vec\gamma_a=\vec\gamma_r+\vec\gamma_e+\vec\gamma_c\]</div>
+<div class="grid">
+<div>
+<p><b>Accélération d'entraînement</b> (celle du point « collé » à R') :</p>
+<div class="key">\[\vec\gamma_e=\left.\frac{d^2\overrightarrow{OO'}}{dt^2}\right|_R+\frac{d\vec\omega}{dt}\wedge\overrightarrow{O'M}+\vec\omega\wedge\big(\vec\omega\wedge\overrightarrow{O'M}\big)\]</div>
+<p><b>Accélération de Coriolis</b> (ou complémentaire) :</p>
+<div class="key">\[\vec\gamma_c=2\,\vec\omega(R'/R)\wedge\vec V_r\]</div>
+<div class="clair"><strong>Quand Coriolis est-elle nulle ?</strong>Il faut à la fois que R' tourne (\(\vec\omega\neq\vec0\)) et que M bouge dans R' (\(\vec V_r\neq\vec0\)). Si l'un des deux manque, ou si \(\vec V_r\parallel\vec\omega\), alors \(\vec\gamma_c=\vec0\).</div>
+</div>
+<figure>
+<svg class="fig" viewBox="0 0 220 210" style="max-width:300px" role="img" aria-label="Manège qui tourne : une balle lancée droit semble dévier">
+<circle class="fs" cx="110" cy="105" r="85"/>
+<path class="k" d="M195 105 A85 85 0 0 0 170 45" marker-end="url(#mk)"/><text x="185" y="62">ω</text>
+<line class="d" x1="110" y1="105" x2="110" y2="24"/>
+<path class="r" d="M110 105 Q114 52 150 32" marker-end="url(#mr)"/>
+<circle class="dot" cx="110" cy="105" r="5"/>
+<text x="50" y="150" style="font-size:13px">tout droit : vu du sol</text><text x="126" y="90" class="tr" style="font-size:13px">dévié : vu du manège</text>
+</svg>
+<figcaption>Sur un manège qui tourne, une balle lancée droit semble dévier. C'est l'effet Coriolis.</figcaption>
+</figure>
+</div>
+<h3>3. Cas particulier : R' en translation</h3>
+<p>Si R' ne tourne pas (\(\vec\omega=\vec0\)) : \(\vec V_a=\vec V_r+\vec V_a(O')\) et \(\vec\gamma_a=\vec\gamma_r+\vec\gamma_a(O')\). Pas de Coriolis.<br>Si en plus la translation est <b>uniforme</b> (\(\vec V_a(O')\) constante) : \(\vec\gamma_a=\vec\gamma_r\). Les deux observateurs mesurent la <b>même accélération</b>.</p>
+</div></section>
+
+<!-- DYNAMIQUE -->
+<section id="dyn" class="alt"><div class="wrap">
+<h2>Ch. 2 · Dynamique : pourquoi le point bouge</h2>
+<p class="intro">La dynamique étudie le mouvement à partir de ses <b>causes</b>, c'est-à-dire des interactions représentées par des <b>forces</b>.</p>
+<div class="grid">
+<div class="card"><b>1<sup>re</sup> loi de Newton (principe d'inertie)</b><p>Si aucune force n'agit sur le point, son mouvement est <b>rectiligne uniforme</b> : il continue tout droit à vitesse constante.</p></div>
+<div class="card"><b>2<sup>e</sup> loi de Newton (principe fondamental, PFD)</b><div class="key" style="border:0;margin:0">\[\sum\vec F_{ext}=m\,\vec\gamma(M)\]</div><p>Plus la force est grande, plus l'accélération est grande. Plus la masse est grande, plus elle est petite. <b>Valable seulement dans un référentiel galiléen.</b></p></div>
+</div>
+
+<h3>1. Quels référentiels sont galiléens ?</h3>
+<p>Comme \(\vec\gamma_a\neq\vec\gamma_r\) en général, le PFD ne s'écrit pas pareil dans tous les repères. On part d'un repère de référence où il est vrai :</p>
+<div class="steps">
+<div><b>Copernic</b> \(R_c\)<br>Centre : le Soleil. Axes : 3 étoiles « fixes ».<br><span class="tag g">galiléen (par définition)</span></div>
+<div><b>Galiléen</b><br>Tout repère en <b>translation rectiligne uniforme</b> par rapport à Copernic.<br><span class="tag g">le PFD y est valable</span></div>
+<div><b>Géocentrique</b> \(R_T\)<br>Centre : la Terre. Axes parallèles à ceux de Copernic. Une expérience dure bien moins d'un an, donc la Terre y avance presque en ligne droite.<br><span class="tag g">considéré galiléen</span></div>
+<div><b>Laboratoire</b> \(R_L\)<br>Fixé au sol, il tourne avec la Terre sur elle-même.<br><span class="tag n">non galiléen</span></div>
+</div>
+
+<h3>2. Le PFD dans un référentiel non galiléen</h3>
+<p>On part du PFD dans R (galiléen) : \(\sum\vec F_{ext}=m\vec\gamma_a=m\vec\gamma_r+m\vec\gamma_e+m\vec\gamma_c\). On isole \(m\vec\gamma_r\) :</p>
+<div class="key">\[m\,\vec\gamma_r=\sum\vec F_{ext}+\vec F_e+\vec F_c\qquad\vec F_e=-m\,\vec\gamma_e\qquad\vec F_c=-m\,\vec\gamma_c\]</div>
+<div class="clair"><strong>En clair</strong>Dans un repère qui accélère ou qui tourne, on garde « la même » loi de Newton, à condition d'ajouter deux forces « fictives » : les <b>forces d'inertie</b> d'entraînement \(\vec F_e\) et de Coriolis \(\vec F_c\). C'est la force qui te plaque contre la portière dans un virage.</div>
+<div class="piege"><strong>Piège (coquille du poly, p. 38)</strong>Les forces d'inertie \(\vec F_e\) et \(\vec F_c\) n'apparaissent que dans les référentiels <b>non galiléens</b> (le poly écrit « galiléens »).</div>
+
+<h3>3. Classer les forces</h3>
+<div class="grid3">
+<div class="card"><b>Forces réelles à distance</b><p>Attraction universelle (gravitation), force électrostatique.</p></div>
+<div class="card"><b>Forces réelles de contact</b><p>Frottement, force élastique d'un ressort.</p></div>
+<div class="card"><b>Forces d'inertie</b><p>\(\vec F_e=-m\vec\gamma_e\) et \(\vec F_c=-m\vec\gamma_c\). Elles traduisent la résistance du corps au mouvement, due à sa masse.</p></div>
+</div>
+
+<h3>4. Quantité de mouvement et moment cinétique</h3>
+<div class="grid">
+<div>
+<div class="key">\[\vec P=m\vec V\qquad\left.\frac{d\vec P}{dt}\right|_R=m\vec\gamma=\sum\vec F_{ext}\]</div>
+<p>La dérivée de la quantité de mouvement est égale à la somme des forces. Si R n'est pas galiléen, on ajoute \(\vec F_e+\vec F_c\).</p>
+<p><b>Quantité d'accélération :</b> \(\vec\Gamma=m\vec\gamma=\dfrac{d\vec P}{dt}\).</p>
+</div>
+<div>
+<div class="key">\[\vec\sigma_O=\overrightarrow{OM}\wedge m\vec V\qquad \vec\delta_O=\overrightarrow{OM}\wedge m\vec\gamma\]</div>
+<p>\(\vec\sigma_O\) est le <b>moment cinétique</b> en O. \(\vec\delta_O\) est le <b>moment dynamique</b>. Par rapport à un axe Δ passant par O, de vecteur unitaire \(\vec u\) : \(\mathcal M_\Delta=\vec\sigma_O\cdot\vec u\), qui est un nombre.</p>
+</div>
+</div>
+<p><b>Théorème du moment cinétique</b> (O fixe, R galiléen) :</p>
+<div class="key">\[\left.\frac{d\vec\sigma_O}{dt}\right|_R=\vec\delta_O=\overrightarrow{OM}\wedge\sum\vec F_{ext}\]</div>
+<div class="clair"><strong>Pourquoi ça marche</strong>En dérivant \(\overrightarrow{OM}\wedge m\vec V\), on obtient \(\vec V\wedge m\vec V+\overrightarrow{OM}\wedge m\vec\gamma\). Le premier terme est nul (un vecteur ∧ lui-même = 0) et il reste \(\overrightarrow{OM}\wedge m\vec\gamma=\overrightarrow{OM}\wedge\sum\vec F\).</div>
+
+<h3>Méthode pour un exercice de dynamique</h3>
+<ol>
+<li>Choisir le <b>système</b> (le point M) et le <b>référentiel</b>. Est-il galiléen ?</li>
+<li>Choisir les <b>coordonnées</b> adaptées à la forme du mouvement.</li>
+<li>Faire le <b>bilan des forces</b> (poids, réaction, tension, frottement…) et ajouter \(\vec F_e,\vec F_c\) si le repère n'est pas galiléen.</li>
+<li>Écrire le PFD (ou le théorème du moment cinétique, ou l'énergie) et le <b>projeter</b> sur les vecteurs de base.</li>
+</ol>
+</div></section>
+
+<!-- ENERGIE -->
+<section id="energie"><div class="wrap">
+<h2>Ch. 3 · Travail et énergie</h2>
+<div class="grid">
+<div>
+<h3 style="margin-top:0">1. Puissance et travail</h3>
+<div class="key">\[\mathcal P=\sum\vec F\cdot\vec V\ \ (\text{W})\qquad dW=\sum\vec F\cdot d\overrightarrow{OM}=\mathcal P\,dt\]</div>
+<p>Le travail mesure à quel point une force « aide » le déplacement :</p>
+<ul>
+<li>force dans le même sens que le déplacement : \(W&gt;0\), force <b>motrice</b> ;</li>
+<li>force dans le sens opposé : \(W&lt;0\), force <b>résistante</b> (exemple : le frottement) ;</li>
+<li>force perpendiculaire au déplacement : \(W=0\).</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-top:0">2. Force conservative et énergie potentielle</h3>
+<div class="key">\[\vec F=-\overrightarrow{\text{grad}}\,E_p\qquad\text{condition : }\ \overrightarrow{\text{rot}}\,\vec F=\vec0\qquad dW=-dE_p\]</div>
+<p>Une force conservative « dérive d'un potentiel ». Son travail est égal à la <b>diminution</b> de \(E_p\) : il ne dépend que du départ et de l'arrivée, pas du chemin. \(E_p\) n'est définie qu'à une constante près, car \(\overrightarrow{\text{grad}}(\text{cte})=\vec0\).</p>
+</div>
+</div>
+
+<h3>3. Énergie cinétique, énergie mécanique</h3>
+<div class="grid">
+<div>
+<div class="key">\[E_c=\tfrac12mV^2\qquad W_{A\to B}\Big(\sum\vec F\Big)=E_c(B)-E_c(A)\]</div>
+<p><b>Théorème de l'énergie cinétique :</b> le travail de <b>toutes</b> les forces (conservatives ou non) entre A et B est égal à la variation de \(E_c\).</p>
+<div class="piege"><strong>Attention</strong>Le poly parle de « référentiel quelconque ». Dans un repère non galiléen, il faut ajouter le travail des forces d'inertie. La force de Coriolis, elle, ne travaille jamais : elle est perpendiculaire à \(\vec V_r\).</div>
+</div>
+<div>
+<div class="key">\[E_m=E_c+E_p\]</div>
+<p><b>Système conservatif :</b> les seules forces qui travaillent dérivent d'un potentiel. Alors \(dE_c=dW=-dE_p\), donc \(d(E_c+E_p)=0\) :</p>
+<div class="key">\[E_m=\text{constante}\]</div>
+<div class="clair"><strong>Image</strong>L'énergie passe de \(E_p\) à \(E_c\) et inversement, mais le total ne bouge pas. Un pendule sans frottement en est l'exemple type.</div>
+</div>
+</div>
+
+<h3>4. Stabilité d'un équilibre</h3>
+<div class="grid">
+<div>
+<p>À l'équilibre, \(\vec F=\vec0\), donc \(\dfrac{\partial E_p}{\partial x}=\dfrac{\partial E_p}{\partial y}=\dfrac{\partial E_p}{\partial z}=0\) : l'énergie potentielle est <b>extrémale</b> (minimum ou maximum).</p>
+<ul>
+<li><b>Stable : \(E_p\) minimale.</b> Si on écarte M, la force le <b>ramène</b> (force de rappel). Le travail \(dW=-dE_p&lt;0\) et l'angle entre \(\vec F\) et \(d\vec M\) est supérieur à π/2.</li>
+<li><b>Instable : \(E_p\) maximale.</b> Si on écarte M, la force l'<b>éloigne</b> encore plus. Le travail \(dW&gt;0\) et l'angle est inférieur à π/2.</li>
+</ul>
+<div class="piege"><strong>Coquille du poly (p. 46)</strong>« Dans le cas contraire, l'équilibre est <b>instable</b> » (le poly écrit « stable »).</div>
+</div>
+<figure>
+<svg class="fig" viewBox="0 0 320 160" role="img" aria-label="Bille au fond d'une cuvette (stable) et au sommet d'une bosse (instable)">
+<path class="k" d="M15 30 Q80 170 145 30"/>
+<circle class="bdot" cx="80" cy="90" r="10"/>
+<circle class="d" cx="110" cy="74" r="9"/>
+<line class="r" x1="104" y1="80" x2="88" y2="90" marker-end="url(#mr)"/><text x="112" y="104" class="tr">F</text>
+<path class="k" d="M175 130 Q240 -10 305 130"/>
+<circle class="bdot" cx="240" cy="50" r="10"/>
+<circle class="d" cx="268" cy="64" r="9"/>
+<line class="r" x1="274" y1="70" x2="292" y2="90" marker-end="url(#mr)"/><text x="296" y="84" class="tr">F</text>
+<text x="20" y="150">stable : Ep minimum</text><text x="182" y="150">instable : Ep maximum</text>
+</svg>
+<figcaption>Une bille au fond d'un bol revient au fond. Posée sur une bosse, elle tombe.</figcaption>
+</figure>
+</div>
+</div></section>
+
+<!-- FORCE CENTRALE -->
+<section id="centrale" class="alt"><div class="wrap">
+<h2>Ch. 4 · Mouvements à force centrale</h2>
+<p class="intro">Une force est <b>centrale</b> si sa droite d'action passe toujours par un même point O, le pôle. Exemple : le Soleil qui attire une planète.</p>
+<div class="grid">
+<div>
+<div class="key">\[\overrightarrow{OM}=r\,\vec e_r\qquad\vec F=F\,\vec e_r\qquad\overrightarrow{OM}\wedge\vec F=\vec0\]</div>
+<p>Exemple, la gravitation : \(\vec F=-\dfrac{GmM}{r^2}\,\vec e_r\).</p>
+<p><b>Propriétés</b> (ce sont celles du mouvement à accélération centrale, vues au ch. 1B) :</p>
+<ol>
+<li>Le moment de \(\vec F\) en O est nul, donc \(\vec\sigma_O=\overrightarrow{OM}\wedge m\vec V=m\vec C\) est <b>constant</b> et égal à sa valeur initiale \(\overrightarrow{OM_0}\wedge m\vec V_0\).<br>Si \(\vec C=\vec0\) : le mouvement est <b>rectiligne</b>. Si \(\vec C\neq\vec0\) : il est <b>plan</b>, dans le plan de \(\overrightarrow{OM_0}\) et \(\vec V_0\).</li>
+<li>Loi des aires : \(r^2\dot\varphi=C\) et \(\sigma_O=mr^2\dot\varphi=mC\).</li>
+<li>\(E_c=\tfrac12mV^2=\tfrac12mC^2\big[(du/d\varphi)^2+u^2\big]\) (1<sup>re</sup> formule de Binet, \(u=1/r\)).</li>
+<li>\(\vec F=m\vec\gamma=-mC^2u^2\big[d^2u/d\varphi^2+u\big]\,\vec e_r\) (2<sup>e</sup> formule de Binet).</li>
+</ol>
+</div>
+<div>
+<h3 style="margin-top:0">Champ newtonien : la trajectoire est une conique</h3>
+<p>On prend une force en \(1/r^2\) : \(\vec F=-\dfrac{k}{r^2}\vec e_r\). Si \(k&gt;0\), elle est attractive (gravitation : \(k=GMm\)). Si \(k&lt;0\), elle est répulsive.</p>
+<p>On l'égale à la 2<sup>e</sup> formule de Binet : \(-mC^2u^2[u''+u]=-ku^2\), d'où</p>
+<div class="key">\[\frac{d^2u}{d\varphi^2}+u=\frac{k}{mC^2}\ \Rightarrow\ u=u_0\cos(\varphi-\varphi_0)+\frac{k}{mC^2}\]</div>
+<p>(solution sans second membre + solution particulière). Avec \(\varphi_0=0\), une force attractive, \(P=\dfrac{mC^2}{k}\) et \(e=Pu_0\) :</p>
+<div class="key">\[r(\varphi)=\frac{P}{1+e\cos\varphi}\]</div>
+<p>C'est l'équation d'une <b>conique</b> de paramètre P et d'excentricité e, dont O est un <b>foyer</b>. Change e dans l'animation en haut de page pour voir les quatre cas.</p>
+</div>
+</div>
+
+<h3>1. La nature de la trajectoire selon e et selon \(E_m\)</h3>
+<p>Avec \(E_p=-k/r\) (nulle à l'infini), on trouve \(E_m=\dfrac{k}{2P}(e^2-1)=\tfrac12mV_0^2-\dfrac{k}{r_0}\). Elle est fixée par les conditions initiales \(r_0\) et \(V_0\).</p>
+<div class="steps" id="conics"></div>
+<div class="clair"><strong>Règle simple</strong>\(E_m&lt;0\) : le point reste « prisonnier », la trajectoire est fermée (cercle ou ellipse). \(E_m\ge0\) : il s'échappe à l'infini (parabole ou hyperbole, dont on ne parcourt qu'une branche).</div>
+<p><b>Méthode géométrique :</b> une conique est l'ensemble des points M tels que \(e=\dfrac{MF}{MK}\) (distance au foyer F divisée par la distance à une droite fixe Δ, la directrice). On en retrouve \(r=\dfrac{P}{1+e\cos\varphi}\).</p>
+
+<h3>2. Caractéristiques de l'ellipse</h3>
+<div class="grid">
+<figure>
+<svg class="fig" viewBox="0 0 300 220" role="img" aria-label="Ellipse avec demi-grand axe a, demi-petit axe b, distance c, foyer O">
+<line class="d" x1="25" y1="110" x2="285" y2="110"/>
+<ellipse class="k" cx="150" cy="110" rx="110" ry="70"/>
+<line class="b" x1="150" y1="110" x2="150" y2="40"/><text x="136" y="80" class="tb">b</text>
+<line class="r" x1="150" y1="110" x2="234.85" y2="110"/><text x="186" y="128" class="tr">c</text>
+<line class="k" x1="150" y1="40" x2="234.85" y2="110"/><text x="198" y="68">a</text>
+<circle class="dot" cx="234.85" cy="110" r="6"/><text x="226" y="132">O</text>
+<circle class="dot" cx="65.15" cy="110" r="4"/><text x="58" y="132">O'</text>
+<circle class="dot" cx="150" cy="110" r="3"/><text x="138" y="128">C</text>
+<circle class="dot" cx="260" cy="110" r="4"/><text x="252" y="200">A : périgée</text><line class="d" x1="262" y1="116" x2="268" y2="184"/>
+<circle class="dot" cx="40" cy="110" r="4"/><text x="8" y="200">A' : apogée</text><line class="d" x1="40" y1="116" x2="40" y2="184"/>
+<circle class="dot" cx="150" cy="40" r="4"/><text x="146" y="30">B</text>
+</svg>
+<figcaption>O est le foyer (la Terre, ou le Soleil). On a OB = a et a² = b² + c².</figcaption>
+</figure>
+<div>
+<div class="key">\[r_{min}=\frac{P}{1+e}\ (\varphi=0,\ \text{périgée})\qquad r_{max}=\frac{P}{1-e}\ (\varphi=\pi,\ \text{apogée})\]</div>
+<div class="key">\[2a=r_{min}+r_{max}\qquad 2c=r_{max}-r_{min}\qquad e=\frac ca\]</div>
+<div class="key">\[a^2=b^2+c^2\qquad P=a(1-e^2)=\frac{b^2}{a}\]</div>
+<ul><li>\(a\) : demi-<b>grand</b> axe. \(b\) : demi-<b>petit</b> axe. \(c\) : distance entre le centre C et le foyer O.</li><li>Le point B du petit axe est à la distance \(r_B=a\) du foyer.</li></ul>
+<div class="piege"><strong>Coquilles du poly (p. 53 et 58)</strong>L'apogée vaut \(r_A=\dfrac{P}{1\mathbf{-}e}\) (le poly écrit 1 + e à la p. 53). Et a est le demi-<b>grand</b> axe, b le demi-<b>petit</b> axe (le poly les inverse à la p. 58).</div>
+</div>
+</div>
+
+<h3>3. Les trois lois de Kepler</h3>
+<div class="grid3">
+<div class="card"><b>1<sup>re</sup> loi</b><p>Si \(-\dfrac{k}{2P}&lt;E_m&lt;0\), la trajectoire est une <b>ellipse</b> dont O (le Soleil) est un foyer. Le mouvement est <b>périodique</b>, de période T.</p></div>
+<div class="card"><b>2<sup>e</sup> loi (loi des aires)</b><p>Le rayon balaie des aires égales en des temps égaux : \(S=\dfrac C2t+S_0\).</p></div>
+<div class="card"><b>3<sup>e</sup> loi</b><div class="key" style="border:0;margin:0;padding:0">\[T^2=\frac{4\pi^2m}{k}\,a^3=\frac{4\pi^2}{GM}\,a^3\]</div><p>\(T^2\) est proportionnel au cube du demi-grand axe.</p></div>
+</div>
+<div class="clair"><strong>La preuve de la 3<sup>e</sup> loi en trois lignes</strong>En une période T, le rayon balaie toute l'ellipse, d'aire \(\pi ab\). Donc la vitesse aréolaire vaut \(\dfrac C2=\dfrac{\pi ab}{T}\).<br>Avec \(P=\dfrac{mC^2}{k}=\dfrac{b^2}{a}\), on a \(C^2=\dfrac{kb^2}{ma}\).<br>On remplace : \(\dfrac{4\pi^2a^2b^2}{T^2}=\dfrac{kb^2}{ma}\), donc \(T^2=\dfrac{4\pi^2m}{k}a^3\).</div>
+
+<h3>4. Satellites artificiels</h3>
+<div class="grid">
+<div>
+<p><b>Vitesse de libération.</b> Un engin de masse m lancé à la distance \(r_0\) du centre de la Terre avec la vitesse \(V_0\) a l'énergie \(E_m=\tfrac12mV_0^2-\dfrac{GM_Tm}{r_0}\). Il s'échappe tout juste quand \(E_m=0\) (parabole) :</p>
+<div class="key">\[V_\ell=\sqrt{\frac{2GM_T}{r_0}}\]</div>
+<p>Depuis le sol terrestre, \(V_\ell\approx11{,}2\) km/s (valeur indicative). Elle dépend de l'altitude et de la planète.</p>
+</div>
+<div>
+<div class="bar" role="img" aria-label="Échelle des vitesses : orbite fermée sous la vitesse de libération, échappement au-delà">
+<div style="width:75%;background:var(--blue)">orbite fermée</div><div style="width:25%;background:var(--red)">s'échappe</div>
+<span class="tick" style="left:53%"></span><span class="mk" style="left:53%">cercle : V_ℓ/√2</span>
+<span class="tick" style="left:75%"></span><span class="mk" style="left:80%">V_ℓ</span>
+</div>
+<ul>
+<li>\(0&lt;V_0&lt;V_\ell\) : \(E_m&lt;0\), orbite <b>fermée</b> (cercle ou ellipse).</li>
+<li>\(V_0\ge V_\ell\) : \(E_m\ge0\), parabole ou hyperbole : l'engin s'éloigne indéfiniment.</li>
+</ul>
+<div class="piege"><strong>Coquilles du poly (p. 59)</strong>\(E_m=\tfrac12mV_0^{\mathbf 2}-\dfrac{GM_Tm}{r_0}\) (le carré manque). Et pour l'hyperbole, c'est \(E_m\mathbf{&gt;}0\) (le poly écrit \(E_m&lt;0\) deux fois).</div>
+</div>
+</div>
+<p><b>Mise sur orbite, en deux étapes :</b> (1) la <b>phase balistique</b> : lancement depuis une station A avec \(V_0&lt;V_\ell\), jusqu'à un point B ; (2) la <b>satellisation</b> en B : une seconde poussée donne la vitesse qu'il faut. B est en général le périgée de l'ellipse.</p>
+<p><b>Satellite géostationnaire :</b> il paraît immobile vu de la Terre. Il tourne donc à la même vitesse angulaire que la Terre, sur une orbite circulaire <b>équatoriale</b>. Le PFD sur l'orbite circulaire donne :</p>
+<div class="key">\[m\frac{GM_T}{r_0^2}=m\frac{V_0^2}{r_0}\ \Rightarrow\ V_0=\sqrt{\frac{GM_T}{r_0}}=\frac{V_\ell}{\sqrt2}&lt;V_\ell\]</div>
+</div></section>
+
+<!-- CHOCS -->
+<section id="chocs"><div class="wrap">
+<h2>Ch. 6 · Chocs de deux particules</h2>
+<p class="intro">Un choc est une interaction très <b>brève</b> qui change brusquement les vitesses des deux particules.</p>
+<div class="grid">
+<div>
+<h3 style="margin-top:0">La quantité de mouvement se conserve</h3>
+<p>Pendant le choc, les forces \(\vec F_{12}\) et \(\vec F_{21}\) entre les deux particules sont énormes, et les forces extérieures deviennent négligeables. Par action-réaction, \(\vec F_{12}+\vec F_{21}=\vec0\), donc :</p>
+<div class="key">\[m_1\vec V_1+m_2\vec V_2=m_1\vec V_1'+m_2\vec V_2'\]</div>
+<p>(sans prime : avant le choc ; avec prime : après). Le système des deux particules est considéré comme <b>isolé</b>.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Coefficient de restitution</h3>
+<div class="key">\[e=\frac{\|\vec V_1'-\vec V_2'\|}{\|\vec V_1-\vec V_2\|}\qquad 0\le e\le1\]</div>
+<p>C'est la vitesse à laquelle les particules s'éloignent, divisée par la vitesse à laquelle elles se rapprochaient.</p>
+</div>
+</div>
+<div class="steps">
+<div><b>Élastique</b>\(e=1\)<br>\(E_c\) conservée :<br>\(\tfrac12m_1V_1^2+\tfrac12m_2V_2^2=\tfrac12m_1V_1'^2+\tfrac12m_2V_2'^2\)</div>
+<div><b>Inélastique</b>\(0&lt;e&lt;1\)<br>\(E_c\) non conservée :<br>\(E_c(\text{avant})=E_c(\text{après})+U\)<br><span style="font-size:15px">Convention du cours : \(U&lt;0\), le système absorbe de l'énergie (endoénergétique) ; \(U&gt;0\), il en cède (exoénergétique).</span></div>
+<div><b>Mou</b>\(e=0\)<br>Les deux restent <b>collés</b> :<br>\(m_1\vec V_1+m_2\vec V_2=(m_1+m_2)\vec V\)<br>Une partie de \(E_c\) part en chaleur ou en déformation.</div>
+</div>
+
+<h3>Choc élastique direct (frontal)</h3>
+<p>Toutes les vitesses sont sur une même droite. On a 2 équations (quantité de mouvement et \(E_c\)) pour 2 inconnues (\(V_1'\), \(V_2'\)). Leur solution donne :</p>
+<div class="key">\[V_1'=\frac{(m_1-m_2)V_1+2m_2V_2}{m_1+m_2}\qquad V_2'=\frac{(m_2-m_1)V_2+2m_1V_1}{m_1+m_2}\]</div>
+<p>Cas utile : avec des masses égales, les deux particules <b>échangent leurs vitesses</b>. Essaie avec le calculateur :</p>
+<div class="card">
+<div class="calc">
+<label>m₁ (kg)<input id="m1" type="number" value="2" step="any" min="0.01"></label>
+<label>V₁ (m/s)<input id="v1" type="number" value="3" step="any"></label>
+<label>m₂ (kg)<input id="m2" type="number" value="1" step="any" min="0.01"></label>
+<label>V₂ (m/s)<input id="v2" type="number" value="0" step="any"></label>
+<label>e = <span id="ev">1</span><input id="ce" type="range" min="0" max="1" step="0.05" value="1"></label>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+</div>
+
+<h3>Choc de type boules de billard</h3>
+<div class="grid">
+<div>
+<p>M₂ est immobile et M₁ arrive avec \(\vec V_1\). Après le choc, les vitesses font les angles \(\theta_1\) et \(\theta_2\) avec la direction de \(\vec V_1\). On projette :</p>
+<div class="key">\[\begin{cases}m_1V_1=m_1V_1'\cos\theta_1+m_2V_2'\cos\theta_2\\0=m_1V_1'\sin\theta_1-m_2V_2'\sin\theta_2\\m_1V_1^2=m_1V_1'^2+m_2V_2'^2\end{cases}\]</div>
+<p>(Le signe − dans la 2<sup>e</sup> ligne vient du fait que les particules partent de part et d'autre de l'axe. Le poly met + avec un angle orienté.)</p>
+<p>On a 3 équations pour 4 inconnues (\(V_1',V_2',\theta_1,\theta_2\)). Il faut une donnée de plus : le <b>paramètre d'impact</b> \(P=2r|\sin\alpha|\), la distance entre le centre de M₁ et l'axe de M₂ au moment du choc (r est le rayon des boules).</p>
+</div>
+<figure>
+<svg class="fig" viewBox="0 0 320 150" role="img" aria-label="Billard : avant et après le choc">
+<circle class="bdot" cx="25" cy="75" r="10"/><line class="b" x1="38" y1="75" x2="78" y2="75" marker-end="url(#mb)"/><text x="44" y="66" class="tb">V₁</text>
+<circle class="k" cx="105" cy="75" r="10"/><text x="16" y="105">M₁</text><text x="96" y="105">M₂</text><text x="30" y="140">avant</text>
+<line class="d" x1="185" y1="75" x2="315" y2="75"/>
+<line class="b" x1="190" y1="75" x2="290" y2="30" marker-end="url(#mb)"/><text x="276" y="22" class="tb">V₁'</text>
+<line class="r" x1="190" y1="75" x2="280" y2="125" marker-end="url(#mr)"/><text x="284" y="138" class="tr">V₂'</text>
+<text x="232" y="66" style="font-size:13px">θ₁</text><text x="232" y="96" style="font-size:13px">θ₂</text>
+<text x="200" y="140">après</text>
+</svg>
+<figcaption>Bonus, hors poly : pour deux masses égales et un choc élastique, θ₁ + θ₂ = 90°.</figcaption>
+</figure>
+</div>
+</div></section>
+
+<!-- PIEGES -->
+<section id="pieges" class="alt"><div class="wrap">
+<h2>Les coquilles du poly à connaître</h2>
+<p class="intro">En relisant les 64 pages, j'ai trouvé ces fautes de frappe. Apprends la version corrigée pour ne pas te faire piéger le jour de l'examen.</p>
+<ul class="err">
+<li><b>p. 3</b> : le produit mixte est le <b>volume</b> du parallélépipède, pas son « aire ».</li>
+<li><b>p. 8</b> : \(d\overrightarrow{OM}=d\rho\,\vec e_\rho+\rho\,d\varphi\,\vec e_\varphi+\mathbf{dz}\,\vec k\) (et non <s>z k</s>).</li>
+<li><b>p. 22</b> : l'aire balayée est \(dS=\tfrac12\|\overrightarrow{OM}\wedge\overrightarrow{MM'}\|=\tfrac12\rho^2d\varphi\). Le ½ manque dans l'étape du milieu, et la lettre s y désigne une aire, pas l'abscisse curviligne.</li>
+<li><b>p. 38</b> : \(\vec F_e\) et \(\vec F_c\) n'apparaissent que dans les repères <b>non galiléens</b>.</li>
+<li><b>p. 44</b> : le théorème de l'énergie cinétique tel qu'il est écrit vaut dans un référentiel <b>galiléen</b>. Sinon, on ajoute le travail des forces d'inertie.</li>
+<li><b>p. 46</b> : « Dans le cas contraire, l'équilibre est <b>instable</b> ».</li>
+<li><b>p. 49</b> : la constante des aires est \(C=r^2\dot\varphi\) ; c'est le moment cinétique qui vaut \(\sigma_O=mr^2\dot\varphi=mC\). Le poly mélange les deux en écrivant <s>\(C=mr^2\dot\varphi\)</s>.</li>
+<li><b>p. 53</b> : l'apogée vaut \(r_A=\dfrac{P}{1-e}\) (et non <s>\(\frac{P}{1+e}\)</s>).</li>
+<li><b>p. 58</b> : a = demi-<b>grand</b> axe et b = demi-<b>petit</b> axe (le poly les inverse).</li>
+<li><b>p. 59</b> : \(E_m=\tfrac12mV_0^2-\dfrac{GM_Tm}{r_0}\) (carré manquant), et hyperbole ⇔ \(E_m&gt;0\) (le poly écrit <s>\(E_m&lt;0\)</s>).</li>
+<li><b>p. 63</b> : \(m_1V_1^2=m_1V_1'^2+\mathbf{m_2}V_2'^2\) (le poly écrit « m »).</li>
+</ul>
+</div></section>
+
+<!-- FORMULAIRE -->
+<section id="formules"><div class="wrap">
+<h2>Le formulaire express</h2>
+<p class="intro">Les formules à savoir par cœur, regroupées. À relire la veille de l'examen.</p>
+<div class="grid3">
+<div class="card"><b>Polaires</b><p>\(\vec V=\dot\rho\,\vec e_\rho+\rho\dot\varphi\,\vec e_\varphi\)</p><p>\(\vec\gamma=(\ddot\rho-\rho\dot\varphi^2)\vec e_\rho+(\rho\ddot\varphi+2\dot\rho\dot\varphi)\vec e_\varphi\)</p></div>
+<div class="card"><b>Frenet</b><p>\(\vec V=v\,\vec\tau\)</p><p>\(\vec\gamma=\dfrac{dv}{dt}\vec\tau+\dfrac{v^2}{R_c}\vec n\)</p></div>
+<div class="card"><b>Circulaire uniforme</b><p>\(V=R\omega\), \(\gamma=R\omega^2=\dfrac{V^2}{R}\), vers le centre</p></div>
+<div class="card"><b>Référentiels</b><p>\(\vec V_a=\vec V_r+\vec V_e\)</p><p>\(\vec\gamma_a=\vec\gamma_r+\vec\gamma_e+\vec\gamma_c\), \(\vec\gamma_c=2\vec\omega\wedge\vec V_r\)</p></div>
+<div class="card"><b>Dynamique</b><p>\(\sum\vec F=m\vec\gamma=\dfrac{d\vec P}{dt}\)</p><p>Non galiléen : \(m\vec\gamma_r=\sum\vec F+\vec F_e+\vec F_c\)</p></div>
+<div class="card"><b>Moment cinétique</b><p>\(\vec\sigma_O=\overrightarrow{OM}\wedge m\vec V\)</p><p>\(\dfrac{d\vec\sigma_O}{dt}=\overrightarrow{OM}\wedge\sum\vec F\)</p></div>
+<div class="card"><b>Énergie</b><p>\(dW=\vec F\cdot d\overrightarrow{OM}\), \(\mathcal P=\vec F\cdot\vec V\)</p><p>\(E_c=\tfrac12mV^2\), \(W_{AB}=\Delta E_c\)</p><p>\(\vec F=-\overrightarrow{\text{grad}}E_p\), \(E_m=E_c+E_p\)</p></div>
+<div class="card"><b>Force centrale</b><p>\(r^2\dot\varphi=C\), \(\dfrac{dS}{dt}=\dfrac C2\)</p><p>\(V^2=C^2[u'^2+u^2]\), \(\gamma=-C^2u^2[u''+u]\)</p></div>
+<div class="card"><b>Coniques</b><p>\(r=\dfrac{P}{1+e\cos\varphi}\), \(P=\dfrac{mC^2}{k}=\dfrac{b^2}{a}\)</p><p>\(E_m=\dfrac{k}{2P}(e^2-1)\), \(e=\dfrac ca\)</p></div>
+<div class="card"><b>Kepler et satellites</b><p>\(T^2=\dfrac{4\pi^2}{GM}a^3\)</p><p>\(V_\ell=\sqrt{\dfrac{2GM}{r_0}}\), \(V_{cercle}=\sqrt{\dfrac{GM}{r_0}}\)</p></div>
+<div class="card"><b>Chocs</b><p>\(\sum m\vec V\) conservée</p><p>\(e=\dfrac{|V_1'-V_2'|}{|V_1-V_2|}\) : 1 élastique, 0 mou</p></div>
+<div class="card"><b>Outils</b><p>\(\|\vec u\wedge\vec v\|=uv\sin\alpha\)</p><p>\(\dfrac{d\vec e_\rho}{dt}=\dot\varphi\vec e_\varphi\), \(\dfrac{d\vec e_\varphi}{dt}=-\dot\varphi\vec e_\rho\)</p></div>
+</div>
+</div></section>
+
+<!-- QUIZ -->
+<section id="quiz" class="alt"><div class="wrap">
+<h2>Quiz : teste-toi</h2>
+<p class="intro">Réponds dans ta tête, puis clique sur la question pour voir la réponse.</p>
+<div id="qz"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Fiche de révision tirée du polycopié « Mécanique du point matériel » (64 pages : rappels, chapitres 1 à 4 et chapitre 6). Les notations sont celles du cours ; γ désigne l'accélération.</div></footer>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const qs=[
+['Que vaut le produit vectoriel de deux vecteurs parallèles ?','Le vecteur nul. En particulier \\(\\vec u\\wedge\\vec u=\\vec0\\).'],
+['Quand utiliser les coordonnées cylindriques ? Les sphériques ?','Cylindriques : symétrie autour d\'un axe (cercle, hélice). Sphériques : symétrie autour d\'un point (sphère, planète).'],
+['Que valent \\(d\\vec e_\\rho/dt\\) et \\(d\\vec e_\\varphi/dt\\) ?','\\(\\dot\\varphi\\,\\vec e_\\varphi\\) et \\(-\\dot\\varphi\\,\\vec e_\\rho\\).'],
+['Dans un mouvement circulaire uniforme, où pointe l\'accélération et que vaut-elle ?','Vers le centre, avec \\(\\gamma=R\\omega^2=V^2/R\\). L\'accélération tangentielle est nulle.'],
+['Mouvement à accélération centrale : quelle grandeur est constante ? Pourquoi le mouvement est-il plan ?','\\(\\vec C=\\overrightarrow{OM}\\wedge\\vec V\\) est constant, donc \\(\\rho^2\\dot\\varphi=C\\). \\(\\overrightarrow{OM}\\) et \\(\\vec V\\) restent perpendiculaires au vecteur fixe \\(\\vec C\\), donc dans un même plan.'],
+['Écris la composition des accélérations. Quand l\'accélération de Coriolis est-elle nulle ?','\\(\\vec\\gamma_a=\\vec\\gamma_r+\\vec\\gamma_e+\\vec\\gamma_c\\) avec \\(\\vec\\gamma_c=2\\vec\\omega\\wedge\\vec V_r\\). Elle est nulle si R\' ne tourne pas, si M est immobile dans R\', ou si \\(\\vec V_r\\parallel\\vec\\omega\\).'],
+['Qu\'est-ce qu\'un référentiel galiléen ?','Un référentiel en translation rectiligne uniforme par rapport au référentiel de Copernic. Le PFD y est valable sans forces d\'inertie.'],
+['Écris le PFD dans un référentiel non galiléen.','\\(m\\vec\\gamma_r=\\sum\\vec F_{ext}+\\vec F_e+\\vec F_c\\), avec \\(\\vec F_e=-m\\vec\\gamma_e\\) et \\(\\vec F_c=-m\\vec\\gamma_c\\).'],
+['À quelle condition une force est-elle conservative ?','\\(\\overrightarrow{\\text{rot}}\\,\\vec F=\\vec0\\). Alors \\(\\vec F=-\\overrightarrow{\\text{grad}}\\,E_p\\) et \\(dW=-dE_p\\).'],
+['Équilibre stable : Ep est-elle minimale ou maximale ?','Minimale. La force ramène le point vers l\'équilibre (force de rappel).'],
+['Une particule a e = 0,5. Quelle trajectoire ? Quel signe pour Em ?','Une ellipse (0 < e < 1), avec \\(E_m<0\\) : la trajectoire est fermée.'],
+['Énonce la 3e loi de Kepler.','\\(T^2=\\dfrac{4\\pi^2m}{k}a^3=\\dfrac{4\\pi^2}{GM}a^3\\) : le carré de la période est proportionnel au cube du demi-grand axe.'],
+['Donne la vitesse de libération et la vitesse en orbite circulaire.','\\(V_\\ell=\\sqrt{2GM/r_0}\\) et \\(V_{cercle}=\\sqrt{GM/r_0}=V_\\ell/\\sqrt2\\).'],
+['Lors d\'un choc mou, qu\'est-ce qui est conservé ?','La quantité de mouvement \\(m_1\\vec V_1+m_2\\vec V_2=(m_1+m_2)\\vec V\\). L\'énergie cinétique n\'est pas conservée, et e = 0.']
+];
+$('#qz').innerHTML=qs.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary><div>${q[1]}</div></details>`).join('');
+
+/* --- orbite --- */
+const svg=$('#orb'),eIn=$('#ecc'),eOut=$('#eccv'),kindEl=$('#kind'),infoEl=$('#info'),pb=$('#pause');
+const RL=5,N=12;
+let e=+eIn.value,P=1,pts=[],lo=0,hi=2*Math.PI,closed=true,Ttot=1,phi=0,lt=0,marks=[],W=0,H=0,s=1,ox=0,oy=0,pathD='';
+let run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+pb.textContent=run?'Pause':'Lecture';
+const r=f=>P/(1+e*Math.cos(f));
+const X=x=>ox+s*x,Y=y=>oy-s*y;
+function setup(){
+  closed=e<1;
+  if(closed){lo=0;hi=2*Math.PI}else{hi=Math.acos(Math.max(-1,(P/RL-1)/e))-1e-3;lo=-hi}
+  pts=[];const n=320;
+  for(let i=0;i<=n;i++){const f=lo+(hi-lo)*i/n,R=r(f);pts.push([R*Math.cos(f),R*Math.sin(f)])}
+  let T=0;const m=3000;for(let i=0;i<m;i++){const f=lo+(hi-lo)*(i+.5)/m;T+=r(f)**2*(hi-lo)/m}
+  Ttot=T;phi=closed?0:lo;lt=0;marks=[phi];
+  const ty=e===0?['Cercle','e = 0 : la distance r reste constante. Em = −k/2P < 0.']:e<1?['Ellipse','0 < e < 1 : orbite fermée, Em < 0. M accélère près de O (périgée) et ralentit loin de O (apogée).']:e===1?['Parabole','e = 1 : Em = 0. M s\'échappe tout juste à l\'infini.']:['Hyperbole','e > 1 : Em > 0. M passe une fois près de O puis s\'en va.'];
+  kindEl.textContent=ty[0];infoEl.textContent=ty[1];eOut.textContent=e.toFixed(2);
+  fit();
+}
+function fit(){
+  W=svg.clientWidth;H=svg.clientHeight;if(!W||!H)return;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let x0=0,x1=0,y0=0,y1=0;for(const[x,y]of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const pad=Math.min(70,W*.13);
+  s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0));
+  ox=W/2-s*(x0+x1)/2;oy=H/2+s*(y0+y1)/2;
+  pathD=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')+(closed?'Z':'');
+}
+function wedge(a,b,c){
+  let d=`M${X(0).toFixed(1)} ${Y(0).toFixed(1)}`;const n=Math.max(2,Math.ceil(Math.abs(b-a)/.03));
+  for(let i=0;i<=n;i++){const f=a+(b-a)*i/n,R=r(f);d+=`L${X(R*Math.cos(f)).toFixed(1)} ${Y(R*Math.sin(f)).toFixed(1)}`}
+  return `<path class="${c}" d="${d}Z"/>`;
+}
+function arrow(x,y,dx,dy,len,c,mk,lab){
+  const L=Math.hypot(dx,dy)||1,ux=dx/L,uy=-dy/L,x2=x+ux*len,y2=y+uy*len;
+  return `<line class="${c}" x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" marker-end="url(#${mk})"/><text x="${x2+ux*14-6}" y="${y2+uy*14+6}">${lab}</text>`;
+}
+function step(dt){
+  let rem=dt,guard=0;
+  while(rem>0&&guard++<20000){
+    const R=r(phi),h=Math.min(rem,.004*R*R+1e-9);
+    phi+=h/(R*R);rem-=h;lt+=h;
+    if(marks.length<N&&lt>=Ttot*marks.length/N)marks.push(phi);
+    if(closed?phi>=2*Math.PI:phi>=hi){phi=closed?phi-2*Math.PI:lo;lt=0;marks=[phi]}
+  }
+}
+function draw(){
+  if(!W)return;
+  let h=`<defs><marker id="hy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe45c"/></marker><marker id="hr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7b7b"/></marker></defs>`;
+  for(let i=0;i<marks.length;i++){const a=marks[i],b=i+1<marks.length?marks[i+1]:phi;h+=wedge(a,b,i%2?'w2':'w1')}
+  h+=`<path class="traj" d="${pathD}"/>`;
+  h+=`<circle class="sun" cx="${X(0)}" cy="${Y(0)}" r="10"/><text x="${X(0)-6}" y="${Y(0)+30}">O</text>`;
+  const R=r(phi),c=Math.cos(phi),sn=Math.sin(phi),x=X(R*c),y=Y(R*sn);
+  const pd=1/(R*R),rd=P*e*sn/(1+e*c)**2*pd;
+  const vx=rd*c-R*pd*sn,vy=rd*sn+R*pd*c,v=Math.hypot(vx,vy),g=1/(R*R);
+  const u=Math.max(26,Math.min(46,W*.08));
+  h+=arrow(x,y,vx,vy,Math.max(24,Math.min(u*v,u*2.4)),'av','hy','V');
+  h+=arrow(x,y,-c,-sn,Math.max(24,Math.min(u*.9*Math.sqrt(g),u*2.2)),'ag','hr','γ');
+  h+=`<circle class="pt" cx="${x}" cy="${y}" r="8"/><text x="${x+10}" y="${y-12}">M</text>`;
+  svg.innerHTML=h;
+}
+let last=0;
+function loop(t){const dt=last?Math.min(50,t-last):16;last=t;if(run)step(Ttot*dt/7000);draw();requestAnimationFrame(loop)}
+eIn.addEventListener('input',()=>{let v=+eIn.value;if(Math.abs(v-1)<.001)v=1;e=v;setup()});
+pb.addEventListener('click',()=>{run=!run;pb.textContent=run?'Pause':'Lecture'});
+const ro=new ResizeObserver(()=>{fit();draw()});ro.observe(svg);
+setup();requestAnimationFrame(loop);
+
+/* --- coniques miniatures --- */
+const cs=[[0,'Cercle','e = 0','E_m = −k/2P < 0'],[.6,'Ellipse','0 < e < 1','−k/2P < E_m < 0'],[1,'Parabole','e = 1','E_m = 0'],[1.4,'Hyperbole','e > 1','E_m > 0']];
+$('#conics').innerHTML=cs.map(([ec,n,a,b])=>{
+  const rr=f=>1/(1+ec*Math.cos(f));let l0=0,l1=2*Math.PI;
+  if(ec>=1){l1=Math.acos(Math.max(-1,(1/3.2-1)/ec))-1e-3;l0=-l1}
+  const p=[];for(let i=0;i<=160;i++){const f=l0+(l1-l0)*i/160,R=rr(f);p.push([R*Math.cos(f),R*Math.sin(f)])}
+  let x0=0,x1=0,y0=0,y1=0;for(const[x,y]of p){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const sc=Math.min(150/(x1-x0),70/(y1-y0)),cx=100-sc*(x0+x1)/2,cy=45+sc*(y0+y1)/2;
+  const d=p.map((q,i)=>(i?'L':'M')+(cx+sc*q[0]).toFixed(1)+' '+(cy-sc*q[1]).toFixed(1)).join('')+(ec<1?'Z':'');
+  return `<div><svg viewBox="0 0 200 90" aria-hidden="true"><path class="${ec<1?'b':'r'}" d="${d}"/><circle class="dot" cx="${cx}" cy="${cy}" r="4"/></svg><b>${n}</b>${a}<br><span class="tag ${ec<1?'g':'n'}">${b}</span></div>`;
+}).join('');
+
+/* --- base polaire --- */
+const pf=$('#phi'),ps=$('#polar'),pv=$('#phiv'),pc=$('#polcap');
+function polar(){
+  const d=+pf.value,f=d*Math.PI/180,c=Math.cos(f),sn=Math.sin(f),O=[150,150],R=85,M=[O[0]+R*c,O[1]-R*sn];
+  const ex=[M[0]+52*c,M[1]-52*sn],ef=[M[0]-52*sn,M[1]-52*c];
+  let h=`<line class="d" x1="15" y1="150" x2="285" y2="150"/><line class="d" x1="150" y1="285" x2="150" y2="15"/>`;
+  h+=`<circle class="d" cx="150" cy="150" r="85"/>`;
+  h+=`<line class="k" x1="150" y1="150" x2="190" y2="150" marker-end="url(#mk)"/><text x="186" y="170">i</text>`;
+  h+=`<line class="k" x1="150" y1="150" x2="150" y2="110" marker-end="url(#mk)"/><text x="134" y="116">j</text>`;
+  if(d>0)h+=`<path class="r" d="M175 150 A25 25 0 ${d>180?1:0} 0 ${(O[0]+25*c).toFixed(1)} ${(O[1]-25*sn).toFixed(1)}"/>`;
+  h+=`<line class="k" x1="150" y1="150" x2="${M[0].toFixed(1)}" y2="${M[1].toFixed(1)}"/>`;
+  h+=`<line class="b" x1="${M[0]}" y1="${M[1]}" x2="${ex[0].toFixed(1)}" y2="${ex[1].toFixed(1)}" marker-end="url(#mb)"/><text class="tb" x="${(ex[0]+10*c-8).toFixed(1)}" y="${(ex[1]-10*sn+6).toFixed(1)}">e_ρ</text>`;
+  h+=`<line class="r" x1="${M[0]}" y1="${M[1]}" x2="${ef[0].toFixed(1)}" y2="${ef[1].toFixed(1)}" marker-end="url(#mr)"/><text class="tr" x="${(ef[0]-12*sn-8).toFixed(1)}" y="${(ef[1]-12*c+6).toFixed(1)}">e_φ</text>`;
+  h+=`<circle class="dot" cx="${M[0]}" cy="${M[1]}" r="5"/><text x="${(M[0]-14*c-6).toFixed(1)}" y="${(M[1]+14*sn+16).toFixed(1)}">M</text><text x="128" y="170">O</text>`;
+  ps.innerHTML=h;pv.textContent=d+'°';
+  pc.textContent=`e_ρ = (${c.toFixed(2)} ; ${sn.toFixed(2)}) et e_φ = (${(-sn).toFixed(2)} ; ${c.toFixed(2)}). e_ρ pointe vers M, e_φ est tourné de 90° dans le sens de φ.`;
+}
+pf.addEventListener('input',polar);polar();
+
+/* --- chocs --- */
+const ids=['m1','v1','m2','v2','ce'];
+function choc(){
+  const m1=Math.max(.01,+$('#m1').value||0),v1=+$('#v1').value||0,m2=Math.max(.01,+$('#m2').value||0),v2=+$('#v2').value||0,k=+$('#ce').value;
+  $('#ev').textContent=k.toFixed(2);
+  const M=m1+m2,p=m1*v1+m2*v2,a=(p-m2*k*(v1-v2))/M,b=(p+m1*k*(v1-v2))/M;
+  const E0=.5*m1*v1*v1+.5*m2*v2*v2,E1=.5*m1*a*a+.5*m2*b*b,mx=Math.max(E0,E1,1e-9);
+  const t=k===1?'choc élastique : Ec conservée':k===0?'choc mou : les deux repartent ensemble':'choc inélastique : une partie de Ec est perdue';
+  const f=x=>(Math.round(x*100)/100).toLocaleString('fr-FR');
+  $('#res').innerHTML=`<p><b>Après le choc :</b> V₁' = ${f(a)} m/s, V₂' = ${f(b)} m/s (${t}).</p>
+<div class="row"><span>Quantité de mvt</span><span>avant ${f(p)} = après ${f(m1*a+m2*b)} kg·m/s</span><span></span></div>
+<div class="row"><span>Ec avant</span><div class="fill" style="width:${(E0/mx*100).toFixed(1)}%"></div><span>${f(E0)} J</span></div>
+<div class="row"><span>Ec après</span><div class="fill r" style="width:${(E1/mx*100).toFixed(1)}%"></div><span>${f(E1)} J</span></div>`;
+}
+ids.forEach(i=>$('#'+i).addEventListener('input',choc));choc();
+
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+});
+}
+</script>
+</body>
+</html>
