@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrôles de mécanique du point : ce qui tombe</title>
+<meta name="claude:search" content="Analyse en français des anciens contrôles de mécanique du point matériel (Université Mohammed V, filières MI et MIP, 2024/25 et 2025/26) croisés avec les TD 1 à 5 corrigés : quels exercices reviennent, combien de points chaque thème rapporte, les 6 exercices-types avec méthode pas à pas et corrigé express, quel TD refaire pour chaque type, pronostic du prochain contrôle et plan de révision à cocher. Aussi appelée annales, sujets d'examen, révision de partiel, questions fréquentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#151a33,#e6e9f7);--mut:light-dark(#4a5175,#aab1d6);--blue:light-dark(#1f3fc4,#93a6ff);--red:light-dark(#cc2222,#ff8585);--hl:light-dark(#fff1a0,#4a4214);--soft:light-dark(#f0f3fc,#151c40);--line:light-dark(#d5dbf0,#2b3468);--card:light-dark(#ffffff,#10173a);
+--h1:light-dark(#dfe6ff,#1d2760);--h2:light-dark(#9fb2f6,#3550b8);--h3:light-dark(#1f3fc4,#93a6ff);--h3t:light-dark(#ffffff,#0e1330)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:#1b34a8;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:#dfe5ff;max-width:44em}
+.hero .lead{font-size:19px}
+.hero a{color:#ffe45c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(10,20,80,.4);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:#e7ebff;font-size:16px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+/* matrice */
+.tbl{overflow-x:auto;margin:18px 0}
+table{border-collapse:separate;border-spacing:3px;width:100%;min-width:640px;font-size:16px}
+th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+/* fréquence */
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+/* types */
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+/* correspondances */
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+/* pronostic */
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+/* plan */
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:600px){body{font-size:16px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<h1>Contrôles de mécanique du point : ce qui tombe vraiment</h1>
+<p class="lead">J'ai lu les 4 sujets de mécanique du point de ton fichier d'examens et les 5 séries de TD corrigées. Résultat : les contrôles réutilisent presque toujours les mêmes exercices, souvent copiés sur les TD. Voici lesquels, et comment les faire.</p>
+<div class="stats">
+<div class="stat"><b>4 sujets</b><span>80 points de mécanique du point analysés (2024/25 et 2025/26). Le reste du fichier (thermo, algèbre, analyse, info) est ignoré.</span></div>
+<div class="stat"><b>64 / 80</b><span>des points viennent d'exercices de la <strong>série n°4</strong> (ou presque identiques). C'est LE TD à maîtriser.</span></div>
+<div class="stat"><b>×2</b><span>L'exercice du cercle (OM = 2a sin ωt) est tombé deux fois, mot pour mot, en 2024/25 puis en 2025/26.</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#verdict">Verdict</a><a href="#carte">Carte des sujets</a><a href="#questions">Questions fréquentes</a><a href="#types">Les 6 exercices-types</a><a href="#td">TD ↔ contrôles</a><a href="#prono">Pronostic</a><a href="#plan">Plan de révision</a><a href="#pieges">Pièges</a>
+</div></nav>
+
+<main>
+
+<section id="verdict">
+<div class="wrap">
+<h2>Le verdict en 30 secondes</h2>
+<ol class="rules">
+<li><strong>Chaque sujet a la même forme :</strong> un gros exercice de 10 à 12 points (un point qui bouge sur une tige ou un cercle, en coordonnées cylindriques), plus un ou deux petits exercices de 4 à 6 points.</li>
+<li><strong>Le gros exercice suit toujours la même chaîne :</strong> vitesse et accélération → moment cinétique ou PFD → réaction <span class="m">\(\vec R\)</span> → énergie cinétique, puissances, théorème de l'énergie cinétique.</li>
+<li><strong>Le travail d'une force sur plusieurs chemins tombe dans 3 sujets sur 4.</strong> Ce sont 4 à 5 points quasi gratuits si tu connais la méthode.</li>
+<li><strong>Les sujets sont des TD maquillés.</strong> Les questions de la série 4 (exercices 1, 2, 4 et 5) sont recopiées presque à l'identique ; seuls les nombres changent.</li>
+<li><strong>Les chocs et les coordonnées sphériques ne sont jamais tombés.</strong> Révise-les en dernier.</li>
+</ol>
+<p>Pour revoir le cours lui-même, la fiche simplifiée est ici : <a href="https://claude.ai/artifact/Ur4TvErJzK51ZzSmmjxiYt">Mécanique du point matériel, en version facile</a>.</p>
+</div>
+</section>
+
+<section id="carte" class="alt">
+<div class="wrap">
+<h2>Carte des sujets : qui rapporte combien</h2>
+<p class="intro">Chaque ligne est un type d'exercice, chaque colonne un sujet. Le nombre est le barème de l'exercice. Plus la case est foncée, plus l'exercice pèse lourd. Chaque sujet vaut 20 points.</p>
+<div class="tbl">
+<table>
+<thead><tr>
+<th scope="col">Type d'exercice</th>
+<th scope="col">Éval. 1<small>2024/25 · MIP</small></th>
+<th scope="col">Contrôle<small>2025/26 · MI</small></th>
+<th scope="col">Éval. 2<small>2025/26 · MI</small></th>
+<th scope="col">Éval. 2<small>2024/25 · MIP</small></th>
+<th scope="col">Total sur 80</th>
+</tr></thead>
+<tbody id="mat"></tbody>
+</table>
+</div>
+<div class="scale"><span>Barème :</span><i style="background:var(--h1)"></i>4 à 6 pts<i style="background:var(--h2)"></i>10 pts<i style="background:var(--h3)"></i>12 pts<span>· une case pointillée signifie que l'exercice n'est pas dans ce sujet.</span></div>
+<div class="clair"><strong>Ce que la carte montre</strong>Les deux premières lignes (point sur un guide, changement de référentiel) font plus de la moitié des points : 42 sur 80. Ce sont deux variantes du même décor, une tige ou un cercle qui tourne et un point M dessus. Si tu maîtrises ce décor en cylindriques, tu as déjà la moitié de la note.</div>
+</div>
+</section>
+
+<section id="questions">
+<div class="wrap">
+<h2>Les questions qui reviennent</h2>
+<p class="intro">Ici on compte les questions, pas les exercices : dans combien des 4 sujets chaque question apparaît. Un rond plein = un sujet.</p>
+<div class="freq" id="freq"></div>
+</div>
+</section>
+
+<section id="types" class="alt">
+<div class="wrap">
+<h2>Les 6 exercices-types</h2>
+<p class="intro">Classés du plus rentable au moins rentable. Pour chacun : la chaîne de questions telle qu'elle tombe, la méthode, le TD à refaire, et un corrigé express du vrai sujet. Ces corrigés sont les miens, car ton fichier ne donne pas les corrections des contrôles. Fais l'exercice seul avant de les ouvrir.</p>
+
+<!-- TYPE A -->
+<div class="type" id="tA">
+<div class="thead"><h3>A. Point sur un cercle ou une tige qui tourne (référentiel fixe)</h3><span class="badge hot">2 sujets · 20 pts</span><span class="badge">tombé 2 fois à l'identique</span></div>
+<p><strong>Le décor :</strong> M glisse sur un cercle ou une tige dans le plan horizontal, <span class="m">\(\vec{OM}=\rho(t)\,\vec e_\rho\)</span> avec <span class="m">\(\varphi=\omega t\)</span>. Forces : poids <span class="m">\(-mg\vec k\)</span> et réaction <span class="m">\(\vec R=R_\rho\vec e_\rho+R_\varphi\vec e_\varphi+R_z\vec k\)</span>.</p>
+<div class="chain"><span>\(\vec V,\ \vec\gamma\)</span><i>→</i><span>\(\vec\tau,\ \vec n\)</span><i>→</i><span>\(\vec\sigma_O\) et \(\frac{d\vec\sigma_O}{dt}\)</span><i>→</i><span>moments de chaque force</span><i>→</i><span>TMC → \(R_\varphi,R_z\)</span><i>→</i><span>\(E_c,\ \frac{dE_c}{dt}\)</span><i>→</i><span>puissances</span><i>→</i><span>TEC → \(R_\rho\)</span></div>
+<div class="grid">
+<div class="card">
+<strong>Méthode</strong>
+<ol class="meth">
+<li>Écris \(\rho,\ \dot\rho,\ \ddot\rho\) et \(\dot\varphi=\omega\), \(\ddot\varphi=0\).</li>
+<li>\(\vec V=\dot\rho\,\vec e_\rho+\rho\dot\varphi\,\vec e_\varphi\) et \(\vec\gamma=(\ddot\rho-\rho\dot\varphi^2)\vec e_\rho+(2\dot\rho\dot\varphi+\rho\ddot\varphi)\vec e_\varphi\).</li>
+<li>\(\vec\tau=\vec V/\|\vec V\|\). Si \(\|\vec V\|\) est constante, alors \(\vec\gamma\) est purement normale et \(\vec n=\vec\gamma/\|\vec\gamma\|\).</li>
+<li>\(\vec\sigma_O=\vec{OM}\wedge m\vec V\), puis on dérive.</li>
+<li>Moments : \(\vec{\mathcal M}_O(\vec F)=\vec{OM}\wedge\vec F\) pour \(\vec P\) puis pour \(\vec R\).</li>
+<li>TMC : \(\frac{d\vec\sigma_O}{dt}=\sum\vec{\mathcal M}_O\). On identifie les composantes, ce qui donne \(R_\varphi\) et \(R_z\).</li>
+<li>\(E_c=\tfrac12 mV^2\), puis \(\mathcal P(\vec F)=\vec F\cdot\vec V\) pour chaque force.</li>
+<li>TEC : \(\frac{dE_c}{dt}=\sum\mathcal P\), ce qui donne la dernière composante \(R_\rho\).</li>
+</ol>
+</div>
+<div class="card">
+<strong>À savoir par cœur</strong>
+<div class="key">\[\vec e_\rho\wedge\vec e_\varphi=\vec k,\quad \vec e_\varphi\wedge\vec k=\vec e_\rho,\quad \vec k\wedge\vec e_\rho=\vec e_\varphi\]</div>
+<div class="key">\[\frac{d\vec e_\rho}{dt}=\dot\varphi\,\vec e_\varphi,\qquad \frac{d\vec e_\varphi}{dt}=-\dot\varphi\,\vec e_\rho\]</div>
+<div class="clair"><strong>Vérification gratuite</strong>Le PFD \(m\vec\gamma=\vec P+\vec R\) donne les trois composantes de \(\vec R\) d'un coup. Utilise-le au brouillon pour contrôler tes réponses du TMC et du TEC.</div>
+</div>
+</div>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1D8q8NAJAca-0YWg93k8GjXWlsgfWCdWT/view">Série 4 · Ex. 2 (mêmes 7 questions !)</a><a href="https://drive.google.com/file/d/1so88cvq7wc7snv0M71fLARSYSKY1_VKL/view">Série 3 · Ex. 2 (cercle OM = 2a sin φ)</a></div>
+<details><summary>Corrigé express : Éval. 1 2024/25 Ex. 1 = Éval. 2 2025/26 Ex. 2</summary><div>
+<p>\(\rho=2a\sin\omega t\), \(\varphi=\omega t\), donc \(\dot\rho=2a\omega\cos\omega t\) et \(\ddot\rho=-2a\omega^2\sin\omega t\).</p>
+<p>1) \(\vec V=2a\omega(\cos\omega t\,\vec e_\rho+\sin\omega t\,\vec e_\varphi)\), donc \(\|\vec V\|=2a\omega\) : le mouvement est uniforme.<br>\(\vec\gamma=4a\omega^2(-\sin\omega t\,\vec e_\rho+\cos\omega t\,\vec e_\varphi)\), donc \(\|\vec\gamma\|=4a\omega^2=V^2/a\) (rayon a, c'est cohérent).</p>
+<p>2) \(\vec\tau=\cos\omega t\,\vec e_\rho+\sin\omega t\,\vec e_\varphi\) et \(\vec n=-\sin\omega t\,\vec e_\rho+\cos\omega t\,\vec e_\varphi\).</p>
+<p>3) \(\vec\sigma_O=4ma^2\omega\sin^2\omega t\,\vec k\) et \(\frac{d\vec\sigma_O}{dt}=4ma^2\omega^2\sin 2\omega t\,\vec k\).</p>
+<p>4) \(\vec{\mathcal M}_O(\vec P)=2amg\sin\omega t\,\vec e_\varphi\) et \(\vec{\mathcal M}_O(\vec R)=2a\sin\omega t\,(R_\varphi\vec k-R_z\vec e_\varphi)\).</p>
+<p>5) \(R_z=mg\) et \(R_\varphi=4ma\omega^2\cos\omega t\).</p>
+<p>6) \(E_c=2ma^2\omega^2\) est constante, donc \(\frac{dE_c}{dt}=0\).</p>
+<p>7) \(\mathcal P(\vec P)=0\) (mouvement horizontal) et \(\mathcal P(\vec R)=2a\omega(R_\rho\cos\omega t+R_\varphi\sin\omega t)\).</p>
+<p>8) \(0=\mathcal P(\vec R)\), donc \(R_\rho=-4ma\omega^2\sin\omega t\). Vérification par le PFD : \(m\gamma_\rho=R_\rho\). ✔</p>
+</div></details>
+</div>
+
+<!-- TYPE B -->
+<div class="type" id="tB">
+<div class="thead"><h3>B. Changement de référentiel (tige tournante, PFD non galiléen)</h3><span class="badge hot">2 sujets · 22 pts</span></div>
+<p><strong>Le décor :</strong> une tige tourne à \(\omega\) constant autour d'un axe vertical (et son origine peut en plus se déplacer). M glisse <em>sans frottement</em> sur la tige. On travaille dans le repère \(\mathcal R_1\) lié à la tige.</p>
+<div class="chain"><span>\(\vec v_r,\ \vec v_e\)</span><i>→</i><span>\(\vec\gamma_r,\ \vec\gamma_e,\ \vec\gamma_c\)</span><i>→</i><span>PFD dans \(\mathcal R_1\)</span><i>→</i><span>équation diff. + \(\vec R\)</span><i>→</i><span>résoudre \(\rho(t)\)</span><i>→</i><span>\(E_c\), puissances, TEC dans \(\mathcal R_1\)</span><i>→</i><span>\(\vec\sigma_{O_1}\), moments</span></div>
+<div class="grid">
+<div class="card">
+<strong>Méthode</strong>
+<ol class="meth">
+<li>\(\vec v_r=\frac{d\vec{O_1M}}{dt}\Big|_{\mathcal R_1}\) : on dérive en gardant les vecteurs de \(\mathcal R_1\) fixes.</li>
+<li>\(\vec v_e=\vec V(O_1)+\vec\Omega\wedge\vec{O_1M}\).</li>
+<li>\(\vec\gamma_e=\vec\gamma(O_1)+\frac{d\vec\Omega}{dt}\wedge\vec{O_1M}+\vec\Omega\wedge(\vec\Omega\wedge\vec{O_1M})\) et \(\vec\gamma_c=2\vec\Omega\wedge\vec v_r\).</li>
+<li>PFD dans \(\mathcal R_1\) : \(m\vec\gamma_r=\vec P+\vec R+\vec F_{ie}+\vec F_{ic}\), avec \(\vec F_{ie}=-m\vec\gamma_e\) et \(\vec F_{ic}=-m\vec\gamma_c\).</li>
+<li>Sans frottement, \(\vec R\) n'a <strong>aucune</strong> composante le long de la tige.</li>
+<li>La projection sur la tige donne l'équation différentielle ; les deux autres projections donnent \(\vec R\).</li>
+<li>TEC dans \(\mathcal R_1\) : \(\frac{dE_c}{dt}=\mathcal P(\vec F_{ie})\), car \(\vec R\), \(\vec P\) et Coriolis ne travaillent pas.</li>
+</ol>
+</div>
+<div class="card">
+<strong>À savoir par cœur</strong>
+<div class="key">\[\ddot\rho-\omega^2\rho=0\ \Rightarrow\ \rho=Ae^{\omega t}+Be^{-\omega t}\]</div>
+<div class="key">\[\rho(0)=a,\ \dot\rho(0)=0\ \Rightarrow\ \rho=a\,\mathrm{ch}(\omega t)\]</div>
+<div class="clair"><strong>Astuce</strong>Si \(\vec{OO_1}=at\,\vec i\) (vitesse constante), alors \(\vec\gamma(O_1)=\vec 0\) : la translation apparaît dans \(\vec v_e\) mais pas dans \(\vec\gamma_e\). Si \(\vec{OO_1}=\tfrac12at^2\vec k\) (série 4), alors \(\vec\gamma(O_1)=a\vec k\).</div>
+</div>
+</div>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1D8q8NAJAca-0YWg93k8GjXWlsgfWCdWT/view">Série 4 · Ex. 1 (même structure)</a><a href="https://drive.google.com/file/d/1so88cvq7wc7snv0M71fLARSYSKY1_VKL/view">Série 3 · Ex. 1 et 3</a></div>
+<details><summary>Corrigé express : Contrôle 2025/26 Ex. 1 (\(\vec{OO_1}=at\,\vec i\), \(\vec{O_1M}=y_1\vec j_1\))</summary><div>
+<p>Comme \(\vec i=\cos\omega t\,\vec i_1-\sin\omega t\,\vec j_1\) :</p>
+<p>1) \(\vec v_r=\dot y_1\vec j_1\) et \(\vec v_e=a\vec i+\omega\vec k_1\wedge y_1\vec j_1=(a\cos\omega t-\omega y_1)\vec i_1-a\sin\omega t\,\vec j_1\).</p>
+<p>2) \(\vec\gamma_r=\ddot y_1\vec j_1\), \(\vec\gamma_e=-\omega^2y_1\vec j_1\) et \(\vec\gamma_c=-2\omega\dot y_1\vec i_1\).</p>
+<p>3) \(\vec R=R_x\vec i_1+R_z\vec k_1\). Projection sur \(\vec j_1\) : \(\ddot y_1-\omega^2y_1=0\). On trouve \(R_x=-2m\omega\dot y_1\) et \(R_z=mg\).</p>
+<p>4) \(E_c(\mathcal R_1)=\tfrac12m\dot y_1^2\).</p>
+<p>5) \(\mathcal P(\vec P)=\mathcal P(\vec R)=\mathcal P(\vec F_{ic})=0\) et \(\mathcal P(\vec F_{ie})=m\omega^2y_1\dot y_1\).</p>
+<p>6) \(m\dot y_1\ddot y_1=m\omega^2y_1\dot y_1\), donc \(\ddot y_1-\omega^2y_1=0\). ✔</p>
+<p>7) \(\vec\sigma_{O_1}=y_1\vec j_1\wedge m\dot y_1\vec j_1=\vec 0\).</p>
+<p>8) \(\vec{\mathcal M}(\vec P)=-mgy_1\vec i_1\), \(\vec{\mathcal M}(\vec R)=y_1R_z\vec i_1-y_1R_x\vec k_1\), \(\vec{\mathcal M}(\vec F_{ie})=\vec 0\) et \(\vec{\mathcal M}(\vec F_{ic})=-2m\omega y_1\dot y_1\vec k_1\). La somme est nulle, ce qui est cohérent avec \(\vec\sigma_{O_1}=\vec 0\).</p>
+</div></details>
+<details><summary>Corrigé express : Éval. 2 2025/26 Ex. 1 (\(\vec{OM}=\rho\,\vec e_\rho\), \(\rho(0)=a\))</summary><div>
+<p>1) \(\vec V_r=\dot\rho\,\vec e_\rho\) et \(\vec V_e=\rho\omega\,\vec e_\varphi\).</p>
+<p>2) \(\vec\gamma_r=\ddot\rho\,\vec e_\rho\), \(\vec\gamma_e=-\rho\omega^2\vec e_\rho\) et \(\vec\gamma_c=2\omega\dot\rho\,\vec e_\varphi\).</p>
+<p>3–4) \(m\ddot\rho\,\vec e_\rho=-mg\vec k+R_\varphi\vec e_\varphi+R_z\vec k+m\rho\omega^2\vec e_\rho-2m\omega\dot\rho\,\vec e_\varphi\), d'où \(\ddot\rho-\omega^2\rho=0\), \(R_\varphi=2m\omega\dot\rho\) et \(R_z=mg\).</p>
+<p>5) \(A+B=a\) et \(A-B=0\), donc \(\rho(t)=a\,\mathrm{ch}(\omega t)\).</p>
+<p>6) \(R_\varphi=2ma\omega^2\,\mathrm{sh}(\omega t)\) et \(R_z=mg\). Question bonus possible : M quitte la tige (longueur 2a) quand \(\mathrm{ch}(\omega t)=2\).</p>
+</div></details>
+</div>
+
+<!-- TYPE C -->
+<div class="type" id="tC">
+<div class="thead"><h3>C. Travail d'une force sur plusieurs chemins</h3><span class="badge hot">3 sujets · 13 pts</span><span class="badge warm">le plus fréquent</span></div>
+<p><strong>Le décor :</strong> \(\vec F=F_x(x,y)\,\vec i+F_y(x,y)\,\vec j\) avec un paramètre (\(\alpha\) ou \(a\)). On va de O à A en passant par un coin B ou C, puis en ligne droite.</p>
+<div class="chain"><span>\(dW\)</span><i>→</i><span>W par OBA</span><i>→</i><span>W par OCA</span><i>→</i><span>W en ligne droite</span><i>→</i><span>paramètre pour que W ne dépende pas du chemin</span><i>→</i><span>\(E_p\)</span></div>
+<div class="grid">
+<div class="card">
+<strong>Méthode</strong>
+<ol class="meth">
+<li>\(dW=F_x\,dx+F_y\,dy\).</li>
+<li>Segment horizontal (\(y\) fixe) : \(dy=0\), on intègre \(F_x\) en x. Segment vertical (\(x\) fixe) : \(dx=0\), on intègre \(F_y\) en y.</li>
+<li>Ligne droite \(y=kx\) : on remplace \(y=kx\) et \(dy=k\,dx\), puis on intègre en x.</li>
+<li>Indépendance du chemin ⇔ \(\vec{\mathrm{rot}}\,\vec F=\vec 0\) ⇔ \(\dfrac{\partial F_y}{\partial x}=\dfrac{\partial F_x}{\partial y}\), ce qui fixe le paramètre.</li>
+<li>\(E_p\) : on intègre \(-\partial E_p/\partial x=F_x\) en x (plus une fonction \(f(y)\)), puis on trouve \(f\) avec la deuxième équation.</li>
+<li>Contrôle final : \(W_{O\to A}=E_p(O)-E_p(A)\).</li>
+</ol>
+</div>
+<div class="card">
+<strong>Les trois versions tombées</strong>
+<p>• 2024/25 : \(\vec F=(2x-y)\vec i+(y-\alpha x)\vec j\), O → A(1,1)<br>• 2025/26 : \(\vec F=(x+y)\vec i+(x-y)\vec j\), O → A(2,1)<br>• 2024/25 : \(\vec F=(x-2ay)\vec i+(2x-3y)\vec j\), O → A(2,2)<br>• Série 4 : \(\vec F=(x-ay)\vec i+(3y-2x)\vec j\), O → A(2,4)</p>
+<div class="clair"><strong>Remarque</strong>C'est le même exercice à chaque fois, avec des coefficients différents.</div>
+</div>
+</div>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1D8q8NAJAca-0YWg93k8GjXWlsgfWCdWT/view">Série 4 · Ex. 4</a></div>
+<details><summary>Corrigé express : les 3 versions</summary><div>
+<p><strong>Éval. 1 2024/25.</strong> Par OBA, B(0,1) : \(\int_0^1y\,dy+\int_0^1(2x-1)dx=\tfrac12+0=\tfrac12\). Par OCA, C(1,0) : \(\int_0^12x\,dx+\int_0^1(y-\alpha)dy=1+\tfrac12-\alpha=\tfrac32-\alpha\). Droite y = x : \(\int_0^1(2-\alpha)x\,dx=1-\tfrac\alpha2\).<br>\(\mathrm{rot}=-\alpha+1=0\), donc \(\alpha=1\) et les trois travaux valent ½. ✔<br>\(E_p=-x^2+xy-\tfrac{y^2}{2}+C\).</p>
+<p><strong>Contrôle 2025/26.</strong> \(dW=(x+y)dx+(x-y)dy\). Par OBA, B(2,0) : \(\int_0^2x\,dx+\int_0^1(2-y)dy=2+\tfrac32=\tfrac72\). Droite \(y=x/2\) : \(\int_0^2\tfrac74x\,dx=\tfrac72\).<br>\(\partial F_y/\partial x=1=\partial F_x/\partial y\), donc \(\vec F\) dérive de \(E_p=-\tfrac{x^2}{2}-xy+\tfrac{y^2}{2}+C\).</p>
+<p><strong>Éval. 2 2024/25.</strong> Droite y = x : \(\int_0^2-2ax\,dx=-4a\). Par OBA, B(2,0) : \(\int_0^2x\,dx+\int_0^2(4-3y)dy=2+2=4\). Indépendance : \(-4a=4\), donc \(a=-1\) (et en effet \(\mathrm{rot}=2+2a=0\)). Alors \(E_p=-\tfrac{x^2}{2}-2xy+\tfrac{3y^2}{2}+C\).</p>
+</div></details>
+</div>
+
+<!-- TYPE D -->
+<div class="type" id="tD">
+<div class="thead"><h3>D. Énergie potentielle, équilibre et stabilité</h3><span class="badge hot">2 sujets · 9 pts</span></div>
+<p><strong>Le décor :</strong> \(\vec F\) en 3D, avec chaque composante qui ne dépend que de sa propre variable, par exemple \(\vec F=(1-x)\vec i+(2-y)\vec j-z\vec k\).</p>
+<div class="chain"><span>montrer que \(\vec F\) dérive de \(E_p\)</span><i>→</i><span>calculer \(E_p\)</span><i>→</i><span>positions d'équilibre</span><i>→</i><span>stabilité</span></div>
+<div class="grid">
+<div class="card">
+<strong>Méthode</strong>
+<ol class="meth">
+<li>\(\vec{\mathrm{rot}}\,\vec F=\vec 0\) (les 3 composantes).</li>
+<li>\(\vec F=-\vec{\mathrm{grad}}\,E_p\) : on intègre composante par composante.</li>
+<li>Équilibre : \(\vec F=\vec 0\), on résout chaque équation.</li>
+<li>Stabilité : on calcule \(\partial^2E_p/\partial x^2\), \(\partial^2E_p/\partial y^2\) et \(\partial^2E_p/\partial z^2\) au point d'équilibre.</li>
+</ol>
+</div>
+<div class="card">
+<strong>La règle de stabilité</strong>
+<div class="key">Toutes les dérivées secondes > 0 : \(E_p\) est minimale, l'équilibre est <strong>stable</strong>.<br>Une seule < 0 : l'équilibre est <strong>instable</strong>.</div>
+<p>C'est la conclusion du corrigé de la série 4 (ex. 5) : il suffit d'une direction où \(E_p\) est maximale pour que M s'échappe.</p>
+</div>
+</div>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1D8q8NAJAca-0YWg93k8GjXWlsgfWCdWT/view">Série 4 · Ex. 5</a><a href="https://drive.google.com/file/d/1a3sS0mva7MS88gYaNVBj209KX7g_y0yv/view">Série 1 (gradient, rotationnel)</a></div>
+<details><summary>Corrigé express : les 2 versions</summary><div>
+<p><strong>Éval. 1 2024/25</strong>, \(\vec F=(1-x)\vec i+(2-y)\vec j-z\vec k\) : \(\vec{\mathrm{rot}}\vec F=\vec 0\), et \(E_p=\tfrac12(x-1)^2+\tfrac12(y-2)^2+\tfrac12z^2+C\). Équilibre en (1, 2, 0). Les trois dérivées secondes valent +1, donc l'équilibre est <strong>stable</strong>.</p>
+<p><strong>Contrôle 2025/26</strong>, \(\vec F=x\vec i+(1-y^2)\vec j-z\vec k\) : \(E_p=-\tfrac{x^2}{2}-y+\tfrac{y^3}{3}+\tfrac{z^2}{2}+C\). Équilibres en (0, 1, 0) et (0, −1, 0). Comme \(\partial^2E_p/\partial x^2=-1<0\), les deux équilibres sont <strong>instables</strong>.</p>
+</div></details>
+</div>
+
+<!-- TYPE E -->
+<div class="type" id="tE">
+<div class="thead"><h3>E. Satellite et force centrale (Binet, conique)</h3><span class="badge">1 sujet · 10 pts</span><span class="badge warm">typique de l'Évaluation 2</span></div>
+<p><strong>Le décor :</strong> un satellite est soumis à \(\vec F=-\dfrac{GmM_T}{r^2}\vec e_r\) et décrit une ellipse dont la Terre occupe un foyer.</p>
+<div class="chain"><span>démontrer Binet</span><i>→</i><span>PFD → \(r(\varphi)\), p, e</span><i>→</i><span>\(r_{max},\ r_{min}\)</span><i>→</i><span>\(E_p\)</span><i>→</i><span>\(E_c\) par Binet</span><i>→</i><span>\(E_m\)</span><i>→</i><span>\(\vec\sigma\) constant</span><i>→</i><span>travail sur un tour</span></div>
+<div class="grid">
+<div class="card">
+<strong>Les formules</strong>
+<div class="key">\[C=r^2\dot\varphi,\quad u=\tfrac1r,\quad V^2=C^2\Big[\big(\tfrac{du}{d\varphi}\big)^2+u^2\Big]\]</div>
+<div class="key">\[\vec\gamma=-C^2u^2\Big[\tfrac{d^2u}{d\varphi^2}+u\Big]\vec e_r\]</div>
+<div class="key">\[r=\frac{p}{1+e\cos\varphi},\quad p=\frac{C^2}{GM_T}\]</div>
+</div>
+<div class="card">
+<strong>Les résultats à retrouver</strong>
+<p>\(r_{min}=\dfrac{p}{1+e}\) (périgée, \(\varphi=0\)) et \(r_{max}=\dfrac{p}{1-e}\) (apogée, \(\varphi=\pi\)).</p>
+<p>\(E_p=-\dfrac{GmM_T}{r}\), avec \(E_p(\infty)=0\).</p>
+<p>\(E_m=\dfrac{GmM_T}{2p}(e^2-1)=-\dfrac{GmM_T}{2a}\).</p>
+<p>\(\vec\sigma\) est constant car \(\vec{OM}\wedge\vec F=\vec 0\) (force centrale).</p>
+<p>Le travail sur un tour complet est nul, car la force est conservative et M revient au même point.</p>
+</div>
+</div>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1EBaZJl9ppYXun6e6nklKNGMoKEpT2jiD/view">Série 5 · Ex. 4 (presque le même)</a><a href="https://drive.google.com/file/d/1EBaZJl9ppYXun6e6nklKNGMoKEpT2jiD/view">Série 5 · Ex. 3 et Ex. 1</a></div>
+<details><summary>Corrigé express : Éval. 2 2024/25 Ex. 1</summary><div>
+<p>2) PFD : \(-mC^2u^2(u''+u)=-GmM_Tu^2\), donc \(u''+u=\dfrac{GM_T}{C^2}\) et \(u=\dfrac{GM_T}{C^2}+A\cos\varphi\). On obtient \(r=\dfrac{p}{1+e\cos\varphi}\) avec \(p=\dfrac{C^2}{GM_T}\) et \(e=Ap\).</p>
+<p>3) \(r_{max}=\dfrac{p}{1-e}\) et \(r_{min}=\dfrac{p}{1+e}\).</p>
+<p>4) \(-\dfrac{dE_p}{dr}=-\dfrac{GmM_T}{r^2}\), donc \(E_p=-\dfrac{GmM_T}{r}\).</p>
+<p>5) \(u'=-\dfrac{e}{p}\sin\varphi\), donc \(E_c=\dfrac{mC^2}{2p^2}(1+e^2+2e\cos\varphi)=\dfrac{GmM_T}{2p}(1+e^2+2e\cos\varphi)\).</p>
+<p>6) \(E_m=\dfrac{GmM_T}{2p}(e^2-1)\), qui est négative pour une ellipse.</p>
+<p>7) \(\dfrac{d\vec\sigma_T}{dt}=\vec{TS}\wedge\vec F=\vec 0\).</p>
+<p>8) \(W=E_p(\text{départ})-E_p(\text{arrivée})=0\).</p>
+</div></details>
+</div>
+
+<!-- TYPE F -->
+<div class="type" id="tF">
+<div class="thead"><h3>F. Cinématique pure (trajectoire, Frenet, rayon de courbure)</h3><span class="badge">1 sujet · 6 pts</span></div>
+<p><strong>Le décor :</strong> on te donne \(x(t)\) et \(y(t)\) ; on te demande tout ce qu'on peut en tirer.</p>
+<div class="chain"><span>trajectoire</span><i>→</i><span>\(\vec V,\ \vec\gamma\) et modules</span><i>→</i><span>\(\gamma_t,\ \gamma_n\)</span><i>→</i><span>\(R_c\)</span><i>→</i><span>\(\rho,\ \varphi\)</span><i>→</i><span>\(\vec\tau,\ \vec n\)</span></div>
+<div class="grid">
+<div class="card">
+<strong>Méthode</strong>
+<ol class="meth">
+<li>Élimine t entre x et y pour obtenir la trajectoire.</li>
+<li>\(\gamma_t=\dfrac{d\|\vec V\|}{dt}\) et \(\gamma_n=\sqrt{\gamma^2-\gamma_t^2}\).</li>
+<li>\(R_c=\dfrac{V^2}{\gamma_n}=\dfrac{\|\vec V\|^3}{\|\vec V\wedge\vec\gamma\|}\).</li>
+<li>\(\rho=\sqrt{x^2+y^2}\) et \(\tan\varphi=y/x\).</li>
+<li>\(\vec\tau=\vec V/\|\vec V\|\). Pour que \((\vec\tau,\vec n,\vec k)\) soit directe, \(\vec n=\vec k\wedge\vec\tau\).</li>
+</ol>
+</div>
+<div class="card">
+<strong>Corrigé express : Éval. 2 2024/25 Ex. 2</strong> (\(x=t/2,\ y=t^2\))
+<p>Trajectoire \(y=4x^2\) (parabole). \(\vec V=\tfrac12\vec i+2t\vec j\), \(\vec\gamma=2\vec j\).<br>\(\gamma_t=\dfrac{8t}{\sqrt{1+16t^2}}\) et \(\gamma_n=\dfrac{2}{\sqrt{1+16t^2}}\).<br>\(R_c=\tfrac18(1+16t^2)^{3/2}\).<br>\(\rho=\tfrac t2\sqrt{1+4t^2}\) et \(\varphi=\arctan(2t)\).<br>\(\vec\tau=\dfrac{\vec i+4t\vec j}{\sqrt{1+16t^2}}\) et \(\vec n=\dfrac{-4t\vec i+\vec j}{\sqrt{1+16t^2}}\).</p>
+</div>
+</div>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1BTmxHZyuRI0EGe--OFXsqhg1fvWPexDT/view">Série 2 · Ex. 3 et 4 (rayon de courbure)</a><a href="https://drive.google.com/file/d/1BTmxHZyuRI0EGe--OFXsqhg1fvWPexDT/view">Série 2 · Ex. 1 et 2</a></div>
+</div>
+
+</div>
+</section>
+
+<section id="td">
+<div class="wrap">
+<h2>Les TD recopiés dans les contrôles</h2>
+<p class="intro">À gauche le TD, à droite le sujet qui l'a repris. Si tu refais ces TD sans regarder le corrigé, tu as déjà vu presque tout ce qui peut tomber.</p>
+<div class="map">
+<div class="mrow"><div><strong>Série 4 · Ex. 2</strong><small>tige, OM = at e<sub>ρ</sub> : V, γ, σ, moments, TMC → R, E<sub>c</sub>, puissances, TEC</small></div><b>→</b><div><strong>Éval. 1 2024/25 Ex. 1 et Éval. 2 2025/26 Ex. 2</strong><small>les mêmes questions, sur un cercle (+ τ et n)</small></div></div>
+<div class="mrow"><div><strong>Série 4 · Ex. 1 + Série 3 · Ex. 1</strong><small>tige tournante dont l'origine se déplace, PFD dans le repère relatif</small></div><b>→</b><div><strong>Contrôle 2025/26 Ex. 1</strong><small>O₁ se déplace sur Ox au lieu de Oz</small></div></div>
+<div class="mrow"><div><strong>Série 3 · Ex. 1</strong><small>v<sub>r</sub>, v<sub>e</sub>, γ<sub>r</sub>, γ<sub>e</sub>, γ<sub>c</sub> sur une tige</small></div><b>→</b><div><strong>Éval. 2 2025/26 Ex. 1</strong><small>+ résolution ρ = a ch(ωt)</small></div></div>
+<div class="mrow"><div><strong>Série 3 · Ex. 2</strong><small>anneau sur un cercle, OM = 2a sin φ e<sub>ρ</sub></small></div><b>→</b><div><strong>Le cercle tombé 2 fois</strong><small>la même cinématique, avec φ = ωt</small></div></div>
+<div class="mrow"><div><strong>Série 4 · Ex. 4</strong><small>F = (x − ay) i + (3y − 2x) j, ligne droite et chemin OA'A</small></div><b>→</b><div><strong>3 sujets sur 4</strong><small>même exercice, coefficients changés</small></div></div>
+<div class="mrow"><div><strong>Série 4 · Ex. 5</strong><small>E<sub>p</sub>, équilibres, stabilité</small></div><b>→</b><div><strong>Éval. 1 2024/25 Ex. 3 et Contrôle 2025/26 Ex. 3</strong></div></div>
+<div class="mrow"><div><strong>Série 5 · Ex. 4</strong><small>satellite : E<sub>m</sub> = GmM(e² − 1)/2p, r<sub>max</sub>, r<sub>min</sub>, σ conservé, travail sur un tour</small></div><b>→</b><div><strong>Éval. 2 2024/25 Ex. 1</strong></div></div>
+<div class="mrow"><div><strong>Série 2 · Ex. 1 à 4</strong><small>V, γ, γ<sub>t</sub>, γ<sub>n</sub>, rayon de courbure</small></div><b>→</b><div><strong>Éval. 2 2024/25 Ex. 2</strong></div></div>
+</div>
+<div class="clair"><strong>Pas encore tombés, mais dans les TD (candidats sérieux)</strong>
+Série 4 · Ex. 3 : ellipse \(\vec{OM}=a\cos\omega t\,\vec i+b\sin\omega t\,\vec j\), \(\vec F=-m\omega^2\vec r\), \(E_p=\tfrac12m\omega^2r^2\), conservation de \(E_m\).<br>
+Série 5 · Ex. 1 et 2 : nature de la trajectoire selon \(V_0\), \(V^2=k(\tfrac2r-\tfrac1a)\), orbite circulaire, vitesse de libération, satellite géostationnaire.</div>
+</div>
+</section>
+
+<section id="prono" class="alt">
+<div class="wrap">
+<h2>Pronostic pour le prochain contrôle</h2>
+<p class="intro">C'est une tendance tirée de 4 sujets, pas une certitude. Mais un sujet qui sortirait complètement de ce moule serait une surprise.</p>
+<div class="exam">
+<h3>Contrôle probable · 1h30 · 20 points</h3>
+<div class="ex"><b class="p">10–12</b><div><strong>Point sur une tige ou un cercle qui tourne, en cylindriques.</strong> C'est soit la version A (repère fixe : TMC puis TEC), soit la version B (repère relatif : forces d'inertie). Les deux finissent par \(\vec R\) et le théorème de l'énergie cinétique.<br><small>Très probable : ce type est tombé dans les 4 sujets.</small></div></div>
+<div class="ex"><b class="p">4–5</b><div><strong>Travail de \(\vec F\) sur 2 ou 3 chemins</strong>, puis le paramètre qui rend W indépendant du chemin, puis \(E_p\).<br><small>Probable : 3 sujets sur 4.</small></div></div>
+<div class="ex"><b class="p">4–6</b><div><strong>Au choix du prof :</strong> \(E_p\) + équilibre + stabilité, <em>ou</em> cinématique en cartésiennes (Frenet, \(R_c\)), <em>ou</em> une force centrale si le chapitre a été fait.<br><small>Pour l'Évaluation 2, la force centrale ou le satellite vaut souvent 10 points.</small></div></div>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="wrap">
+<h2>Plan de révision, dans l'ordre</h2>
+<p class="intro">Coche au fur et à mesure ; la page garde tes cases cochées sur cet appareil. Fais chaque exercice <strong>sans regarder</strong>, chronomètre en marche, puis compare avec le corrigé.</p>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+<p id="ptxt" style="font-weight:700"></p>
+<ul class="plan" id="plist">
+<li><label><input type="checkbox"><span class="txt">Apprendre par cœur \(\vec V\) et \(\vec\gamma\) en cylindriques, les dérivées de \(\vec e_\rho\) et \(\vec e_\varphi\), et les produits vectoriels de la base.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 4 · Ex. 2, puis le sujet du cercle (Éval. 1 2024/25 Ex. 1) en entier.</span><span class="tm">1 h 15</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Apprendre \(\vec v_e\), \(\vec\gamma_e\), \(\vec\gamma_c\) et le PFD non galiléen. Refaire la Série 3 · Ex. 1.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 4 · Ex. 1, puis le Contrôle 2025/26 Ex. 1 et l'Éval. 2 2025/26 Ex. 1.</span><span class="tm">1 h 30</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 4 · Ex. 4, puis les 3 exercices de travail des sujets (15 min chacun).</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 4 · Ex. 5, puis les 2 exercices d'équilibre des sujets.</span><span class="tm">40 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Démontrer les deux formules de Binet sans regarder. Série 5 · Ex. 4, puis l'Éval. 2 2024/25 Ex. 1.</span><span class="tm">1 h 15</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 2 · Ex. 3 et 4, puis l'Éval. 2 2024/25 Ex. 2 (rayon de courbure).</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Si tu as le temps : Série 4 · Ex. 3, Série 5 · Ex. 1 et 2.</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">En dernier : chocs, coordonnées sphériques (jamais tombés).</span><span class="tm">30 min</span></label></li>
+</ul>
+<button type="button" id="reset">Tout décocher</button>
+</div>
+</section>
+
+<section id="pieges" class="alt">
+<div class="wrap">
+<h2>Pièges repérés dans les sujets</h2>
+<ul class="err">
+<li><strong>Énoncé du cercle :</strong> le texte dit « cercle de centre O », mais la figure et \(\vec{OM}=2a\sin(\omega t)\,\vec e_\rho\) montrent un cercle de rayon a qui <em>passe par</em> O. Fie-toi à la formule.</li>
+<li><strong>Éval. 2 2025/26 Ex. 2 :</strong> il est écrit \(\vec{OM}=2a\sin(\omega t)\,\vec e_\varphi\). C'est une coquille : lis \(\vec e_\rho\), comme dans la figure et dans le sujet de 2024/25.</li>
+<li><strong>Coriolis ne travaille jamais</strong> dans le repère relatif : \(\vec F_{ic}\perp\vec v_r\), donc sa puissance est nulle. En revanche, la force d'inertie d'entraînement, elle, travaille.</li>
+<li><strong>Sans frottement</strong>, la réaction n'a pas de composante le long de la tige. Écris-le explicitement, c'est souvent noté.</li>
+<li><strong>Stabilité :</strong> une seule dérivée seconde négative suffit à rendre l'équilibre instable (Contrôle 2025/26 : les deux équilibres sont instables).</li>
+<li><strong>Le travail d'une force conservative sur un tour complet</strong> est toujours nul. Pas besoin de calcul, il suffit de le justifier.</li>
+<li><strong>Le signe de \(\vec n\)</strong> : \(\vec n\) doit pointer vers l'intérieur de la courbe (\(\vec\gamma\cdot\vec n>0\)). Vérifie après avoir écrit \(\vec n=\vec k\wedge\vec\tau\).</li>
+</ul>
+</div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Sources : « Les examens S1 », pages 1 à 6 et 21 à 22 (les seules pages de mécanique du point), et les séries de TD n°1 à 5 corrigées du dossier Drive. Les corrigés express des contrôles sont des solutions rédigées pour cette fiche : vérifie-les avec ton enseignant en cas de doute. Fiche de cours associée : <a href="https://claude.ai/artifact/Ur4TvErJzK51ZzSmmjxiYt">Mécanique du point matériel, en version facile</a>.</div></footer>
+
+<script>
+const papers=["Éval. 1 2024/25","Contrôle 2025/26","Éval. 2 2025/26","Éval. 2 2024/25"];
+const rows=[
+ ["B. Changement de référentiel","#tB",[0,12,10,0]],
+ ["A. Point sur un guide (TMC, TEC)","#tA",[10,0,10,0]],
+ ["C. Travail sur plusieurs chemins","#tC",[5,4,0,4]],
+ ["E. Satellite, Binet","#tE",[0,0,0,10]],
+ ["D. Énergie potentielle, équilibre","#tD",[5,4,0,0]],
+ ["F. Cinématique, Frenet, Rc","#tF",[0,0,0,6]]
+];
+const mat=document.getElementById('mat');
+rows.forEach(([name,href,v])=>{
+ const tot=v.reduce((a,b)=>a+b,0);
+ const tr=document.createElement('tr');
+ let h=`<td class="n"><a href="${href}">${name}</a></td>`;
+ v.forEach((x,i)=>{
+  if(!x){h+=`<td class="c z" title="${papers[i]} : absent">—</td>`;return}
+  const l=x>=12?'l3':x>=10?'l2':'l1';
+  h+=`<td class="c ${l}" title="${papers[i]} : ${name}, ${x} points">${x}</td>`;
+ });
+ h+=`<td class="t"><div class="tb"><i style="width:${tot/22*100}px"></i><span>${tot} pts</span></div></td>`;
+ tr.innerHTML=h;mat.appendChild(tr);
+});
+const freq=[
+ ["Calculer \\(\\vec V\\) et \\(\\vec\\gamma\\) (cylindriques, polaires ou cartésiennes)",4],
+ ["Moment cinétique \\(\\vec\\sigma\\) : le calculer, le dériver ou montrer qu'il est constant",4],
+ ["Trouver la réaction \\(\\vec R\\) par le PFD ou le TMC",3],
+ ["\\(E_c\\), puissance de chaque force, théorème de l'énergie cinétique",3],
+ ["Travail \\(W_{O\\to A}\\) sur 2 ou 3 chemins",3],
+ ["Montrer que \\(\\vec F\\) dérive d'une \\(E_p\\) et la calculer",3],
+ ["Vecteurs de Frenet \\(\\vec\\tau\\) et \\(\\vec n\\)",3],
+ ["Établir une équation différentielle par le PFD",3],
+ ["\\(\\vec v_r,\\ \\vec v_e,\\ \\vec\\gamma_r,\\ \\vec\\gamma_e,\\ \\vec\\gamma_c\\) et forces d'inertie",2],
+ ["Positions d'équilibre et stabilité",2],
+ ["Formules de Binet, équation de la conique, \\(E_m\\)",1],
+ ["Rayon de courbure \\(R_c\\)",1],
+ ["Résoudre \\(\\ddot\\rho-\\omega^2\\rho=0\\) (ch, sh)",1],
+ ["Chocs, coordonnées sphériques",0]
+];
+const fr=document.getElementById('freq');
+freq.forEach(([t,n])=>{
+ const d=document.createElement('div');d.className='fr'+(n>=3?' top':'');
+ d.innerHTML=`<span>${t}</span><span class="dots" role="img" aria-label="${n} sujets sur 4" title="${n} sujets sur 4">${[0,1,2,3].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}<b>${n}/4</b></span>`;
+ fr.appendChild(d);
+});
+// plan à cocher
+const boxes=[...document.querySelectorAll('#plist input')];
+const KEY='plan-meca-controles';
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',upd)});
+function upd(){const s=boxes.map(b=>b.checked);try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+ const n=s.filter(Boolean).length;document.getElementById('pbar').style.width=(n/boxes.length*100)+'%';
+ document.getElementById('ptxt').textContent=`${n} étape${n>1?'s':''} sur ${boxes.length} terminée${n>1?'s':''}`}
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
+upd();
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>
