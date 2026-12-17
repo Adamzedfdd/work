@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algèbre 2, version facile</title>
+<meta name="claude:search" content="Fiche de révision en français qui réexplique simplement le cours d'Algèbre 2 (filière MI, Faculté des Sciences de Rabat) : lois de composition internes, groupes, sous-groupes, morphismes, noyau, Z/nZ, anneaux, idéaux, corps, polynômes (division euclidienne, PGCD, Bézout, racines et multiplicité, Taylor, factorisation dans R et C) et fractions rationnelles (décomposition en éléments simples). Avec un explorateur interactif de Z/nZ, des méthodes pas à pas, un formulaire et un quiz. Aussi appelée résumé de cours, antisèche, structures algébriques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a17);--ink:light-dark(#14211e,#e3efeb);--mut:light-dark(#46605a,#a3bdb6);--blue:light-dark(#0b6b55,#6fd3b5);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#eef6f3,#12251f);--line:light-dark(#cfe2dc,#24443b);--card:light-dark(#ffffff,#0f1f1b);--ok:light-dark(#d4efe5,#1b4a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:#0e4f42;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:#dcf1ea;max-width:44em}
+.hero .lead{font-size:19px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;align-items:end}
+.stair div{background:rgba(5,40,32,.55);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.stair b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c}
+.stair span{font-size:15px;color:#e3f4ee}
+.stair div:nth-child(1){min-height:120px}.stair div:nth-child(2){min-height:150px}.stair div:nth-child(3){min-height:180px}.stair div:nth-child(4){min-height:210px}
+.stair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stair2 div{background:rgba(255,228,92,.12);border:1px solid rgba(255,228,92,.4);border-radius:12px;padding:10px 14px}
+.stair2 b{color:#ffe45c;font-family:Archivo,sans-serif}
+.stair2 span{color:#e3f4ee;font-size:15px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+figure{margin:12px 0}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+/* explorateur Z/nZ */
+.zctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+.zctl label{font-weight:700}
+input[type=range]{width:min(280px,100%);accent-color:var(--blue);height:44px}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}
+#zgrid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Source Sans 3",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zgrid button small{font-size:12px;font-weight:700;color:var(--mut)}
+#zgrid button.inv{background:var(--ok)}
+#zgrid button.dz{border-color:var(--red)}
+#zgrid button.dz small{color:var(--red)}
+#zgrid button.sg{outline:3px solid var(--blue);outline-offset:-6px}
+#zgrid button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+#zgrid button[aria-pressed=true] small{color:var(--bg)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut)}
+.zleg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+#zinfo{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:700px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.stair div{min-height:0!important}.stair2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<h1>Algèbre 2, en version facile</h1>
+<p class="lead">Tout le cours (3 chapitres) réexpliqué simplement : l'idée en une phrase, un exemple, la méthode, puis ce qu'il faut savoir écrire le jour de l'examen.</p>
+<p>Le chapitre 1 construit des « étages » de structures, chacun ajoute une règle à celui d'en dessous :</p>
+<div class="stair">
+<div><b>Loi interne</b><span>une opération qui reste dans l'ensemble : \(x*y\in E\)</span></div>
+<div><b>Groupe</b><span>+ associative, + neutre, + tout élément a un symétrique</span></div>
+<div><b>Anneau</b><span>deux lois : \((A,+)\) groupe abélien, \(\times\) associative et distributive</span></div>
+<div><b>Corps</b><span>+ tout élément non nul est inversible (ℚ, ℝ, ℂ, ℤ/pℤ)</span></div>
+</div>
+<div class="stair2">
+<div><b>Chapitre 2 · Polynômes</b><br><span>On les divise, on cherche leurs racines, on les factorise dans ℝ et ℂ.</span></div>
+<div><b>Chapitre 3 · Fractions rationnelles</b><br><span>On les décompose en éléments simples. C'est le dernier exercice de chaque examen.</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#lci">Lois internes</a><a href="#groupes">Groupes</a><a href="#znz">ℤ/nℤ interactif</a><a href="#anneaux">Anneaux et idéaux</a><a href="#poly">Polynômes</a><a href="#racines">Racines</a><a href="#fractions">Fractions rationnelles</a><a href="#pieges">Coquilles</a><a href="#formules">Formulaire</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<main>
+
+<!-- ============ LCI ============ -->
+<section id="lci">
+<div class="wrap">
+<h2>1.1 · Lois de composition internes</h2>
+<p class="intro">Une <strong>loi interne</strong> sur E, c'est une machine qui prend deux éléments de E et en rend un troisième <strong>qui est encore dans E</strong>. L'addition dans ℕ en est une ; la soustraction dans ℕ n'en est pas une, car \(0-1=-1\notin\mathbb N\).</p>
+<div class="tw"><table class="t">
+<thead><tr><th>Propriété</th><th>Ce qu'elle veut dire</th><th>Ce qu'on écrit</th></tr></thead>
+<tbody>
+<tr><td><strong>Partie stable</strong> A</td><td>combiner deux éléments de A ne fait pas sortir de A</td><td>\(\forall x,y\in A,\ x*y\in A\)</td></tr>
+<tr><td><strong>Associative</strong></td><td>on peut déplacer les parenthèses</td><td>\(x*(y*z)=(x*y)*z\)</td></tr>
+<tr><td><strong>Commutative</strong></td><td>l'ordre ne compte pas</td><td>\(x*y=y*x\)</td></tr>
+<tr><td><strong>Élément neutre</strong> e</td><td>l'élément qui « ne fait rien »</td><td>\(x*e=e*x=x\)</td></tr>
+<tr><td><strong>Symétrique</strong> x′ de x</td><td>l'élément qui « annule » x</td><td>\(x*x'=x'*x=e\)</td></tr>
+</tbody></table></div>
+<div class="grid">
+<div class="card">
+<strong>Méthode : trouver le neutre</strong>
+<ol class="meth">
+<li>On <em>suppose</em> qu'un neutre e existe.</li>
+<li>On écrit \(x*e=x\) et on résout en e (souvent en prenant un x pratique, comme 0).</li>
+<li>On <em>vérifie</em> que ce e marche pour tous les x, et qu'il est bien dans E.</li>
+</ol>
+<p><strong>Exemple du cours</strong> : \(x*y=x+y+xy\) sur \(E=\mathbb R\setminus\{-1\}\). Avec \(0*e=0\), on trouve \(e=0\), qui convient. Astuce : \(x*y=(x+1)(y+1)-1\), ce qui montre aussi que \(x*y\neq-1\).</p>
+</div>
+<div class="card">
+<strong>Méthode : trouver le symétrique de x</strong>
+<ol class="meth">
+<li>On résout \(x*x'=e\) en x′.</li>
+<li>On vérifie que x′ appartient à E (sinon, x n'a pas de symétrique).</li>
+</ol>
+<p>Même exemple : \(x+x'+xx'=0\), donc \(x'=\dfrac{-x}{1+x}\), qui existe car \(x\neq-1\), et \(x'\neq-1\).</p>
+<div class="clair"><strong>Deux résultats à savoir démontrer</strong>Le neutre est unique : si e et e′ sont neutres, \(e=e*e'=e'\). Si la loi est associative, le symétrique est unique : \(x'=x'*(x*x'')=(x'*x)*x''=x''\).</div>
+</div>
+</div>
+<div class="piege"><strong>Question d'examen (2025/26)</strong>« a admet deux symétriques différents. Que dire de la loi ? » Réponse : elle <strong>n'est pas associative</strong>, car une loi associative donne un symétrique unique.</div>
+</div>
+</section>
+
+<!-- ============ GROUPES ============ -->
+<section id="groupes" class="alt">
+<div class="wrap">
+<h2>1.2 · Groupes</h2>
+<p class="intro">Un <strong>groupe</strong> (G, ⋆), c'est une loi interne qui coche les trois cases : <strong>associative</strong>, avec un <strong>neutre</strong>, et où <strong>tout élément a un symétrique</strong>. Si en plus elle est commutative, le groupe est <strong>abélien</strong>.</p>
+<div class="grid">
+<div class="card">
+<strong>Exemples à connaître</strong>
+<p>Groupes : (ℤ,+), (ℝ,+), (ℝ*,×), (ℂ*,×), ({−1,1},×), (ℤ/nℤ,+), les permutations \(S_n\).</p>
+<p>Pas des groupes : (ℕ,+), car 1 n'a pas d'opposé dans ℕ ; (ℤ*,×), car 2 n'a pas d'inverse dans ℤ.</p>
+</div>
+<div class="card">
+<strong>Règles de calcul</strong>
+<div class="key">\[(x^{-1})^{-1}=x\]\[(xy)^{-1}=y^{-1}x^{-1}\]</div>
+<p>Attention à l'ordre inversé, comme « on enlève ses chaussures avant ses chaussettes ». On peut aussi simplifier : \(xy=xz\Rightarrow y=z\).</p>
+</div>
+</div>
+
+<h3>Le groupe symétrique \(S_n\)</h3>
+<p>\(S_n\) est l'ensemble des <strong>permutations</strong> de {1, …, n} (les façons de mélanger n objets), muni de la composition. Il a \(n!\) éléments et il n'est pas commutatif dès que \(n\ge3\).</p>
+<div class="grid">
+<div class="card">
+<p>On note \(\sigma=\begin{pmatrix}1&2&3\\3&2&1\end{pmatrix}\) : 1 va sur 3, 2 reste, 3 va sur 1.</p>
+<p>Un <strong>cycle</strong> (1 2 3) veut dire 1 → 2 → 3 → 1.</p>
+</div>
+<div class="card">
+<strong>Composer \(\sigma\circ\tau\)</strong>
+<p>On applique d'abord τ, puis σ (on lit de droite à gauche). Pour l'inverse \(\sigma^{-1}\), on retourne les flèches : on échange les deux lignes du tableau.</p>
+</div>
+</div>
+
+<h3>Sous-groupes</h3>
+<p>Un <strong>sous-groupe</strong> H, c'est un morceau de G qui est lui-même un groupe pour la même loi. Pour le prouver, on n'a besoin que de deux choses :</p>
+<div class="key">\[H\neq\varnothing\ (\text{souvent }e\in H)\]\[\forall x,y\in H,\ xy^{-1}\in H\]</div>
+<p>En notation additive, cela devient : \(0\in H\) et \(x-y\in H\).</p>
+<div class="grid">
+<div class="card"><strong>À savoir</strong><p>Une intersection de sous-groupes est un sous-groupe. Une réunion, en général non : 2ℤ ∪ 3ℤ contient 2 et 3, mais pas 5.</p></div>
+<div class="card"><strong>Les sous-groupes de ℤ sont les nℤ</strong> (question d'examen)
+<p>Si H ≠ {0}, on prend n = le plus petit élément strictement positif de H. Pour x ∈ H, on divise : \(x=qn+r\) avec \(0\le r&lt;n\). Alors \(r=x-qn\in H\) et \(r&lt;n\), donc \(r=0\) : x est un multiple de n. Donc \(H=n\mathbb Z\).</p></div>
+</div>
+
+<h3>Morphismes de groupes</h3>
+<p>Un <strong>morphisme</strong> est une application qui respecte les lois : \(f(x\star y)=f(x)\top f(y)\). Exemple : \(\exp(x+y)=\exp(x)\times\exp(y)\).</p>
+<div class="grid">
+<div class="card">
+<strong>Conséquences automatiques</strong>
+<p>\(f(e_1)=e_2\) et \(f(x^{-1})=f(x)^{-1}\).</p>
+<p>Noyau : \(\ker f=\{x\in G_1 : f(x)=e_2\}\). Image : \(\mathrm{Im} f=f(G_1)\).</p>
+<div class="key">f injective \(\iff \ker f=\{e_1\}\)</div>
+</div>
+<div class="card">
+<strong>Les deux questions miroirs des examens</strong>
+<p><em>f surjective et G commutatif ⇒ H commutatif.</em> Tout élément de H s'écrit f(x) : \(f(x)f(y)=f(xy)=f(yx)=f(y)f(x)\).</p>
+<p><em>f injective et H commutatif ⇒ G commutatif.</em> \(f(xy)=f(x)f(y)=f(y)f(x)=f(yx)\), puis l'injectivité donne \(xy=yx\).</p>
+</div>
+</div>
+
+<h3>ℤ/nℤ et les quotients</h3>
+<p>Dans ℤ/nℤ, on ne garde que le <strong>reste de la division par n</strong>. Deux entiers sont dans la même classe s'ils ont le même reste : \(x\equiv y\ (\mathrm{mod}\ n)\iff n\mid x-y\). On calcule sur les classes comme sur les entiers, puis on reprend le reste : dans ℤ/12ℤ, \(\bar 8+\bar 7=\overline{15}=\bar 3\).</p>
+<p>Plus généralement, si H est un sous-groupe d'un groupe abélien G, on forme G/H en « identifiant » x et y quand \(x-y\in H\). Pour un groupe non abélien, il faut que H soit <strong>distingué</strong> : \(xhx^{-1}\in H\) pour tous x ∈ G et h ∈ H.</p>
+</div>
+</section>
+
+<!-- ============ ZNZ ============ -->
+<section id="znz">
+<div class="wrap">
+<h2>Explorer ℤ/nℤ</h2>
+<p class="intro">Choisis n, puis clique sur une classe. Tu vois qui est inversible, qui est diviseur de zéro, qui est nilpotent, et le sous-groupe engendré par la classe choisie. Ce sont exactement les questions posées sur ℤ/18ℤ et ℤ/36ℤ aux examens.</p>
+<div class="zctl"><label for="zn">n = <span id="znv">18</span></label><input id="zn" type="range" min="2" max="36" step="1" value="18"></div>
+<div class="zleg"><span><i style="background:var(--ok)"></i>inversible (pgcd(k, n) = 1)</span><span><i style="border-color:var(--red)"></i>diviseur de zéro (DZ)</span><span>« nil » = nilpotent</span><span><i style="outline:3px solid var(--blue);outline-offset:-6px"></i>sous-groupe engendré</span></div>
+<div id="zgrid" role="group" aria-label="Classes de ℤ/nℤ"></div>
+<div id="zinfo" aria-live="polite"></div>
+<div class="clair"><strong>À retenir</strong>Dans ℤ/nℤ, \(\bar k\) est inversible ⇔ pgcd(k, n) = 1. Donc ℤ/nℤ est un corps ⇔ n est premier. Le sous-groupe engendré par \(\bar k\) a \(n/\mathrm{pgcd}(k,n)\) éléments.</div>
+</div>
+</section>
+
+<!-- ============ ANNEAUX ============ -->
+<section id="anneaux" class="alt">
+<div class="wrap">
+<h2>1.3 · Anneaux et idéaux, 1.4 · Corps</h2>
+<p class="intro">Un <strong>anneau</strong> (A, +, ×) a deux lois : (A, +) est un groupe abélien, × est associative et se distribue sur +. Exemples : ℤ, ℝ, ℤ/nℤ, ℤ[i], ℤ[√2], K[X].</p>
+<div class="grid">
+<div class="card">
+<strong>Vocabulaire</strong>
+<p><strong>Intègre</strong> : \(ab=0\Rightarrow a=0\) ou \(b=0\). ℤ est intègre ; ℤ/6ℤ ne l'est pas, car \(\bar2\cdot\bar3=\bar0\).</p>
+<p><strong>Inversible</strong> : il existe b avec ab = 1. Les inversibles forment le groupe U(A). Exemple : U(ℤ) = {−1, 1}.</p>
+<p><strong>Nilpotent</strong> : \(a^n=0\) pour un certain n. Exemple : \(\bar 6\) dans ℤ/36ℤ.</p>
+</div>
+<div class="card">
+<strong>Binôme de Newton</strong> (si ab = ba)
+<div class="key">\[(a+b)^n=\sum_{k=0}^{n}\binom nk a^{n-k}b^k\]</div>
+<p>Il sert pour montrer que la somme de deux nilpotents est nilpotente : si \(a^n=0\) et \(b^m=0\), chaque terme de \((a+b)^{n+m-1}\) contient \(a^{\ge n}\) ou \(b^{\ge m}\).</p>
+</div>
+</div>
+<h3>Sous-anneaux et morphismes d'anneaux</h3>
+<p>Un <strong>sous-anneau</strong> est un sous-groupe pour + qui est stable par × (et contient 1). Un <strong>morphisme d'anneaux</strong> respecte +, × <strong>et</strong> \(f(1)=1\). Contrairement aux groupes, cette dernière condition ne vient pas toute seule : il faut la vérifier.</p>
+
+<h3>Idéaux</h3>
+<p>Un <strong>idéal</strong> I est un sous-groupe additif qui « absorbe » la multiplication : on multiplie un élément de I par <em>n'importe quel</em> élément de A et on reste dans I.</p>
+<div class="key">\[I\neq\varnothing,\quad \forall x,y\in I,\ x-y\in I\]\[\forall a\in A,\ \forall x\in I,\ ax\in I\]</div>
+<div class="grid">
+<div class="card">
+<strong>À savoir</strong>
+<p>Les idéaux de ℤ sont les nℤ. Pour a ∈ A, aA est un idéal (le plus petit qui contient a).</p>
+<p>Un idéal qui contient un inversible est égal à A tout entier.</p>
+<p>Le noyau d'un morphisme d'anneaux est un idéal. L'<strong>image réciproque</strong> \(f^{-1}(J)\) d'un idéal est un idéal. L'<strong>image</strong> f(I) d'un idéal <strong>ne l'est pas toujours</strong> : avec l'inclusion ℤ → ℚ, ℤ n'est pas un idéal de ℚ, car \(\tfrac12\cdot1\notin\mathbb Z\).</p>
+</div>
+<div class="card">
+<strong>Premiers et maximaux</strong>
+<p>P est <strong>premier</strong> si \(ab\in P\Rightarrow a\in P\) ou \(b\in P\). Équivalent : A/P est intègre.</p>
+<p>M est <strong>maximal</strong> si aucun idéal n'est coincé strictement entre M et A. Équivalent : A/M est un corps.</p>
+<p>Maximal ⇒ premier. Dans ℤ : pℤ est premier et maximal ⇔ p est premier ; {0} est premier mais pas maximal.</p>
+</div>
+</div>
+<h3>Corps</h3>
+<p>Un <strong>corps</strong> est un anneau commutatif où tout élément non nul est inversible : ℚ, ℝ, ℂ, ℤ/pℤ (p premier). Pour un sous-corps K′ de K, on vérifie : \(1\in K'\), \(a-b\in K'\), et \(ab^{-1}\in K'\) si \(b\neq0\).</p>
+<div class="clair"><strong>Les anneaux « spéciaux » des examens</strong>
+<strong>Anneau de Boole</strong> (\(x^2=x\) pour tout x) : on montre \(x+x=0\), puis \(xy=yx\), et que s'il est intègre, alors A = {0, 1}.<br>
+<strong>Nilpotents</strong> : si a est nilpotent, alors \(1-a\) est inversible, car \((1-a)(1+a+\dots+a^{n-1})=1-a^n=1\).<br>
+Les corrigés complets sont dans la <a href="https://claude.ai/artifact/GBY4zR8p62fZCXcyWVLbFj">fiche d'analyse des examens</a>.</div>
+</div>
+</section>
+
+<!-- ============ POLYNOMES ============ -->
+<section id="poly">
+<div class="wrap">
+<h2>2 · Polynômes à coefficients dans ℝ ou ℂ</h2>
+<p class="intro">Un polynôme, c'est une liste finie de coefficients : \(P=a_0+a_1X+\dots+a_nX^n\). Le <strong>degré</strong> est la plus grande puissance avec un coefficient non nul ; par convention, \(\deg 0=-\infty\).</p>
+<div class="grid">
+<div class="card">
+<strong>Degrés</strong>
+<div class="key">\[\deg(PQ)=\deg P+\deg Q\]\[\deg(P+Q)\le\max(\deg P,\deg Q)\]</div>
+<p>K[X] est un anneau <strong>intègre</strong> : si PQ = 0, alors P = 0 ou Q = 0.</p>
+</div>
+<div class="card">
+<strong>Dérivée et Taylor</strong>
+<div class="key">\[P(X)=\sum_{k=0}^{d}\frac{P^{(k)}(a)}{k!}(X-a)^k\]</div>
+<p>La formule de Taylor réécrit P « autour de a ». Méthode rapide : remplace X par a + h, développe, et lis les coefficients de h.</p>
+</div>
+</div>
+
+<h3>Division euclidienne</h3>
+<p>Comme pour les entiers : \(A=BQ+R\) avec \(\deg R<\deg B\). On écrit A et B en <strong>puissances décroissantes</strong>, on divise le terme de plus haut degré, on soustrait, et on recommence.</p>
+<div class="grid">
+<div class="card">
+<strong>Exemple du cours</strong>
+<p>\(2X^4+3X^3-X+1\) divisé par \(X^2-3X+1\) donne le quotient \(2X^2+9X+25\) et le reste \(65X-24\).</p>
+<p><strong>Reste par X − a</strong> : c'est simplement P(a). Donc a est racine ⇔ (X − a) divise P.</p>
+</div>
+<div class="card">
+<strong>Division suivant les puissances croissantes</strong> (à l'ordre n)
+<p>On écrit cette fois en puissances <strong>croissantes</strong> : \(A=BQ+X^{n+1}R\) avec \(\deg Q\le n\). Il faut que le terme constant de B soit non nul.</p>
+<p>Exemple : \(1-X=(1+X^2)(1-X-X^2+X^3)+X^4(X-1)\).</p>
+</div>
+</div>
+
+<h3>PGCD, algorithme d'Euclide, Bézout et Gauss</h3>
+<div class="chain"><span>diviser A par B</span><i>→</i><span>diviser B par le reste</span><i>→</i><span>recommencer</span><i>→</i><span>PGCD = dernier reste non nul (rendu unitaire)</span></div>
+<div class="grid">
+<div class="card">
+<strong>Bézout</strong>
+<div class="key">\[\exists\,U,V:\ AU+BV=\mathrm{pgcd}(A,B)\]</div>
+<p>A et B sont <strong>premiers entre eux</strong> si leur PGCD vaut 1, c'est-à-dire s'il existe U, V avec AU + BV = 1. Astuce : deux polynômes sans racine complexe commune sont premiers entre eux.</p>
+<p>Pour trouver U et V, on « remonte » l'algorithme d'Euclide, ou bien on utilise une décomposition en éléments simples (examen 2024/25).</p>
+</div>
+<div class="card">
+<strong>Lemme de Gauss</strong> (question d'examen)
+<p>Si A divise BC et que A est premier avec B, alors A divise C.</p>
+<p><em>Preuve</em> : AU + BV = 1, donc C = ACU + BCV. A divise ACU, et A divise BC donc BCV. Donc A divise C.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ RACINES ============ -->
+<section id="racines" class="alt">
+<div class="wrap">
+<h2>2 · Racines, multiplicité, factorisation</h2>
+<p class="intro">a est <strong>racine</strong> de P si P(a) = 0. Elle est de <strong>multiplicité m</strong> si \((X-a)^m\) divise P, mais pas \((X-a)^{m+1}\).</p>
+<figure>
+<svg class="fig" id="mult" viewBox="0 0 520 170" role="img" aria-label="Trois courbes : une racine simple traverse l'axe, une racine double touche l'axe, une racine triple traverse en s'aplatissant"></svg>
+<figcaption>Sur un graphe : une racine simple traverse l'axe, une racine double le touche et repart, une racine triple le traverse en s'aplatissant.</figcaption>
+</figure>
+<div class="key">a est racine de multiplicité m \(\iff P(a)=P'(a)=\dots=P^{(m-1)}(a)=0\) et \(P^{(m)}(a)\neq0\)</div>
+<div class="grid">
+<div class="card">
+<strong>Méthode d'examen : « montrer que a est racine et donner sa multiplicité »</strong>
+<ol class="meth">
+<li>Calcule P(a), et trouve 0.</li>
+<li>Calcule P′(a), puis P″(a)… jusqu'à la première dérivée non nulle.</li>
+<li>Le nombre de dérivées nulles (P compris) donne la multiplicité.</li>
+<li>Divise P par \((X-a)^m\) pour obtenir le quotient, puis factorise ce quotient.</li>
+</ol>
+</div>
+<div class="card">
+<strong>Relations coefficients-racines</strong> (Viète)
+<p>Pour \(aX^2+bX+c\) : \(\alpha_1+\alpha_2=-\tfrac ba\) et \(\alpha_1\alpha_2=\tfrac ca\).</p>
+<p>Pour \(p_3X^3+p_2X^2+p_1X+p_0\) : \(\sum\alpha_i=-\tfrac{p_2}{p_3}\), \(\sum\alpha_i\alpha_j=\tfrac{p_1}{p_3}\), \(\alpha_1\alpha_2\alpha_3=-\tfrac{p_0}{p_3}\).</p>
+<p>Utile pour : \(\sum\alpha_i^2=(\sum\alpha_i)^2-2\sum\alpha_i\alpha_j\).</p>
+</div>
+</div>
+
+<h3>Factoriser dans ℂ[X] puis dans ℝ[X]</h3>
+<div class="grid">
+<div class="card">
+<strong>Dans ℂ[X]</strong> (d'Alembert-Gauss)
+<p>Tout polynôme non constant a une racine dans ℂ. Les irréductibles sont donc les polynômes de degré 1, et P se casse complètement :</p>
+<div class="key">\[P=\lambda(X-\alpha_1)^{m_1}\cdots(X-\alpha_r)^{m_r}\]</div>
+</div>
+<div class="card">
+<strong>Dans ℝ[X]</strong>
+<p>Les irréductibles sont les polynômes de degré 1 et ceux de degré 2 avec Δ &lt; 0. On regroupe chaque racine complexe avec sa conjuguée :</p>
+<div class="key">\[\begin{aligned}&(X-\alpha)(X-\bar\alpha)\\&=X^2-2\,\mathrm{Re}(\alpha)\,X+|\alpha|^2\end{aligned}\]</div>
+<p>Exemple : \((X-j)(X-\bar j)=X^2+X+1\).</p>
+</div>
+</div>
+<div class="clair"><strong>Les factorisations qui reviennent tout le temps</strong>
+\(X^3+1=(X+1)(X^2-X+1)\), \(X^3-1=(X-1)(X^2+X+1)\), \(X^4+1=(X^2-\sqrt2X+1)(X^2+\sqrt2X+1)\), \(X^4+X^2+1=(X^2+X+1)(X^2-X+1)\), \(X^3+X^2+X+1=(X+1)(X^2+1)\), \(X^3+2X^2+2X+1=(X+1)(X^2+X+1)\).<br>
+Avec \(j=e^{2i\pi/3}\) : \(j^3=1\) et \(1+j+j^2=0\).</div>
+</div>
+</section>
+
+<!-- ============ FRACTIONS ============ -->
+<section id="fractions">
+<div class="wrap">
+<h2>3 · Fractions rationnelles et éléments simples</h2>
+<p class="intro">Une fraction rationnelle est un quotient \(F=P/Q\) de polynômes. Décomposer en éléments simples, c'est l'écrire comme une somme de petites fractions faciles, exactement comme on écrirait \(\tfrac{5}{6}=\tfrac12+\tfrac13\).</p>
+<div class="chain"><span>1. forme irréductible</span><i>→</i><span>2. partie entière E</span><i>→</i><span>3. factoriser Q</span><i>→</i><span>4. écrire la forme a priori</span><i>→</i><span>5. trouver les coefficients</span><i>→</i><span>6. vérifier</span></div>
+<div class="grid">
+<div class="card">
+<strong>1–2. Préparer</strong>
+<p><strong>Forme irréductible</strong> : simplifie les facteurs communs de P et Q.</p>
+<p><strong>Partie entière</strong> : si \(\deg P\ge\deg Q\), divise P par Q : \(F=E+\tfrac RQ\). Si \(\deg P<\deg Q\), alors E = 0. Si les degrés sont égaux, E est le quotient des coefficients dominants.</p>
+<p><strong>Pôles</strong> : les racines de Q (dans la forme irréductible) ; <strong>zéros</strong> : les racines de P.</p>
+</div>
+<div class="card">
+<strong>4. La forme a priori</strong>
+<p>Chaque facteur de Q donne des termes :</p>
+<p>• \((X-a)^m\) donne \(\dfrac{a_1}{X-a}+\dfrac{a_2}{(X-a)^2}+\dots+\dfrac{a_m}{(X-a)^m}\)</p>
+<p>• \((X^2+pX+q)^k\) avec Δ &lt; 0 (seulement dans ℝ(X)) donne \(\dfrac{b_1X+c_1}{X^2+pX+q}+\dots+\dfrac{b_kX+c_k}{(X^2+pX+q)^k}\)</p>
+<p>Dans ℂ(X), tout se casse en termes \(\dfrac{c}{(X-a)^m}\).</p>
+</div>
+</div>
+<h3>5. Les techniques pour trouver les coefficients</h3>
+<div class="tw"><table class="t">
+<thead><tr><th>Technique</th><th>Elle donne…</th></tr></thead>
+<tbody>
+<tr><td><strong>Multiplier par \((X-a)^m\) puis remplacer X par a</strong></td><td>le coefficient du terme de plus haute puissance en a. Pour un pôle simple : \(\dfrac{P(a)}{Q'(a)}\).</td></tr>
+<tr><td><strong>Multiplier par \(X^2+pX+q\) puis remplacer X par une racine complexe</strong> (souvent j ou i)</td><td>le numérateur bX + c du terme de degré 2 : on identifie partie réelle et partie imaginaire.</td></tr>
+<tr><td><strong>Multiplier par X et faire tendre X vers +∞</strong></td><td>une relation entre les coefficients des termes en \(\tfrac1{X-a}\) et des b (quand E = 0).</td></tr>
+<tr><td><strong>Remplacer X par une valeur simple</strong> (0, 1, −1…)</td><td>une équation de plus, pour finir.</td></tr>
+<tr><td><strong>Parité</strong> (F(−X) = ±F(X)) ou <strong>conjugaison</strong> (F réelle)</td><td>des égalités entre coefficients, sans calcul.</td></tr>
+<tr><td><strong>Poser X = a + h et diviser suivant les puissances croissantes</strong></td><td>tous les coefficients d'un pôle d'ordre ≥ 3 d'un seul coup.</td></tr>
+</tbody></table></div>
+<details><summary>Exemple complet : \(F=\dfrac{X^5-2X^3+4X^2-8X+11}{X^3-3X+2}\) (exemple du cours)</summary><div>
+<p><strong>Partie entière</strong> : \(P=(X^2+1)Q+2X^2-5X+9\), donc E = X² + 1.</p>
+<p><strong>Factoriser Q</strong> : 1 est racine double et −2 racine simple, donc \(Q=(X-1)^2(X+2)\).</p>
+<p><strong>Forme</strong> : \(F=X^2+1+\dfrac{a}{(X-1)^2}+\dfrac{b}{X-1}+\dfrac{c}{X+2}\).</p>
+<p>× (X − 1)², puis X = 1 : \(a=\tfrac{2-5+9}{3}=2\). × (X + 2), puis X = −2 : \(c=\tfrac{8+10+9}{9}=3\). En X = 0 : \(\tfrac92=a-b+\tfrac c2\), donc b = −1.</p>
+<div class="key">\[\begin{aligned}F={}&X^2+1+\frac{2}{(X-1)^2}\\&-\frac{1}{X-1}+\frac{3}{X+2}\end{aligned}\]</div>
+</div></details>
+<details><summary>Exemple dans ℝ(X) avec un facteur de degré 2 : \(F=\dfrac{1}{(X+1)(X^2+X+1)^2}\) (exemple du cours)</summary><div>
+<p><strong>Forme</strong> : \(\dfrac{a}{X+1}+\dfrac{bX+c}{X^2+X+1}+\dfrac{dX+e}{(X^2+X+1)^2}\).</p>
+<p>× (X + 1), puis X = −1 : a = 1. × (X² + X + 1)², puis X = j : \(dj+e=\tfrac{1}{1+j}=-j\), donc d = −1 et e = 0.</p>
+<p>\(\lim xF(x)=0\) en +∞ donne a + b = 0, donc b = −1. En X = 0 : 1 = a + c + e, donc c = 0.</p>
+<div class="key">\[\begin{aligned}F={}&\frac{1}{X+1}-\frac{X}{X^2+X+1}\\&-\frac{X}{(X^2+X+1)^2}\end{aligned}\]</div>
+</div></details>
+<div class="piege"><strong>Erreurs classiques</strong>Oublier la partie entière quand deg P ≥ deg Q. Oublier un terme pour un pôle double (il en faut deux : en \(\tfrac1{X-a}\) <em>et</em> en \(\tfrac1{(X-a)^2}\)). Mettre une simple constante au-dessus d'un facteur de degré 2 dans ℝ(X) : il faut bX + c.</div>
+</div>
+</section>
+
+<!-- ============ COQUILLES ============ -->
+<section id="pieges" class="alt">
+<div class="wrap">
+<h2>Coquilles repérées dans le poly</h2>
+<p class="intro">Quelques fautes de frappe repérées en relisant le poly. Apprends la version corrigée.</p>
+<ul class="err">
+<li><strong>Prop. 1.2.22 (2)</strong> : \(f^{-1}(K)\) est un sous-groupe de <strong>\(G_1\)</strong> (le groupe de départ), pas de \(G_2\).</li>
+<li><strong>Déf. 1.3.25</strong> (idéal maximal) : l'idéal s'appelle M, puis I dans la même phrase. Lire : pour tout idéal J contenant M, on a J = M ou J = A.</li>
+<li><strong>Ex. 3.0.8</strong> : il faut lire deg(<strong>G</strong>) = 3 − 1 = 2, pas deg(Q).</li>
+<li><strong>Ex. 3.2.5</strong> : avec X = 1 + h, on obtient \(F(1+h)=\dfrac{1+h}{h^3(2+2h+h^2)}\), car \(X^2+1=2+2h+h^2\). C'est bien cette fraction que le poly divise ensuite.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ FORMULAIRE ============ -->
+<section id="formules">
+<div class="wrap">
+<h2>Le formulaire express</h2>
+<div class="fgrid">
+<div class="card"><strong>Prouver une structure</strong><p>Sous-groupe : \(e\in H\), \(xy^{-1}\in H\).<br>Idéal : \(0\in I\), \(x-y\in I\), \(ax\in I\).<br>Sous-anneau : sous-groupe + stable par × + contient 1.<br>Morphisme d'anneaux : +, ×, et f(1) = 1.</p></div>
+<div class="card"><strong>Morphismes</strong><p>\(f(e)=e'\), \(f(x^{-1})=f(x)^{-1}\).<br>injective ⇔ ker f = {e}.<br>\(f^{-1}\)(sous-groupe ou idéal) = sous-groupe ou idéal.<br>f(idéal) : idéal seulement si f est surjective.</p></div>
+<div class="card"><strong>ℤ/nℤ</strong><p>\(\bar k\) inversible ⇔ pgcd(k, n) = 1.<br>ℤ/nℤ corps ⇔ intègre ⇔ n premier.<br>Ordre de \(\bar k\) : n / pgcd(k, n).</p></div>
+<div class="card"><strong>Polynômes</strong><p>Reste de P par X − a : P(a).<br>Multiplicité m : \(P^{(k)}(a)=0\) pour k &lt; m, \(P^{(m)}(a)\neq0\).<br>Bézout : AU + BV = pgcd.<br>Gauss : A | BC et A ∧ B = 1 ⇒ A | C.</p></div>
+<div class="card"><strong>Factorisation</strong><p>ℂ[X] : tout en degré 1.<br>ℝ[X] : degré 1, et degré 2 avec Δ &lt; 0.<br>\((X-\alpha)(X-\bar\alpha)=X^2-2\mathrm{Re}(\alpha)X+|\alpha|^2\).</p></div>
+<div class="card"><strong>Éléments simples</strong><p>Pôle simple a : coefficient \(P(a)/Q'(a)\).<br>Pôle d'ordre m : m termes.<br>Facteur \(X^2+pX+q\) dans ℝ(X) : numérateur bX + c.<br>Partie entière = quotient de P par Q.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="alt">
+<div class="wrap">
+<h2>Quiz : teste-toi</h2>
+<p>Réponds dans ta tête, puis clique sur la question pour voir la réponse.</p>
+<div id="qz"></div>
+</div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Fiche de révision tirée du poly « Cours d'Algèbre 2 » (chapitres 1 à 3) de la Faculté des Sciences de Rabat, filière MI. Les explications simplifiées et les coquilles signalées sont propres à cette fiche. Fiche associée : <a href="https://claude.ai/artifact/GBY4zR8p62fZCXcyWVLbFj">« Algèbre 2 : ce qui tombe à l'examen »</a>.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+// courbes de multiplicité
+(function(){const s=$('#mult');const W=160,H=150,pad=10;let h='';
+ const fs=[[x=>x*0.9,'simple'],[x=>x*x*1.1,'double'],[x=>x*x*x*1.2,'triple']];
+ fs.forEach(([f,lab],i)=>{const ox=i*175+10;h+=`<line x1="${ox}" y1="80" x2="${ox+W}" y2="80" stroke="currentColor" style="stroke:var(--mut)" stroke-width="1.5"/>`;
+  let d='';for(let k=0;k<=60;k++){const x=-1.3+2.6*k/60;const y=f(x);const px=ox+W/2+x*W/2.8;const py=80-y*45;d+=(k?'L':'M')+px.toFixed(1)+' '+Math.max(4,Math.min(146,py)).toFixed(1)}
+  h+=`<path d="${d}" fill="none" style="stroke:var(--blue)" stroke-width="3"/><circle cx="${ox+W/2}" cy="80" r="5" style="fill:var(--red)"/><text x="${ox+W/2}" y="166" text-anchor="middle">racine ${lab}</text>`});
+ s.innerHTML=h})();
+// explorateur Z/nZ
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+let N=18,sel=6;
+function nilp(k,n){if(k===0)return true;let p=k%n;for(let i=0;i<8;i++){if(p===0)return true;p=(p*k)%n}return false}
+function draw(){
+ const g=$('#zgrid');g.innerHTML='';const d=gcd(sel,N)||N;const step=sel===0?N:gcd(sel,N);
+ for(let k=0;k<N;k++){const b=document.createElement('button');b.type='button';
+  const inv=gcd(k,N)===1, dz=k!==0&&!inv, nil=k!==0&&nilp(k,N), sg=(k%step===0);
+  b.className=(inv?'inv ':'')+(dz?'dz ':'')+(sg?'sg':'');b.setAttribute('aria-pressed',k===sel?'true':'false');
+  const tags=[inv?'inv.':'',dz?'DZ':'',nil?'nil':''].filter(Boolean).join(' · ');
+  b.innerHTML=`${k}<small>${tags||'&nbsp;'}</small>`;b.setAttribute('aria-label',`classe ${k}${tags?', '+tags:''}`);
+  b.addEventListener('click',()=>{sel=k;draw()});g.appendChild(b)}
+ const k=sel,gg=gcd(k,N),ord=k===0?1:N/gg,elems=[];for(let x=0;x<N;x+=(k===0?N:gg))elems.push(x);
+ let txt=`<strong>Classe ${k} dans ℤ/${N}ℤ.</strong> Sous-groupe engendré : {${elems.join(', ')}}, soit ${ord} élément${ord>1?'s':''} (ordre ${ord}). `;
+ if(k===0)txt+='C\'est le neutre de l\'addition. ';
+ else if(gg===1){let inv=1;while((inv*k)%N!==1)inv++;txt+=`pgcd(${k}, ${N}) = 1, donc ${k} est inversible : ${k} × ${inv} = ${k*inv} ≡ 1. `}
+ else{const z=N/gg;txt+=`pgcd(${k}, ${N}) = ${gg} ≠ 1, donc ${k} n'est pas inversible. C'est un diviseur de zéro : ${k} × ${z} = ${k*z} ≡ 0. `;
+  if(nilp(k,N)){let p=k%N,e=1;while(p!==0){p=(p*k)%N;e++}txt+=`Il est nilpotent : ${k}<sup>${e}</sup> ≡ 0. `}}
+ const prime=[...Array(N).keys()].slice(2).every(x=>N%x!==0)&&N>1;
+ txt+=`<br>ℤ/${N}ℤ ${prime?'<strong>est un corps</strong> (n premier : tout élément non nul est inversible).':'<strong>n\'est pas un corps</strong> (n n\'est pas premier, il y a des diviseurs de zéro).'}`;
+ $('#zinfo').innerHTML=txt;$('#znv').textContent=N}
+$('#zn').addEventListener('input',e=>{N=+e.target.value;if(sel>=N)sel=0;draw()});draw();
+// quiz
+const qs=[
+["Quelles sont les 3 conditions pour que (G, ⋆) soit un groupe ?","Loi associative, élément neutre, et tout élément a un symétrique. (On vérifie d'abord que ⋆ est bien une loi interne.)"],
+["Comment prouver rapidement que H est un sous-groupe de G ?","Montrer que e ∈ H (donc H ≠ ∅) et que pour tous x, y ∈ H, xy⁻¹ ∈ H."],
+["Quel est l'inverse de xy dans un groupe ?","(xy)⁻¹ = y⁻¹x⁻¹ : l'ordre s'inverse."],
+["Combien d'éléments a S₄ ?","4! = 24 permutations."],
+["Comment montrer qu'un morphisme de groupes est injectif ?","Montrer que son noyau est réduit au neutre : ker f = {e}."],
+["Quand la classe de k est-elle inversible dans ℤ/nℤ ?","Quand pgcd(k, n) = 1. Par exemple, 5 est inversible dans ℤ/18ℤ (5 × 11 = 55 ≡ 1), mais 6 ne l'est pas."],
+["Qu'est-ce qu'un idéal ?","Un sous-groupe additif I qui absorbe la multiplication : pour tout a ∈ A et tout x ∈ I, ax ∈ I."],
+["L'image d'un idéal par un morphisme d'anneaux est-elle un idéal ?","Pas toujours (contre-exemple : ℤ dans ℚ). C'est vrai si le morphisme est surjectif. L'image réciproque, elle, est toujours un idéal."],
+["Comment trouver la multiplicité d'une racine a ?","On dérive : a est de multiplicité m si P(a) = P′(a) = … = P^(m−1)(a) = 0 et P^(m)(a) ≠ 0."],
+["Quels sont les polynômes irréductibles de ℝ[X] ?","Ceux de degré 1, et ceux de degré 2 avec un discriminant strictement négatif."],
+["Que vaut (X − j)(X − j̄) ?","X² + X + 1, car j + j̄ = −1 et j·j̄ = 1."],
+["Quelle forme donner au terme lié à (X − 2)³ dans une décomposition ?","Trois termes : a/(X − 2) + b/(X − 2)² + c/(X − 2)³."],
+["Quand la partie entière d'une fraction est-elle nulle ?","Quand deg P < deg Q."],
+["Énonce le lemme de Gauss.","Si A divise BC et que A est premier avec B, alors A divise C."]];
+$('#qz').innerHTML=qs.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary><div>${q[1]}</div></details>`).join('');
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>

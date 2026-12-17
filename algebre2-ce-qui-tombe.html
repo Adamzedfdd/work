@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algèbre 2 : ce qui tombe à l'examen</title>
+<meta name="claude:search" content="Analyse en français des examens d'Algèbre 2 (Université Mohammed V, Faculté des Sciences de Rabat, filière MI : session normale 2024/25, session normale 2025/26, rattrapage 2025/26) croisés avec les séries de TD 1 et 2 : thèmes qui reviennent, points par thème, exercices-types (polynôme à racine multiple, factorisation, décomposition en éléments simples, anneau de Boole, nilpotents, morphismes, idéaux, Z/nZ), corrigés express, TD recopiés dans les examens, pronostic et plan de révision à cocher. Aussi appelée annales, sujets d'examen, révision de partiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a17);--ink:light-dark(#14211e,#e3efeb);--mut:light-dark(#46605a,#a3bdb6);--blue:light-dark(#0b6b55,#6fd3b5);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#eef6f3,#12251f);--line:light-dark(#cfe2dc,#24443b);--card:light-dark(#ffffff,#0f1f1b);
+--h1:light-dark(#d9efe7,#173a31);--h2:light-dark(#8fd0bb,#2f7a64);--h3:light-dark(#0b6b55,#6fd3b5);--h3t:light-dark(#ffffff,#0c1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:#0e4f42;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:#dcf1ea;max-width:44em}
+.hero .lead{font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(5,40,32,.55);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:#e3f4ee;font-size:16px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+.tbl{overflow-x:auto;margin:18px 0}
+table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;font-size:16px}
+th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+.mrow .same{border:2px solid var(--red)}
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<h1>Algèbre 2 : ce qui tombe vraiment à l'examen</h1>
+<p class="lead">Analyse des 3 sujets d'Algèbre 2 disponibles, croisés avec les séries de TD 1 et 2. Comme en mécanique, les sujets tournent autour d'un petit nombre d'exercices, et les TD de cette année reprennent mot pour mot ceux des examens de l'an dernier.</p>
+<div class="stats">
+<div class="stat"><b>3 sujets</b><span>60 points : normale 2024/25, normale 2025/26 et rattrapage 2025/26 (1h30 chacun).</span></div>
+<div class="stat"><b>3 / 3</b><span>Chaque sujet finit par le même exercice de 7–8 points : un polynôme à racine multiple, sa factorisation, puis une décomposition en éléments simples.</span></div>
+<div class="stat"><b>14 pts</b><span>du sujet 2025/26 sont recopiés tels quels dans les TD de cette année : l'anneau de Boole (Série 1 bis, ex. 1) et le polynôme \(P_\alpha\) (Série 2, ex. 21).</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#verdict">Verdict</a><a href="#carte">Carte des sujets</a><a href="#questions">Questions fréquentes</a><a href="#types">Les exercices-types</a><a href="#td">TD ↔ examens</a><a href="#prono">Pronostic</a><a href="#plan">Plan de révision</a><a href="#pieges">Pièges</a>
+</div></nav>
+
+<main>
+
+<section id="verdict">
+<div class="wrap">
+<h2>Le verdict en 30 secondes</h2>
+<ol class="rules">
+<li><strong>Le dernier exercice est toujours le même type :</strong> montrer qu'un nombre est racine d'un polynôme, trouver sa multiplicité, factoriser dans ℝ[X] et ℂ[X], puis décomposer une fraction en éléments simples. C'est 7 à 8 points sur 20, dans les 3 sujets.</li>
+<li><strong>L'exercice 1 est un « questions de cours » :</strong> de courtes preuves tirées directement du poly (morphisme et commutativité, \(f^{-1}(J)\) est un idéal, sous-groupes de ℤ, lemme de Gauss, unicité du symétrique). Il vaut 6 à 8 points.</li>
+<li><strong>Le milieu du sujet est un « anneau spécial » :</strong> anneau de Boole (\(x^2=x\)), éléments nilpotents, ou un sous-groupe de ℤ/nℤ. Il vaut 5 ou 6 points.</li>
+<li><strong>Les TD sont la meilleure prédiction.</strong> Les séries 1 et 2 de cette année contiennent les exercices de l'examen 2025/26 mot pour mot. Les exercices de TD pas encore tombés sont les meilleurs candidats.</li>
+<li><strong>Le groupe symétrique \(S_n\), les quotients et les idéaux premiers ou maximaux ne sont jamais tombés</strong> dans ces 3 sujets. À réviser, mais après le reste.</li>
+</ol>
+<p>Pour revoir le cours lui-même : <a href="https://claude.ai/artifact/F8VUxeH9txGKSTZRotHaTk">la fiche « Algèbre 2, version facile »</a>.</p>
+</div>
+</section>
+
+<section id="carte" class="alt">
+<div class="wrap">
+<h2>Carte des sujets : qui rapporte combien</h2>
+<p class="intro">Chaque ligne est un type d'exercice, chaque colonne un sujet. Le nombre est le barème de l'exercice. Plus la case est foncée, plus l'exercice pèse lourd. Chaque sujet vaut 20 points.</p>
+<div class="tbl">
+<table>
+<thead><tr>
+<th scope="col">Type d'exercice</th>
+<th scope="col">Normale<small>2024/25</small></th>
+<th scope="col">Normale<small>2025/26</small></th>
+<th scope="col">Rattrapage<small>2025/26</small></th>
+<th scope="col">Total sur 60</th>
+</tr></thead>
+<tbody id="mat"></tbody>
+</table>
+</div>
+<div class="scale"><span>Barème :</span><i style="background:var(--h1)"></i>5 à 6 pts<i style="background:var(--h2)"></i>7 pts<i style="background:var(--h3)"></i>8 pts<span>· une case pointillée signifie que l'exercice n'est pas dans ce sujet.</span></div>
+<div class="clair"><strong>Ce que la carte montre</strong>La ligne « polynôme + éléments simples » est pleine : 23 points sur 60, soit plus d'un tiers de la note, toujours en fin de sujet. Avec les questions de cours et l'anneau spécial, ces trois types font 48 points sur 60. L'exercice d'ensembles de 2024/25 vient du programme d'Algèbre 1 : le cours d'Algèbre 2 de cette année ne le contient plus.</div>
+</div>
+</section>
+
+<section id="questions">
+<div class="wrap">
+<h2>Les questions qui reviennent</h2>
+<p class="intro">Ici on compte les questions, pas les exercices : dans combien des 3 sujets chaque question apparaît. Un rond plein = un sujet.</p>
+<div class="freq" id="freq"></div>
+</div>
+</section>
+
+<section id="types" class="alt">
+<div class="wrap">
+<h2>Les exercices-types</h2>
+<p class="intro">Classés du plus rentable au moins rentable. Pour chacun : la chaîne de questions telle qu'elle tombe, la méthode, le TD à refaire et un corrigé express des vrais sujets. Les TD et les sujets du dossier n'ont pas de corrigé : ces corrigés ont été rédigés pour cette fiche, et tous les calculs ont été vérifiés. Fais l'exercice seul avant de les ouvrir.</p>
+
+<!-- TYPE A -->
+<div class="type" id="tA">
+<div class="thead"><h3>A. Polynôme à racine multiple, factorisation, éléments simples</h3><span class="badge hot">3 sujets · 23 pts</span><span class="badge warm">toujours le dernier exercice</span></div>
+<div class="chain"><span>a est racine</span><i>→</i><span>multiplicité (dérivées)</span><i>→</i><span>quotient par \((X-a)^m\)</span><i>→</i><span>factoriser dans ℝ[X] et ℂ[X]</span><i>→</i><span>forme irréductible, partie entière</span><i>→</i><span>éléments simples dans ℝ(X) (et ℂ(X))</span></div>
+<div class="grid">
+<div class="card">
+<strong>Méthode</strong>
+<ol class="meth">
+<li>Calcule P(a) = 0, puis P′(a), P″(a)… jusqu'à la première valeur non nulle : c'est la multiplicité.</li>
+<li>Divise P par \((X-a)^m\) (division euclidienne) pour obtenir le quotient Q.</li>
+<li>Factorise Q : cherche des racines évidentes (0, ±1, ±i, j) et reconnais les formes classiques.</li>
+<li>Dans ℝ[X], garde les facteurs de degré 2 avec Δ &lt; 0. Dans ℂ[X], casse-les avec leurs racines complexes.</li>
+<li>Pour la fraction : simplifie, sépare la partie entière, écris la forme a priori, puis trouve les coefficients (multiplier-évaluer, limite de xF, valeur particulière).</li>
+<li>Vérifie un coefficient avec une valeur simple, par exemple X = 0.</li>
+</ol>
+</div>
+<div class="card">
+<strong>À savoir par cœur</strong>
+<div class="key">a de multiplicité m ⇔ \(P(a)=\dots=P^{(m-1)}(a)=0\), \(P^{(m)}(a)\neq0\)</div>
+<div class="key">Pôle simple a de \(\tfrac PQ\) : coefficient \(=\dfrac{P(a)}{Q'(a)}\)</div>
+<div class="clair"><strong>Les facteurs qui sont tombés</strong>\(X^2+1\), \(X^2+X+1\), \(X^2-X+1\), \(X^3+1\), \(X^3+X^2+X+1=(X+1)(X^2+1)\), \(X^3+2X^2+2X+1=(X+1)(X^2+X+1)\).</div>
+</div>
+</div>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1hYC1T911RdAQH6Jfh0J5numfQgsAIGwl/view">Série 2 · Ex. 21 (= examen 2025/26)</a><a href="https://drive.google.com/file/d/1hYC1T911RdAQH6Jfh0J5numfQgsAIGwl/view">Série 2 · Ex. 9, 10, 12, 17</a><a href="https://drive.google.com/file/d/1hYC1T911RdAQH6Jfh0J5numfQgsAIGwl/view">Série 2 · Ex. 11, 14, 15, 16</a></div>
+<details><summary>Corrigé express : normale 2025/26, Ex. 3 (8 pts) : \(P_\alpha=X^6-X^5+\alpha X^4-(\alpha+1)X^3+X^2-\alpha X+\alpha\)</summary><div>
+<p>1) \(P_\alpha(1)=1-1+\alpha-(\alpha+1)+1-\alpha+\alpha=0\).</p>
+<p>2) \(P_\alpha'(1)=6-5+4\alpha-3(\alpha+1)+2-\alpha=0\) pour tout α. Ensuite \(P_\alpha''(1)=6(\alpha+1)\) et \(P_\alpha'''(1)=18(\alpha+3)\).<br>
+• Si \(\alpha\neq-1\) : <strong>m = 2</strong>, et le quotient par \((X-1)^2\) est \(X^4+X^3+(\alpha+1)X^2+\alpha X+\alpha\).<br>
+• Si \(\alpha=-1\) : <strong>m = 3</strong> (car \(P'''(1)=36\neq0\)), et le quotient par \((X-1)^3\) est \(X^3+2X^2+2X+1\).<br>
+Au passage, \(P_\alpha=(X-1)^2(X^2+X+1)(X^2+\alpha)\).</p>
+<p>3) −1 est racine évidente : \(X^3+2X^2+2X+1=(X+1)(X^2+X+1)\), et Δ = −3 &lt; 0.</p>
+<p>4) \(P_{-1}=(X-1)^3(X+1)(X^2+X+1)\).</p>
+<p>5) Numérateur : \(X^6-X^5+X^2-X=X(X-1)(X^4+1)\). On simplifie par (X − 1) : \(F=\dfrac{X(X^4+1)}{(X-1)^2(X+1)(X^2+X+1)}=\dfrac{X^5+X}{X^5-X^3-X^2+1}\).</p>
+<p>6) Les degrés sont égaux (5 et 5), donc la partie entière est <strong>E = 1</strong>.</p>
+<p>7) Coefficients : × (X − 1)², X = 1 donne \(\tfrac{2}{2\cdot3}=\tfrac13\). × (X + 1), X = −1 donne \(\tfrac{-2}{4\cdot1}=-\tfrac12\). × (X² + X + 1), X = j donne \(bj+c=-\tfrac13\), donc b = 0 et c = −1/3. Enfin, \(x(F-1)\to0\) quand \(x\to+\infty\), donc \(a_1-\tfrac12+0=0\) : le coefficient de \(\tfrac1{X-1}\) vaut \(\tfrac12\).</p>
+<div class="key">\[\begin{aligned}F={}&1+\frac{1}{3(X-1)^2}+\frac{1}{2(X-1)}\\&-\frac{1}{2(X+1)}-\frac{1}{3(X^2+X+1)}\end{aligned}\]</div>
+</div></details>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 3 (7 pts) : \(P=X^5-5X^4+4X^3+4X^2+3X+9\)</summary><div>
+<p>1) \(P(3)=243-405+108+36+9+9=0\). \(P'(3)=405-540+108+24+3=0\). \(P''(3)=540-540+72+8=80\neq0\). Donc 3 est racine <strong>double</strong>.</p>
+<p>2) \(P=(X-3)^2(X^3+X^2+X+1)=(X-3)^2(X+1)(X^2+1)\) dans ℝ[X], et \((X-3)^2(X+1)(X-i)(X+i)\) dans ℂ[X].</p>
+<p>3) \(F=\dfrac{X^4}{P}\) : deg 4 &lt; 5, donc E = 0. × (X − 3)², X = 3 : \(\tfrac{81}{4\cdot10}=\tfrac{81}{40}\). × (X + 1), X = −1 : \(\tfrac{1}{16\cdot2}=\tfrac1{32}\). × (X − i), X = i : \(\tfrac{1}{(i-3)^2(2i)(i+1)}=\tfrac{-1-7i}{200}\). La limite de xF en +∞ (= 1) donne le coefficient de \(\tfrac1{X-3}\) : \(\tfrac{783}{800}\).</p>
+<div class="key"><p>Dans ℂ(X) :</p>\[\begin{aligned}F={}&\frac{81}{40(X-3)^2}+\frac{783}{800(X-3)}\\&+\frac{1}{32(X+1)}+\frac{-1-7i}{200(X-i)}\\&+\frac{-1+7i}{200(X+i)}\end{aligned}\]</div>
+<p>Dans ℝ(X), on regroupe les deux derniers termes : \(\dfrac{7-X}{100(X^2+1)}\).</p>
+</div></details>
+<details><summary>Corrigé express : normale 2024/25, Ex. 3 (8 pts) : \(P=(X^2+1)(X^3+1)\)</summary><div>
+<p>1) \(P(-1)=2\cdot0=0\) et \(P(i)=0\cdot(1-i)=0\).</p>
+<p>2) Taylor en −i : on pose X = −i + h dans \(P=X^5+X^3+X^2+1\) et on développe :</p>
+<div class="key">\[\begin{aligned}P={}&(2-2i)(X+i)+(1+7i)(X+i)^2\\&-9(X+i)^3-5i(X+i)^4\\&+(X+i)^5\end{aligned}\]</div>
+<p>3) \(X^3+1=(X+1)(X^2-X+1)\). Dans ℝ[X] : \(P=(X+1)(X^2+1)(X^2-X+1)\). Dans ℂ[X] : \(P=(X+1)(X-i)(X+i)\big(X-\tfrac{1+i\sqrt3}{2}\big)\big(X-\tfrac{1-i\sqrt3}{2}\big)\).</p>
+<p>4) X² + 1 et X³ + 1 n'ont aucune racine complexe commune (\(i^3+1=1-i\neq0\)). Ils sont donc premiers entre eux, et Bézout donne U et V.</p>
+<p>5–6) \(F=\dfrac{a}{X+1}+\dfrac{bX+c}{X^2+1}+\dfrac{dX+e}{X^2-X+1}\), et on trouve :</p>
+<div class="key">\[\begin{aligned}F={}&\frac{1}{6(X+1)}+\frac{X+1}{2(X^2+1)}\\&-\frac{2X-1}{3(X^2-X+1)}\end{aligned}\]</div>
+<p>7) On multiplie par \((X^2+1)(X^3+1)\) : \(1=(X^3+1)\cdot\tfrac{X+1}{2}+(X^2+1)\Big[\tfrac{X^2-X+1}{6}-\tfrac{(2X-1)(X+1)}{3}\Big]\). Donc \(U=\dfrac{-X^2-X+1}{2}\) et \(V=\dfrac{X+1}{2}\). Vérification : \((X^2+1)U+(X^3+1)V=1\). ✔</p>
+</div></details>
+</div>
+
+<!-- TYPE B -->
+<div class="type" id="tB">
+<div class="thead"><h3>B. Questions de cours : preuves courtes</h3><span class="badge hot">2 sujets · 14 pts</span></div>
+<p>Ce sont des propriétés <strong>démontrées dans le poly ou en TD</strong>, qu'on te demande de refaire en 3 à 5 lignes. Les questions se répondent en miroir d'un sujet à l'autre : en 2025/26, « f surjective ⇒ H commutatif » au rattrapage, et « f injective ⇒ G commutatif » à la normale.</p>
+<div class="grid">
+<div class="card">
+<strong>Les preuves à savoir écrire</strong>
+<ol class="meth">
+<li>Unicité du neutre, unicité du symétrique (loi associative).</li>
+<li>Morphisme de groupes : \(f(e)=e'\), \(f(x^{-1})=f(x)^{-1}\), injective ⇔ ker f = {e}.</li>
+<li>Morphisme et commutativité (surjective ou injective).</li>
+<li>Les sous-groupes de ℤ sont les nℤ.</li>
+<li>\(f^{-1}(J)\) est un idéal ; contre-exemple pour f(I).</li>
+<li>Lemme de Gauss (avec Bézout).</li>
+<li>Partie entière d'une somme = somme des parties entières.</li>
+<li>Définitions : pôle, idéal premier ou maximal, anneau intègre.</li>
+</ol>
+</div>
+<div class="card">
+<strong>Le schéma de rédaction</strong>
+<p>1. Écris l'hypothèse avec ses quantificateurs.<br>2. Écris ce qu'il faut montrer.<br>3. Prends des éléments quelconques et fais le calcul en citant la propriété utilisée à chaque étape.</p>
+<div class="clair"><strong>Astuce</strong>Ces questions rapportent beaucoup pour peu de calcul. Elles sont indépendantes, donc commence l'examen par celles que tu sais faire.</div>
+</div>
+</div>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1cOWCRNR2QK8XbZJ16w0VwAhlHYoF5Lqy/view">Série 1 bis · Ex. 3 (f(I), f⁻¹(J))</a><a href="https://drive.google.com/file/d/1cOWCRNR2QK8XbZJ16w0VwAhlHYoF5Lqy/view">Série 1 bis · Ex. 4 (idéaux de ℤ)</a><a href="https://drive.google.com/file/d/1Af3mt2mctn2VnONVzUJNHw5RJfxHmgGR/view">Série 1 · Ex. 5 (morphismes)</a></div>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 1 (8 pts)</summary><div>
+<p>1) <strong>Sous-groupes de ℤ.</strong> Si H = {0}, alors H = 0ℤ. Sinon, H contient un élément strictement positif (si x ∈ H, alors −x ∈ H aussi). Soit n le plus petit. Pour x ∈ H, on écrit \(x=qn+r\) avec \(0\le r&lt;n\). Comme \(qn\in H\), on a \(r=x-qn\in H\), et \(r&lt;n\) impose r = 0. Donc \(H\subset n\mathbb Z\), et \(n\mathbb Z\subset H\) car H est un sous-groupe. Donc H = nℤ.</p>
+<p>2) Soient \(h,h'\in H\). f est surjective, donc \(h=f(x)\) et \(h'=f(x')\). Alors \(hh'=f(x)f(x')=f(xx')=f(x'x)=f(x')f(x)=h'h\).</p>
+<p>3) \(0\in f^{-1}(J)\), car f(0) = 0 ∈ J. Si \(a,b\in f^{-1}(J)\), alors \(f(a-b)=f(a)-f(b)\in J\). Si \(x\in A\), alors \(f(xa)=f(x)f(a)\in J\), car J absorbe la multiplication. Donc \(f^{-1}(J)\) est un idéal.<br>f(I) <strong>n'est pas toujours</strong> un idéal : avec l'inclusion f : ℤ → ℚ et I = ℤ, f(I) = ℤ n'est pas un idéal de ℚ, car \(\tfrac12\cdot1=\tfrac12\notin\mathbb Z\). (En TD : ℤ ↪ ℤ[i], où \(i\cdot1\notin\mathbb Z\).)</p>
+<p>4) <strong>Gauss.</strong> A ∧ B = 1 donne U, V avec AU + BV = 1. On multiplie par C : C = ACU + BCV. A divise ACU, et A divise BC donc BCV. Donc A divise C.</p>
+<p>5) On écrit F = P/Q sous forme irréductible. Un pôle de F dans K est une racine de Q dans K ; sa multiplicité est celle de la racine.</p>
+</div></details>
+<details><summary>Corrigé express : normale 2025/26, Ex. 1 (6 pts)</summary><div>
+<p>1) Si la loi était associative, le symétrique serait unique : \(a'=a'*(a*a'')=(a'*a)*a''=a''\). Comme a a deux symétriques différents, la loi <strong>n'est pas associative</strong>.</p>
+<p>2) Soient x, y ∈ G. \(f(xy)=f(x)f(y)=f(y)f(x)=f(yx)\), car H est commutatif. f est injective, donc \(xy=yx\).</p>
+<p>3) \(F_1=E_1+\tfrac{R_1}{Q_1}\) et \(F_2=E_2+\tfrac{R_2}{Q_2}\), avec \(\deg R_i<\deg Q_i\). Alors \(F_1+F_2=(E_1+E_2)+\dfrac{R_1Q_2+R_2Q_1}{Q_1Q_2}\) et \(\deg(R_1Q_2+R_2Q_1)<\deg(Q_1Q_2)\). Par unicité de la partie entière, \(E(F_1+F_2)=E_1+E_2\).</p>
+</div></details>
+</div>
+
+<!-- TYPE C -->
+<div class="type" id="tC">
+<div class="thead"><h3>C. L'anneau « spécial » : Boole, nilpotents</h3><span class="badge hot">2 sujets · 11 pts</span></div>
+<p>On te donne un anneau avec une propriété bizarre (\(x^2=x\), ou \(a^n=0\)) et tu en déduis des choses. Toutes les preuves tiennent en quelques lignes de calcul.</p>
+<div class="grid">
+<div class="card">
+<strong>Les réflexes</strong>
+<p>• Développer \((x+y)^2\) ou \((x+x)^2\) et utiliser l'hypothèse.<br>
+• \(x+x=0\) veut dire \(-x=x\) : les signes disparaissent.<br>
+• Pour l'inversibilité : \((1-a)(1+a+\dots+a^{n-1})=1-a^n\).<br>
+• Pour « au moins 4 éléments » : exhiber 0, a, b, a + b et montrer qu'ils sont distincts.</p>
+</div>
+<div class="card">
+<strong>Nilpotents de ℤ/nℤ</strong>
+<p>\(\bar k\) est nilpotent ⇔ k est divisible par <strong>tous</strong> les facteurs premiers de n. Dans ℤ/36ℤ (36 = 2²·3²), il faut 6 | k : les nilpotents sont 0, 6, 12, 18, 24, 30. Par exemple, \(\bar6^2=\overline{36}=\bar0\).</p>
+<p><a href="https://claude.ai/artifact/F8VUxeH9txGKSTZRotHaTk#znz">L'explorateur ℤ/nℤ de la fiche de cours</a> les montre pour tout n.</p>
+</div>
+</div>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1cOWCRNR2QK8XbZJ16w0VwAhlHYoF5Lqy/view">Série 1 bis · Ex. 1 (Boole = examen 2025/26)</a><a href="https://drive.google.com/file/d/1Af3mt2mctn2VnONVzUJNHw5RJfxHmgGR/view">Série 1 · Ex. 10 (nilpotents)</a><a href="https://drive.google.com/file/d/1Af3mt2mctn2VnONVzUJNHw5RJfxHmgGR/view">Série 1 · Ex. 9 (ℤ[√2])</a></div>
+<details><summary>Corrigé express : normale 2025/26, Ex. 2 (6 pts) : anneau de Boole</summary><div>
+<p>1) \(x+x=(x+x)^2=x^2+x^2+x^2+x^2=4x\), donc \(2x=0\), c'est-à-dire \(x+x=0\) (et donc \(-x=x\)).<br>
+\(x+y=(x+y)^2=x^2+xy+yx+y^2=x+xy+yx+y\), donc \(xy+yx=0\), d'où \(yx=-xy=xy\).<br>
+Alors \(xy(x+y)=x^2y+xy^2=xy+xy=0\).</p>
+<p>2) On vient de voir que xy = yx : A est commutatif.</p>
+<p>3) Si A est intègre : \(x(x-1)=x^2-x=0\), donc x = 0 ou x = 1. Ainsi <strong>A = {0, 1}</strong> (c'est ℤ/2ℤ, un corps).</p>
+<p>4) A n'est pas intègre : il existe a ≠ 0 et b ≠ 0 avec ab = 0. Alors a ≠ b (sinon \(a=a^2=ab=0\)). On regarde 0, a, b, a + b : on a a + b ≠ 0 (sinon b = −a = a), a + b ≠ a (car b ≠ 0) et a + b ≠ b (car a ≠ 0). Ce sont 4 éléments distincts.</p>
+</div></details>
+<details><summary>Corrigé express : normale 2024/25, Ex. 2 (5 pts) : nilpotents</summary><div>
+<p>1) Dans ℤ/36ℤ : \(\bar6\) (car \(6^2=36\)) et \(\overline{12}\) (car \(12^2=144=4\cdot36\)).</p>
+<p>2) 0 est nilpotent. Si \(a^n=0\) et \(b^m=0\), le binôme (A commutatif) donne \((a-b)^{n+m-1}=0\), car chaque terme contient \(a^{\ge n}\) ou \(b^{\ge m}\). Pour x ∈ A, \((xa)^n=x^na^n=0\). C'est donc un idéal.</p>
+<p>3) \((1-a)(1+a+\dots+a^{n-1})=1-a^n=1\), donc 1 − a est inversible.</p>
+<p>4) \(a+b=b(1+b^{-1}a)\). Comme \(-b^{-1}a\) est nilpotent (\((b^{-1}a)^n=b^{-n}a^n=0\)), le 3) montre que \(1+b^{-1}a\) est inversible. a + b est un produit de deux inversibles, donc il est inversible.</p>
+</div></details>
+</div>
+
+<!-- TYPE D -->
+<div class="type" id="tD">
+<div class="thead"><h3>D. Sous-groupe de ℤ/nℤ</h3><span class="badge">1 sujet · 5 pts</span></div>
+<p>Montrer qu'un sous-ensemble de ℤ/nℤ défini par une équation est un sous-groupe, puis en donner les éléments.</p>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 2 : \(H=\{\bar m\in\mathbb Z/18\mathbb Z : 6\bar m=\bar0\}\)</summary><div>
+<p>1) \(6\cdot\bar0=\bar0\), donc \(\bar0\in H\). Si \(\bar x,\bar y\in H\), alors \(6(\bar x-\bar y)=6\bar x-6\bar y=\bar0\), donc \(\bar x-\bar y\in H\). H est un sous-groupe. (Autre façon : H est le noyau du morphisme \(\bar m\mapsto 6\bar m\).)</p>
+<p>2) \(6m\equiv0\ (18)\iff 18\mid 6m\iff 3\mid m\). Donc \(H=\{\bar0,\bar3,\bar6,\bar9,\overline{12},\overline{15}\}\), soit 6 éléments.</p>
+</div></details>
+<div class="td"><span>À refaire :</span><a href="https://drive.google.com/file/d/1Af3mt2mctn2VnONVzUJNHw5RJfxHmgGR/view">Série 1 · Ex. 6 (HK sous-groupe)</a><a href="https://drive.google.com/file/d/1cOWCRNR2QK8XbZJ16w0VwAhlHYoF5Lqy/view">Série 1 bis · Ex. 4</a></div>
+</div>
+
+<!-- TYPE E -->
+<div class="type" id="tE">
+<div class="thead"><h3>E. Ensembles et relations</h3><span class="badge">1 sujet · 7 pts</span><span class="badge">ancien programme</span></div>
+<p>Tombé seulement en 2024/25 : \(\theta(A)=\{A\cup X : X\subset E\}\), puis une relation d'équivalence sur \(\mathcal P(E)\). Ce thème n'est plus dans le poly ni dans les TD d'Algèbre 2 de cette année : il relève de l'Algèbre 1.</p>
+<details><summary>Corrigé express : normale 2024/25, Ex. 1</summary><div>
+<p>(1) \(A=A\cup\varnothing\in\theta(A)\).</p>
+<p>(2) Si B = A ∪ X, alors A ⊂ B. Réciproquement, si A ⊂ B, alors B = A ∪ B ∈ θ(A).</p>
+<p>(3) Si θ(A) = θ(B), alors A ∈ θ(B), donc B ⊂ A, et de même A ⊂ B. Donc A = B : l'application est injective.</p>
+<p>(4) Par (2), C ∈ θ(A ∪ B) ⇔ A ∪ B ⊂ C ⇔ (A ⊂ C et B ⊂ C) ⇔ C ∈ θ(A) ∩ θ(B).</p>
+<p>II) Réflexive : A = A. Symétrique : \(A=\bar B\iff B=\bar A\). Transitive : on traite les 4 cas ; par exemple, si \(A=\bar B\) et \(B=\bar C\), alors \(A=\bar{\bar C}=C\).</p>
+</div></details>
+</div>
+
+</div>
+</section>
+
+<section id="td">
+<div class="wrap">
+<h2>Les TD et les examens, côte à côte</h2>
+<p class="intro">À gauche le TD, à droite l'examen correspondant. En rouge, les reprises mot pour mot.</p>
+<div class="map">
+<div class="mrow"><div class="same"><strong>Série 2 · Ex. 21</strong><small>\(P_a\), multiplicité de 1, \(X^3+2X^2+2X+1\), forme irréductible, partie entière, éléments simples</small></div><b>=</b><div class="same"><strong>Normale 2025/26 · Ex. 3</strong><small>identique, 8 points</small></div></div>
+<div class="mrow"><div class="same"><strong>Série 1 bis · Ex. 1</strong><small>anneau de Boole : x + x = 0, commutatif, non intègre, nombre d'éléments</small></div><b>=</b><div class="same"><strong>Normale 2025/26 · Ex. 2</strong><small>mêmes questions, 6 points</small></div></div>
+<div class="mrow"><div><strong>Série 1 · Ex. 10</strong><small>nilpotents : 1 − x inversible, somme et produit nilpotents</small></div><b>→</b><div><strong>Normale 2024/25 · Ex. 2</strong><small>+ exemples dans ℤ/36ℤ et a + b inversible</small></div></div>
+<div class="mrow"><div><strong>Série 1 bis · Ex. 3</strong><small>f(I) et f⁻¹(J), contre-exemple ℤ ↪ ℤ[i]</small></div><b>→</b><div><strong>Rattrapage 2025/26 · Ex. 1 Q3</strong></div></div>
+<div class="mrow"><div><strong>Série 2 · Ex. 9</strong><small>racines 1 et i, multiplicités, Taylor en −i, factorisation dans ℂ et ℝ</small></div><b>→</b><div><strong>Normale 2024/25 · Ex. 3 et rattrapage 2025/26 · Ex. 3</strong><small>même démarche (et Taylor en −i en 2024/25)</small></div></div>
+<div class="mrow"><div><strong>Série 2 · Ex. 6</strong><small>X³ + 1 et X² + X + 1 premiers entre eux, trouver U et V</small></div><b>→</b><div><strong>Normale 2024/25 · Ex. 3 Q4 et Q7</strong><small>Bézout avec X² + 1 et X³ + 1</small></div></div>
+<div class="mrow"><div><strong>Série 2 · Ex. 11, 12, 14, 15, 16</strong><small>éléments simples dans ℝ(X) et ℂ(X)</small></div><b>→</b><div><strong>Les 3 sujets</strong><small>dernière question du dernier exercice</small></div></div>
+<div class="mrow"><div><strong>Poly, prop. 1.1.15, ex. 1.2.15, déf. 3.0.12</strong><small>unicité du symétrique, sous-groupes nℤ, pôle</small></div><b>→</b><div><strong>Questions de cours de 2025/26</strong></div></div>
+</div>
+<div class="clair"><strong>Pas encore tombés, mais dans les TD (candidats sérieux)</strong>
+Série 1 · Ex. 1 à 4 : montrer qu'une loi (\(x+y-xy\), \(xy-2x-2y+6\)…) donne un groupe.<br>
+Série 1 · Ex. 7 : permutations dans \(S_4\) (composer, inverser).<br>
+Série 1 · Ex. 9 : ℤ[√2], conjugaison, norme, inversibles.<br>
+Série 1 bis · Ex. 2 et 4 : l'idéal aA, idéaux premiers et maximaux de ℤ.<br>
+Série 2 · Ex. 1, 3, 4, 5 : divisions euclidiennes, PGCD par Euclide, U et V de Bézout.<br>
+Série 2 · Ex. 17 : \(X^8+2X^6+3X^4+2X^2+1=(X^2+X+1)^2(X^2-X+1)^2\), j racine double.</div>
+</div>
+</section>
+
+<section id="prono" class="alt">
+<div class="wrap">
+<h2>Pronostic pour le prochain examen</h2>
+<p class="intro">C'est une tendance tirée de 3 sujets, pas une certitude. Mais la structure a été la même trois fois.</p>
+<div class="exam">
+<h3>Examen probable · 1h30 · 20 points</h3>
+<div class="ex"><b class="p">6–8</b><div><strong>Exercice 1 : questions de cours indépendantes.</strong> Morphismes (injectif ou surjectif, noyau, commutativité), sous-groupes, idéaux, Gauss ou Bézout, définitions (pôle, partie entière).<br><small>Probable : 2 sujets sur 3, et il a remplacé l'exercice d'ensembles depuis 2025/26.</small></div></div>
+<div class="ex"><b class="p">5–6</b><div><strong>Exercice 2 : un anneau ou un groupe particulier.</strong> Boole, nilpotents, ℤ/nℤ, ou un des candidats de la Série 1 (ℤ[√2], loi de groupe, \(S_4\)).<br><small>Probable : 3 sujets sur 3 ont un exercice de ce genre.</small></div></div>
+<div class="ex"><b class="p">7–8</b><div><strong>Exercice 3 : polynôme à racine multiple → factorisation dans ℝ et ℂ → éléments simples.</strong><br><small>Très probable : 3 sujets sur 3.</small></div></div>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="wrap">
+<h2>Plan de révision, dans l'ordre</h2>
+<p class="intro">Coche au fur et à mesure ; la page garde tes cases cochées sur cet appareil. Fais chaque exercice <strong>sans regarder</strong>, puis compare avec le corrigé.</p>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+<p id="ptxt" style="font-weight:700"></p>
+<ul class="plan" id="plist">
+<li><label><input type="checkbox"><span class="txt">Apprendre la méthode des éléments simples (forme a priori, multiplier-évaluer, limite, valeur particulière) et les factorisations classiques.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 2 · Ex. 21 (= normale 2025/26 Ex. 3) en entier, puis rattrapage 2025/26 Ex. 3.</span><span class="tm">1 h 15</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 2 · Ex. 9, 10, 12 (racines, multiplicités, factorisation) et Ex. 11, 14 (éléments simples).</span><span class="tm">1 h 30</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Normale 2024/25 Ex. 3 : Taylor en −i, Bézout, éléments simples, U et V.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Réécrire de mémoire les 8 preuves de cours de l'exercice-type B.</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 1 bis · Ex. 1 (Boole) et Série 1 · Ex. 10 (nilpotents), puis les deux exercices d'examen correspondants.</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">ℤ/nℤ : inversibles, diviseurs de zéro, sous-groupes (avec l'explorateur de la fiche de cours), puis rattrapage 2025/26 Ex. 2.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 1 · Ex. 1 à 4 (lois de groupe) et Ex. 9 (ℤ[√2]).</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Série 2 · Ex. 3 à 6 : divisions, PGCD par Euclide, U et V de Bézout.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">En dernier : \(S_n\), quotients, idéaux premiers et maximaux (jamais tombés).</span><span class="tm">30 min</span></label></li>
+</ul>
+<button type="button" id="reset">Tout décocher</button>
+</div>
+</section>
+
+<section id="pieges" class="alt">
+<div class="wrap">
+<h2>Pièges fréquents</h2>
+<ul class="err">
+<li><strong>Partie entière :</strong> si deg P = deg Q, elle n'est pas nulle (c'est 1 en 2025/26). Fais toujours la division avant de décomposer.</li>
+<li><strong>Forme irréductible d'abord :</strong> en 2025/26, le numérateur et le dénominateur ont (X − 1) en commun. Si tu ne simplifies pas, tu obtiens une mauvaise forme a priori (un pôle triple au lieu de double).</li>
+<li><strong>Multiplicité qui dépend d'un paramètre :</strong> discute les cas (α ≠ −1 ou α = −1) et donne le quotient dans chaque cas.</li>
+<li><strong>Dans ℝ(X)</strong>, au-dessus d'un facteur de degré 2 il faut un numérateur bX + c, pas une constante.</li>
+<li><strong>Morphisme d'anneaux :</strong> il faut vérifier f(1) = 1 ; ce n'est pas automatique.</li>
+<li><strong>Idéal :</strong> « absorber » veut dire ax ∈ I pour <em>tout</em> a de A, pas seulement pour a ∈ I.</li>
+<li><strong>Contre-exemple attendu :</strong> quand on demande « est-ce toujours vrai ? », la réponse est souvent non, et il faut un contre-exemple précis (ℤ dans ℚ, ou ℤ dans ℤ[i]).</li>
+</ul>
+</div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Sources : examens d'Algèbre 2 de la filière MI (normale 2024/25 et normale 2025/26, pages 30 et 14 du fichier « Les examens S1 » ; rattrapage 2025/26 du dossier Drive), poly « Cours d'Algèbre 2 » et séries de TD 1, 1 bis et 2 du dossier Drive. La série 2 est une photo : ses énoncés ont été relus et recoupés par le calcul. Les corrigés express ont été rédigés pour cette fiche ; en cas de doute, vérifie-les avec ton enseignant. Fiche de cours associée : <a href="https://claude.ai/artifact/F8VUxeH9txGKSTZRotHaTk">« Algèbre 2, version facile »</a>.</div></footer>
+
+<script>
+const papers=["Normale 2024/25","Normale 2025/26","Rattrapage 2025/26"];
+const rows=[
+ ["A. Polynôme, factorisation, éléments simples","#tA",[8,8,7]],
+ ["B. Questions de cours (preuves courtes)","#tB",[0,6,8]],
+ ["C. Anneau spécial (Boole, nilpotents)","#tC",[5,6,0]],
+ ["E. Ensembles et relations","#tE",[7,0,0]],
+ ["D. Sous-groupe de ℤ/nℤ","#tD",[0,0,5]]
+];
+const mat=document.getElementById('mat');
+rows.forEach(([name,href,v])=>{
+ const tot=v.reduce((a,b)=>a+b,0);const tr=document.createElement('tr');
+ let h=`<td class="n"><a href="${href}">${name}</a></td>`;
+ v.forEach((x,i)=>{
+  if(!x){h+=`<td class="c z" title="${papers[i]} : absent">—</td>`;return}
+  const l=x>=8?'l3':x>=7?'l2':'l1';
+  h+=`<td class="c ${l}" title="${papers[i]} : ${name}, ${x} points">${x}</td>`;
+ });
+ h+=`<td class="t"><div class="tb"><i style="width:${tot/23*100}px"></i><span>${tot} pts</span></div></td>`;
+ tr.innerHTML=h;mat.appendChild(tr);
+});
+const freq=[
+ ["Montrer qu'un nombre est racine d'un polynôme",3],
+ ["Factoriser un polynôme dans ℝ[X] (et ℂ[X])",3],
+ ["Décomposer une fraction en éléments simples dans ℝ(X)",3],
+ ["Ordre de multiplicité d'une racine (par les dérivées)",2],
+ ["Morphisme de groupes et commutativité (injectif ou surjectif)",2],
+ ["Montrer qu'un ensemble est un idéal",2],
+ ["Propriétés d'un anneau particulier (Boole, nilpotents, inversibles)",2],
+ ["Premiers entre eux, Bézout, Gauss",2],
+ ["Sous-groupe (de ℤ, de ℤ/nℤ)",1],
+ ["Décomposition dans ℂ(X)",1],
+ ["Forme irréductible et partie entière d'une fraction",1],
+ ["Formule de Taylor en un point",1],
+ ["Loi interne : neutre, symétrique, associativité",1],
+ ["Groupe symétrique Sₙ, quotients, idéaux premiers ou maximaux",0]
+];
+const fr=document.getElementById('freq');
+freq.forEach(([t,n])=>{
+ const d=document.createElement('div');d.className='fr'+(n>=3?' top':'');
+ d.innerHTML=`<span>${t}</span><span class="dots" role="img" aria-label="${n} sujets sur 3" title="${n} sujets sur 3">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}<b>${n}/3</b></span>`;
+ fr.appendChild(d);
+});
+const boxes=[...document.querySelectorAll('#plist input')];
+const KEY='plan-algebre2';
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',upd)});
+function upd(){const s=boxes.map(b=>b.checked);try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+ const n=s.filter(Boolean).length;document.getElementById('pbar').style.width=(n/boxes.length*100)+'%';
+ document.getElementById('ptxt').textContent=`${n} étape${n>1?'s':''} sur ${boxes.length} terminée${n>1?'s':''}`}
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
+upd();
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>
