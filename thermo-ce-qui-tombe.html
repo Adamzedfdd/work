@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermodynamique 1 : ce qui tombe à l'examen</title>
+<meta name="claude:search" content="Analyse en français des examens de Thermodynamique 1 (Université Mohammed V, Faculté des Sciences de Rabat, filières MIP et MI : sessions normales et rattrapages 2023/24, 2024/25 et 2025/26) : thèmes qui reviennent, points par thème, exercices-types (cycle de gaz parfait, diagrammes de Clapeyron et entropique, travail, chaleur, entropie, rendement, cycle de Carnot, pompe à chaleur, coefficients thermoélastiques, gaz de Van der Waals, énergie libre), corrigés express, pronostic et plan de révision. Aussi appelée annales, sujets d'examen, révision de partiel thermo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--hero:#6b2a0c;--bg:light-dark(#ffffff,#1a0f0a);--ink:light-dark(#24150e,#f5e9e2);--mut:light-dark(#6a5245,#c9b3a6);--blue:light-dark(#9a4a0b,#ffb27a);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#fbf2ec,#26170f);--line:light-dark(#ecd8cb,#4a3123);--card:light-dark(#ffffff,#20130c);--ok:light-dark(#f7e0cf,#4a2c18);--h1:light-dark(#f6e3d6,#3d2416);--h2:light-dark(#e0a27a,#8a4d22);--h3:light-dark(#9a4a0b,#ffb27a);--h3t:light-dark(#ffffff,#1a0f0a);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:var(--hero);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:rgba(255,255,255,.88);max-width:44em}
+.hero .lead{font-size:19px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;align-items:end}
+.stair div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.stair b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c}
+.stair span{font-size:15px;color:rgba(255,255,255,.9)}
+.stair div:nth-child(1){min-height:120px}.stair div:nth-child(2){min-height:150px}.stair div:nth-child(3){min-height:180px}.stair div:nth-child(4){min-height:210px}
+.stair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stair2 div{background:rgba(255,228,92,.12);border:1px solid rgba(255,228,92,.4);border-radius:12px;padding:10px 14px}
+.stair2 b{color:#ffe45c;font-family:Archivo,sans-serif}
+.stair2 span{color:rgba(255,255,255,.9);font-size:15px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+figure{margin:12px 0}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+/* explorateur Z/nZ */
+.zctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+.zctl label{font-weight:700}
+input[type=range]{width:min(280px,100%);accent-color:var(--blue);height:44px}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}
+#zgrid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Source Sans 3",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zgrid button small{font-size:12px;font-weight:700;color:var(--mut)}
+#zgrid button.inv{background:var(--ok)}
+#zgrid button.dz{border-color:var(--red)}
+#zgrid button.dz small{color:var(--red)}
+#zgrid button.sg{outline:3px solid var(--blue);outline-offset:-6px}
+#zgrid button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+#zgrid button[aria-pressed=true] small{color:var(--bg)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut)}
+.zleg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+#zinfo{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:700px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.stair div{min-height:0!important}.stair2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:rgba(255,255,255,.9);font-size:16px}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+.tbl{overflow-x:auto;margin:18px 0}
+.tbl table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;font-size:16px}
+.tbl th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+.tbl th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tbl td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+.mrow .same{border:2px solid var(--red)}
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}/* additions v3 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.io{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.io label{font-weight:700}
+.io input[type=number],.io select{font:600 17px "Source Sans 3",sans-serif;min-height:44px;width:7.5em;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.io select{width:auto}
+.out{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px;margin:10px 0;overflow-x:auto}
+.out table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.out td,.out th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.vals b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+.vals span{font-size:14px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+svg .ax{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg .cv{stroke:var(--blue);stroke-width:3;fill:none}
+svg .cv2{stroke:var(--red);stroke-width:2.5;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ar{fill:var(--blue)}
+svg .dot{fill:var(--red)}
+svg .area{fill:var(--blue);opacity:.14}
+svg text.s{font-size:13px;fill:var(--mut)}
+.note{font-size:15px;color:var(--mut)}
+.tw,.tbl,.key,.out,.katex-display{position:relative}
+
+
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<h1>Thermodynamique 1 : ce qui tombe vraiment à l'examen</h1>
+<p class="lead">Analyse des 6 sujets disponibles (sessions normales et rattrapages de 2023/24 à 2025/26). La thermo est la matière la plus prévisible du semestre : un grand exercice de cycle, quelques questions de cours, et un petit exercice de « formules » sur les coefficients ou les machines.</p>
+<div class="stats">
+<div class="stat"><b>6 sujets</b><span>120 points au total, 1h30 chacun, tous du même enseignant et du même format.</span></div>
+<div class="stat"><b>57 pts</b><span>sur 120 pour le grand exercice de cycle de gaz parfait (12 à 17 points), présent dans 4 sujets sur 6.</span></div>
+<div class="stat"><b>6 / 6</b><span>sujets demandent de tracer un diagramme entropique T(S) et un rendement ou une efficacité.</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#verdict">Verdict</a><a href="#carte">Carte des sujets</a><a href="#questions">Questions fréquentes</a><a href="#types">Les exercices-types</a><a href="#reprises">Reprises</a><a href="#prono">Pronostic</a><a href="#plan">Plan de révision</a><a href="#pieges">Pièges</a>
+</div></nav>
+
+<main>
+<section id="verdict">
+<div class="wrap">
+<h2>Le verdict en 30 secondes</h2>
+<ol class="rules">
+<li><strong>Le gros exercice est presque toujours un cycle de gaz parfait</strong> (12 à 17 points) : placer les états, tracer le cycle en P(V) et en T(S), calculer W, Q, ΔU et ΔS pour chaque transformation, puis le rendement et la comparaison avec Carnot. Si tu sais faire un cycle, tu as déjà la moitié de la note.</li>
+<li><strong>Les mêmes briques reviennent toujours :</strong> isotherme, isobare, isochore et adiabatique réversible (loi de Laplace). Il n'y a que 4 transformations à connaître par cœur, avec leurs formules de W, Q, ΔU et ΔS.</li>
+<li><strong>Le petit exercice de « formules » vaut 2 à 8 points :</strong> coefficients thermoélastiques α, β, χ (relation \(\alpha=P\beta\chi\)), gaz réel (Van der Waals, ou \(P(V-nb)=nRT\)), ou une machine de Carnot (moteur ou pompe à chaleur).</li>
+<li><strong>Les questions de cours sont des points gratuits</strong> (2 à 4 points) : QCM ou vrai/faux sur système fermé ou isolé, grandeur intensive, adiabatique, signe du travail, cycle de Carnot.</li>
+<li><strong>Le diagramme entropique T(S) est demandé dans les 6 sujets.</strong> C'est souvent la question la moins bien réussie : apprends la forme de chaque transformation en T(S).</li>
+</ol>
+<p>Le cours lui-même est réexpliqué dans la fiche <a href="https://claude.ai/artifact/Tc3uXHeqGicB17LFohseyV">« Thermodynamique 1, version facile »</a>.</p>
+</div>
+</section>
+
+<section id="carte" class="alt">
+<div class="wrap">
+<h2>Carte des sujets : qui rapporte combien</h2>
+<p class="intro">Chaque ligne est un type d'exercice, chaque colonne un sujet. Le nombre est le barème de l'exercice. Plus la case est foncée, plus il pèse lourd. Chaque sujet vaut 20 points.</p>
+<div class="tbl">
+<table>
+<thead><tr><th scope="col">Type d'exercice</th><th scope="col">Normale<small>2023/24</small></th><th scope="col">Rattrapage<small>2023/24</small></th><th scope="col">Normale<small>2024/25</small></th><th scope="col">Rattrapage<small>2024/25</small></th><th scope="col">Normale<small>2025/26</small></th><th scope="col">Rattrapage<small>2025/26</small></th><th scope="col">Total sur 120</th></tr></thead>
+<tbody id="mat"></tbody>
+</table>
+</div>
+<div class="scale"><span>Barème :</span><i style="background:var(--h1)"></i>2 à 5 pts<i style="background:var(--h2)"></i>6 à 11 pts<i style="background:var(--h3)"></i>12 pts ou plus<span>· une case pointillée signifie que l'exercice n'est pas dans ce sujet.</span></div>
+<div class="clair"><strong>Ce que la carte montre</strong>Le cycle de gaz parfait est le seul exercice lourd qui revient presque à chaque fois (57 points sur 120). Quand il manque (rattrapage 2023/24, normale 2024/25), il est remplacé par un exercice très proche : un cycle de Carnot calculé sur un gaz, ou deux chemins entre deux états. Dans tous les cas, ce sont les mêmes formules.</div>
+</div>
+</section>
+
+<section id="questions">
+<div class="wrap">
+<h2>Les questions qui reviennent</h2>
+<p class="intro">On compte les questions, pas les exercices : dans combien des 6 sujets chaque question apparaît. Un rond plein = un sujet.</p>
+<div class="freq" id="freq"></div>
+</div>
+</section>
+
+<section id="types" class="alt">
+<div class="wrap">
+<h2>Les exercices-types</h2>
+<p class="intro">Du plus rentable au moins rentable : la chaîne de questions telle qu'elle tombe, la méthode, puis un corrigé express des vrais sujets. Le fichier d'examens ne contient pas de corrigés : ceux-ci ont été rédigés pour cette fiche, et tous les nombres ont été recalculés. Fais l'exercice seul avant d'ouvrir le corrigé.</p>
+
+<div class="type" id="tA">
+<div class="thead"><h3>A. Le cycle de gaz parfait</h3><span class="badge hot">4 sujets · 57 pts</span><span class="badge warm">le gros exercice</span></div>
+<div class="chain"><span>tracer en P(V)</span><i>→</i><span>moteur ou récepteur ?</span><i>→</i><span>états A, B, C… (PV = nRT, Laplace)</span><i>→</i><span>W, Q, ΔU de chaque étape</span><i>→</i><span>W du cycle</span><i>→</i><span>ΔS, ΔS cycle = 0</span><i>→</i><span>T(S)</span><i>→</i><span>rendement, comparaison Carnot</span></div>
+<div class="grid">
+<div class="card"><strong>Méthode</strong>
+<ol class="meth">
+<li>Fais un tableau avec une ligne par état (P, V, T) et remplis-le : PV = nRT pour l'état connu, puis la règle de chaque transformation (T constante, P constante, V constant, ou Laplace \(PV^\gamma=\text{cte}\), \(TV^{\gamma-1}=\text{cte}\)).</li>
+<li>Fais un deuxième tableau avec une ligne par transformation et les colonnes W, Q, ΔU, ΔS. Utilise les formules de la fiche de cours.</li>
+<li>Contrôles : \(\Delta U_{\text{cycle}}=0\), donc \(W_{\text{cycle}}=-Q_{\text{cycle}}\), et \(\Delta S_{\text{cycle}}=0\).</li>
+<li>Moteur ⇔ cycle parcouru dans le sens horaire en P(V) ⇔ \(W_{\text{cycle}}&lt;0\).</li>
+<li>Rendement \(\eta=\dfrac{-W_{\text{cycle}}}{Q_{\text{reçue}}}\) : au dénominateur, seulement les Q positifs.</li>
+<li>Compare avec Carnot entre les températures extrêmes : \(\eta_C=1-\dfrac{T_{\min}}{T_{\max}}\), qui est toujours plus grand.</li>
+</ol></div>
+<div class="card"><strong>Les cycles qui sont tombés</strong>
+<p>• 2023/24 N : isotherme → isobare → adiabatique → isobare (air, 1 kg).<br>• 2024/25 R : adiabatique → isobare → adiabatique → isochore (cycle Diesel).<br>• 2025/26 N : isotherme → isobare → adiabatique (gaz monoatomique).<br>• 2025/26 R : rectangle en P(V), avec 2 isochores et 2 isobares.</p>
+<div class="clair"><strong>À savoir par cœur</strong>Les signes de W et Q et la forme en P(V) et en T(S) des 4 transformations. Tout le reste se déduit.</div>
+</div>
+</div>
+<details><summary>Corrigé express : normale 2025/26, Ex. 1 (14 pts), isotherme + isobare + adiabatique</summary><div>
+<p>Données : \(P_A=10^5\) Pa, \(V_A=10\) L, \(T_A=300\) K, \(P_B=2P_A\), \(\gamma=5/3\).</p>
+<p>1) Clapeyron : A → B monte vers la gauche (isotherme), B → C va à droite en haut (isobare), C → A redescend (adiabatique). Le cycle tourne dans le sens horaire, donc il est <strong>moteur</strong>.</p>
+<p>2) \(T_A=T_B\) (isotherme), et \(T_C>T_B\) (on chauffe à pression constante). Donc \(T_A=T_B&lt;T_C\). Pour un gaz parfait, U ne dépend que de T : \(U_A=U_B&lt;U_C\). Enfin, CA est adiabatique réversible, donc \(S_C=S_A\). AB est une compression isotherme, qui cède de la chaleur, donc \(S_B&lt;S_A\). Au total, \(S_B&lt;S_A=S_C\).</p>
+<p>3) En T(S) : AB est un segment horizontal vers la gauche, BC une courbe exponentielle qui monte vers la droite, et CA un segment vertical qui descend.</p>
+<p>4–5) \(P_AV_A=nRT_A\), d'où \(n=0{,}401\) mol. Isotherme : \(V_B=V_AP_A/P_B=5\) L.</p>
+<p>6–7) Laplace sur CA : \(T_C^{\gamma}P_C^{1-\gamma}=T_A^{\gamma}P_A^{1-\gamma}\) avec \(P_C=P_B\), donc \(\dfrac{T_C}{T_A}=\Big(\dfrac{P_B}{P_A}\Big)^{\frac{\gamma-1}{\gamma}}=\Big(\dfrac{V_A}{V_B}\Big)^{\frac{\gamma-1}{\gamma}}\). On trouve \(T_C=300\times2^{0{,}4}\approx395{,}9\) K.</p>
+<p>8) \(Q_{AB}=-W_{AB}=nRT_A\ln\dfrac{V_B}{V_A}=P_AV_A\ln\tfrac12\approx-693\) J. \(Q_{BC}=nC_p(T_C-T_B)=\tfrac52nR(T_C-T_A)\approx+799\) J. \(Q_{CA}=0\).</p>
+<p>9) \(W_{\text{cycle}}=-(Q_{AB}+Q_{BC})\approx-106\) J : le gaz fournit du travail, c'est bien un moteur.</p>
+<p>10) \(\Delta S_{AB}=Q_{AB}/T_A\approx-2{,}31\) J/K. \(\Delta S_{BC}=nC_p\ln\dfrac{T_C}{T_B}\approx+2{,}31\) J/K. \(\Delta S_{CA}=0\). La somme est nulle ✔.</p>
+<p>11) \(\eta=\dfrac{-W}{Q_{BC}}\approx13{,}2\,\%\). Carnot entre 300 K et 395,9 K donnerait 24,2 % : le rendement est faible, et plus petit que celui de Carnot, comme il se doit.</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage 2024/25, Ex. 2 (12 pts), cycle Diesel</summary><div>
+<p>Données : \(P_A=10^5\) Pa, \(V_A=2{,}5\) L, \(T_A=300\) K, \(P_B=21{,}7\cdot10^5\) Pa, \(T_C=2180\) K, \(\gamma=1{,}4\) ; n = 0,100 mol.</p>
+<p>2) Laplace AB : \(V_B=V_A(P_A/P_B)^{1/\gamma}\approx0{,}278\) L et \(T_B=T_A\dfrac{P_BV_B}{P_AV_A}\approx723\) K. Isobare BC : \(V_C=V_BT_C/T_B\approx0{,}837\) L. Laplace CD, avec \(V_D=V_A\) : \(T_D=T_C(V_C/V_A)^{\gamma-1}\approx1407\) K.</p>
+<p>3) \(Q_{BC}=n\dfrac{\gamma R}{\gamma-1}(T_C-T_B)\approx+4250\) J et \(Q_{DA}=n\dfrac{R}{\gamma-1}(T_A-T_D)\approx-2307\) J.</p>
+<p>4) \(W_{\text{cycle}}=-(Q_{BC}+Q_{DA})\approx-1943\) J.</p>
+<p>5) \(\Delta S_{BC}=nC_p\ln\dfrac{T_C}{T_B}\approx+3{,}22\) J/K et \(\Delta S_{DA}=nC_v\ln\dfrac{T_A}{T_D}\approx-3{,}22\) J/K. Les adiabatiques donnent 0. Total : 0 ✔.</p>
+<p>6–7) \(\eta=\dfrac{-W}{Q_{BC}}\approx45{,}7\,\%\), contre \(\eta_C=1-\dfrac{300}{2180}\approx86{,}2\,\%\) pour Carnot.</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 3 (14 pts), cycle rectangle</summary><div>
+<p>A(\(V_A,P_A\)) → B(\(V_A,3P_A\)) → C(\(3V_A,3P_A\)) → D(\(3V_A,P_A\)) → A.</p>
+<p>1) AB et CD sont isochores ; BC et DA sont isobares. 3) \(T=PV/(nR)\), donc \(T_B=T_D=3T_A\) et \(T_C=9T_A\).</p>
+<p>5–7) \(W_{BC}=-3P_A(3V_A-V_A)=-6P_AV_A\), \(W_{DA}=-P_A(V_A-3V_A)=+2P_AV_A\), et W = 0 sur les isochores. Donc \(W_{\text{cycle}}=-4P_AV_A\) : c'est l'aire du rectangle, \(2V_A\times2P_A\).</p>
+<p>8) Avec \(nR=P_AV_A/T_A\), \(C_v=\tfrac{R}{\gamma-1}\) et \(C_p=\tfrac{\gamma R}{\gamma-1}\) :</p>
+<div class="key">\[Q_{AB}=\frac{2P_AV_A}{\gamma-1},\quad Q_{BC}=\frac{6\gamma P_AV_A}{\gamma-1}\]\[Q_{CD}=-\frac{6P_AV_A}{\gamma-1},\quad Q_{DA}=-\frac{2\gamma P_AV_A}{\gamma-1}\]</div>
+<p>9–10) \(Q_{\text{cycle}}=\dfrac{(4\gamma-4)P_AV_A}{\gamma-1}=4P_AV_A=-W_{\text{cycle}}\), donc \(\Delta U_{\text{cycle}}=0\) ✔.</p>
+<p>11–12) \(\Delta S_{AB}=\dfrac{P_AV_A\ln3}{T_A(\gamma-1)}\), \(\Delta S_{BC}=\dfrac{\gamma P_AV_A\ln3}{T_A(\gamma-1)}\), \(\Delta S_{CD}=-\Delta S_{AB}\) et \(\Delta S_{DA}=-\Delta S_{BC}\) (mêmes rapports de température, 3 et 1/3). Donc \(\Delta S_{\text{cycle}}=0\) ✔.</p>
+</div></details>
+<details><summary>Corrigé express : normale 2023/24 (17 pts), moteur à air, 1 kg</summary><div>
+<p>1) \(r=R/M=286{,}9\) J·kg⁻¹·K⁻¹, \(c_v=r/(\gamma-1)\approx717\) et \(c_p=\gamma c_v\approx1004\) J·kg⁻¹·K⁻¹.</p>
+<p>3) \(T_A=T_B=350\) K est la plus basse, et \(T_C=1400\) K la plus haute. Laplace CD (8 atm → 1 atm) : \(T_D=T_C\,8^{-0{,}4/1{,}4}\approx773\) K. Donc \(T_B&lt;T_D&lt;T_C\).</p>
+<p>4) Avec 1 atm = 1,013·10⁵ Pa : \(V_A\approx0{,}991\), \(V_B\approx0{,}124\), \(V_C\approx0{,}496\) et \(V_D\approx2{,}19\) m³.</p>
+<p>5) \(W_{AB}=+208{,}8\), \(W_{BC}=-301{,}2\), \(W_{CD}=-449{,}8\) et \(W_{DA}=+121{,}3\) kJ, d'où \(W_{\text{cycle}}\approx-420{,}9\) kJ.</p>
+<p>6) ΔU vaut 0, +753,1, −449,8 et −303,3 kJ. 7) Q vaut −208,8, <strong>+1054,3</strong> (BC : seule étape où le gaz reçoit de la chaleur), 0 et −424,6 kJ.</p>
+<p>8) ΔS vaut −0,597, +1,392, 0 et −0,795 kJ/K : la somme est nulle ✔. 9–10) \(\eta=420{,}9/1054{,}3\approx39{,}9\,\%\), contre \(\eta_C=1-350/1400=75\,\%\).</p>
+</div></details>
+</div>
+
+<div class="type" id="tB">
+<div class="thead"><h3>B. Machines dithermes : Carnot, moteur, pompe à chaleur</h3><span class="badge hot">3 sujets · 20 pts</span></div>
+<div class="chain"><span>schéma (sources, flèches, signes)</span><i>→</i><span>1er principe : W + Q₁ + Q₂ = 0</span><i>→</i><span>2e principe : Q₁/T₁ + Q₂/T₂ = 0 (≤ 0)</span><i>→</i><span>rendement ou efficacité</span><i>→</i><span>réversible ou pas ?</span></div>
+<div class="grid">
+<div class="card"><strong>Méthode</strong>
+<ol class="meth">
+<li>Dessine la machine entre une source chaude T₁ et une source froide T₂, avec des flèches pour W, Q₁ et Q₂. Signes : ce que le gaz reçoit est positif.</li>
+<li>Écris les deux principes sur un cycle : \(W+Q_1+Q_2=0\) et \(\dfrac{Q_1}{T_1}+\dfrac{Q_2}{T_2}\le0\) (avec = si réversible).</li>
+<li>Définis la performance comme « ce qu'on veut / ce qu'on paie » : moteur \(\eta=-W/Q_1\), pompe à chaleur \(e=-Q_1/W\), réfrigérateur \(e=Q_2/W\).</li>
+<li>Remplace en version réversible pour obtenir la formule de Carnot.</li>
+<li>Pour « est-ce réversible ? », calcule \(Q_1/T_1+Q_2/T_2\) : 0 si réversible, négatif si irréversible. Ou compare e avec \(e_{\text{rév}}\).</li>
+</ol></div>
+<div class="card"><strong>À savoir par cœur</strong>
+<div class="key">\[\eta_{\text{rév}}=1-\frac{T_2}{T_1}\]\[e_{\text{PAC}}=\frac{T_1}{T_1-T_2},\quad e_{\text{frigo}}=\frac{T_2}{T_1-T_2}\]</div>
+<div class="clair"><strong>Démonstration demandée deux fois</strong>« Irréversible &lt; réversible » : avec Clausius, \(Q_2/T_2\le-Q_1/T_1\). On l'injecte dans \(\eta=1+Q_2/Q_1\) et on obtient \(\eta\le1-T_2/T_1\).</div>
+</div>
+</div>
+<details><summary>Corrigé express : rattrapage 2023/24, Ex. 1 (12 pts), pompe à chaleur de Carnot (air)</summary><div>
+<p>T₁ = 293 K, T₂ = 240 K, m = 0,87 kg, \(V_A/V_B=1{,}5\).</p>
+<p>1) Pour une pompe à chaleur, le cycle est parcouru dans le sens <strong>anti-horaire</strong> en P(V) et en T(S) (récepteur, W &gt; 0). 2) Les deux adiabatiques relient les mêmes températures : \(T_1V_B^{\gamma-1}=T_2V_C^{\gamma-1}\) et \(T_1V_A^{\gamma-1}=T_2V_D^{\gamma-1}\). En divisant, \(V_D/V_C=V_A/V_B\).</p>
+<p>3–4) \(W_{AB}=mrT_1\ln1{,}5\approx+29\,653\) J, \(W_{BC}=mc_v(T_2-T_1)\approx-33\,072\) J, \(W_{CD}=-mrT_2\ln1{,}5\approx-24\,289\) J et \(W_{DA}=+33\,072\) J. Total : \(W_{\text{cycle}}\approx+5364\) J (reçu).</p>
+<p>6–7) \(Q_1=-\dfrac{T_1}{T_1-T_2}W\approx-29\,653\) J (cédé à la source chaude) et \(Q_2=\dfrac{T_2}{T_1-T_2}W\approx+24\,289\) J.</p>
+<p>8) \(e_{\text{rév}}=-Q_1/W=T_1/(T_1-T_2)\approx5{,}53\). 9) Avec Clausius, \(e_{\text{irr}}&lt;e_{\text{rév}}\).</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 2 (4 pts), la pompe à chaleur est-elle réversible ?</summary><div>
+<p>\(e_{\text{rév}}=\dfrac{T_C}{T_C-T_F}=\dfrac{300}{20}=15\). Ici \(e=\dfrac{-Q_C}{W}=\dfrac{7}{1}=7&lt;15\) : <strong>irréversible</strong>. Vérification par Clausius, avec \(Q_F=-W-Q_C=6\) kJ : \(\dfrac{-7000}{300}+\dfrac{6000}{280}\approx-1{,}90\) J/K &lt; 0 ✔.</p>
+</div></details>
+</div>
+
+<div class="type" id="tC">
+<div class="thead"><h3>C. Coefficients thermoélastiques et gaz réels</h3><span class="badge hot">4 sujets · 19 pts</span></div>
+<p>Un exercice court de dérivées partielles : établir une relation entre α, β et χ, ou retrouver une équation d'état à partir des coefficients, ou étudier le gaz de Van der Waals au point critique.</p>
+<div class="grid">
+<div class="card"><strong>Les outils</strong>
+<div class="key">\[\Big(\frac{\partial x}{\partial y}\Big)_z\Big(\frac{\partial y}{\partial z}\Big)_x\Big(\frac{\partial z}{\partial x}\Big)_y=-1\]\[\Rightarrow\quad\alpha=P\beta\chi\]</div>
+<p>Gaz parfait : \(\alpha_0=\beta_0=\dfrac1T\) (en K⁻¹) et \(\chi_0=\dfrac1P\) (en Pa⁻¹).</p>
+<p>Pour retrouver P(V, T) : \(\big(\tfrac{\partial P}{\partial V}\big)_T=-\dfrac{1}{V\chi}\) et \(\big(\tfrac{\partial P}{\partial T}\big)_V=\dfrac{\alpha}{\chi}\). On intègre la première, puis on dérive le résultat pour fixer la « constante » g(T).</p></div>
+<div class="card"><strong>Van der Waals</strong>
+<div class="key">\[\Big(P+\frac{n^2a}{V^2}\Big)(V-nb)=nRT\]</div>
+<p>Point critique : \(\big(\tfrac{\partial P}{\partial V}\big)_T=0\) et \(\big(\tfrac{\partial^2P}{\partial V^2}\big)_T=0\). On obtient \(V_c=3nb\), \(T_c=\dfrac{8a}{27bR}\), \(P_c=\dfrac{a}{27b^2}\) et \(Z_c=\dfrac38\).</p></div>
+</div>
+<details><summary>Corrigé express : rattrapage 2024/25, Ex. 1 et rattrapage 2023/24, Ex. 2</summary><div>
+<p><strong>2024/25.</strong> \(\big(\tfrac{\partial P}{\partial V}\big)_T=-\dfrac{1}{V\chi}=-\dfrac{nRT}{(V-nb)^2}\) et \(\big(\tfrac{\partial P}{\partial T}\big)_V=\dfrac\alpha\chi=\dfrac{nR}{V-nb}\). En intégrant la première, \(P=\dfrac{nRT}{V-nb}+g(T)\). La seconde impose \(g'(T)=0\), et la limite gaz parfait (V très grand, P → 0) donne g = 0 :</p>
+<div class="key">\[P=\frac{nRT}{V-nb}\]</div>
+<p><strong>2023/24.</strong> 1) \(\alpha=P\beta\chi\) (relation cyclique). 2) Pour le gaz parfait, \(\alpha_0=\beta_0=1/T\) et \(\chi_0=1/P\). 3) Pour \(V=\dfrac{nRT}{P}+nb\) : \(\alpha=\dfrac{nR}{PV}=\dfrac1T\Big(1-\dfrac{nb}{V}\Big)\) et \(\chi=\dfrac{nRT}{P^2V}=\dfrac1P\Big(1-\dfrac{nb}{V}\Big)\). Ce gaz est donc moins dilatable et moins compressible que le gaz parfait.</p>
+<p><strong>2025/26 (rattrapage).</strong> \(\dfrac{\chi\beta}{\alpha}=\dfrac1P\) découle de \(\alpha=P\beta\chi\). Comme dV est exacte, \(\dfrac{\partial^2V}{\partial P\partial T}=\dfrac{\partial^2V}{\partial T\partial P}\). En dérivant \(\alpha V\) par rapport à P et \(-\chi V\) par rapport à T, on obtient \(\big(\tfrac{\partial\alpha}{\partial P}\big)_T=-\big(\tfrac{\partial\chi}{\partial T}\big)_P\).</p>
+</div></details>
+<details><summary>Corrigé express : normale 2024/25, Ex. 2 (8 pts), Van der Waals</summary><div>
+<p>1) a s'exprime en Pa·m⁶·mol⁻² et b en m³·mol⁻¹. 2) \(P=\dfrac{nRT}{V-nb}-\dfrac{n^2a}{V^2}\), \(\big(\tfrac{\partial P}{\partial V}\big)_T=-\dfrac{nRT}{(V-nb)^2}+\dfrac{2n^2a}{V^3}\) et \(\big(\tfrac{\partial^2 P}{\partial V^2}\big)_T=\dfrac{2nRT}{(V-nb)^3}-\dfrac{6n^2a}{V^4}\).</p>
+<p>3a) On annule les deux dérivées. Leur quotient donne \(\dfrac{V-nb}{2}=\dfrac{V}{3}\), donc \(V_c=3nb\), puis \(T_c=\dfrac{8a}{27bR}\) et \(P_c=\dfrac{a}{27b^2}\). b) \(Z_c=\dfrac{P_cV_c}{nRT_c}=\dfrac38\neq1\) : au point critique, le gaz est loin d'être parfait.</p>
+<p>c) Par mole : \(b=\dfrac{RT_c}{8P_c}\) et \(a=\dfrac{27R^2T_c^2}{64P_c}\). d) On trouve \(a\approx0{,}138\) Pa·m⁶·mol⁻² et \(b\approx3{,}19\cdot10^{-5}\) m³·mol⁻¹. e) On remplace P, V et T par \(P_rP_c\), \(V_rV_c\) et \(T_rT_c\) pour obtenir \(\big(P_r+\tfrac{3}{V_r^2}\big)(3V_r-1)=8T_r\).</p>
+</div></details>
+</div>
+
+<div class="type" id="tD">
+<div class="thead"><h3>D. Questions de cours (QCM, vrai/faux)</h3><span class="badge">3 sujets · 9 pts</span></div>
+<details><summary>Toutes les réponses des QCM et vrai/faux tombés</summary><div>
+<p>• Un système fermé échange <strong>de l'énergie uniquement</strong>, pas de matière.<br>
+• Grandeur intensive : <strong>la température</strong> (le volume et la masse sont extensifs).<br>
+• Adiabatique veut dire <strong>sans échange de chaleur</strong>.<br>
+• Système isolé : <strong>ΔS ≥ 0</strong> (2e principe) et <strong>ΔU = 0</strong> (aucun échange, W = Q = 0).<br>
+• Cycle de Carnot : <strong>deux isothermes et deux adiabatiques</strong>.<br>
+• « En compression, le gaz cède du travail » : <strong>faux</strong>. \(W=-\int P\,dV>0\) quand dV &lt; 0 : le gaz <em>reçoit</em> du travail.<br>
+• « Une pompe à chaleur sert à fournir du travail » : <strong>faux</strong>. Elle reçoit du travail et fournit de la chaleur à la source chaude.<br>
+• Laplace : à partir de \(PV^\gamma=\text{cte}\) et PV = nRT, on obtient \(TV^{\gamma-1}=\text{cte}\) et \(P^{1-\gamma}T^\gamma=\text{cte}\).<br>
+• 1er principe, système fermé : \(\Delta U=W+Q\) (et \(dU=\delta W+\delta Q\)).</p>
+</div></details>
+</div>
+
+<div class="type" id="tE">
+<div class="thead"><h3>E. Deux chemins entre deux états</h3><span class="badge">1 sujet · 8 pts</span></div>
+<p>La même transformation A → B faite par deux chemins différents : W et Q changent, mais ΔU et ΔS restent les mêmes, car ce sont des fonctions d'état.</p>
+<details><summary>Corrigé express : normale 2024/25, Ex. 1</summary><div>
+<p>1–2) Exemples de fonctions d'état : U, S, H. Leur variation ne dépend que des états initial et final. 5) I est sur l'isobare \(P_A\) et l'isochore \(V_B\) : \(T_I=T_A\dfrac{V_B}{V_A}>T_A=T_B\) (détente, \(V_B>V_A\)).</p>
+<p>6) Chemin 1 (isotherme) : \(\Delta S_1=nR\ln\dfrac{V_B}{V_A}=\dfrac{P_AV_A}{T_A}\ln\dfrac{V_B}{V_A}\). Chemin 2 : \(nC_p\ln\dfrac{T_I}{T_A}+nC_v\ln\dfrac{T_B}{T_I}=(C_p-C_v)\,n\ln\dfrac{V_B}{V_A}\), c'est-à-dire la même chose ✔.</p>
+<p>7) \(S_B>S_A\). 9) Une transformation irréversible entre les mêmes états a le même ΔS, car S est une fonction d'état (seule l'entropie <em>créée</em> change).</p>
+</div></details>
+</div>
+
+<div class="type" id="tF">
+<div class="thead"><h3>F. Énergie libre, Maxwell, hydrostatique</h3><span class="badge">3 sujets · 7 pts</span></div>
+<details><summary>Corrigé express : normale 2025/26 Ex. 2, normale 2023/24 Q3–4, rattrapage 2023/24 Ex. 3</summary><div>
+<p>\(F=U-TS\) donne \(dF=-S\,dT-P\,dV\), donc \(P=-\big(\tfrac{\partial F}{\partial V}\big)_T\) et \(S=-\big(\tfrac{\partial F}{\partial T}\big)_V\). Égalité des dérivées croisées (Maxwell) : \(\big(\tfrac{\partial S}{\partial V}\big)_T=\big(\tfrac{\partial P}{\partial T}\big)_V\).</p>
+<p>Gaz parfait : \(F(T,V)=-nRT\ln V+f(T)\). Compression isotherme : \(\Delta F=nRT\ln\dfrac{V_1}{V_2}=W_{12}\). Le travail reçu est égal à la variation d'énergie libre.</p>
+<p>Clapeyron (changement d'état) : \(L_v=T\,(v_g-v_l)\,\dfrac{dP_s}{dT}\).</p>
+<p>Hydrostatique : \(dP=-\rho g\,dz\). Atmosphère isotherme, avec \(\rho=\dfrac{PM}{RT_0}\) : \(P(z)=P_0\,e^{-Mgz/(RT_0)}\).</p>
+</div></details>
+</div>
+</div>
+</section>
+
+<section id="reprises">
+<div class="wrap">
+<h2>Ce qui est repris d'un sujet à l'autre</h2>
+<p class="intro">Le dossier ne contient ni cours ni TD de thermo, donc on compare les sujets entre eux. Les mêmes exercices reviennent, presque mot pour mot. En rouge, les reprises les plus nettes.</p>
+<div class="map">
+<div class="mrow"><div class="same"><strong>Normale 2023/24</strong><small>isotherme → isobare → adiabatique → isobare</small></div><b>=</b><div class="same"><strong>Normale 2025/26</strong><small>isotherme → isobare → adiabatique : les 3 mêmes premières étapes</small></div></div>
+<div class="mrow"><div class="same"><strong>Rattrapage 2023/24 · Ex. 2</strong><small>montrer \(\alpha=\chi\beta P\)</small></div><b>=</b><div class="same"><strong>Rattrapage 2025/26 · Ex. 1</strong><small>montrer \(\chi\beta/\alpha=1/P\) : la même relation</small></div></div>
+<div class="mrow"><div><strong>Rattrapage 2023/24 · Ex. 1</strong><small>pompe à chaleur de Carnot, schéma, COP, irréversible</small></div><b>→</b><div><strong>Rattrapage 2025/26 · Ex. 2</strong><small>mêmes questions, plus un test de réversibilité</small></div></div>
+<div class="mrow"><div><strong>Rattrapage 2023/24 · Ex. 2</strong><small>gaz \(P(V-nb)=nRT\)</small></div><b>→</b><div><strong>Rattrapage 2024/25 · Ex. 1</strong><small>le même gaz, mais à reconstruire à partir de α et χ</small></div></div>
+<div class="mrow"><div><strong>Normale 2024/25 · cours</strong><small>moteur de Carnot, η irréversible &lt; η réversible</small></div><b>→</b><div><strong>Rattrapage 2023/24 · Q9</strong><small>la même preuve pour une pompe à chaleur</small></div></div>
+<div class="mrow"><div><strong>Normale 2023/24 · cours Q3</strong><small>dF, relation de Maxwell</small></div><b>→</b><div><strong>Normale 2025/26 · Ex. 2</strong><small>énergie libre, \(P=-(\partial F/\partial V)_T\)</small></div></div>
+</div>
+<div class="clair"><strong>Pas encore tombés, mais dans la même logique (candidats)</strong>
+Cycle de Carnot <em>moteur</em> calculé sur un gaz (seule la version pompe à chaleur est tombée).<br>
+Cycle d'Otto ou de Beau de Rochas (2 adiabatiques + 2 isochores) : un cousin direct du Diesel.<br>
+Réfrigérateur et son efficacité \(T_2/(T_1-T_2)\).<br>
+Enthalpie libre G = H − TS et les autres relations de Maxwell.<br>
+Détente de Joule (gaz parfait, ΔU = 0).</div>
+</div>
+</section>
+
+<section id="prono" class="alt">
+<div class="wrap">
+<h2>Pronostic pour le prochain examen</h2>
+<p class="intro">Une tendance tirée de 6 sujets, pas une certitude. La structure a toutefois très peu changé en trois ans.</p>
+<div class="exam">
+<h3>Examen probable · 1h30 · 20 points</h3>
+<div class="ex"><b class="p">2–4</b><div><strong>Questions de cours :</strong> QCM ou vrai/faux (système, intensif, adiabatique, signe de W, Carnot, ΔS d'un système isolé, Laplace).<br><small>Probable : 3 sujets sur 6, dont la dernière normale.</small></div></div>
+<div class="ex"><b class="p">2–8</b><div><strong>Petit exercice de « formules » :</strong> α, β, χ, gaz réel, une machine de Carnot ou l'énergie libre.<br><small>Probable : 6 sujets sur 6 en ont un.</small></div></div>
+<div class="ex"><b class="p">12–17</b><div><strong>Le cycle :</strong> 3 ou 4 transformations de gaz parfait, en P(V) et en T(S), avec W, Q, ΔU, ΔS et le rendement comparé à Carnot.<br><small>Très probable : 4 sujets sur 6, et les 2 autres ont un équivalent.</small></div></div>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="wrap">
+<h2>Plan de révision, dans l'ordre</h2>
+<p class="intro">Coche au fur et à mesure ; tes cases restent cochées sur cet appareil. Fais chaque exercice <strong>sans regarder</strong>, puis compare avec le corrigé.</p>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+<p id="ptxt" style="font-weight:700"></p>
+<ul class="plan" id="plist">
+<li><label><input type="checkbox"><span class="txt">Apprendre le tableau des 4 transformations (W, Q, ΔU, ΔS) et leur forme en P(V) et T(S).</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Refaire la normale 2025/26, Ex. 1 (isotherme, isobare, adiabatique) en entier.</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Refaire le rattrapage 2025/26, Ex. 3 (cycle rectangle) en littéral, en fonction de P_A, V_A et γ.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Refaire le rattrapage 2024/25, Ex. 2 (cycle Diesel, Laplace dans les deux sens).</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Refaire la normale 2023/24 (air, 1 kg, valeurs en kJ) : c'est le plus long, chronomètre-toi.</span><span class="tm">1 h 15</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Machines : schéma, les deux principes sur un cycle, η et e de Carnot, preuve « irréversible &lt; réversible ».</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Rattrapage 2023/24, Ex. 1 (pompe à chaleur de Carnot) et rattrapage 2025/26, Ex. 2.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Coefficients α, β, χ : relation cyclique, gaz parfait, reconstruire P(V, T).</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Van der Waals : point critique, Z_c = 3/8, variables réduites.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">En dernier : énergie libre, Maxwell, Clapeyron, hydrostatique, et toutes les réponses de QCM.</span><span class="tm">30 min</span></label></li>
+</ul>
+<button type="button" id="reset">Tout décocher</button>
+</div>
+</section>
+
+<section id="pieges" class="alt">
+<div class="wrap">
+<h2>Pièges fréquents</h2>
+<ul class="err">
+<li><strong>Signe du travail :</strong> \(W=-\int P\,dV\). Compression : W &gt; 0 (le gaz reçoit). Détente : W &lt; 0.</li>
+<li><strong>Unités :</strong> les volumes en m³ (1 L = 10⁻³ m³), les pressions en Pa (1 atm = 1,013·10⁵ Pa), les températures en kelvins.</li>
+<li><strong>Massique ou molaire :</strong> \(c_p-c_v=R/M\) est par kilogramme (avec m), et \(C_p-C_v=R\) par mole (avec n). Ne mélange pas les deux.</li>
+<li><strong>Rendement :</strong> au dénominateur, uniquement la chaleur <em>reçue</em> (Q &gt; 0), pas la somme de tous les Q.</li>
+<li><strong>Adiabatique ≠ isotherme :</strong> Q = 0 ne veut pas dire que T est constante ; dans une détente adiabatique, T baisse.</li>
+<li><strong>Isochore ou isobare en T(S) :</strong> les deux sont des exponentielles, mais l'isochore est plus raide (pente T/c_v &gt; T/c_p).</li>
+<li><strong>Sens du cycle :</strong> horaire = moteur (W &lt; 0) ; anti-horaire = récepteur (pompe à chaleur, réfrigérateur).</li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Sources : six sujets de Thermodynamique 1 de la Faculté des Sciences de Rabat (filières MIP puis MI), tirés du fichier « Les examens S1 » : normales et rattrapages de 2023/24, 2024/25 et 2025/26. L'en-tête de la normale 2025/26 indique « Automne 2024 » ; elle est classée ici selon l'année universitaire écrite sur le sujet. Les corrigés express ont été rédigés pour cette fiche ; en cas de doute, vérifie-les avec ton enseignant. Fiche de cours associée : <a href="https://claude.ai/artifact/Tc3uXHeqGicB17LFohseyV">« Thermodynamique 1, version facile »</a>.</div></footer>
+
+<script>
+window.PAGE={key:'plan-thermo1',unit:'points',unitShort:'pts',levels:[6,12],topFreq:5,
+papers:["Normale 2023/24","Rattrapage 2023/24","Normale 2024/25","Rattrapage 2024/25","Normale 2025/26","Rattrapage 2025/26"],
+rows:[
+ ["A. Cycle de gaz parfait","#tA",[17,0,0,12,14,14]],
+ ["B. Machines : Carnot, pompe à chaleur","#tB",[0,12,4,0,0,4]],
+ ["C. Coefficients α, β, χ et gaz réels","#tC",[0,5,8,4,0,2]],
+ ["D. Questions de cours (QCM, vrai/faux)","#tD",[3,0,0,4,2,0]],
+ ["E. Deux chemins entre deux états","#tE",[0,0,8,0,0,0]],
+ ["F. Énergie libre, Maxwell, hydrostatique","#tF",[0,3,0,0,4,0]]],
+freq:[
+ ["Tracer le cycle dans le diagramme entropique T(S)",6],
+ ["Rendement ou efficacité (et comparaison avec Carnot)",6],
+ ["Équation d'état et valeurs P, V, T aux sommets",6],
+ ["Tracer le cycle (ou les chemins) en Clapeyron P(V)",5],
+ ["Travail et chaleur de chaque transformation",5],
+ ["Variations d'entropie, ΔS du cycle = 0",5],
+ ["Loi de Laplace pour une adiabatique réversible",4],
+ ["Coefficients thermoélastiques α, β, χ",3],
+ ["Gaz réel (Van der Waals ou P(V − nb) = nRT)",3],
+ ["Schéma de principe d'une machine thermique",3],
+ ["QCM ou vrai/faux de cours",3],
+ ["Énergie libre F et relation de Maxwell",2],
+ ["Point critique, chaleur latente, hydrostatique",1]]};
+</script>
+<script>
+(function(){
+const P=window.PAGE;
+const mat=document.getElementById('mat');
+if(mat){const max=Math.max(...P.rows.map(r=>r[2].reduce((a,b)=>a+b,0)));
+P.rows.forEach(([name,href,v])=>{const tot=v.reduce((a,b)=>a+b,0);const tr=document.createElement('tr');
+ let h=`<td class="n"><a href="${href}">${name}</a></td>`;
+ v.forEach((x,i)=>{if(!x){h+=`<td class="c z" title="${P.papers[i]} : absent">—</td>`;return}
+  const l=x>=P.levels[1]?'l3':x>=P.levels[0]?'l2':'l1';
+  h+=`<td class="c ${l}" title="${P.papers[i]} : ${name}, ${x} ${P.unit}">${x}</td>`});
+ h+=`<td class="t"><div class="tb"><i style="width:${tot/max*100}px"></i><span>${tot} ${P.unitShort}</span></div></td>`;
+ tr.innerHTML=h;mat.appendChild(tr)});}
+const fr=document.getElementById('freq');const N=P.papers.length;
+if(fr)P.freq.forEach(([t,n])=>{const d=document.createElement('div');d.className='fr'+(n>=P.topFreq?' top':'');
+ d.innerHTML=`<span>${t}</span><span class="dots" role="img" aria-label="${n} sujets sur ${N}" title="${n} sujets sur ${N}">${Array.from({length:N},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<b>${n}/${N}</b></span>`;fr.appendChild(d)});
+const boxes=[...document.querySelectorAll('#plist input')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem(P.key)||'[]')}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',upd)});
+function upd(){const s=boxes.map(b=>b.checked);try{localStorage.setItem(P.key,JSON.stringify(s))}catch(e){}
+ const n=s.filter(Boolean).length;document.getElementById('pbar').style.width=(n/boxes.length*100)+'%';
+ document.getElementById('ptxt').textContent=`${n} étape${n>1?'s':''} sur ${boxes.length} terminée${n>1?'s':''}`}
+const r=document.getElementById('reset');if(r)r.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
+upd();})();
+
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.dispatchEvent(new Event('katex-ready'))"></script>
+</body>
+</html>

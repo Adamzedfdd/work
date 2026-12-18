@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse 1 : ce qui tombe à l'examen</title>
+<meta name="claude:search" content="Analyse en français des examens d'Analyse 1 (Université Mohammed V, Faculté des Sciences de Rabat, filières MIP et MI : contrôle final et rattrapage automne 2024, contrôle et rattrapage 2025/26) : thèmes qui reviennent, exercices-types (borne supérieure et inférieure, partie entière, densité dans R, suites récurrentes, sous-suites, Bolzano-Weierstrass, Cesàro, bijection et dérivée de la réciproque, théorème des valeurs intermédiaires, Rolle, accroissements finis, Darboux, continuité et dérivabilité), corrigés express, pronostic et plan de révision. Aussi appelée annales, sujets d'examen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--hero:#123f7a;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#121a2a,#e4ebf7);--mut:light-dark(#4a5874,#a6b3cc);--blue:light-dark(#1d4fa3,#8db8ff);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#eef3fb,#111b2b);--line:light-dark(#cfdcef,#26364f);--card:light-dark(#ffffff,#0f1828);--ok:light-dark(#d6e4fb,#1d3357);--h1:light-dark(#dbe6f8,#1c2c47);--h2:light-dark(#8fb0e6,#3b5f99);--h3:light-dark(#1d4fa3,#8db8ff);--h3t:light-dark(#ffffff,#0b1220);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:var(--hero);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:rgba(255,255,255,.88);max-width:44em}
+.hero .lead{font-size:19px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;align-items:end}
+.stair div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.stair b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c}
+.stair span{font-size:15px;color:rgba(255,255,255,.9)}
+.stair div:nth-child(1){min-height:120px}.stair div:nth-child(2){min-height:150px}.stair div:nth-child(3){min-height:180px}.stair div:nth-child(4){min-height:210px}
+.stair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stair2 div{background:rgba(255,228,92,.12);border:1px solid rgba(255,228,92,.4);border-radius:12px;padding:10px 14px}
+.stair2 b{color:#ffe45c;font-family:Archivo,sans-serif}
+.stair2 span{color:rgba(255,255,255,.9);font-size:15px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+figure{margin:12px 0}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+/* explorateur Z/nZ */
+.zctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+.zctl label{font-weight:700}
+input[type=range]{width:min(280px,100%);accent-color:var(--blue);height:44px}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}
+#zgrid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Source Sans 3",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zgrid button small{font-size:12px;font-weight:700;color:var(--mut)}
+#zgrid button.inv{background:var(--ok)}
+#zgrid button.dz{border-color:var(--red)}
+#zgrid button.dz small{color:var(--red)}
+#zgrid button.sg{outline:3px solid var(--blue);outline-offset:-6px}
+#zgrid button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+#zgrid button[aria-pressed=true] small{color:var(--bg)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut)}
+.zleg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+#zinfo{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:700px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.stair div{min-height:0!important}.stair2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:rgba(255,255,255,.9);font-size:16px}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+.tbl{overflow-x:auto;margin:18px 0}
+.tbl table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;font-size:16px}
+.tbl th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+.tbl th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tbl td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+.mrow .same{border:2px solid var(--red)}
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}/* additions v3 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.io{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.io label{font-weight:700}
+.io input[type=number],.io select{font:600 17px "Source Sans 3",sans-serif;min-height:44px;width:7.5em;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.io select{width:auto}
+.out{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px;margin:10px 0;overflow-x:auto}
+.out table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.out td,.out th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.vals b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+.vals span{font-size:14px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+svg .ax{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg .cv{stroke:var(--blue);stroke-width:3;fill:none}
+svg .cv2{stroke:var(--red);stroke-width:2.5;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ar{fill:var(--blue)}
+svg .dot{fill:var(--red)}
+svg .area{fill:var(--blue);opacity:.14}
+svg text.s{font-size:13px;fill:var(--mut)}
+.note{font-size:15px;color:var(--mut)}
+.tw,.tbl,.key,.out,.katex-display{position:relative}
+
+
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<h1>Analyse 1 : ce qui tombe vraiment à l'examen</h1>
+<p class="lead">Analyse des 4 sujets disponibles (contrôle final et rattrapage de l'automne 2024, contrôle et rattrapage 2025/26). Les sujets suivent un plan fixe : un exercice sur ℝ, une suite, une fonction à inverser et un grand théorème (Rolle, accroissements finis).</p>
+<div class="stats">
+<div class="stat"><b>4 sujets</b><span>60 questions au total, 1h30 chacun. Les sujets de 2024 n'ont pas de barème, donc on compte les questions.</span></div>
+<div class="stat"><b>4 / 4</b><span>sujets demandent de montrer qu'une fonction est une bijection, et d'utiliser Rolle ou les accroissements finis.</span></div>
+<div class="stat"><b>19</b><span>questions sur 60 portent sur ℝ : borne sup et inf, partie entière, densité. C'est toujours l'exercice 1.</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#verdict">Verdict</a><a href="#carte">Carte des sujets</a><a href="#questions">Questions fréquentes</a><a href="#types">Les exercices-types</a><a href="#reprises">Reprises</a><a href="#prono">Pronostic</a><a href="#plan">Plan de révision</a><a href="#pieges">Pièges</a>
+</div></nav>
+
+<main>
+<section id="verdict">
+<div class="wrap">
+<h2>Le verdict en 30 secondes</h2>
+<ol class="rules">
+<li><strong>L'exercice 1 porte toujours sur ℝ :</strong> borne supérieure et inférieure d'un ensemble défini par une formule, une identité sur la partie entière, ou la densité d'un ensemble. Ce sont des démonstrations courtes, mais il faut la bonne rédaction (caractérisation avec ε, Archimède).</li>
+<li><strong>Il y a toujours une fonction à inverser :</strong> montrer qu'elle est une bijection d'un intervalle sur un intervalle J à déterminer (continue + strictement monotone), puis calculer \((f^{-1})'(y_0)=1/f'(x_0)\).</li>
+<li><strong>Rolle ou les accroissements finis tombent à chaque fois :</strong> encadrer \(\ln(x+1)-\ln x\), encadrer \(\tan x\), trouver un point où g′ s'annule, ou démontrer le théorème de Darboux.</li>
+<li><strong>Une suite apparaît dans 3 sujets sur 4 :</strong> une suite récurrente \(u_{n+1}=f(u_n)\) (monotonie, limite), des sous-suites (Bolzano-Weierstrass) ou une moyenne de Cesàro.</li>
+<li><strong>Les preuves de cours sont demandées telles quelles :</strong> \(\inf A=-\sup(-A)\), \(B\subset A\Rightarrow\sup B\le\sup A\), Bolzano-Weierstrass, Darboux.</li>
+</ol>
+<p>Le cours lui-même est réexpliqué dans la fiche <a href="https://claude.ai/artifact/A5VcHQMRrfyxMd78KZhv6E">« Analyse 1, version facile »</a>.</p>
+</div>
+</section>
+
+<section id="carte" class="alt">
+<div class="wrap">
+<h2>Carte des sujets : combien de questions par thème</h2>
+<p class="intro">Chaque ligne est un thème, chaque colonne un sujet. Le nombre compte les questions (a, b, 1, 2…) sur ce thème. Plus la case est foncée, plus le thème pèse dans le sujet.</p>
+<div class="tbl">
+<table>
+<thead><tr><th scope="col">Thème</th><th scope="col">Contrôle final<small>automne 2024</small></th><th scope="col">Rattrapage<small>automne 2024</small></th><th scope="col">Contrôle<small>2025/26</small></th><th scope="col">Rattrapage<small>2025/26</small></th><th scope="col">Total sur 60</th></tr></thead>
+<tbody id="mat"></tbody>
+</table>
+</div>
+<div class="scale"><span>Questions :</span><i style="background:var(--h1)"></i>1 à 2<i style="background:var(--h2)"></i>3 à 4<i style="background:var(--h3)"></i>5 ou plus<span>· une case pointillée signifie que le thème n'est pas dans ce sujet.</span></div>
+<div class="clair"><strong>Ce que la carte montre</strong>Trois thèmes sont présents dans presque chaque sujet : ℝ (sup, inf, partie entière, densité), les fonctions à inverser et Rolle ou les accroissements finis. Les suites sont présentes 3 fois sur 4. Ces quatre thèmes représentent 56 questions sur 60.</div>
+</div>
+</section>
+
+<section id="questions">
+<div class="wrap">
+<h2>Les questions qui reviennent</h2>
+<p class="intro">Dans combien des 4 sujets chaque question apparaît. Un rond plein = un sujet.</p>
+<div class="freq" id="freq"></div>
+</div>
+</section>
+
+<section id="types" class="alt">
+<div class="wrap">
+<h2>Les exercices-types</h2>
+<p class="intro">Pour chaque thème : la méthode, puis un corrigé express des vrais sujets. Le fichier d'examens ne contient pas de corrigés : ceux-ci ont été rédigés pour cette fiche, et les limites et dérivées ont été vérifiées par le calcul. Cherche l'exercice seul avant d'ouvrir le corrigé.</p>
+
+<div class="type" id="tA">
+<div class="thead"><h3>A. ℝ : borne sup et inf, partie entière, densité</h3><span class="badge hot">4 sujets · 19 questions</span><span class="badge warm">toujours l'exercice 1</span></div>
+<div class="grid">
+<div class="card"><strong>Méthode : trouver sup et inf d'un ensemble</strong>
+<ol class="meth">
+<li>Calcule quelques éléments pour deviner les bornes (essaie des valeurs extrêmes des paramètres).</li>
+<li>Montre que ce sont un majorant et un minorant (souvent en réécrivant, par exemple \(\frac{p-\sqrt q}{p+\sqrt q}=1-\frac{2\sqrt q}{p+\sqrt q}\)).</li>
+<li>Montre que c'est le <em>plus petit</em> majorant : trouve une suite d'éléments qui tend vers lui (caractérisation séquentielle).</li>
+<li>Conclus pour le max ou le min : la borne est-elle atteinte par un élément de l'ensemble ?</li>
+</ol></div>
+<div class="card"><strong>À savoir par cœur</strong>
+<div class="key">\[E(x)\le x&lt;E(x)+1\]\[x-1&lt;E(x)\le x\]</div>
+<p><strong>Densité</strong> : D est dense dans ℝ si entre deux réels a &lt; b il y a toujours un élément de D. Méthode : on choisit un « pas » plus petit que b − a (Archimède), puis on prend \(n=E(a/\text{pas})+1\).</p>
+<p><strong>Caractérisation</strong> : M = sup A ⇔ M majore A et, pour tout ε &gt; 0, il existe a ∈ A avec a &gt; M − ε.</p></div>
+</div>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 1 (6 pts)</summary><div>
+<p>1) \(0&lt;\dfrac{n}{n+m}&lt;1\) : A est bornée. Avec n = 1, \(\dfrac{1}{1+m}\to0\) quand m → ∞, donc inf A = 0. Avec m = 1, \(\dfrac{n}{n+1}\to1\), donc sup A = 1. Ni 0 ni 1 ne sont atteints : <strong>pas de min ni de max</strong>.</p>
+<p>2) Soit k = E(x). Si k = 2p : \(\frac x2\in[p,p+\frac12[\) et \(\frac{x+1}2\in[p+\frac12,p+1[\), donc la somme vaut p + p = 2p = k. Si k = 2p + 1 : on trouve de même p + (p + 1) = k. ✔</p>
+<p>3) Soit a &lt; b. On prend m avec \(10^{-m}&lt;b-a\), puis \(n=E(10^ma)+1\). Alors \(a&lt;\dfrac{n}{10^m}\le a+10^{-m}&lt;b\) : l'ensemble des décimaux est dense.</p>
+</div></details>
+<details><summary>Corrigé express : contrôle 2025/26, Ex. 1 Q1 et Ex. 2 (densité de ℤ[√2])</summary><div>
+<p><strong>inf A = −sup(−A).</strong> A est minorée, donc −A est majorée, et s = sup(−A) existe. Pour x ∈ A, −x ≤ s, donc x ≥ −s : −s minore A. Si m minore A, alors −m majore −A, donc s ≤ −m, c'est-à-dire m ≤ −s. Donc −s est le plus grand minorant.</p>
+<p><strong>Ex. 2.</strong> 1) Par le binôme, \((1+\sqrt2)^n\ge1+n\sqrt2\ge n\sqrt2\). 2-i) \(n_0>\dfrac{1}{\sqrt2(b-a)}\), donc \((\sqrt2-1)^{n_0}=\dfrac{1}{(1+\sqrt2)^{n_0}}\le\dfrac{1}{n_0\sqrt2}&lt;b-a\). 2-ii) Avec \(q=(\sqrt2-1)^{n_0}\) : \(m_0-1\le a/q&lt;m_0\), donc \(a&lt;m_0q\le a+q&lt;b\). 3) \(m_0q\in\mathbb Z[\sqrt2]\), car \(\sqrt2-1\in\mathbb Z[\sqrt2]\) et l'ensemble est stable par produit. Donc ℤ[√2] rencontre tout intervalle : il est dense.</p>
+</div></details>
+<details><summary>Corrigé express : contrôle final automne 2024, Ex. 1</summary><div>
+<p>I) A est majorée par sup A, et B ⊂ A, donc B (non vide) est majorée : sup B existe. Comme sup A majore B, on a sup B ≤ sup A (sup B est le <em>plus petit</em> majorant de B).</p>
+<p>II) \(\dfrac{p-\sqrt q}{p+\sqrt q}=1-\dfrac{2\sqrt q}{p+\sqrt q}\in[-1,1[\). Avec p = 0, on obtient −1 : <strong>m = −1 = min E</strong>. Avec q = 1, on obtient F ⊂ E, et \(\dfrac{p-1}{p+1}\to1\), donc sup F = 1. Comme E est majoré par 1, <strong>sup E = 1</strong>, non atteint.</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage automne 2024, Ex. 1 (partie entière)</summary><div>
+<p>f(0) = 0, f(1) = 0 + 0 + 1 − 1 = 0, f(2) = 1 + 0 + 1 − 2 = 0 et f(3) = 1 + 1 + 1 − 3 = 0. Comme E(x + k) = E(x) + k pour k entier : \(f(n+4)=(E(\tfrac n2)+2)+(E(\tfrac{n+1}4)+1)+(E(\tfrac{n+3}4)+1)-n-4=f(n)\). f est donc 4-périodique et nulle sur {0, 1, 2, 3}, donc nulle sur ℤ.</p>
+</div></details>
+</div>
+
+<div class="type" id="tC">
+<div class="thead"><h3>B. Fonction : bijection, réciproque et sa dérivée</h3><span class="badge hot">4 sujets · 17 questions</span></div>
+<div class="chain"><span>dérivée et signe</span><i>→</i><span>strictement monotone + continue</span><i>→</i><span>limites aux bornes</span><i>→</i><span>bijection sur J</span><i>→</i><span>x₀ tel que f(x₀) = y₀</span><i>→</i><span>\((f^{-1})'(y_0)=\frac{1}{f'(x_0)}\)</span></div>
+<div class="grid">
+<div class="card"><strong>Méthode</strong>
+<ol class="meth">
+<li>f continue et strictement monotone sur l'intervalle I ⇒ f est une bijection de I sur J = f(I), un intervalle dont les bornes sont les limites de f aux bornes de I.</li>
+<li>Si f est dérivable et \(f'(x_0)\neq0\), alors \(f^{-1}\) est dérivable en \(y_0=f(x_0)\), et \((f^{-1})'(y_0)=\dfrac{1}{f'(x_0)}\).</li>
+<li>Pour trouver x₀, on <em>devine</em> une valeur simple : f(1), f(e²)…</li>
+<li>Pour le signe de f′, on étudie souvent une fonction auxiliaire g : sa dérivée, sa limite, puis son signe.</li>
+</ol></div>
+<div class="card"><strong>La tangente à la courbe de \(f^{-1}\)</strong>
+<div class="key">\[y=f^{-1}(y_0)+(f^{-1})'(y_0)\,(x-y_0)\]</div>
+<p>« Nombre de solutions de f(x) = t » : on lit le tableau de variations, en comptant combien de fois la courbe croise la droite horizontale y = t.</p></div>
+</div>
+<details><summary>Corrigé express : contrôle 2025/26, Ex. 4 : \(f(x)=(1+\frac1x)^x\)</summary><div>
+<p>1) \(x\ln(1+\frac1x)\to0\) quand x → 0⁺ (croissances comparées), donc f → 1. Quand x → +∞, \(x\ln(1+\frac1x)\to1\), donc f → e.</p>
+<p>2–3) \(f'=g\,f\) avec \(g(x)=\ln(1+\frac1x)-\frac1{x+1}\). \(g'(x)=-\dfrac{1}{x(x+1)^2}&lt;0\) : g décroît vers 0 en +∞, donc g &gt; 0, donc f est strictement croissante.</p>
+<p>4) f est une bijection de ]0, +∞[ sur <strong>J = ]1, e[</strong>. 5) f(1) = 2 et \(f'(1)=2(\ln2-\tfrac12)=2\ln2-1\neq0\), donc \((f^{-1})'(2)=\dfrac{1}{2\ln2-1}\).</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 2 : \(f_n(x)=x-n-\frac{x}{2(1+x^2)}\)</summary><div>
+<p>1) \(f_n'(x)=1-\dfrac{1-x^2}{2(1+x^2)^2}\), et \(f_n'(x)-\tfrac12=\dfrac{x^2(x^2+3)}{2(1+x^2)^2}\ge0\).</p>
+<p>2–3) f<sub>n</sub> est continue, strictement croissante, et tend vers ±∞ en ±∞ : c'est une bijection de ℝ sur <strong>J = ℝ</strong>. Comme 0 ∈ J, il existe un unique x<sub>n</sub> avec f<sub>n</sub>(x<sub>n</sub>) = 0.</p>
+<p>4–5) \(f_n(n)=-\dfrac{n}{2(1+n^2)}&lt;0=f_n(x_n)\), et f<sub>n</sub> est croissante, donc n &lt; x<sub>n</sub> et \(x_n\to+\infty\).</p>
+<p>6) \((f_n^{-1})'(0)=\dfrac{1}{f_n'(x_n)}=\dfrac{1}{1-\frac{1-x_n^2}{2(1+x_n^2)^2}}\).</p>
+</div></details>
+<details><summary>Corrigé express : contrôle final automne 2024, Ex. 3 : \(f(x)=\frac{\ln x}{x}\)</summary><div>
+<p>\(f'(x)=\dfrac{1-\ln x}{x^2}&lt;0\) sur ]e, +∞[, f(e) = 1/e et f → 0 en +∞. g est donc une bijection de [e, +∞[ sur <strong>J = ]0, 1/e]</strong>.</p>
+<p>\(g(e^2)=2e^{-2}\) et \(g'(e^2)=-e^{-4}\), donc \((g^{-1})'(2e^{-2})=-e^4\), et la tangente est \(y=e^2-e^4(x-2e^{-2})\).</p>
+<p>f croît de −∞ à 1/e sur ]0, e], puis décroît vers 0. Nombre de solutions de f(x) = t : <strong>1</strong> si t ≤ 0, <strong>2</strong> si 0 &lt; t &lt; 1/e, <strong>1</strong> si t = 1/e, <strong>0</strong> si t &gt; 1/e.</p>
+</div></details>
+</div>
+
+<div class="type" id="tB">
+<div class="thead"><h3>C. Suites : récurrentes, sous-suites, Cesàro</h3><span class="badge hot">3 sujets · 11 questions</span></div>
+<div class="grid">
+<div class="card"><strong>Méthode pour \(u_{n+1}=f(u_n)\)</strong>
+<ol class="meth">
+<li>Trouve un intervalle I stable (f(I) ⊂ I) qui contient u₀ : alors tous les u<sub>n</sub> sont dans I (récurrence).</li>
+<li>Monotonie : étudie le signe de f(x) − x sur I. S'il est toujours négatif, la suite décroît.</li>
+<li>Monotone et bornée ⇒ convergente.</li>
+<li>La limite ℓ vérifie f(ℓ) = ℓ (f continue) : résous cette équation dans I.</li>
+</ol></div>
+<div class="card"><strong>À savoir par cœur</strong>
+<p><strong>Bolzano-Weierstrass</strong> : toute suite bornée a une sous-suite convergente.</p>
+<p><strong>Cesàro</strong> : si \(w_n\to\alpha\), alors \(\dfrac{w_1+\dots+w_n}{n}\to\alpha\).</p>
+<p><strong>Télescopage</strong> : \(\sum_{k=1}^n(a_k-a_{k-1})=a_n-a_0\). Combiné avec Cesàro, il donne des équivalents comme \(nu_n\to1\).</p></div>
+</div>
+<details><summary>Corrigé express : contrôle 2025/26, Ex. 3 : \(u_n=u_{n-1}-u_{n-1}^2\)</summary><div>
+<p>1) h(x) = x − x² est strictement croissante sur [0, 1/2] et envoie ]0, 1/2[ dans ]0, 1/4[. Par récurrence, \(0&lt;u_n\), et \(u_n=u_{n-1}(1-u_{n-1})&lt;u_{n-1}&lt;\tfrac12\).</p>
+<p>2) La suite est décroissante et minorée par 0 : elle converge vers ℓ, avec ℓ = ℓ − ℓ², donc <strong>ℓ = 0</strong>.</p>
+<p>3a) \(w_n=\dfrac{1}{u_{n-1}(1-u_{n-1})}-\dfrac1{u_{n-1}}=\dfrac{1}{1-u_{n-1}}\to1\), donc <strong>α = 1</strong>. 3b) C'est Cesàro (on le redémontre avec ε : on coupe la somme en deux à un rang N).</p>
+<p>4) La somme télescope : \(\dfrac{w_1+\dots+w_n}{n}=\dfrac{1}{n}\Big(\dfrac1{u_n}-\dfrac1{u_0}\Big)\to1\), donc \(\dfrac{1}{nu_n}\to1\) et <strong>\(nu_n\to1\)</strong>.</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage automne 2024, Ex. 2 : \(f(x)=\frac{x}{1+e^{-x}}\)</summary><div>
+<p>a) \(f'(x)=\dfrac{1+e^{-x}+xe^{-x}}{(1+e^{-x})^2}>0\) : f est une bijection de [0, 1] sur \(\big[0,\tfrac{e}{e+1}\big]\).</p>
+<p>b) \(f(x)-x=-\dfrac{xe^{-x}}{1+e^{-x}}\le0\) : la suite est décroissante (et reste dans [0, 1]). c–d) Elle est minorée par 0, donc converge vers ℓ avec f(ℓ) = ℓ, d'où <strong>ℓ = 0</strong>.</p>
+</div></details>
+<details><summary>Corrigé express : contrôle final automne 2024, Ex. 2 (sous-suites)</summary><div>
+<p>1) « u<sub>n</sub> ne tend pas vers +∞ » s'écrit : il existe M tel que, pour tout N, il existe n ≥ N avec u<sub>n</sub> ≤ M. On construit \(n_0&lt;n_1&lt;\dots\) avec \(0&lt;u_{n_k}\le M\) : c'est une sous-suite bornée.</p>
+<p>2) Bolzano-Weierstrass : elle a elle-même une sous-suite convergente. 3) À valeurs dans ℕ*, cette sous-suite bornée prend un nombre fini de valeurs (1, …, M). Une valeur est donc prise une infinité de fois : la sous-suite correspondante est stationnaire.</p>
+</div></details>
+</div>
+
+<div class="type" id="tD">
+<div class="thead"><h3>D. Rolle, accroissements finis, Darboux</h3><span class="badge hot">4 sujets · 9 questions</span></div>
+<div class="grid">
+<div class="card"><strong>Les deux théorèmes</strong>
+<p><strong>Rolle</strong> : f continue sur [a, b], dérivable sur ]a, b[, f(a) = f(b) ⇒ ∃ c ∈ ]a, b[, f′(c) = 0.</p>
+<div class="key"><p><strong>Accroissements finis (TAF)</strong> : mêmes hypothèses, sans f(a) = f(b) :</p>\[\exists c\in\,]a,b[,\quad f(b)-f(a)=f'(c)\,(b-a)\]</div></div>
+<div class="card"><strong>Méthode pour un encadrement</strong>
+<p>Pour encadrer f(b) − f(a) : applique le TAF, puis encadre f′(c) en utilisant a &lt; c &lt; b et la monotonie de f′.</p>
+<p>Exemples tombés : ln sur [x, x + 1] donne \(\frac1{x+1}&lt;\ln(x+1)-\ln x&lt;\frac1x\). tan sur [0, x] donne \(x&lt;\tan x&lt;\frac{x}{\cos^2x}\).</p></div>
+</div>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 3 (théorème de Darboux)</summary><div>
+<p>1) \(\lim_{x\to a}g(x)=f'(a)=g(a)\) : g est continue en a, et continue ailleurs comme quotient. 2) TAF sur [a, b] : il existe c avec f′(c) = γ.</p>
+<p>3) Si α &lt; γ : α est entre g(a) = f′(a) et g(b) = γ. Par le TVI, il existe t ∈ ]a, b] avec g(t) = α (et t ≠ b, car g(b) = γ ≠ α).</p>
+<p>4) TAF sur [a, t] : il existe c ∈ ]a, t[ avec \(f'(c)=\dfrac{f(t)-f(a)}{t-a}=g(t)=\alpha\). 5) Les cas α = γ (question 2) et α &gt; γ (avec h) se traitent de même. Conclusion : une dérivée vérifie toujours la propriété des valeurs intermédiaires, même si elle n'est pas continue.</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage automne 2024, Ex. 4, et contrôle 2025/26, Ex. 1 Q2</summary><div>
+<p><strong>2024.</strong> 1) Rolle sur [c, d] (g(c) = g(d) = 0) : il existe x₀ avec g′(x₀) = 0. 2) g″ ≤ 0, donc g′ est décroissante : g′ ≥ 0 avant x₀ et g′ ≤ 0 après. g croît puis décroît, donc g(x) ≤ g(x₀).</p>
+<p><strong>2025/26.</strong> TAF sur [0, x] : \(\tan x=\dfrac{x}{\cos^2c}\) avec 0 &lt; c &lt; x. Comme cos² est décroissante sur ]0, π/2[, \(1&lt;\dfrac1{\cos^2c}&lt;\dfrac1{\cos^2x}\), d'où l'encadrement.</p>
+</div></details>
+</div>
+
+<div class="type" id="tE">
+<div class="thead"><h3>E. Fonction par morceaux : continuité, dérivabilité, tangente</h3><span class="badge">1 sujet · 4 questions</span></div>
+<details><summary>Corrigé express : rattrapage automne 2024, Ex. 3</summary><div>
+<p>1) À droite de 1, h(1) = 0. À gauche, \(\dfrac{x\ln x}{1-x}\to-1\) (car ln x ∼ x − 1), donc la limite est a − 1. Continuité en 1 : <strong>a = 1</strong>.</p>
+<p>2) Taux d'accroissement à droite : \(\ln x-1\to-1\). À gauche, on pose x = 1 + t : \(h=\tfrac t2+o(t)\), donc la limite est 1/2. Comme −1 ≠ 1/2, h n'est pas dérivable en 1.</p>
+<p>3) En 0⁻ : \(\dfrac{\sin bx}{x}-2\to b-2\). En 0⁺ : \(x+\dfrac{x\ln x}{1-x}\to0\). Prolongement par continuité (par 0) : <strong>b = 2</strong>.</p>
+<p>4) \(h'(x)=\ln x-1+\dfrac{x-1}{x}\), donc \(h'(2)=\ln2-\tfrac12\), et la tangente est \(y=(\ln2-\tfrac12)(x-2)+\ln2-1\).</p>
+</div></details>
+</div>
+</div>
+</section>
+
+<section id="reprises">
+<div class="wrap">
+<h2>Ce qui est repris d'un sujet à l'autre</h2>
+<p class="intro">Sans TD dans les documents, on compare les sujets entre eux. Le même schéma revient d'une année à l'autre.</p>
+<div class="map">
+<div class="mrow"><div class="same"><strong>Contrôle 2025/26 · Ex. 2</strong><small>densité de ℤ[√2] avec \(n_0=E(\dots)+1\)</small></div><b>=</b><div class="same"><strong>Rattrapage 2025/26 · Ex. 1 Q3</strong><small>densité des décimaux : même méthode, avec \(10^{-m}\)</small></div></div>
+<div class="mrow"><div class="same"><strong>Contrôle final 2024 · Ex. 1</strong><small>sup et inf d'un ensemble à deux paramètres</small></div><b>=</b><div class="same"><strong>Rattrapage 2025/26 · Ex. 1 Q1</strong><small>A = {n/(n + m)} : même question, en plus simple</small></div></div>
+<div class="mrow"><div><strong>Rattrapage 2024 · Ex. 1</strong><small>identité de partie entière (périodicité)</small></div><b>→</b><div><strong>Rattrapage 2025/26 · Ex. 1 Q2</strong><small>\(E(\tfrac x2)+E(\tfrac{x+1}2)=E(x)\)</small></div></div>
+<div class="mrow"><div><strong>Contrôle final 2024 · Ex. 3</strong><small>bijection, \((g^{-1})'\), tangente</small></div><b>→</b><div><strong>Contrôle 2025/26 · Ex. 4 et rattrapage 2025/26 · Ex. 2</strong><small>même chaîne, avec \((f^{-1})'(y_0)\)</small></div></div>
+<div class="mrow"><div><strong>Contrôle final 2024 · Ex. 4</strong><small>TAF pour ln</small></div><b>→</b><div><strong>Contrôle 2025/26 · Ex. 1 Q2</strong><small>TAF pour tan</small></div></div>
+</div>
+<div class="clair"><strong>Pas encore tombés, mais au programme (candidats)</strong>
+Suites adjacentes, et suites définies par \(u_{n+1}=f(u_n)\) avec f décroissante (sous-suites paires et impaires).<br>
+Limite d'une suite avec la définition ε-N (une seule fois, dans Cesàro).<br>
+Inégalité des accroissements finis : \(|f(b)-f(a)|\le M|b-a|\).<br>
+Fonction lipschitzienne ou contractante, point fixe.<br>
+Prolongement par continuité de \(\frac{\sin x}{x}\) ou \(x\ln x\) (déjà vu en morceaux).</div>
+</div>
+</section>
+
+<section id="prono" class="alt">
+<div class="wrap">
+<h2>Pronostic pour le prochain examen</h2>
+<p class="intro">C'est une tendance tirée de 4 sujets. Les deux sujets de 2025/26 donnent le barème actuel.</p>
+<div class="exam">
+<h3>Examen probable · 1h30 · 20 points</h3>
+<div class="ex"><b class="p">3–6</b><div><strong>Exercice 1 : ℝ.</strong> Sup et inf d'un ensemble, une identité sur E(x), ou une densité.<br><small>Très probable : 4 sujets sur 4.</small></div></div>
+<div class="ex"><b class="p">4–7</b><div><strong>Exercice 2 : une suite</strong> (récurrente, Cesàro, sous-suites), ou une densité plus longue.<br><small>Probable : 3 sujets sur 4.</small></div></div>
+<div class="ex"><b class="p">6–7</b><div><strong>Exercice 3 : une fonction</strong> : limites, signe de f′ (fonction auxiliaire), bijection sur J, puis \((f^{-1})'(y_0)\).<br><small>Très probable : 4 sujets sur 4.</small></div></div>
+<div class="ex"><b class="p">2–7</b><div><strong>Exercice 4 : Rolle, TAF ou Darboux</strong> : un encadrement, ou un théorème démontré en plusieurs étapes.<br><small>Très probable : 4 sujets sur 4.</small></div></div>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="wrap">
+<h2>Plan de révision, dans l'ordre</h2>
+<p class="intro">Coche au fur et à mesure ; tes cases restent cochées sur cet appareil.</p>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+<p id="ptxt" style="font-weight:700"></p>
+<ul class="plan" id="plist">
+<li><label><input type="checkbox"><span class="txt">Apprendre les définitions : majorant, sup, inf, caractérisation avec ε, Archimède, partie entière, densité.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Rattrapage 2025/26, Ex. 1 et contrôle final 2024, Ex. 1 (sup et inf de deux ensembles).</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Les deux densités : décimaux (rattrapage 2025/26) et ℤ[√2] (contrôle 2025/26, Ex. 2).</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Théorème de la bijection et dérivée de la réciproque : contrôle 2025/26, Ex. 4.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Rattrapage 2025/26, Ex. 2 (f<sub>n</sub>) et contrôle final 2024, Ex. 3 (ln x / x, nombre de solutions).</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Énoncer Rolle et le TAF, puis refaire les encadrements de ln et de tan.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Darboux (rattrapage 2025/26, Ex. 3), en entier, sans regarder.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Suites récurrentes : contrôle 2025/26, Ex. 3 (avec Cesàro) et rattrapage 2024, Ex. 2.</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Sous-suites et Bolzano-Weierstrass : contrôle final 2024, Ex. 2.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Continuité et dérivabilité d'une fonction par morceaux : rattrapage 2024, Ex. 3.</span><span class="tm">30 min</span></label></li>
+</ul>
+<button type="button" id="reset">Tout décocher</button>
+</div>
+</section>
+
+<section id="pieges" class="alt">
+<div class="wrap">
+<h2>Pièges fréquents</h2>
+<ul class="err">
+<li><strong>Sup ≠ max :</strong> le sup peut ne pas appartenir à l'ensemble. Dis toujours s'il est atteint, avec un élément précis.</li>
+<li><strong>Bijection :</strong> « strictement croissante » ne suffit pas ; il faut aussi la <em>continuité</em> sur un <em>intervalle</em>, et donner J avec les limites.</li>
+<li><strong>(f⁻¹)′ :</strong> c'est \(1/f'(x_0)\) où \(f(x_0)=y_0\), et non \(1/f'(y_0)\). Vérifie aussi que \(f'(x_0)\neq0\).</li>
+<li><strong>Rolle et TAF :</strong> écris les hypothèses (continue sur le fermé, dérivable sur l'ouvert) avant d'appliquer. Elles valent des points.</li>
+<li><strong>Partie entière d'un négatif :</strong> E(−0,5) = −1, pas 0.</li>
+<li><strong>Limite d'une suite récurrente :</strong> ℓ = f(ℓ) suppose que f est continue et que la suite converge déjà. Montre d'abord la convergence.</li>
+<li><strong>Densité :</strong> il faut montrer l'existence entre <em>deux réels quelconques</em> a &lt; b, pas sur un exemple.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Sources : quatre sujets d'Analyse 1 de la Faculté des Sciences de Rabat, tirés du fichier « Les examens S1 » : contrôle final et rattrapage de l'automne 2024 (filière MIP, sans barème), contrôle et rattrapage 2025/26 (filière MI). Les corrigés express ont été rédigés pour cette fiche ; en cas de doute, vérifie-les avec ton enseignant. Fiche de cours associée : <a href="https://claude.ai/artifact/A5VcHQMRrfyxMd78KZhv6E">« Analyse 1, version facile »</a>.</div></footer>
+
+<script>
+window.PAGE={key:'plan-analyse1',unit:'questions',unitShort:'q.',levels:[3,5],topFreq:4,
+papers:["Contrôle final automne 2024","Rattrapage automne 2024","Contrôle 2025/26","Rattrapage 2025/26"],
+rows:[
+ ["A. ℝ : sup, inf, partie entière, densité","#tA",[6,3,5,5]],
+ ["B. Bijection, réciproque et sa dérivée","#tC",[5,1,5,6]],
+ ["C. Suites : récurrentes, sous-suites, Cesàro","#tB",[3,3,5,0]],
+ ["D. Rolle, accroissements finis, Darboux","#tD",[1,2,1,5]],
+ ["E. Fonction par morceaux, tangente","#tE",[0,4,0,0]]],
+freq:[
+ ["Montrer qu'une fonction est une bijection sur un intervalle J",4],
+ ["Utiliser Rolle ou le théorème des accroissements finis",4],
+ ["Borne sup et inf d'un ensemble (atteintes ou non)",3],
+ ["Partie entière : identité ou encadrement",3],
+ ["Dérivée de la réciproque \\((f^{-1})'(y_0)\\)",3],
+ ["Densité d'un ensemble dans ℝ",2],
+ ["Suite récurrente : monotonie, convergence, limite",2],
+ ["Limites d'une fonction aux bornes",2],
+ ["Équation d'une tangente",2],
+ ["Sous-suites, Bolzano-Weierstrass",1],
+ ["Moyenne de Cesàro",1],
+ ["Théorème de Darboux",1],
+ ["Nombre de solutions de f(x) = t",1],
+ ["Continuité et dérivabilité d'une fonction par morceaux",1]]};
+</script>
+<script>
+(function(){
+const P=window.PAGE;
+const mat=document.getElementById('mat');
+if(mat){const max=Math.max(...P.rows.map(r=>r[2].reduce((a,b)=>a+b,0)));
+P.rows.forEach(([name,href,v])=>{const tot=v.reduce((a,b)=>a+b,0);const tr=document.createElement('tr');
+ let h=`<td class="n"><a href="${href}">${name}</a></td>`;
+ v.forEach((x,i)=>{if(!x){h+=`<td class="c z" title="${P.papers[i]} : absent">—</td>`;return}
+  const l=x>=P.levels[1]?'l3':x>=P.levels[0]?'l2':'l1';
+  h+=`<td class="c ${l}" title="${P.papers[i]} : ${name}, ${x} ${P.unit}">${x}</td>`});
+ h+=`<td class="t"><div class="tb"><i style="width:${tot/max*100}px"></i><span>${tot} ${P.unitShort}</span></div></td>`;
+ tr.innerHTML=h;mat.appendChild(tr)});}
+const fr=document.getElementById('freq');const N=P.papers.length;
+if(fr)P.freq.forEach(([t,n])=>{const d=document.createElement('div');d.className='fr'+(n>=P.topFreq?' top':'');
+ d.innerHTML=`<span>${t}</span><span class="dots" role="img" aria-label="${n} sujets sur ${N}" title="${n} sujets sur ${N}">${Array.from({length:N},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<b>${n}/${N}</b></span>`;fr.appendChild(d)});
+const boxes=[...document.querySelectorAll('#plist input')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem(P.key)||'[]')}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',upd)});
+function upd(){const s=boxes.map(b=>b.checked);try{localStorage.setItem(P.key,JSON.stringify(s))}catch(e){}
+ const n=s.filter(Boolean).length;document.getElementById('pbar').style.width=(n/boxes.length*100)+'%';
+ document.getElementById('ptxt').textContent=`${n} étape${n>1?'s':''} sur ${boxes.length} terminée${n>1?'s':''}`}
+const r=document.getElementById('reset');if(r)r.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
+upd();})();
+
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.dispatchEvent(new Event('katex-ready'))"></script>
+</body>
+</html>

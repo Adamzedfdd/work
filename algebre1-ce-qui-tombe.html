@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algèbre 1 : ce qui tombe à l'examen</title>
+<meta name="claude:search" content="Analyse en français des examens d'Algèbre 1 (Université Mohammed V, Faculté des Sciences de Rabat, filières MIP et MI : examen final 2023/24, rattrapage MIP, contrôle et rattrapage 2025/26) : thèmes qui reviennent, exercices-types (relation d'équivalence, classes, ensemble quotient, relation d'ordre, plus petit élément, éléments minimaux, injectivité, surjectivité, image directe et réciproque, différence symétrique, logique et quantificateurs, arithmétique : base b, indicatrice d'Euler, puissances modulo n, Bézout, inversibles de Z/nZ, congruences, anneaux et polynômes de l'ancien programme), corrigés express, pronostic et plan de révision. Aussi appelée annales, sujets d'examen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--hero:#3f2a6e;--bg:light-dark(#ffffff,#110d1b);--ink:light-dark(#1c1630,#ece6f8);--mut:light-dark(#574d70,#b3a8cc);--blue:light-dark(#5b3aa6,#c3a8ff);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#f3effb,#1a1428);--line:light-dark(#ddd3f0,#352b4f);--card:light-dark(#ffffff,#171126);--ok:light-dark(#e6dcfb,#33265a);--h1:light-dark(#e7defa,#2a2045);--h2:light-dark(#b39be6,#6a4fb0);--h3:light-dark(#5b3aa6,#c3a8ff);--h3t:light-dark(#ffffff,#110d1b);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:var(--hero);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:rgba(255,255,255,.88);max-width:44em}
+.hero .lead{font-size:19px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;align-items:end}
+.stair div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.stair b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c}
+.stair span{font-size:15px;color:rgba(255,255,255,.9)}
+.stair div:nth-child(1){min-height:120px}.stair div:nth-child(2){min-height:150px}.stair div:nth-child(3){min-height:180px}.stair div:nth-child(4){min-height:210px}
+.stair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stair2 div{background:rgba(255,228,92,.12);border:1px solid rgba(255,228,92,.4);border-radius:12px;padding:10px 14px}
+.stair2 b{color:#ffe45c;font-family:Archivo,sans-serif}
+.stair2 span{color:rgba(255,255,255,.9);font-size:15px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+figure{margin:12px 0}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+/* explorateur Z/nZ */
+.zctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+.zctl label{font-weight:700}
+input[type=range]{width:min(280px,100%);accent-color:var(--blue);height:44px}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}
+#zgrid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Source Sans 3",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zgrid button small{font-size:12px;font-weight:700;color:var(--mut)}
+#zgrid button.inv{background:var(--ok)}
+#zgrid button.dz{border-color:var(--red)}
+#zgrid button.dz small{color:var(--red)}
+#zgrid button.sg{outline:3px solid var(--blue);outline-offset:-6px}
+#zgrid button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+#zgrid button[aria-pressed=true] small{color:var(--bg)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut)}
+.zleg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+#zinfo{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:700px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.stair div{min-height:0!important}.stair2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:rgba(255,255,255,.9);font-size:16px}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+.tbl{overflow-x:auto;margin:18px 0}
+.tbl table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;font-size:16px}
+.tbl th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+.tbl th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tbl td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+.mrow .same{border:2px solid var(--red)}
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}/* additions v3 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.io{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.io label{font-weight:700}
+.io input[type=number],.io select{font:600 17px "Source Sans 3",sans-serif;min-height:44px;width:7.5em;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.io select{width:auto}
+.out{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px;margin:10px 0;overflow-x:auto}
+.out table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.out td,.out th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.vals b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+.vals span{font-size:14px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+svg .ax{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg .cv{stroke:var(--blue);stroke-width:3;fill:none}
+svg .cv2{stroke:var(--red);stroke-width:2.5;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ar{fill:var(--blue)}
+svg .dot{fill:var(--red)}
+svg .area{fill:var(--blue);opacity:.14}
+svg text.s{font-size:13px;fill:var(--mut)}
+.note{font-size:15px;color:var(--mut)}
+.tw,.tbl,.key,.out,.katex-display{position:relative}
+
+
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<h1>Algèbre 1 : ce qui tombe vraiment à l'examen</h1>
+<p class="lead">Analyse des 4 sujets disponibles : l'examen final 2023/24 et un rattrapage de la filière MIP, puis le contrôle et le rattrapage 2025/26 de la filière MI. Le programme a changé entre les deux : les sujets récents sont faits de relations, d'applications et d'arithmétique.</p>
+<div class="stats">
+<div class="stat"><b>4 / 4</b><span>sujets contiennent une relation d'ordre ou d'équivalence. C'est le thème le plus lourd : 25 points sur 84.</span></div>
+<div class="stat"><b>8 pts</b><span>d'arithmétique dans chaque sujet de 2025/26, avec presque les mêmes questions : base, φ(n), puissance modulo n, Z/nZ, congruence.</span></div>
+<div class="stat"><b>4 / 4</b><span>sujets demandent si une application est injective ou surjective, souvent entre ensembles de parties.</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#verdict">Verdict</a><a href="#carte">Carte des sujets</a><a href="#questions">Questions fréquentes</a><a href="#types">Les exercices-types</a><a href="#reprises">Reprises</a><a href="#prono">Pronostic</a><a href="#plan">Plan de révision</a><a href="#pieges">Pièges</a>
+</div></nav>
+
+<main>
+<section id="verdict">
+<div class="wrap">
+<h2>Le verdict en 30 secondes</h2>
+<ol class="rules">
+<li><strong>Le programme a changé.</strong> En 2023/24 (MIP), l'Algèbre 1 contenait les anneaux et les polynômes (23 points sur 43). En 2025/26 (MI), ils ont disparu : le sujet porte sur la logique, les ensembles, les applications, les relations et l'arithmétique. Révise d'abord les sujets 2025/26.</li>
+<li><strong>Une relation tombe à chaque fois :</strong> montrer qu'une relation est d'équivalence (et décrire les classes) ou d'ordre (et chercher plus petit élément, majorants, éléments minimaux).</li>
+<li><strong>Un exercice d'applications entre parties :</strong> \(A\mapsto A\cup B\), \(A\mapsto A\,\Delta\,B\), \(X\mapsto(X\cap A,X\cap B)\). On demande images, images réciproques, injectivité, surjectivité.</li>
+<li><strong>Un exercice d'arithmétique de 8 points, très répétitif :</strong> changer de base, calculer φ(n), un reste de puissance, un PGCD avec Bézout, les inversibles de Z/nZ et résoudre ax ≡ b [n]. Ce sont des points presque garantis.</li>
+<li><strong>Les ensembles F(ℕ) (parties finies de ℕ) et P(ℕ) reviennent</strong> dans les deux sujets de 2025/26.</li>
+</ol>
+<p>Le cours lui-même est réexpliqué dans la fiche <a href="https://claude.ai/artifact/3QoUwc7HfEmPZq6kk5eQa6">« Algèbre 1, version facile »</a>.</p>
+</div>
+</section>
+
+<section id="carte" class="alt">
+<div class="wrap">
+<h2>Carte des sujets : combien de points par thème</h2>
+<p class="intro">Chaque ligne est un thème, chaque colonne un sujet. Le nombre donne les points du barème sur ce thème. Plus la case est foncée, plus le thème pèse dans le sujet.</p>
+<div class="tbl">
+<table>
+<thead><tr><th scope="col">Thème</th><th scope="col">Examen final<small>2023/24 · MIP</small></th><th scope="col">Rattrapage<small>MIP · année ?</small></th><th scope="col">Contrôle<small>2025/26 · MI</small></th><th scope="col">Rattrapage<small>2025/26 · MI</small></th><th scope="col">Total sur 84</th></tr></thead>
+<tbody id="mat"></tbody>
+</table>
+</div>
+<div class="scale"><span>Barème :</span><i style="background:var(--h1)"></i>3 à 4 pts<i style="background:var(--h2)"></i>5 à 8 pts<i style="background:var(--h3)"></i>9 pts ou plus<span>· une case pointillée signifie que le thème n'est pas dans ce sujet.</span></div>
+<div class="clair"><strong>Ce que la carte montre</strong>Les relations sont partout. Dans les sujets récents (deux colonnes de droite), trois blocs se partagent les 41 points : relations (16), applications et ensembles (9) et arithmétique (16). Les anneaux et polynômes ne sont présents que dans les deux sujets MIP : ils sont traités dans la fiche <a href="https://claude.ai/artifact/F8VUxeH9txGKSTZRotHaTk">« Algèbre 2, version facile »</a>.</div>
+</div>
+</section>
+
+<section id="questions">
+<div class="wrap">
+<h2>Les questions qui reviennent</h2>
+<p class="intro">Dans combien des 4 sujets chaque question apparaît. Un rond plein = un sujet.</p>
+<div class="freq" id="freq"></div>
+</div>
+</section>
+
+<section id="types" class="alt">
+<div class="wrap">
+<h2>Les exercices-types</h2>
+<p class="intro">Pour chaque thème : la méthode, puis un corrigé express des vrais sujets. Le fichier d'examens ne contient pas de corrigés : ceux-ci ont été rédigés pour cette fiche, et les calculs ont été vérifiés. Cherche l'exercice seul avant d'ouvrir le corrigé.</p>
+
+<div class="type" id="tA">
+<div class="thead"><h3>A. Relations d'équivalence et d'ordre</h3><span class="badge hot">4 sujets · 25 pts</span><span class="badge warm">toujours présent</span></div>
+<div class="grid">
+<div class="card"><strong>Méthode : relation d'équivalence</strong>
+<ol class="meth">
+<li><strong>Réflexive</strong> : x R x pour tout x.</li>
+<li><strong>Symétrique</strong> : x R y ⇒ y R x.</li>
+<li><strong>Transitive</strong> : x R y et y R z ⇒ x R z.</li>
+<li><strong>Classes</strong> : \(\bar x=\{y : y\,R\,x\}\). Cherche une « propriété commune » (même parité, même intersection avec D…). L'ensemble quotient E/R est l'ensemble des classes.</li>
+</ol></div>
+<div class="card"><strong>Méthode : relation d'ordre</strong>
+<ol class="meth">
+<li>Réflexive, <strong>antisymétrique</strong> (x R y et y R x ⇒ x = y), transitive.</li>
+<li>Pour montrer que ce n'est <em>pas</em> un ordre : un contre-exemple à l'antisymétrie (deux éléments différents liés dans les deux sens).</li>
+<li><strong>Plus petit élément</strong> : un élément de G sous tous les autres. <strong>Minimal</strong> : aucun élément de G n'est strictement en dessous. Il peut y avoir plusieurs minimaux et aucun plus petit élément.</li>
+</ol></div>
+</div>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 1 (4 pts) : x R y ⇔ x³ − y³ ∈ 2ℤ</summary><div>
+<p>Réflexive : x³ − x³ = 0 ∈ 2ℤ. Symétrique : y³ − x³ = −(x³ − y³). Transitive : (x³ − y³) + (y³ − z³) = x³ − z³, somme de deux pairs. C'est une <strong>relation d'équivalence</strong>.</p>
+<p>x³ a la même parité que x, donc x R y ⇔ x et y ont la même parité. Classes : \(\bar0=2\mathbb Z\) (les pairs) et \(\bar1=2\mathbb Z+1\) (les impairs). \(\mathbb Z/R=\{\bar0,\bar1\}\).</p>
+</div></details>
+<details><summary>Corrigé express : contrôle 2025/26, Ex. 1 et Ex. 2 (12 pts) : g(x) = x² + 1, parties finies de ℕ</summary><div>
+<p><strong>Ex. 1.</strong> g(x) = g(y) ⇒ x² = y² ⇒ x = y (x, y ≥ 0) : g est <strong>injective</strong>. Comme g est croissante sur ℕ, x T y ⇔ g(x) ≤ g(y) ⇔ x ≤ y : T est l'ordre usuel, donc une <strong>relation d'ordre</strong>.</p>
+<p><strong>Ex. 2.</strong> A R B ⇔ A ∩ D = B ∩ D, avec D = {0, 1, 2}. C'est une égalité, donc une <strong>équivalence</strong>. L'application \(f(\bar A)=A\cap D\) est bien définie (elle ne dépend pas du représentant, par définition de R). Elle est injective (même image ⇒ même classe) et surjective (une partie C ⊂ D est l'image de \(\bar C\)) : c'est une <strong>bijection</strong> de E/R sur P(D). E/R est donc fini, avec <strong>2³ = 8 classes</strong>.</p>
+<p>X Δ D = {1} ⇔ X = D Δ {1} = <strong>{0, 2}</strong>. Pour l'inclusion sur G = {A : card A ≥ 2} : pas de plus petit élément ({0, 1} et {2, 3} n'ont pas de partie commune dans G) ; G n'est pas majoré dans E (un majorant contiendrait ℕ, et ne serait pas fini) ; les éléments minimaux sont les <strong>paires {a, b}</strong>, a ≠ b.</p>
+</div></details>
+<details><summary>Corrigé express : examen final 2023/24, Ex. 1 (5 pts) : d'un préordre à un ordre</summary><div>
+<p>P est réflexive et transitive. x R y ⇔ (x P y et y P x). Réflexive et transitive car P l'est ; symétrique par construction : R est une <strong>équivalence</strong>.</p>
+<p>Sur E/R : \(\bar x\,S\,\bar y\) ⇔ x P y. C'est bien défini : si x′ R x et y′ R y, alors x′ P x P y P y′. S est réflexive et transitive, et antisymétrique : \(\bar xS\bar y\) et \(\bar yS\bar x\) ⇒ x R y ⇒ \(\bar x=\bar y\). C'est un <strong>ordre</strong>.</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage MIP, Ex. 3 (4 pts) : x ≼ y ⇔ x²y = x dans un anneau où x³ = x</summary><div>
+<p>Réflexive : x²x = x³ = x. Antisymétrique : si x²y = x et y²x = y, alors \(x=x^2y=x^2(y^2x)=x^3y^2=xy^2=y\). C'est donc un <strong>ordre</strong>, une fois la transitivité vérifiée.</p>
+<p>Transitive : on suppose x²y = x et y²z = y. En élevant x²y = x au carré, \(x^4y^2=x^2\), et \(x^4=x\cdot x^3=x^2\), donc \(x^2y^2=x^2\). Alors \(x^2z=x^2y^2z=x^2y=x\).</p>
+<p>Enfin \((xy^2)^2x=x^3y^4=xy^2\) (car \(y^4=y\cdot y^3=y^2\)) : \(xy^2\preccurlyeq x\).</p>
+</div></details>
+</div>
+
+<div class="type" id="tB">
+<div class="thead"><h3>B. Applications entre ensembles de parties</h3><span class="badge hot">4 sujets · 17 pts</span></div>
+<div class="chain"><span>calculer quelques images</span><i>→</i><span>deux parties de même image ? ⇒ pas injective</span><i>→</i><span>une partie jamais atteinte ? ⇒ pas surjective</span><i>→</i><span>g∘g = id ? ⇒ bijective</span></div>
+<div class="grid">
+<div class="card"><strong>Méthode</strong>
+<ol class="meth">
+<li>Image directe : \(f(A)=\{f(a):a\in A\}\). Image réciproque : \(f^{-1}(B)=\{x : f(x)\in B\}\). Ici les « éléments » sont eux-mêmes des parties.</li>
+<li>Pour prouver la non-injectivité, donne <strong>deux éléments précis</strong> qui ont la même image.</li>
+<li>Si g∘g = id, g est sa propre réciproque : elle est bijective (une <strong>involution</strong>).</li>
+<li>Différence symétrique : \(A\,\Delta\,B=(A\setminus B)\cup(B\setminus A)\), et \((A\Delta B)\Delta B=A\).</li>
+</ol></div>
+<div class="card"><strong>Le classique \(X\mapsto(X\cap A,X\cap B)\)</strong>
+<div class="key">\[\text{injective}\iff A\cup B=E\]\[\text{surjective}\iff A\cap B=\varnothing\]</div>
+<p>Tombé deux fois (examen final 2023/24 en bonus, rattrapage MIP).</p></div>
+</div>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 2 (9 pts) : f(A) = A ∪ 2ℕ et g(A) = A Δ 2ℕ</summary><div>
+<p>1) f({2, 4}) = {2, 4} ∪ 2ℕ = <strong>2ℕ</strong>. \(f^{-1}(\{\mathbb N\})\) : il faudrait A ∪ 2ℕ = ℕ, donc A contient tous les impairs, impossible pour A finie : <strong>∅</strong>. \(f^{-1}(\{\varnothing\})=\varnothing\), car f(A) contient toujours 2ℕ.</p>
+<p>2) f(∅) = f({0}) = 2ℕ : <strong>pas injective</strong>. ∅ n'est jamais atteint : <strong>pas surjective</strong>.</p>
+<p>3–4) g(g(A)) = (A Δ 2ℕ) Δ 2ℕ = A, donc g∘g = id et <strong>g est bijective</strong> (g⁻¹ = g).</p>
+<p>5) g∘f({0, 2, 3}) = ({0, 2, 3} ∪ 2ℕ) Δ 2ℕ = <strong>{3}</strong> ; g∘f({1, 5}) = <strong>{1, 5}</strong>. (g∘f(A) garde les éléments impairs de A.)</p>
+<p>6) A T B ⇔ f(A) ⊂ f(B). On a ∅ T {0} et {0} T ∅ avec ∅ ≠ {0} : T n'est <strong>pas antisymétrique</strong>, donc pas un ordre.</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage MIP, Ex. 2 (5 pts) : f(X) = (X ∩ A, X ∩ B)</summary><div>
+<p><strong>Injective ⇔ A ∪ B = E.</strong> (⇐) X = (X ∩ A) ∪ (X ∩ B), donc X se retrouve à partir de son image. (⇒) Si x ∉ A ∪ B, alors f({x}) = (∅, ∅) = f(∅) : pas injective.</p>
+<p><strong>Surjective ⇔ A ∩ B = ∅.</strong> (⇐) Pour (U, V), prendre X = U ∪ V : X ∩ A = U, car V ⊂ B ne rencontre pas A. (⇒) Si x ∈ A ∩ B, le couple ({x}, ∅) n'est pas atteint (x ∈ X ∩ A forcerait x ∈ X ∩ B).</p>
+</div></details>
+</div>
+
+<div class="type" id="tC">
+<div class="thead"><h3>C. Arithmétique : bases, φ(n), congruences, Z/nZ</h3><span class="badge hot">2 sujets · 16 pts</span><span class="badge warm">les 2 sujets récents</span></div>
+<div class="grid">
+<div class="card"><strong>Les 6 calculs qui tombent</strong>
+<ol class="meth">
+<li><strong>Base</strong> : \((2031)_4=2\cdot4^3+0\cdot4^2+3\cdot4+1\). Dans l'autre sens : divisions successives par la base.</li>
+<li><strong>φ(n)</strong> : \(\varphi(n)=n\prod_{p\mid n}\big(1-\frac1p\big)\).</li>
+<li><strong>Puissance modulo n</strong> : réduis la base (souvent ≡ ±1), ou utilise Fermat \(a^{p-1}\equiv1\ [p]\).</li>
+<li><strong>PGCD et Bézout</strong> : algorithme d'Euclide, puis on remonte.</li>
+<li><strong>Inversibles de Z/nZ</strong> : les \(\bar a\) avec a ∧ n = 1 (il y en a φ(n)).</li>
+<li><strong>ax ≡ b [n]</strong> : si a ∧ n = 1, multiplie par l'inverse de a.</li>
+</ol></div>
+<div class="card"><strong>Les petites règles</strong>
+<p>a ≡ b [n] ⇔ n divise a − b. On peut additionner et multiplier des congruences, et élever à une puissance.</p>
+<div class="key">\[a\equiv-1\ [n]\Rightarrow a^k\equiv(-1)^k\ [n]\]</div>
+<p>Deux congruences modulo n et m premiers entre eux équivalent à une seule modulo nm (lemme chinois).</p></div>
+</div>
+<details><summary>Corrigé express : rattrapage 2025/26, Ex. 3 (8 pts)</summary><div>
+<p>1) \((2031)_4=2\cdot64+0+3\cdot4+1=\mathbf{141}\).</p>
+<p>2) 340 = 2²·5·17, donc \(\varphi(340)=340\cdot\frac12\cdot\frac45\cdot\frac{16}{17}=\mathbf{128}\).</p>
+<p>3) 35006 = 7·5001 − 1, donc 35006 ≡ −1 [7]. L'exposant 3195 est impair : \(35006^{3195}\equiv-1\equiv\mathbf 6\ [7]\).</p>
+<p>4) 51 = 3·15 + 6, 15 = 2·6 + 3, 6 = 2·3 : <strong>d = 3</strong>. En remontant : 3 = 15 − 2·6 = 15 − 2(51 − 3·15) = 15·7 + 51·(−2) : <strong>u = 7, v = −2</strong>.</p>
+<p>5) 14 = 2·7 : les inversibles sont les impairs non multiples de 7 : \(\{\bar1,\bar3,\bar5,\bar9,\overline{11},\overline{13}\}\) (φ(14) = 6).</p>
+<p>6) 15 ≡ 1 et 712 = 7·101 + 5 ≡ 5 [7] : <strong>x ≡ 5 [7]</strong>, soit x ∈ 5 + 7ℤ. 7) Dans Z/7Z : la solution est \(\{\bar5\}\).</p>
+</div></details>
+<details><summary>Corrigé express : contrôle 2025/26, Ex. 3 (8 pts)</summary><div>
+<p>1) 2714 ≡ 4 ≡ −1 [5], 819 est impair : \(2714^{819}\equiv\mathbf 4\ [5]\).</p>
+<p>2) 120 = 2³·3·5 : \(\varphi(120)=120\cdot\frac12\cdot\frac23\cdot\frac45=\mathbf{32}\).</p>
+<p>3) 70 = 2·25 + 4·5 + 0, donc <strong>70 = (240)₅</strong>.</p>
+<p>4) 7 ∧ 10 = 1, donc \(\bar7\) est inversible ; 7·3 = 21 ≡ 1 : \(\bar7^{-1}=\bar3\).</p>
+<p>5) 218 ≡ 8 [10] : 7x ≡ 8 ⇒ x ≡ 3·8 = 24 ≡ <strong>4 [10]</strong>. 7 ≡ 1 et 218 ≡ 2 [3] : <strong>x ≡ 2 [3]</strong>.</p>
+<p>6) 10 ∧ 3 = 1, donc 7x ≡ 218 [30] ⇔ (x ≡ 4 [10] et x ≡ 2 [3]). Parmi 4, 14, 24, seul 14 ≡ 2 [3] : <strong>x ≡ 14 [30]</strong>. Dans Z/30Z : \(\{\overline{14}\}\).</p>
+</div></details>
+</div>
+
+<div class="type" id="tD">
+<div class="thead"><h3>D. Logique et quantificateurs</h3><span class="badge">1 sujet · 3 pts</span></div>
+<details><summary>Corrigé express : rattrapage MIP, Ex. 1 (3 pts)</summary><div>
+<p>A : (∃x P(x)) et (∃x Q(x)). B : ∃x (P(x) et Q(x)). B ⇒ A est vraie, mais <strong>A ⇏ B</strong> : avec P(x) : « x &gt; 0 » et Q(x) : « x &lt; 0 » sur ℝ, A est vraie et B fausse.</p>
+<p>Négation de « ∀x ∃!y P(x, y) » : il existe x tel que, soit aucun y ne vérifie P(x, y), soit au moins deux y différents la vérifient :</p>
+<div class="key">\[\exists x,\ \big(\forall y,\ \text{non }P(x,y)\big)\]\[\text{ou}\ \big(\exists y\neq y',\ P(x,y)\text{ et }P(x,y')\big)\]</div>
+</div></details>
+</div>
+
+<div class="type" id="tE">
+<div class="thead"><h3>E. Anneaux et polynômes (ancien programme MIP)</h3><span class="badge">2 sujets · 23 pts</span><span class="badge">plus au programme MI</span></div>
+<p>Si tu es en MI 2025/26, ces exercices ne te concernent plus en Algèbre 1 : les polynômes et fractions rationnelles sont revus dans la fiche <a href="https://claude.ai/artifact/F8VUxeH9txGKSTZRotHaTk">« Algèbre 2, version facile »</a>. Les corrigés restent ici pour les étudiants MIP.</p>
+<details><summary>Corrigé express : examen final 2023/24, Ex. 2 (8 pts) : l'anneau ℤ[i]</summary><div>
+<p>ℤ[i] = {a + ib : a, b ∈ ℤ} contient 1, est stable par différence et par produit ((a + ib)(c + id) = (ac − bd) + i(ad + bc)) : c'est un <strong>sous-anneau</strong> de ℂ. La conjugaison f est un morphisme d'anneaux bijectif (f∘f = id) : un <strong>automorphisme</strong>.</p>
+<p>N(z) = z·f(z) = a² + b² est multiplicative. Si z est inversible, N(z)N(z⁻¹) = 1 avec des entiers positifs, donc <strong>N(z) = 1</strong> ; réciproquement, z⁻¹ = f(z). Donc U(ℤ[i]) = <strong>{1, −1, i, −i}</strong>, et ℤ[i] n'est pas un corps (2 n'est pas inversible, N(2) = 4).</p>
+</div></details>
+<details><summary>Corrigé express : examen final 2023/24, Ex. 3 (7 pts) : \(F=\frac{X^6+X^5}{(X+1)(X^2+1)^n}\)</summary><div>
+<p>\(X^5=X(X^2+1)^2-2X(X^2+1)+X\). F n'est pas sous forme irréductible : \(X^6+X^5=X^5(X+1)\), donc \(F=\dfrac{X^5}{(X^2+1)^n}\).</p>
+<p>n = 1 : \(F=X^3-X+\dfrac{X}{X^2+1}\). n = 2 : \(F=X-\dfrac{2X}{X^2+1}+\dfrac{X}{(X^2+1)^2}\).</p>
+<p>n ≥ 3 : \(F=\dfrac{X}{(X^2+1)^{n-2}}-\dfrac{2X}{(X^2+1)^{n-1}}+\dfrac{X}{(X^2+1)^n}\). Partie entière : X³ − X, X, puis 0.</p>
+</div></details>
+<details><summary>Corrigé express : rattrapage MIP, Ex. 4 (8 pts) : \(P=X^4+aX^3+bX^2+aX+1\)</summary><div>
+<p>P est réciproque : \(X^4P(1/X)=P\). Si 1 est racine, P′(1) = 4 + 3a + 2b + a = 2P(1) = 0 aussi : 1 est au moins double (idem pour −1). P(1) = 2 + 2a + b = 0 et P(−1) = 2 − 2a + b = 0 donnent <strong>a = 0, b = −2</strong>, soit P = (X² − 1)² = (X − 1)²(X + 1)².</p>
+<p>\(F=\dfrac{X^5}{(X-1)^2(X+1)^2}=X+\dfrac{1}{X-1}+\dfrac{1}{4(X-1)^2}+\dfrac{1}{X+1}-\dfrac{1}{4(X+1)^2}\).</p>
+</div></details>
+</div>
+</div>
+</section>
+
+<section id="reprises">
+<div class="wrap">
+<h2>Ce qui est repris d'un sujet à l'autre</h2>
+<p class="intro">Sans TD dans les documents, on compare les sujets entre eux. Les deux sujets de 2025/26 sont presque calqués l'un sur l'autre.</p>
+<div class="map">
+<div class="mrow"><div class="same"><strong>Contrôle 2025/26 · Ex. 3</strong><small>puissance mod 5, φ(120), base 5, inverse dans Z/10Z, 7x ≡ 218</small></div><b>=</b><div class="same"><strong>Rattrapage 2025/26 · Ex. 3</strong><small>base 4, φ(340), puissance mod 7, Bézout, Z/14Z, 15x ≡ 712</small></div></div>
+<div class="mrow"><div class="same"><strong>Examen final 2023/24 · Ex. 4 (bonus)</strong><small>X ↦ (X ∩ A, X ∩ B) injective ⇔ A ∪ B = E</small></div><b>=</b><div class="same"><strong>Rattrapage MIP · Ex. 2</strong><small>même application, plus la surjectivité</small></div></div>
+<div class="mrow"><div><strong>Contrôle 2025/26 · Ex. 2</strong><small>parties finies de ℕ, relation A ∩ D = B ∩ D, différence symétrique</small></div><b>→</b><div><strong>Rattrapage 2025/26 · Ex. 2</strong><small>parties finies de ℕ, f(A) = A ∪ 2ℕ, g(A) = A Δ 2ℕ</small></div></div>
+<div class="mrow"><div><strong>Contrôle 2025/26 · Ex. 1</strong><small>x T y ⇔ g(x) ≤ g(y) : ordre ?</small></div><b>→</b><div><strong>Rattrapage 2025/26 · Ex. 2 Q6</strong><small>A T B ⇔ f(A) ⊂ f(B) : ordre ? (cette fois, non)</small></div></div>
+</div>
+<div class="clair"><strong>Pas encore tombés, mais au programme (candidats)</strong>
+Récurrence et raisonnement par l'absurde (par exemple : √2 irrationnel, infinité des nombres premiers).<br>
+Lois de De Morgan et produit cartésien.<br>
+Équation diophantienne ax + by = c (Bézout puis solution générale).<br>
+Théorème de Gauss, décomposition en facteurs premiers, petit théorème de Fermat énoncé.<br>
+Système de deux congruences à modules quelconques (lemme chinois).</div>
+</div>
+</section>
+
+<section id="prono" class="alt">
+<div class="wrap">
+<h2>Pronostic pour le prochain examen</h2>
+<p class="intro">C'est une tendance tirée des deux sujets MI de 2025/26, qui donnent le programme et le barème actuels.</p>
+<div class="exam">
+<h3>Examen probable · 1h30 · 20 points</h3>
+<div class="ex"><b class="p">3–4</b><div><strong>Exercice 1 : une petite relation</strong> sur ℤ ou ℕ (équivalence et classes, ou ordre), parfois avec une application injective.<br><small>Très probable : 2 sujets sur 2.</small></div></div>
+<div class="ex"><b class="p">9</b><div><strong>Exercice 2 : parties de ℕ</strong> : applications (images, injectivité, surjectivité, involution), relation sur F(ℕ), différence symétrique, éléments minimaux.<br><small>Très probable : 2 sujets sur 2.</small></div></div>
+<div class="ex"><b class="p">8</b><div><strong>Exercice 3 : arithmétique</strong> : base, φ(n), puissance modulo n, PGCD et Bézout, inversibles de Z/nZ, congruence ax ≡ b [n] puis dans Z/nZ.<br><small>Très probable : 2 sujets sur 2, presque les mêmes questions.</small></div></div>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="wrap">
+<h2>Plan de révision, dans l'ordre</h2>
+<p class="intro">Coche au fur et à mesure ; tes cases restent cochées sur cet appareil.</p>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+<p id="ptxt" style="font-weight:700"></p>
+<ul class="plan" id="plist">
+<li><label><input type="checkbox"><span class="txt">Apprendre les définitions : réflexive, symétrique, antisymétrique, transitive, classe, quotient, plus petit élément, minimal, majorant.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Arithmétique : refaire les deux Ex. 3 de 2025/26 sans regarder (c'est 8 points quasi garantis).</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">S'entraîner à Euclide étendu et aux puissances modulo n sur 5 exemples inventés.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Applications : injective, surjective, image directe et réciproque, involution. Rattrapage 2025/26, Ex. 2.</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Relations sur des parties : contrôle 2025/26, Ex. 2 (classes, bijection E/R → P(D), éléments minimaux).</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Petites relations : rattrapage 2025/26, Ex. 1 et contrôle 2025/26, Ex. 1.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Le classique X ↦ (X ∩ A, X ∩ B) : rattrapage MIP, Ex. 2.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Logique : négations avec quantificateurs, contre-exemples (rattrapage MIP, Ex. 1).</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Ordres abstraits : examen final 2023/24, Ex. 1 et rattrapage MIP, Ex. 3.</span><span class="tm">45 min</span></label></li>
+</ul>
+<button type="button" id="reset">Tout décocher</button>
+</div>
+</section>
+
+<section id="pieges" class="alt">
+<div class="wrap">
+<h2>Pièges fréquents</h2>
+<ul class="err">
+<li><strong>Antisymétrique ≠ « pas symétrique » :</strong> antisymétrique veut dire x R y et y R x ⇒ x = y. Une relation peut n'être ni l'un ni l'autre.</li>
+<li><strong>Classes :</strong> il faut les <em>décrire</em> (par exemple « les entiers pairs »), pas seulement écrire \(\bar x\).</li>
+<li><strong>Application sur un quotient :</strong> montre qu'elle est bien définie (deux représentants de la même classe donnent la même image).</li>
+<li><strong>f⁻¹(B) existe toujours</strong>, même si f n'est pas bijective : c'est un ensemble, éventuellement vide.</li>
+<li><strong>Plus petit élément ≠ minimal :</strong> un ensemble peut avoir plusieurs éléments minimaux et aucun plus petit élément.</li>
+<li><strong>Congruences :</strong> on ne divise pas dans une congruence ; on multiplie par un inverse, qui n'existe que si a ∧ n = 1.</li>
+<li><strong>φ(n) :</strong> φ(p) = p − 1 seulement si p est premier ; pour n quelconque, décompose d'abord en facteurs premiers.</li>
+<li><strong>Bézout :</strong> vérifie toujours ta relation à la fin (15·7 − 51·2 = 105 − 102 = 3).</li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Sources : quatre sujets d'Algèbre 1 de la Faculté des Sciences de Rabat, tirés du fichier « Les examens S1 » : examen final 2023/24 et un rattrapage (filière MIP, année non indiquée), contrôle et rattrapage 2025/26 (filière MI, le rattrapage est noté sur 21). Les corrigés express ont été rédigés pour cette fiche ; en cas de doute, vérifie-les avec ton enseignant. Fiche de cours associée : <a href="https://claude.ai/artifact/3QoUwc7HfEmPZq6kk5eQa6">« Algèbre 1, version facile »</a>.</div></footer>
+
+<script>
+window.PAGE={key:'plan-algebre1',unit:'points',unitShort:'pts',levels:[5,9],topFreq:4,
+papers:["Examen final 2023/24","Rattrapage MIP","Contrôle 2025/26","Rattrapage 2025/26"],
+rows:[
+ ["A. Relations d'équivalence et d'ordre","#tA",[5,4,12,4]],
+ ["B. Applications et ensembles de parties","#tB",[3,5,0,9]],
+ ["C. Arithmétique, congruences, Z/nZ","#tC",[0,0,8,8]],
+ ["D. Logique et quantificateurs","#tD",[0,3,0,0]],
+ ["E. Anneaux et polynômes (ancien programme)","#tE",[15,8,0,0]]],
+freq:[
+ ["Montrer qu'une relation est une relation d'ordre (ou ne l'est pas)",4],
+ ["Injectivité ou surjectivité d'une application",4],
+ ["Montrer qu'une relation est d'équivalence, décrire les classes",3],
+ ["Changement de base",2],
+ ["Indicatrice d'Euler φ(n)",2],
+ ["Reste d'une puissance modulo n",2],
+ ["Inversibles et inverse dans Z/nZ",2],
+ ["Résoudre ax ≡ b [n], puis dans Z/nZ",2],
+ ["Images directes et réciproques, différence symétrique",2],
+ ["Anneaux, polynômes, fractions rationnelles (ancien programme)",2],
+ ["X ↦ (X ∩ A, X ∩ B) injective ⇔ A ∪ B = E",2],
+ ["PGCD et relation de Bézout",1],
+ ["Plus petit élément, majorant, éléments minimaux",1],
+ ["Logique : implication, négation avec ∃!",1]]};
+</script>
+<script>
+(function(){
+const P=window.PAGE;
+const mat=document.getElementById('mat');
+if(mat){const max=Math.max(...P.rows.map(r=>r[2].reduce((a,b)=>a+b,0)));
+P.rows.forEach(([name,href,v])=>{const tot=v.reduce((a,b)=>a+b,0);const tr=document.createElement('tr');
+ let h=`<td class="n"><a href="${href}">${name}</a></td>`;
+ v.forEach((x,i)=>{if(!x){h+=`<td class="c z" title="${P.papers[i]} : absent">—</td>`;return}
+  const l=x>=P.levels[1]?'l3':x>=P.levels[0]?'l2':'l1';
+  h+=`<td class="c ${l}" title="${P.papers[i]} : ${name}, ${x} ${P.unit}">${x}</td>`});
+ h+=`<td class="t"><div class="tb"><i style="width:${tot/max*100}px"></i><span>${tot} ${P.unitShort}</span></div></td>`;
+ tr.innerHTML=h;mat.appendChild(tr)});}
+const fr=document.getElementById('freq');const N=P.papers.length;
+if(fr)P.freq.forEach(([t,n])=>{const d=document.createElement('div');d.className='fr'+(n>=P.topFreq?' top':'');
+ d.innerHTML=`<span>${t}</span><span class="dots" role="img" aria-label="${n} sujets sur ${N}" title="${n} sujets sur ${N}">${Array.from({length:N},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<b>${n}/${N}</b></span>`;fr.appendChild(d)});
+const boxes=[...document.querySelectorAll('#plist input')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem(P.key)||'[]')}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',upd)});
+function upd(){const s=boxes.map(b=>b.checked);try{localStorage.setItem(P.key,JSON.stringify(s))}catch(e){}
+ const n=s.filter(Boolean).length;document.getElementById('pbar').style.width=(n/boxes.length*100)+'%';
+ document.getElementById('ptxt').textContent=`${n} étape${n>1?'s':''} sur ${boxes.length} terminée${n>1?'s':''}`}
+const r=document.getElementById('reset');if(r)r.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
+upd();})();
+
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.dispatchEvent(new Event('katex-ready'))"></script>
+</body>
+</html>

@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algèbre 1, version facile</title>
+<meta name="claude:search" content="Cours d'Algèbre 1 (S1, filières MI et MIP, Faculté des Sciences de Rabat) réexpliqué simplement en français avec des schémas : logique, connecteurs, quantificateurs, négation, contraposée, récurrence, absurde, ensembles, parties, union, intersection, complémentaire, différence symétrique, De Morgan, applications, image directe et réciproque, injection, surjection, bijection, composition, involution, relations d'équivalence, classes, ensemble quotient, relations d'ordre, diagramme de Hasse, plus petit élément, éléments minimaux, majorant, borne supérieure, arithmétique dans Z, division euclidienne, bases de numération, PGCD, algorithme d'Euclide, Bézout, Gauss, nombres premiers, indicatrice d'Euler, congruences, Z/nZ, inverses modulo n, Fermat, Euler, lemme chinois, avec une calculatrice d'arithmétique interactive, un formulaire et un quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--hero:#3f2a6e;--bg:light-dark(#ffffff,#110d1b);--ink:light-dark(#1c1630,#ece6f8);--mut:light-dark(#574d70,#b3a8cc);--blue:light-dark(#5b3aa6,#c3a8ff);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#f3effb,#1a1428);--line:light-dark(#ddd3f0,#352b4f);--card:light-dark(#ffffff,#171126);--ok:light-dark(#e6dcfb,#33265a);--h1:light-dark(#e7defa,#2a2045);--h2:light-dark(#b39be6,#6a4fb0);--h3:light-dark(#5b3aa6,#c3a8ff);--h3t:light-dark(#ffffff,#110d1b);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:var(--hero);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:rgba(255,255,255,.88);max-width:44em}
+.hero .lead{font-size:19px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;align-items:end}
+.stair div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.stair b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c}
+.stair span{font-size:15px;color:rgba(255,255,255,.9)}
+.stair div:nth-child(1){min-height:120px}.stair div:nth-child(2){min-height:150px}.stair div:nth-child(3){min-height:180px}.stair div:nth-child(4){min-height:210px}
+.stair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stair2 div{background:rgba(255,228,92,.12);border:1px solid rgba(255,228,92,.4);border-radius:12px;padding:10px 14px}
+.stair2 b{color:#ffe45c;font-family:Archivo,sans-serif}
+.stair2 span{color:rgba(255,255,255,.9);font-size:15px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+figure{margin:12px 0}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+/* explorateur Z/nZ */
+.zctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+.zctl label{font-weight:700}
+input[type=range]{width:min(280px,100%);accent-color:var(--blue);height:44px}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}
+#zgrid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Source Sans 3",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zgrid button small{font-size:12px;font-weight:700;color:var(--mut)}
+#zgrid button.inv{background:var(--ok)}
+#zgrid button.dz{border-color:var(--red)}
+#zgrid button.dz small{color:var(--red)}
+#zgrid button.sg{outline:3px solid var(--blue);outline-offset:-6px}
+#zgrid button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+#zgrid button[aria-pressed=true] small{color:var(--bg)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut)}
+.zleg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+#zinfo{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:700px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.stair div{min-height:0!important}.stair2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:rgba(255,255,255,.9);font-size:16px}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+.tbl{overflow-x:auto;margin:18px 0}
+.tbl table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;font-size:16px}
+.tbl th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+.tbl th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tbl td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+.mrow .same{border:2px solid var(--red)}
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}/* additions v3 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.io{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.io label{font-weight:700}
+.io input[type=number],.io select{font:600 17px "Source Sans 3",sans-serif;min-height:44px;width:7.5em;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.io select{width:auto}
+.out{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px;margin:10px 0;overflow-x:auto}
+.out table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.out td,.out th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.vals b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+.vals span{font-size:14px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+svg .ax{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg .cv{stroke:var(--blue);stroke-width:3;fill:none}
+svg .cv2{stroke:var(--red);stroke-width:2.5;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ar{fill:var(--blue)}
+svg .dot{fill:var(--red)}
+svg .area{fill:var(--blue);opacity:.14}
+svg text.s{font-size:13px;fill:var(--mut)}
+.note{font-size:15px;color:var(--mut)}
+.tw,.tbl,.key,.out,.katex-display{position:relative}
+
+
+#ar .pane{margin-top:6px}
+#ar .out p{margin:6px 0}
+#ar .out .ok{color:var(--blue);font-weight:700}
+#ar .zz{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#ar .zz span{min-width:2.6em;text-align:center;padding:4px 6px;border-radius:8px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+#ar .zz span.on{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:700}
+.venn .a{fill:var(--blue);opacity:.35}
+
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<h1>Algèbre 1, en version facile</h1>
+<p class="lead">Tout ce qui sert à l'examen, réexpliqué simplement : l'idée avec un dessin, la définition exacte (celle qu'il faut écrire), puis la méthode qui marche à l'examen.</p>
+<p>Cette fiche suit le programme tel qu'il apparaît dans les 4 sujets d'examen (2023/24 et 2025/26). Le poly du cours n'était pas dans les documents fournis.</p>
+<div class="stair">
+<div><b>Logique</b><span>quantificateurs, négation, récurrence</span></div>
+<div><b>Ensembles</b><span>parties, Δ, applications</span></div>
+<div><b>Relations</b><span>équivalence, classes, ordre</span></div>
+<div><b>Arithmétique</b><span>PGCD, Bézout, congruences, Z/nZ</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#logique">Logique</a><a href="#ensembles">Ensembles</a><a href="#applis">Applications</a><a href="#equiv">Équivalence</a><a href="#ordre">Ordre</a><a href="#arith">Arithmétique</a><a href="#congru">Congruences</a><a href="#outil">Calculatrice</a><a href="#redac">Rédactions types</a><a href="#formules">Formulaire</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<main>
+<section id="logique">
+<div class="wrap">
+<h2>1 · La logique</h2>
+<p class="intro">C'est la grammaire des maths : savoir lire « pour tout », « il existe », et surtout savoir écrire le contraire d'une phrase.</p>
+<div class="grid">
+<div class="card"><strong>Connecteurs</strong>
+<p><strong>P et Q</strong> est vraie si les deux le sont. <strong>P ou Q</strong> est vraie si au moins une l'est.</p>
+<p><strong>P ⇒ Q</strong> est fausse dans un seul cas : P vraie et Q fausse.</p>
+<p><strong>Contraposée</strong> : P ⇒ Q a la même valeur que (non Q) ⇒ (non P).</p></div>
+<div class="card"><strong>Négations à connaître</strong>
+<p>non(P et Q) = (non P) ou (non Q)</p>
+<p>non(P ou Q) = (non P) et (non Q)</p>
+<p>non(P ⇒ Q) = P et (non Q)</p>
+<p>On échange ∀ et ∃, et on nie la fin : non(∀x, P(x)) = ∃x, non P(x).</p></div>
+<div class="card"><strong>Trois façons de démontrer</strong>
+<p><strong>Récurrence</strong> : P(0) vraie, et P(n) ⇒ P(n + 1).</p>
+<p><strong>Absurde</strong> : on suppose le contraire et on aboutit à une contradiction.</p>
+<p><strong>Contre-exemple</strong> : pour montrer qu'un « pour tout » est faux, un seul cas suffit.</p></div>
+</div>
+<div class="piege"><strong>Le piège qui tombe : on ne peut pas « fusionner » deux ∃</strong>« ∃x P(x) et ∃x Q(x) » n'implique pas « ∃x (P(x) et Q(x)) » : le x n'est pas forcément le même. Contre-exemple : P(x) : x &gt; 0 et Q(x) : x &lt; 0. En revanche, ∀ se fusionne : « ∀x P(x) et ∀x Q(x) » ⇔ « ∀x (P(x) et Q(x)) ».</div>
+<p>Avec « il existe un unique » : \(\exists!\,y\,P(y)\) veut dire « il en existe un, et deux tels y sont égaux ». Sa négation : « aucun y ne marche, <em>ou</em> deux y différents marchent ».</p>
+</div>
+</section>
+
+<section id="ensembles" class="alt">
+<div class="wrap">
+<h2>2 · Les ensembles</h2>
+<p class="intro">Un ensemble est une collection d'objets. P(E) est l'ensemble de <em>toutes</em> les parties de E : ses éléments sont eux-mêmes des ensembles.</p>
+<figure>
+<svg class="fig venn" viewBox="0 0 550 160" role="img" aria-label="Trois diagrammes de Venn : l'intersection, la réunion et la différence symétrique de A et B"><defs><clipPath id="cA"><circle cx="60" cy="70" r="44"/></clipPath></defs><circle class="a" cx="110" cy="70" r="44" clip-path="url(#cA)"/><circle class="ax" cx="60" cy="70" r="44"/><circle class="ax" cx="110" cy="70" r="44"/><text x="24" y="22">A</text><text x="136" y="22">B</text><text x="64" y="145">A ∩ B</text><path class="a" d="M206 70a44 44 0 1 0 88 0a44 44 0 1 0 -88 0M256 70a44 44 0 1 0 88 0a44 44 0 1 0 -88 0"/><circle class="ax" cx="250" cy="70" r="44"/><circle class="ax" cx="300" cy="70" r="44"/><text x="214" y="22">A</text><text x="326" y="22">B</text><text x="254" y="145">A ∪ B</text><path class="a" fill-rule="evenodd" d="M396 70a44 44 0 1 0 88 0a44 44 0 1 0 -88 0M446 70a44 44 0 1 0 88 0a44 44 0 1 0 -88 0"/><circle class="ax" cx="440" cy="70" r="44"/><circle class="ax" cx="490" cy="70" r="44"/><text x="404" y="22">A</text><text x="516" y="22">B</text><text x="444" y="145">A Δ B</text></svg>
+<figcaption>La différence symétrique A Δ B : ce qui est dans un seul des deux ensembles.</figcaption>
+</figure>
+<div class="grid">
+<div class="card"><strong>Les opérations</strong>
+<p>A ⊂ B : tout élément de A est dans B. Pour montrer A = B : A ⊂ B et B ⊂ A.</p>
+<p>\(\complement_E A\) (ou \(\bar A\)) : les éléments de E qui ne sont pas dans A.</p>
+<p>A \ B : dans A mais pas dans B.</p>
+<p>A × B : les couples (a, b).</p></div>
+<div class="card"><strong>De Morgan</strong>
+<div class="key">\[\overline{A\cup B}=\bar A\cap\bar B\]\[\overline{A\cap B}=\bar A\cup\bar B\]</div>
+<p>Si E a n éléments, P(E) en a \(2^n\).</p></div>
+<div class="card"><strong>La différence symétrique</strong>
+<div class="key">\[A\,\Delta\,B=(A\setminus B)\cup(B\setminus A)\]</div>
+<p>Règles : A Δ ∅ = A, A Δ A = ∅, et <strong>(A Δ B) Δ B = A</strong>. Pour résoudre X Δ D = C : X = C Δ D.</p></div>
+</div>
+</div>
+</section>
+
+<section id="applis">
+<div class="wrap">
+<h2>3 · Les applications</h2>
+<p class="intro">Une application f : E → F associe à chaque élément de E <strong>une et une seule</strong> image dans F.</p>
+<figure>
+<svg class="fig" viewBox="0 0 540 175" role="img" aria-label="Trois diagrammes à flèches : une application injective non surjective, une surjective non injective, et une bijection">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="ar" d="M0 0L8 4L0 8z"/></marker></defs>
+<g>
+<ellipse class="ax" cx="40" cy="85" rx="26" ry="62"/><ellipse class="ax" cx="130" cy="85" rx="26" ry="62"/>
+<circle class="dot" cx="40" cy="50" r="4" style="fill:var(--blue)"/><circle class="dot" cx="40" cy="85" r="4" style="fill:var(--blue)"/><circle class="dot" cx="40" cy="120" r="4" style="fill:var(--blue)"/>
+<circle cx="130" cy="40" r="4" style="fill:var(--blue)"/><circle cx="130" cy="70" r="4" style="fill:var(--blue)"/><circle cx="130" cy="100" r="4" style="fill:var(--blue)"/><circle class="dot" cx="130" cy="130" r="6"/>
+<path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 50L124 41"/><path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 85L124 71"/><path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 120L124 101"/>
+<text class="s" x="8" y="168">injective, pas surjective</text>
+</g>
+<g transform="translate(185 0)">
+<ellipse class="ax" cx="40" cy="85" rx="26" ry="62"/><ellipse class="ax" cx="130" cy="85" rx="26" ry="62"/>
+<circle cx="40" cy="40" r="4" style="fill:var(--blue)"/><circle cx="40" cy="70" r="4" style="fill:var(--blue)"/><circle cx="40" cy="100" r="4" style="fill:var(--blue)"/><circle cx="40" cy="130" r="4" style="fill:var(--blue)"/>
+<circle cx="130" cy="50" r="4" style="fill:var(--blue)"/><circle class="dot" cx="130" cy="85" r="6"/><circle cx="130" cy="120" r="4" style="fill:var(--blue)"/>
+<path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 40L124 49"/><path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 70L123 83"/><path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 100L123 87"/><path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 130L124 121"/>
+<text class="s" x="8" y="168">surjective, pas injective</text>
+</g>
+<g transform="translate(370 0)">
+<ellipse class="ax" cx="40" cy="85" rx="26" ry="62"/><ellipse class="ax" cx="130" cy="85" rx="26" ry="62"/>
+<circle cx="40" cy="50" r="4" style="fill:var(--blue)"/><circle cx="40" cy="85" r="4" style="fill:var(--blue)"/><circle cx="40" cy="120" r="4" style="fill:var(--blue)"/>
+<circle cx="130" cy="50" r="4" style="fill:var(--blue)"/><circle cx="130" cy="85" r="4" style="fill:var(--blue)"/><circle cx="130" cy="120" r="4" style="fill:var(--blue)"/>
+<path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 50L124 84"/><path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 85L124 51"/><path class="cv" stroke-width="2" marker-end="url(#ah)" d="M45 120L124 120"/>
+<text class="s" x="40" y="168">bijective</text>
+</g>
+</svg>
+<figcaption>En rouge : un élément jamais atteint (pas surjective), et un élément atteint deux fois (pas injective).</figcaption>
+</figure>
+<div class="grid">
+<div class="card"><strong>Injective, surjective, bijective</strong>
+<p><strong>Injective</strong> : f(x) = f(y) ⇒ x = y. Chaque élément de F a <em>au plus</em> un antécédent.</p>
+<p><strong>Surjective</strong> : pour tout y ∈ F, il existe x avec f(x) = y. Chaque élément a <em>au moins</em> un antécédent.</p>
+<p><strong>Bijective</strong> : les deux, donc <em>exactement</em> un antécédent. Elle a une réciproque \(f^{-1}\).</p></div>
+<div class="card"><strong>Images directe et réciproque</strong>
+<div class="key">\[f(A)=\{f(a) : a\in A\}\]\[f^{-1}(B)=\{x\in E : f(x)\in B\}\]</div>
+<p>\(f^{-1}(B)\) existe toujours (même si f n'est pas bijective). C'est un ensemble, parfois vide.</p></div>
+<div class="card"><strong>Composition et involution</strong>
+<p>\((g\circ f)(x)=g(f(x))\) : on applique f d'abord.</p>
+<p>Si g∘f est injective, f est injective. Si g∘f est surjective, g est surjective.</p>
+<p><strong>Involution</strong> : g∘g = id. Alors g est bijective et \(g^{-1}=g\). Exemple d'examen : \(g(A)=A\,\Delta\,2\mathbb N\).</p></div>
+</div>
+<h3>Méthode : une application entre ensembles de parties</h3>
+<ol class="rules">
+<li>Calcule les images demandées en remplaçant A par la partie donnée : f({2, 4}) = {2, 4} ∪ 2ℕ = 2ℕ.</li>
+<li>Pas injective : trouve deux parties différentes avec la même image (souvent ∅ et un singleton).</li>
+<li>Pas surjective : trouve une partie jamais atteinte (souvent ∅, ou ℕ).</li>
+<li>Pour une image réciproque \(f^{-1}(\{C\})\) : cherche toutes les parties A avec f(A) = C, en vérifiant les contraintes (A finie ?).</li>
+</ol>
+</div>
+</section>
+
+<section id="equiv" class="alt">
+<div class="wrap">
+<h2>4 · Relations d'équivalence</h2>
+<p class="intro">Une relation d'équivalence regroupe les éléments qui « se ressemblent » selon un critère. Chaque groupe est une <strong>classe</strong>.</p>
+<figure>
+<svg class="fig" viewBox="0 0 520 110" role="img" aria-label="Les entiers de −4 à 5 sur une droite : les pairs en bleu forment la classe de 0, les impairs en rouge la classe de 1">
+<path class="ax" d="M20 50H500"/>
+<circle cx="40" cy="50" r="8" style="fill:var(--blue)"/><circle cx="90" cy="50" r="8" class="dot"/><circle cx="140" cy="50" r="8" style="fill:var(--blue)"/><circle cx="190" cy="50" r="8" class="dot"/><circle cx="240" cy="50" r="8" style="fill:var(--blue)"/><circle cx="290" cy="50" r="8" class="dot"/><circle cx="340" cy="50" r="8" style="fill:var(--blue)"/><circle cx="390" cy="50" r="8" class="dot"/><circle cx="440" cy="50" r="8" style="fill:var(--blue)"/><circle cx="490" cy="50" r="8" class="dot"/>
+<text x="30" y="85">−4</text><text x="80" y="85">−3</text><text x="130" y="85">−2</text><text x="180" y="85">−1</text><text x="236" y="85">0</text><text x="286" y="85">1</text><text x="336" y="85">2</text><text x="386" y="85">3</text><text x="436" y="85">4</text><text x="486" y="85">5</text>
+<text x="40" y="22" style="fill:var(--blue)">classe de 0 = les pairs</text><text x="300" y="22" style="fill:var(--red)">classe de 1 = les impairs</text>
+</svg>
+<figcaption>Sujet 2025/26 : x R y ⇔ x³ − y³ est pair. Deux classes, donc \(\mathbb Z/R=\{\bar0,\bar1\}\).</figcaption>
+</figure>
+<div class="grid">
+<div class="card"><strong>Définition</strong>
+<p>R est une relation d'équivalence si elle est :</p>
+<p><strong>réflexive</strong> : x R x ;<br><strong>symétrique</strong> : x R y ⇒ y R x ;<br><strong>transitive</strong> : x R y et y R z ⇒ x R z.</p></div>
+<div class="card"><strong>Classes et quotient</strong>
+<div class="key">\[\bar x=\{y\in E : y\,R\,x\}\]</div>
+<p>Deux classes sont égales ou disjointes : elles découpent E en morceaux (une <strong>partition</strong>). L'ensemble des classes est le <strong>quotient</strong> E/R.</p></div>
+<div class="card"><strong>Le réflexe : « même quelque chose »</strong>
+<p>Si x R y s'écrit φ(x) = φ(y), c'est automatiquement une équivalence (« avoir la même image »).</p>
+<p>Exemple d'examen : A R B ⇔ A ∩ D = B ∩ D. Les classes correspondent aux parties de D : il y en a \(2^{\operatorname{card} D}\).</p></div>
+</div>
+<div class="piege"><strong>Application définie sur un quotient</strong>Pour définir \(f(\bar x)\) avec un représentant x, il faut vérifier qu'un autre représentant x′ de la même classe donne la même valeur. On dit que f est « bien définie ».</div>
+</div>
+</section>
+
+<section id="ordre">
+<div class="wrap">
+<h2>5 · Relations d'ordre</h2>
+<p class="intro">Une relation d'ordre permet de comparer. Elle peut être <strong>partielle</strong> : deux éléments ne sont pas toujours comparables (pour l'inclusion, {0} et {1} ne le sont pas).</p>
+<figure>
+<svg class="fig" viewBox="0 0 520 285" role="img" aria-label="Diagramme de Hasse des parties de {0,1,2} pour l'inclusion, de l'ensemble vide en bas à {0,1,2} en haut ; les trois paires sont en rouge">
+<path class="ax" stroke-width="1.5" d="M260 250L140 180M260 250L260 180M260 250L380 180M140 180L140 100M140 180L260 100M260 180L140 100M260 180L380 100M380 180L260 100M380 180L380 100M140 100L260 30M260 100L260 30M380 100L260 30"/>
+<g style="font-weight:700">
+<rect x="236" y="236" width="48" height="28" rx="8" fill="var(--card)" stroke="var(--blue)"/><text x="253" y="256">∅</text>
+<rect x="110" y="166" width="60" height="28" rx="8" fill="var(--card)" stroke="var(--blue)"/><text x="124" y="186">{0}</text>
+<rect x="230" y="166" width="60" height="28" rx="8" fill="var(--card)" stroke="var(--blue)"/><text x="244" y="186">{1}</text>
+<rect x="350" y="166" width="60" height="28" rx="8" fill="var(--card)" stroke="var(--blue)"/><text x="364" y="186">{2}</text>
+<rect x="104" y="86" width="72" height="28" rx="8" fill="var(--card)" stroke="var(--red)" stroke-width="2.5"/><text x="116" y="106">{0, 1}</text>
+<rect x="224" y="86" width="72" height="28" rx="8" fill="var(--card)" stroke="var(--red)" stroke-width="2.5"/><text x="236" y="106">{0, 2}</text>
+<rect x="344" y="86" width="72" height="28" rx="8" fill="var(--card)" stroke="var(--red)" stroke-width="2.5"/><text x="356" y="106">{1, 2}</text>
+<rect x="218" y="16" width="84" height="28" rx="8" fill="var(--card)" stroke="var(--blue)"/><text x="228" y="36">{0, 1, 2}</text>
+</g>
+<text class="s" x="430" y="96">minimaux</text><text class="s" x="430" y="112">de G</text>
+</svg>
+<figcaption>Diagramme de Hasse de P({0, 1, 2}) pour ⊂ : un trait monte de A vers B si A ⊂ B. Pour G = {parties à au moins 2 éléments}, les paires (en rouge) sont minimales, mais G n'a pas de plus petit élément.</figcaption>
+</figure>
+<div class="grid">
+<div class="card"><strong>Définition</strong>
+<p>R est une relation d'ordre si elle est <strong>réflexive</strong>, <strong>antisymétrique</strong> (x R y et y R x ⇒ x = y) et <strong>transitive</strong>.</p>
+<p>Ordre <strong>total</strong> : deux éléments sont toujours comparables (≤ sur ℝ). Sinon, ordre <strong>partiel</strong> (⊂, divise).</p></div>
+<div class="card"><strong>Le vocabulaire (G ⊂ E)</strong>
+<p><strong>Majorant</strong> de G : M ∈ E au-dessus de tous les éléments de G.</p>
+<p><strong>Plus petit élément</strong> : m ∈ G en dessous de <em>tous</em> les éléments de G. Il est unique s'il existe.</p>
+<p><strong>Élément minimal</strong> : m ∈ G tel qu'<em>aucun</em> élément de G n'est strictement en dessous. Il peut y en avoir plusieurs.</p></div>
+<div class="card"><strong>Montrer que ce n'est pas un ordre</strong>
+<p>Le plus souvent, c'est l'antisymétrie qui casse : deux éléments <em>différents</em> a et b avec a R b et b R a.</p>
+<p>Exemple d'examen : A T B ⇔ f(A) ⊂ f(B) avec f(A) = A ∪ 2ℕ. On a f(∅) = f({0}), donc ∅ T {0} et {0} T ∅, mais ∅ ≠ {0}.</p></div>
+</div>
+</div>
+</section>
+
+<section id="arith" class="alt">
+<div class="wrap">
+<h2>6 · Arithmétique dans ℤ</h2>
+<p class="intro">C'est l'exercice de 8 points des sujets récents. Tout repose sur la division euclidienne.</p>
+<div class="grid">
+<div class="card"><strong>Division euclidienne</strong>
+<div class="key">\[a=bq+r,\quad 0\le r&lt;b\]</div>
+<p>q est le quotient, r le reste. b divise a (b | a) si r = 0.</p></div>
+<div class="card"><strong>Écriture en base b</strong>
+<p>\((2031)_4=2\cdot4^3+0\cdot4^2+3\cdot4+1=141\).</p>
+<p>Dans l'autre sens : on divise par b, encore et encore. Les restes, lus <strong>de bas en haut</strong>, donnent les chiffres : 70 = 14·5 + 0, 14 = 2·5 + 4, 2 = 0·5 + 2, donc 70 = (240)₅.</p></div>
+<div class="card"><strong>Nombres premiers</strong>
+<p>p ≥ 2 est premier s'il n'a que 1 et p comme diviseurs positifs.</p>
+<p>Tout entier n ≥ 2 s'écrit de façon unique comme produit de nombres premiers : 340 = 2²·5·17.</p></div>
+</div>
+<h3>PGCD, Euclide et Bézout</h3>
+<div class="grid">
+<div class="card"><strong>Algorithme d'Euclide</strong>
+<p>a ∧ b = b ∧ r : on remplace (a, b) par (b, r) jusqu'à un reste nul. Le dernier reste non nul est le PGCD.</p>
+<p>51 = 3·15 + <strong>6</strong><br>15 = 2·6 + <strong>3</strong><br>6 = 2·3 + 0 → 51 ∧ 15 = 3.</p></div>
+<div class="card"><strong>Bézout : on remonte</strong>
+<p>3 = 15 − 2·6<br>= 15 − 2·(51 − 3·15)<br>= 7·15 − 2·51.</p>
+<div class="key">\[a\wedge b=d\Rightarrow\exists\,u,v\in\mathbb Z,\ au+bv=d\]</div></div>
+<div class="card"><strong>Conséquences</strong>
+<p><strong>Premiers entre eux</strong> : a ∧ b = 1 ⇔ il existe u, v avec au + bv = 1.</p>
+<p><strong>Gauss</strong> : si a | bc et a ∧ b = 1, alors a | c.</p>
+<p>Si p est premier et p | ab, alors p | a ou p | b.</p></div>
+</div>
+<h3>L'indicatrice d'Euler φ(n)</h3>
+<div class="grid">
+<div class="card"><strong>Définition</strong>
+<p>φ(n) = nombre d'entiers k entre 1 et n avec k ∧ n = 1.</p>
+<p>φ(p) = p − 1 si p est premier, \(\varphi(p^k)=p^k-p^{k-1}\).</p></div>
+<div class="card"><strong>La formule</strong>
+<div class="key">\[\varphi(n)=n\prod_{p\mid n}\Big(1-\frac1p\Big)\]</div></div>
+<div class="card"><strong>Exemples d'examen</strong>
+<p>\(\varphi(340)=340\cdot\frac12\cdot\frac45\cdot\frac{16}{17}=128\).</p>
+<p>\(\varphi(120)=120\cdot\frac12\cdot\frac23\cdot\frac45=32\).</p></div>
+</div>
+</div>
+</section>
+
+<section id="congru">
+<div class="wrap">
+<h2>7 · Congruences et Z/nZ</h2>
+<p class="intro">Calculer « modulo n », c'est ne garder que le reste de la division par n, comme sur une horloge.</p>
+<figure>
+<svg class="fig" viewBox="0 0 520 230" role="img" aria-label="Une horloge modulo 7 avec les positions 0 à 6 ; 5, 12, 19 et −2 tombent tous sur la position 5">
+<circle class="ax" cx="120" cy="115" r="85"/>
+<g id="clk"></g>
+<text x="250" y="60">Sur l'horloge à 7 positions :</text>
+<text x="250" y="90" style="fill:var(--red);font-weight:700">5, 12, 19, 26 et −2</text>
+<text x="250" y="114">tombent tous sur 5.</text>
+<text x="250" y="150">On écrit 12 ≡ 5 [7] : dans Z/7Z,</text>
+<text x="250" y="174">12 et 5 sont la même classe.</text>
+</svg>
+<figcaption>a ≡ b [n] veut dire : n divise a − b, ou encore a et b ont le même reste modulo n.</figcaption>
+</figure>
+<div class="grid">
+<div class="card"><strong>Règles de calcul</strong>
+<p>Si a ≡ b et c ≡ d [n] : a + c ≡ b + d, ac ≡ bd, et \(a^k\equiv b^k\) [n].</p>
+<div class="key">\[a\equiv-1\ [n]\Rightarrow a^k\equiv(-1)^k\ [n]\]</div>
+<p>On réduit toujours la base d'abord : 35006 ≡ −1 [7], 2714 ≡ −1 [5].</p></div>
+<div class="card"><strong>Fermat et Euler</strong>
+<p><strong>Fermat</strong> : p premier, p ∤ a ⇒ \(a^{p-1}\equiv1\ [p]\).</p>
+<p><strong>Euler</strong> : a ∧ n = 1 ⇒ \(a^{\varphi(n)}\equiv1\ [n]\).</p>
+<p>Pour \(a^k\) : divise k par p − 1 (ou φ(n)), et ne garde que le reste comme exposant.</p></div>
+<div class="card"><strong>Z/nZ et les inversibles</strong>
+<p>Z/nZ = \(\{\bar0,\bar1,\dots,\overline{n-1}\}\), avec + et × modulo n.</p>
+<p>\(\bar a\) est <strong>inversible</strong> ⇔ a ∧ n = 1. L'inverse vient de Bézout : au + nv = 1 ⇒ \(\bar a^{-1}=\bar u\).</p>
+<p>Il y a φ(n) inversibles. Si p est premier, Z/pZ est un corps.</p></div>
+</div>
+<h3>Méthode : résoudre ax ≡ b [n]</h3>
+<ol class="rules">
+<li>Réduis a et b modulo n (15x ≡ 712 [7] devient x ≡ 5 [7]).</li>
+<li>Si a ∧ n = 1 : trouve l'inverse u de a (Bézout, ou essais), puis x ≡ ub [n]. Une seule classe de solutions.</li>
+<li>Si d = a ∧ n &gt; 1 : pas de solution si d ∤ b ; sinon, divise a, b et n par d.</li>
+<li>Deux congruences modulo n et m avec n ∧ m = 1 : une seule modulo nm (lemme chinois). Exemple : x ≡ 4 [10] et x ≡ 2 [3] ⇔ x ≡ 14 [30].</li>
+</ol>
+</div>
+</section>
+
+<section id="outil" class="alt">
+<div class="wrap">
+<h2>8 · La calculatrice d'arithmétique</h2>
+<p class="intro">Pour vérifier tes calculs, avec les étapes à recopier. Les valeurs de départ sont celles des sujets 2025/26.</p>
+<div id="ar">
+<div class="tabs" role="group" aria-label="Outil">
+<button type="button" class="b" data-p="0" aria-selected="true">Euclide et Bézout</button>
+<button type="button" class="b" data-p="1" aria-selected="false">Puissance mod n</button>
+<button type="button" class="b" data-p="2" aria-selected="false">ax ≡ b [n]</button>
+<button type="button" class="b" data-p="3" aria-selected="false">Base b</button>
+<button type="button" class="b" data-p="4" aria-selected="false">φ(n) et Z/nZ</button>
+</div>
+<div class="pane" data-p="0"><div class="io"><label for="e1">a</label><input id="e1" type="number" value="51"><label for="e2">b</label><input id="e2" type="number" value="15"></div><div class="out" aria-live="polite"></div></div>
+<div class="pane" data-p="1" hidden><div class="io"><label for="p1">a</label><input id="p1" type="number" value="35006"><label for="p2">k</label><input id="p2" type="number" value="3195" min="0"><label for="p3">n</label><input id="p3" type="number" value="7" min="2"></div><div class="out" aria-live="polite"></div></div>
+<div class="pane" data-p="2" hidden><div class="io"><label for="q1">a</label><input id="q1" type="number" value="7"><label for="q2">b</label><input id="q2" type="number" value="218"><label for="q3">n</label><input id="q3" type="number" value="30" min="2"></div><div class="out" aria-live="polite"></div></div>
+<div class="pane" data-p="3" hidden><div class="io"><label for="b1">N</label><input id="b1" type="number" value="70" min="0"><label for="b2">base</label><input id="b2" type="number" value="5" min="2" max="16"></div><div class="out" aria-live="polite"></div></div>
+<div class="pane" data-p="4" hidden><div class="io"><label for="f1">n</label><input id="f1" type="number" value="14" min="2"></div><div class="out" aria-live="polite"></div></div>
+</div>
+</div>
+</section>
+
+<section id="redac">
+<div class="wrap">
+<h2>9 · Les rédactions types</h2>
+<p class="intro">Des phrases toutes prêtes, à adapter. Ouvre-les une par une.</p>
+<details><summary>Montrer que R est une relation d'équivalence</summary><div><p>« <em>Réflexivité</em> : soit x ∈ E ; … donc x R x. <em>Symétrie</em> : soient x, y ∈ E avec x R y ; alors … donc y R x. <em>Transitivité</em> : soient x, y, z avec x R y et y R z ; alors … donc x R z. R est donc une relation d'équivalence. »</p></div></details>
+<details><summary>Décrire les classes</summary><div><p>« Soit x ∈ E. \(\bar x=\{y\in E : y\,R\,x\}=\dots\) (on traduit la condition). Il y a donc … classes : \(\bar0=\dots\), \(\bar1=\dots\), et \(E/R=\{\bar0,\bar1\}\). »</p></div></details>
+<details><summary>Montrer que ≼ n'est pas une relation d'ordre</summary><div><p>« Prenons a = … et b = … avec a ≠ b. On a a ≼ b car … et b ≼ a car … L'antisymétrie n'est pas vérifiée, donc ≼ n'est pas une relation d'ordre. »</p></div></details>
+<details><summary>Montrer que f est injective (ou ne l'est pas)</summary><div><p>« Soient x, y ∈ E avec f(x) = f(y). Alors … donc x = y : f est injective. » Pour le contraire : « f(a) = f(b) = … avec a ≠ b, donc f n'est pas injective. »</p></div></details>
+<details><summary>Montrer que f est surjective (ou ne l'est pas)</summary><div><p>« Soit y ∈ F. Posons x = … ; alors x ∈ E et f(x) = y : f est surjective. » Pour le contraire : « Supposons f(x) = c. Alors … , contradiction : c n'a pas d'antécédent. »</p></div></details>
+<details><summary>Calculer un reste de puissance</summary><div><p>« On a 35006 = 7·5001 − 1, donc 35006 ≡ −1 [7]. Ainsi \(35006^{3195}\equiv(-1)^{3195}=-1\equiv6\ [7]\). Le reste est 6. »</p></div></details>
+<details><summary>Résoudre une congruence</summary><div><p>« Comme 7 ∧ 10 = 1, \(\bar7\) est inversible dans Z/10Z, d'inverse \(\bar3\) (7·3 = 21 ≡ 1). Donc 7x ≡ 218 [10] ⇔ x ≡ 3·218 ≡ 4 [10]. L'ensemble des solutions est {4 + 10k, k ∈ ℤ}. »</p></div></details>
+<div class="piege"><strong>Et les anneaux et polynômes ?</strong>Ils étaient au programme d'Algèbre 1 en MIP 2023/24 (sous-anneaux, ℤ[i], polynômes, fractions rationnelles), mais plus dans les sujets MI 2025/26. Si tu en as besoin, ils sont réexpliqués dans la fiche <a href="https://claude.ai/artifact/F8VUxeH9txGKSTZRotHaTk">« Algèbre 2, version facile »</a>.</div>
+</div>
+</section>
+
+<section id="formules" class="alt">
+<div class="wrap">
+<h2>Le formulaire express</h2>
+<div class="fgrid">
+<div class="card"><strong>Logique</strong><p>non(∀x P) = ∃x non P<br>non(P ⇒ Q) = P et non Q<br>Contraposée : non Q ⇒ non P</p></div>
+<div class="card"><strong>Ensembles</strong><p>\(\overline{A\cup B}=\bar A\cap\bar B\)<br>A Δ B = (A \ B) ∪ (B \ A)<br>(A Δ B) Δ B = A ; card P(E) = 2ⁿ</p></div>
+<div class="card"><strong>Applications</strong><p>Injective : f(x) = f(y) ⇒ x = y<br>Surjective : tout y a un antécédent<br>g∘g = id ⇒ g bijective, g⁻¹ = g</p></div>
+<div class="card"><strong>Relations</strong><p>Équivalence : réflexive, symétrique, transitive<br>Ordre : réflexive, antisymétrique, transitive<br>Minimal ≠ plus petit élément</p></div>
+<div class="card"><strong>Arithmétique</strong><p>a = bq + r, 0 ≤ r &lt; b<br>Bézout : au + bv = a ∧ b<br>\(\varphi(n)=n\prod(1-\frac1p)\)</p></div>
+<div class="card"><strong>Congruences</strong><p>\(\bar a\) inversible ⇔ a ∧ n = 1<br>Fermat : \(a^{p-1}\equiv1\ [p]\)<br>Euler : \(a^{\varphi(n)}\equiv1\ [n]\)</p></div>
+</div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="wrap">
+<h2>Quiz : teste-toi</h2>
+<p class="intro">Réponds dans ta tête, puis clique sur la question pour voir la réponse.</p>
+<details><summary>1. Écris la négation de « ∀x ∈ ℝ, ∃y ∈ ℝ, y &gt; x ».</summary><div>∃x ∈ ℝ, ∀y ∈ ℝ, y ≤ x.</div></details>
+<details><summary>2. « ∃x P(x) et ∃x Q(x) » implique-t-il « ∃x (P(x) et Q(x)) » ?</summary><div>Non : P(x) : x &gt; 0 et Q(x) : x &lt; 0 est un contre-exemple.</div></details>
+<details><summary>3. Combien P({0, 1, 2}) a-t-il d'éléments ?</summary><div>2³ = 8.</div></details>
+<details><summary>4. Résous X Δ {0, 1, 2} = {1}.</summary><div>X = {1} Δ {0, 1, 2} = {0, 2}.</div></details>
+<details><summary>5. f : ℕ → ℕ, f(n) = 2n. Injective ? Surjective ?</summary><div>Injective (2n = 2m ⇒ n = m), mais pas surjective (1 n'est pas atteint).</div></details>
+<details><summary>6. Quelle propriété distingue une relation d'ordre d'une relation d'équivalence ?</summary><div>L'antisymétrie (ordre) au lieu de la symétrie (équivalence).</div></details>
+<details><summary>7. Différence entre plus petit élément et élément minimal ?</summary><div>Le plus petit est sous <em>tous</em> les autres ; un minimal n'a <em>personne</em> strictement en dessous. Il peut y avoir plusieurs minimaux et aucun plus petit.</div></details>
+<details><summary>8. Écris 141 en base 4.</summary><div>141 = 35·4 + 1, 35 = 8·4 + 3, 8 = 2·4 + 0, 2 = 0·4 + 2 : (2031)₄.</div></details>
+<details><summary>9. Calcule φ(100).</summary><div>100 = 2²·5², φ(100) = 100·½·⅘ = 40.</div></details>
+<details><summary>10. Reste de \(2^{100}\) modulo 3 ?</summary><div>2 ≡ −1 [3] et 100 est pair : \(2^{100}\equiv1\ [3]\).</div></details>
+<details><summary>11. Quels sont les inversibles de Z/8Z ?</summary><div>\(\bar1,\bar3,\bar5,\bar7\) (les impairs), chacun est son propre inverse.</div></details>
+<details><summary>12. Résous 3x ≡ 4 [7].</summary><div>3·5 = 15 ≡ 1, donc l'inverse de 3 est 5 : x ≡ 20 ≡ 6 [7].</div></details>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Fiche de révision d'Algèbre 1 (S1, Faculté des Sciences de Rabat), construite à partir du programme couvert par les sujets d'examen de 2023/24 et 2025/26. Les explications simplifiées sont propres à cette fiche ; compare-les avec ton cours en cas de doute. Fiche associée : <a href="https://claude.ai/artifact/KEUTxRqcoa4KpLg8TbpGJy">« Algèbre 1 : ce qui tombe à l'examen »</a>.</div></footer>
+
+<script>
+(function(){
+// horloge modulo 7
+const g=document.getElementById('clk');let h='';
+for(let k=0;k<7;k++){const a=(-90+k*360/7)*Math.PI/180,x=120+85*Math.cos(a),y=115+85*Math.sin(a),tx=120+60*Math.cos(a),ty=115+60*Math.sin(a);
+ h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${k===5?9:6}" class="${k===5?'dot':''}" style="${k===5?'':'fill:var(--blue)'}"/><text x="${(tx-5).toFixed(1)}" y="${(ty+5).toFixed(1)}" style="font-weight:700">${k}</text>`}
+g.innerHTML=h;
+})();
+(function(){
+const R=document.getElementById('ar');if(!R)return;
+const md=(a,n)=>((a%n)+n)%n;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+function egcd(a,b){let r0=a,r1=b,u0=1,u1=0,v0=0,v1=1;const rows=[];
+ while(r1!==0){const q=Math.floor(r0/r1),r=r0-q*r1;rows.push([r0,r1,q,r]);[r0,r1]=[r1,r];[u0,u1]=[u1,u0-q*u1];[v0,v1]=[v1,v0-q*v1]}
+ return {d:r0,u:u0,v:v0,rows}}
+function pw(a,k,n){let r=1%n,b=md(a,n);while(k>0){if(k&1)r=r*b%n;b=b*b%n;k=Math.floor(k/2)}return r}
+function factor(n){const f=[];for(let p=2;p*p<=n;p++){if(n%p===0){let e=0;while(n%p===0){n/=p;e++}f.push([p,e])}}if(n>1)f.push([n,1]);return f}
+const sg=x=>x<0?'− '+(-x):''+x;
+const ps=x=>x<0?'(−'+(-x)+')':''+x;
+const cx=a=>a===1?'x':a+'x';
+const v=id=>Math.trunc(+document.getElementById(id).value);
+const bad='<p>Entre des entiers valides.</p>';
+const P=[
+()=>{let a=v('e1'),b=v('e2');if(!(a>0&&b>0&&a<1e9&&b<1e9))return'<p>Entre deux entiers strictement positifs.</p>';
+ const sw=a<b;if(sw)[a,b]=[b,a];const e=egcd(a,b);
+ let t='<p>Divisions successives (algorithme d\'Euclide) :</p><table><tr><th>a</th><th>=</th><th>q × b</th><th>+ r</th></tr>'+e.rows.map(r=>`<tr><td>${r[0]}</td><td>=</td><td>${r[2]} × ${r[1]}</td><td>+ <b>${r[3]}</b></td></tr>`).join('')+'</table>';
+ t+=`<p>Le dernier reste non nul est le PGCD : <span class="ok">${a} ∧ ${b} = ${e.d}</span>.</p>`;
+ t+=`<p>Relation de Bézout (en remontant les divisions) : <span class="ok">${a} × ${ps(e.u)} + ${b} × ${ps(e.v)} = ${e.d}</span>.</p>`;
+ if(e.d===1)t+=`<p>${a} et ${b} sont premiers entre eux. L'inverse de ${b} modulo ${a} est ${md(e.v,a)}, et l'inverse de ${a} modulo ${b} est ${md(e.u,b)}.</p>`;
+ return t},
+()=>{const a=v('p1'),k=v('p2'),n=v('p3');if(!(n>=2&&n<=1e6&&k>=0&&k<=1e15&&Math.abs(a)<1e15))return'<p>Il faut n entre 2 et 1 000 000 et k ≥ 0.</p>';
+ const r=md(a,n);let t=`<p>On réduit d'abord la base : ${a} ≡ <b>${r}</b> [${n}]${r===n-1?' ≡ −1':''}.</p>`;
+ const seq=[1%n];for(let i=1;i<=60;i++){seq.push(seq[i-1]*r%n);if(seq[i]===seq[0]&&i>0&&gcd(r,n)===1)break}
+ const cyc=(gcd(r,n)===1&&seq.length>1&&seq[seq.length-1]===seq[0])?seq.length-1:0;
+ t+=`<p>Les puissances de ${r} modulo ${n} :</p><div class="zz">`+seq.slice(0,Math.min(seq.length,25)).map((x,i)=>`<span>${r}<sup>${i}</sup> → ${x}</span>`).join('')+'</div>';
+ if(cyc>0&&cyc<=60)t+=`<p>Elles se répètent tous les <b>${cyc}</b> exposants. Comme ${k} = ${Math.floor(k/cyc)} × ${cyc} + ${k%cyc}, on a ${r}<sup>${k}</sup> ≡ ${r}<sup>${k%cyc}</sup> [${n}].</p>`;
+ t+=`<p class="ok">${a}<sup>${k}</sup> ≡ ${pw(a,k,n)} [${n}]</p>`;return t},
+()=>{const a=v('q1'),b=v('q2'),n=v('q3');if(!(n>=2&&n<=1e7&&Math.abs(a)<1e9&&Math.abs(b)<1e9))return bad;
+ const ar=md(a,n),br=md(b,n),d=gcd(ar,n);let t=`<p>On réduit : ${a}x ≡ ${b} [${n}] devient <b>${cx(ar)} ≡ ${br} [${n}]</b>.</p>`;
+ if(ar===0)return t+(br===0?'<p>Tout entier x est solution.</p>':'<p class="ok">Pas de solution.</p>');
+ t+=`<p>PGCD : ${ar} ∧ ${n} = ${d}.</p>`;
+ if(br%d)return t+`<p class="ok">${d} ne divise pas ${br} : pas de solution.</p>`;
+ const a2=ar/d,b2=br/d,n2=n/d;if(d>1)t+=`<p>On divise par ${d} : ${cx(a2)} ≡ ${b2} [${n2}].</p>`;
+ if(n2===1)return t+'<p class="ok">Tout entier x est solution.</p>';
+ const inv=a2===1?1:md(egcd(n2,a2).v,n2),x0=md(inv*b2,n2);
+ if(a2!==1){t+=`<p>L'inverse de ${a2} modulo ${n2} est <b>${inv}</b> (${a2} × ${inv} = ${a2*inv} ≡ 1 [${n2}]).</p>`;t+=`<p>On multiplie par ${inv} : x ≡ ${inv} × ${b2} ≡ ${x0} [${n2}].</p>`}
+ t+=`<p class="ok">Solutions : x ≡ ${x0} [${n2}], soit x ∈ ${x0} + ${n2}ℤ.</p>`;
+ if(d>1){const L=[];for(let i=0;i<d&&i<20;i++)L.push(x0+i*n2);t+=`<p>Dans Z/${n}Z : ${d} solutions, ${L.map(x=>'<span style="text-decoration:overline">'+x+'</span>').join(', ')}.</p>`}
+ else t+=`<p>Dans Z/${n}Z : une seule solution, <span style="text-decoration:overline">${x0}</span>.</p>`;return t},
+()=>{let N=v('b1');const b=v('b2');if(!(N>=0&&N<1e12&&b>=2&&b<=16))return'<p>Il faut N ≥ 0 et une base entre 2 et 16.</p>';
+ const D='0123456789ABCDEF';if(N===0)return'<p class="ok">0 s\'écrit 0 dans toute base.</p>';
+ const rows=[];let m=N;while(m>0){rows.push([m,Math.floor(m/b),m%b]);m=Math.floor(m/b)}
+ const s=rows.map(r=>D[r[2]]).reverse().join('');
+ let t=`<p>Divisions successives par ${b} :</p><table><tr><th>nombre</th><th>=</th><th>quotient × ${b}</th><th>+ reste</th></tr>`+rows.map(r=>`<tr><td>${r[0]}</td><td>=</td><td>${r[1]} × ${b}</td><td>+ <b>${D[r[2]]}</b></td></tr>`).join('')+'</table>';
+ t+=`<p>On lit les restes de bas en haut : <span class="ok">${N} = (${s})<sub>${b}</sub></span>.</p>`;
+ t+=`<p>Vérification : ${s.split('').map((c,i)=>D.indexOf(c)+' × '+b+'<sup>'+(s.length-1-i)+'</sup>').join(' + ')} = ${N}.</p>`;return t},
+()=>{const n=v('f1');if(!(n>=2&&n<=1e9))return'<p>Entre un entier n entre 2 et 10⁹.</p>';
+ const f=factor(n);let ph=n;f.forEach(([p])=>{ph=ph/p*(p-1)});
+ let t=`<p>Décomposition : ${n} = ${f.map(([p,e])=>p+(e>1?'<sup>'+e+'</sup>':'')).join(' × ')}${f.length===1&&f[0][1]===1?' (premier)':''}.</p>`;
+ t+=`<p>φ(${n}) = ${n}${f.map(([p])=>' × (1 − 1/'+p+')').join('')} = <span class="ok">${ph}</span>.</p>`;
+ if(n<=60){t+=`<p>Les éléments de Z/${n}Z (en bleu, les ${ph} inversibles) :</p><div class="zz">`;
+  for(let k=0;k<n;k++){const on=gcd(k,n)===1;t+=`<span class="${on?'on':''}" title="${on?'inverse : '+md(egcd(n,k).v,n):'non inversible'}">${k}</span>`}
+  t+='</div>';const L=[];for(let k=1;k<n;k++)if(gcd(k,n)===1)L.push(`${k}⁻¹ = ${md(egcd(n,k).v,n)}`);t+=`<p>Inverses : ${L.join(' ; ')}.</p>`}
+ return t}];
+const panes=[...R.querySelectorAll('.pane')],tabs=[...R.querySelectorAll('.tabs button')];
+function run(i){const o=panes[i].querySelector('.out');try{o.innerHTML=P[i]()}catch(e){o.innerHTML=bad}}
+panes.forEach((p,i)=>{p.querySelectorAll('input').forEach(x=>x.addEventListener('input',()=>run(i)));run(i)});
+tabs.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.p;tabs.forEach(t=>t.setAttribute('aria-selected',t===b));panes.forEach((p,j)=>p.hidden=j!==i)}));
+})();
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.dispatchEvent(new Event('katex-ready'))"></script>
+</body>
+</html>
