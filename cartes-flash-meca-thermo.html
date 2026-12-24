@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartes flash : mécanique du point et thermodynamique</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+@page{size:A4;margin:11mm 10mm 12mm}
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:light-dark(#1d1a17,#eee8e2);--mut:light-dark(#5e564e,#b9afa6);--line:light-dark(#d9d0c7,#4a423b);--bg:light-dark(#fff,#151210);--card:light-dark(#fff,#1d1916);
+--meca:light-dark(#0f4c81,#8cc2ff);--mecas:light-dark(#eaf2fb,#14243a);--thermo:light-dark(#9a4a0b,#ffb27a);--thermos:light-dark(#fbf0e7,#2c1b10);--red:light-dark(#b3261e,#ff8a80)}
+body{margin:0;font:14.5px/1.45 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1060px;margin:0 auto;padding:20px 16px 40px}
+h1{font:800 30px/1.15 Archivo,sans-serif;margin:0 0 6px}
+h2{font:800 22px/1.2 Archivo,sans-serif;margin:26px 0 4px;padding:8px 12px;border-radius:8px;color:#fff}
+h2.meca{background:#0f4c81}h2.thermo{background:#9a4a0b}
+h3.grp{font:700 16px/1.2 Archivo,sans-serif;margin:16px 0 6px}
+h3.meca{color:var(--meca)}h3.thermo{color:var(--thermo)}
+.lead{color:var(--mut);margin:0 0 12px}
+.how{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 6px}
+.how ol{margin:6px 0 4px 18px;padding:0}.how li{margin:2px 0}
+.legend{font-size:13px;color:var(--mut)}
+.fc{display:grid;grid-template-columns:42% 58%;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;overflow:hidden;break-inside:avoid;page-break-inside:avoid;background:var(--card)}
+.fc .q{padding:8px 11px 8px}
+.fc.meca .q{background:var(--mecas)}.fc.thermo .q{background:var(--thermos)}
+.fc .a{padding:8px 12px;border-left:2px dashed var(--mut);font-size:13.5px}
+.fc .a p{margin:0 0 4px}.fc .a p:last-child{margin:0}
+.top{display:flex;gap:8px;align-items:center;font-size:12.5px}
+.id{font:800 13px Archivo,sans-serif;color:#fff;border-radius:5px;padding:1px 6px}
+.meca .id{background:#0f4c81}.thermo .id{background:#9a4a0b}
+.st{color:#c58a00;letter-spacing:1px}
+.box{margin-left:auto;color:var(--mut);white-space:nowrap}
+.lab{font-weight:700;margin:4px 0 3px;font-size:15px}
+.enon{margin:0 0 4px;font-size:13.5px}
+.src{margin:0;font-size:12px;color:var(--mut);font-style:italic}
+.trap b{color:var(--red)}
+.res{background:light-dark(#fff8d6,#302a10);border-radius:6px;padding:3px 6px}
+.katex{font-size:1.02em}
+.keep{break-inside:avoid;page-break-inside:avoid}
+.fold{font-size:12px;color:var(--mut);text-align:right;margin:-2px 0 6px}
+@media (max-width:640px){.fc{grid-template-columns:1fr}.fc .a{border-left:0;border-top:2px dashed var(--mut)}}
+@media print{body{font-size:12.6px}main{padding:0;max-width:none}h1{font-size:24px}h2{margin:10px 0 4px;font-size:18px;padding:5px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fc{margin:0 0 5px}.fc .a{font-size:12px}.enon{font-size:12px}.lab{font-size:13.5px}.src{font-size:11px}
+.fc .q,.id,.res{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h2.thermo{break-before:page}}
+</style></head><body><main>
+<h1>Cartes flash : mécanique du point et thermodynamique</h1>
+<p class="lead">18 cartes de mécanique et 24 cartes de thermo, une par type d'exercice des TD et des sujets d'examen (S1, Rabat). À gauche la question, à droite la réponse.</p>
+<div class="how"><b>Mode d'emploi (5 minutes par carte)</b>
+<ol>
+<li><b>Cache la colonne de droite</b> (plie la feuille le long des pointillés, ou pose une feuille dessus).</li>
+<li>Lis la question et écris en <b>2 minutes</b> le plan de la solution : formule, étapes, allure du résultat. Pas de calcul.</li>
+<li>Découvre la réponse et compare. Coche <b>✓</b> si ton plan était bon, <b>✗</b> sinon.</li>
+<li>Au deuxième tour, ne refais que les ✗. Avant l'examen, relis les cases « Piège ».</li>
+</ol>
+<p class="legend">★★★ tombé au moins 2 fois · ★★ tombé 1 fois ou très proche d'un sujet · ★ pas encore tombé. Si tu manques de temps, fais d'abord les ★★★. Les résultats chiffrés ont été recalculés pour ces cartes : en cas de doute, vérifie avec ton enseignant.</p></div>
+<h2 class="meca">Mécanique du point · 18 cartes</h2>
+<div class="keep"><h3 class="grp meca">Outils mathématiques</h3>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M1</span><span class="st" title="pas encore tombé">★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Vecteurs : module, angle, produit vectoriel, aire</p><p class="enon">\(\vec V_1=3\vec i+4\vec j\), \(\vec V_2=-\vec i+2\vec j\) : modules, angle, \(\vec V_1\wedge\vec V_2\), aire du triangle OAB.</p><p class="src">Série 1 · Ex. 1</p></div>
+<div class="a"><p><b>Méthode.</b> Angle : \(\cos\theta=\dfrac{\vec V_1\cdot\vec V_2}{\|\vec V_1\|\,\|\vec V_2\|}\). Produit vectoriel par le déterminant. Aire \(=\tfrac12\|\vec V_1\wedge\vec V_2\|\).</p><p class="res"><b>Résultat.</b> \(\|\vec V_1\|=5\), \(\|\vec V_2\|=\sqrt5\), \(\cos\theta=1/\sqrt5\Rightarrow\theta=63{,}4^\circ\). \(\vec V_1\wedge\vec V_2=10\,\vec k\), aire \(=5\).</p><p class="trap"><b>Piège.</b> Angles directeurs : \(\cos\alpha=\vec u\cdot\vec i\) avec \(\vec u\) <b>unitaire</b>.</p></div>
+</div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M2</span><span class="st" title="pas encore tombé">★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Base tournante et dérivées</p><p class="enon">\(\vec u=\cos\theta\,\vec i+\sin\theta\,\vec j\), \(\theta=\omega t\) : \(d\vec u/d\theta\), \(d\vec u/dt\), dérivée de \(\lambda\vec r\) et de \(\vec u\wedge\vec r\).</p><p class="src">Série 1 · Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> Dériver par rapport à \(\theta\) puis multiplier par \(\dot\theta\). Produits : dériver chaque facteur.</p><p class="res"><b>Résultat.</b> \(\dfrac{d\vec u}{d\theta}=\vec v,\ \dfrac{d\vec v}{d\theta}=-\vec u\), donc \(\dfrac{d\vec u}{dt}=\omega\vec v,\ \dfrac{d\vec v}{dt}=-\omega\vec u\). \(\vec w=\vec u\wedge\vec v=\vec k\).</p><p class="trap"><b>Piège.</b> Même règle que \(\dot{\vec e}_\rho=\dot\varphi\,\vec e_\varphi\), \(\dot{\vec e}_\varphi=-\dot\varphi\,\vec e_\rho\) : à savoir par cœur.</p></div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M3</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Gradient, rotationnel, potentiel</p><p class="enon">\(\vec E=2xz\,\vec i+2yz\,\vec j+(x^2+y^2)\vec k\) : champ de gradients ? potentiel V ?</p><p class="src">Série 1 · Ex. 3 et 4 → base de C et D (contrôles)</p></div>
+<div class="a"><p><b>Méthode.</b> \(\vec{\mathrm{rot}}\,\vec E=\vec 0\) ⇒ champ de gradients. On intègre en x (+ C(y,z)), puis on fixe C avec la 2ᵉ puis la 3ᵉ composante.</p><p class="res"><b>Résultat.</b> \(\vec{\mathrm{rot}}\,\vec E=\vec 0\), \(V=z(x^2+y^2)+K\). En sphériques : \(\vec{\mathrm{grad}}f=\partial_rf\,\vec e_r+\tfrac1r\partial_\theta f\,\vec e_\theta+\tfrac{1}{r\sin\theta}\partial_\varphi f\,\vec e_\varphi\).</p><p class="trap"><b>Piège.</b> Signe : en TD \(\vec E=+\vec{\mathrm{grad}}V\), mais en mécanique \(\vec F=-\vec{\mathrm{grad}}E_p\).</p></div>
+</div>
+<div class="keep"><h3 class="grp meca">Cinématique (Frenet, courbure)</h3>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M4</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Point sur une sphère, θ = π/6, φ = ωt²</p><p class="enon">M sur une sphère de rayon R : vitesse, accélération, \(\gamma_t\), \(\gamma_n\), trajectoire.</p><p class="src">Série 2 · Ex. 1</p></div>
+<div class="a"><p><b>Méthode.</b> Sphériques : \(\vec V=\dot r\,\vec e_r+r\dot\theta\,\vec e_\theta+r\sin\theta\,\dot\varphi\,\vec e_\varphi\). Ici seul \(\varphi\) varie. \(\gamma_t=dV/dt\), \(\gamma_n=\sqrt{\gamma^2-\gamma_t^2}\).</p><p class="res"><b>Résultat.</b> \(V=R\omega t\), \(\gamma_t=R\omega\), \(\gamma_n=2R\omega^2t^2\). Trajectoire : cercle de rayon \(R/2\) à la hauteur \(z=R\sqrt3/2\).</p><p class="trap"><b>Piège.</b> Le rayon de courbure est \(R/2\) (\(=R\sin\theta\)), pas R.</p></div>
+</div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M5</span><span class="st" title="pas encore tombé">★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Projeté H d&#x27;une hélice</p><p class="enon">\(x=b\sin\omega t\), \(y=b(1-\cos\omega t)\), \(z=\tfrac12\omega t^2\) : coordonnées polaires de H, trajectoire, hodographe.</p><p class="src">Série 2 · Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> \(\rho=\sqrt{x^2+y^2}\), \(\tan\varphi=y/x\). Éliminer t : \(x^2+(y-b)^2=b^2\). Hodographe : tracer le bout de \(\vec V(H)\).</p><p class="res"><b>Résultat.</b> \(\rho=2b\sin(\omega t/2)\), \(\varphi=\omega t/2\). H : cercle de centre (0, b), rayon b, uniforme (\(V=b\omega\)). Hodographe : cercle de rayon \(b\omega\).</p><p class="trap"><b>Piège.</b> Utiliser \(1-\cos\omega t=2\sin^2(\omega t/2)\).</p></div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M6</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Spirale ρ = b e^(−kt), φ = kt : Frenet et rayon de courbure</p><p class="enon">Vitesse et accélération polaires, angle \((\vec{OM},\vec V)\), nature du mouvement, \(\vec\tau,\vec n\), \(R_c\).</p><p class="src">Série 2 · Ex. 3 → Éval. 2 2024/25 Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> \(\vec V=\dot\rho\,\vec e_\rho+\rho\dot\varphi\,\vec e_\varphi\), \(\vec\gamma=(\ddot\rho-\rho\dot\varphi^2)\vec e_\rho+(2\dot\rho\dot\varphi+\rho\ddot\varphi)\vec e_\varphi\). \(\vec\tau=\vec V/V\), \(\vec n=\vec k\wedge\vec\tau\). \(R_c=V^2/\gamma_n\).</p><p class="res"><b>Résultat.</b> \(\vec V=kb\,e^{-kt}(-\vec e_\rho+\vec e_\varphi)\), \(\vec\gamma=-2k^2b\,e^{-kt}\vec e_\varphi\). Angle constant (\(\cos\alpha=-1/\sqrt2\)). Mouvement retardé. \(R_c=\sqrt2\,\rho\).</p><p class="trap"><b>Piège.</b> Vérifier que \(\vec n\) pointe vers l'intérieur : \(\gamma_n>0\).</p></div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M7</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Spirale logarithmique, R_c par le produit vectoriel</p><p class="enon">\(\rho=\rho_0e^{-\varphi}\), \(\dot\varphi=\omega\) : \(\vec V\), \(\vec\gamma\), montrer \(R_c=V^3/\|\vec V\wedge\vec\gamma\|\), abscisse curviligne s.</p><p class="src">Série 2 · Ex. 4 → Éval. 2 2024/25 Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> Dans Frenet : \(\vec V\wedge\vec\gamma=V\gamma_n\,\vec k=\dfrac{V^3}{R_c}\vec k\). Puis le calculer en polaires. \(s=\int_0^tV\,dt\).</p><p class="res"><b>Résultat.</b> \(V=\sqrt2\,\rho\omega\), \(\vec\gamma=-2\rho\omega^2\vec e_\varphi\), \(\vec V\wedge\vec\gamma=2\rho^2\omega^3\vec k\) ⇒ \(R_c=\sqrt2\,\rho\). \(s=\sqrt2\,\rho_0(1-e^{-\omega t})\).</p><p class="trap"><b>Piège.</b> Formule \(R_c=V^3/\|\vec V\wedge\vec\gamma\|\) : la plus rapide à l'examen.</p></div>
+</div>
+<div class="keep"><h3 class="grp meca">Changement de référentiel</h3>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M8</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Tige qui tourne, origine O′ qui se déplace</p><p class="enon">\(\vec{OO'}=h(t)\vec i\), \(\vec{O'M}=r(t)\vec e_\rho\), \(\varphi(t)\) : vitesses et accélérations relative, d'entraînement, de Coriolis.</p><p class="src">Série 3 · Ex. 1 + Série 4 · Ex. 1 → Contrôle 2025/26 Ex. 1, Éval. 2 2025/26 Ex. 1</p></div>
+<div class="a"><p><b>Méthode.</b> \(\vec v_r\) : dériver avec la base de \(\mathcal R'\) fixe. \(\vec v_e=\vec V(O')+\vec\Omega\wedge\vec{O'M}\). \(\vec\gamma_e=\vec\gamma(O')+\dot{\vec\Omega}\wedge\vec{O'M}+\vec\Omega\wedge(\vec\Omega\wedge\vec{O'M})\), \(\vec\gamma_c=2\vec\Omega\wedge\vec v_r\).</p><p class="res"><b>Résultat.</b> \(\vec v_r=\dot r\vec e_\rho\), \(\vec v_e=\dot h\vec i+r\dot\varphi\vec e_\varphi\), \(\vec\gamma_r=\ddot r\vec e_\rho\), \(\vec\gamma_e=\ddot h\vec i-r\dot\varphi^2\vec e_\rho+r\ddot\varphi\vec e_\varphi\), \(\vec\gamma_c=2\dot r\dot\varphi\,\vec e_\varphi\).</p><p class="trap"><b>Piège.</b> Vérifier : \(\vec\gamma_a=\vec\gamma_r+\vec\gamma_e+\vec\gamma_c\) en dérivant \(\vec{OM}\) directement.</p></div>
+</div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M9</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">PFD dans le repère de la tige</p><p class="enon">M glisse sans frottement sur une tige qui tourne à ω : équation du mouvement, réaction, \(\rho(t)\).</p><p class="src">Série 4 · Ex. 1 → Contrôle 2025/26 Ex. 1, Éval. 2 2025/26 Ex. 1</p></div>
+<div class="a"><p><b>Méthode.</b> \(m\vec\gamma_r=\vec P+\vec R-m\vec\gamma_e-m\vec\gamma_c\). Projection sur la tige : équation différentielle. Les 2 autres projections : \(\vec R\). TEC relatif : seule \(\vec F_{ie}\) travaille.</p><p class="res"><b>Résultat.</b> \(\ddot\rho-\omega^2\rho=0\Rightarrow\rho=a\,\mathrm{ch}(\omega t)\) si \(\rho(0)=a,\dot\rho(0)=0\). \(R_\varphi=2m\omega\dot\rho\), \(R_z=mg\) (\(m(g+a)\) si O′ monte avec l'accélération a).</p><p class="trap"><b>Piège.</b> Sans frottement : pas de composante de \(\vec R\) le long de la tige. Coriolis ne travaille jamais.</p></div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M10</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Anneau sur un cercle, OM = 2a sin φ e_ρ</p><p class="enon">Vitesse, \(\vec\tau\), \(\vec n\), accélérations relative, d'entraînement, de Coriolis.</p><p class="src">Série 3 · Ex. 2 → la cinématique du cercle tombé 2 fois (M12)</p></div>
+<div class="a"><p><b>Méthode.</b> Dériver \(2a\sin\varphi\,\vec e_\rho\) avec \(\dot{\vec e}_\rho=\dot\varphi\,\vec e_\varphi\). \(\vec n=\vec i\wedge\vec\tau\) (vers le centre).</p><p class="res"><b>Résultat.</b> \(\vec v=2a\dot\varphi(\cos\varphi\,\vec e_\rho+\sin\varphi\,\vec e_\varphi)\), \(\vec\tau=\cos\varphi\,\vec e_\rho+\sin\varphi\,\vec e_\varphi\), \(\vec n=-\sin\varphi\,\vec e_\rho+\cos\varphi\,\vec e_\varphi\).</p><p class="trap"><b>Piège.</b> Le cercle passe par O et a pour rayon a (pas 2a).</p></div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M11</span><span class="st" title="pas encore tombé">★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Cerceau dans un plan vertical qui tourne</p><p class="enon">Plan (P) tournant à ω autour de Oz, M sur un cerceau de centre O₁(a, b) : \(\vec\Omega\), vitesses, accélérations.</p><p class="src">Série 3 · Ex. 3</p></div>
+<div class="a"><p><b>Méthode.</b> \(\vec\Omega=\omega\vec k\). \(\vec{O_1M}=r\vec e_\rho\) dans le plan. Mêmes formules que M8 avec \(\vec V(O_1)=a\omega\vec j_1\).</p><p class="res"><b>Résultat.</b> \(\vec v_e=\omega(a+r\sin\theta)\vec j_1\), \(\vec\gamma_e=-\omega^2(a+r\sin\theta)\vec i_1\), \(\vec\gamma_c=2\omega r\dot\theta\cos\theta\,\vec j_1\).</p><p class="trap"><b>Piège.</b> \(\vec\gamma(O_1)=-a\omega^2\vec i_1\) : O₁ tourne aussi.</p></div>
+</div>
+<div class="keep"><h3 class="grp meca">Dynamique : TMC et TEC</h3>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M12</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Point sur un cercle ou une tige qui tourne : TMC puis TEC</p><p class="enon">\(\vec{OM}=at\,\vec e_\rho\) (TD) ou \(2a\sin\omega t\,\vec e_\rho\) (contrôles), \(\varphi=\omega t\) : \(\vec\sigma_O\), moments, TMC ⇒ \(R_\varphi,R_z\) ; TEC ⇒ \(R_\rho\).</p><p class="src">Série 4 · Ex. 2 → Éval. 1 2024/25 Ex. 1 = Éval. 2 2025/26 Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> \(\vec\sigma_O=\vec{OM}\wedge m\vec V\), dériver. \(\vec{\mathcal M}_O(\vec F)=\vec{OM}\wedge\vec F\). TMC : \(\dot{\vec\sigma}_O=\sum\vec{\mathcal M}_O\). TEC : \(\dot E_c=\sum\vec F\cdot\vec V\).</p><p class="res"><b>Résultat.</b> TD (\(\rho=at\)) : \(\vec\sigma_O=ma^2\omega t^2\vec k\), \(R_\varphi=2ma\omega\), \(R_z=mg\), \(R_\rho=-ma\omega^2t\). Contrôles : \(R_z=mg\), \(R_\varphi=4ma\omega^2\cos\omega t\), \(R_\rho=-4ma\omega^2\sin\omega t\).</p><p class="trap"><b>Piège.</b> Contrôle gratuit : le PFD \(m\vec\gamma=\vec P+\vec R\) donne les 3 composantes d'un coup.</p></div>
+</div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M13</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Ellipse et force F = −mω²r</p><p class="enon">\(\vec{OM}=a\cos\omega t\,\vec i+b\sin\omega t\,\vec j\) : force, \(E_p\), conservation de \(E_m\) et de \(\vec\sigma_O\).</p><p class="src">Série 4 · Ex. 3 (pas encore tombé)</p></div>
+<div class="a"><p><b>Méthode.</b> \(\vec F=m\vec\gamma=-m\omega^2\vec{OM}\) : force centrale ⇒ \(\vec\sigma_O\) constant. \(E_p\) : \(\vec F=-\vec{\mathrm{grad}}E_p\).</p><p class="res"><b>Résultat.</b> \(E_p=\tfrac12m\omega^2r^2\), \(E_m=\tfrac12m\omega^2(a^2+b^2)\) constante, \(\vec\sigma_O=mab\omega\,\vec k\).</p><p class="trap"><b>Piège.</b> Force centrale ⇒ moment nul en O ⇒ \(\vec\sigma_O\) conservé.</p></div>
+</div>
+<div class="keep"><h3 class="grp meca">Travail et énergie potentielle</h3>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M14</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Travail sur plusieurs chemins</p><p class="enon">\(\vec F=(x-ay)\vec i+(3y-2x)\vec j\), de O à A(2, 4) : en ligne droite, par un coin ; a pour que W ne dépende pas du chemin ; \(E_p\).</p><p class="src">Série 4 · Ex. 4 → 3 sujets sur 4 (coefficients changés)</p></div>
+<div class="a"><p><b>Méthode.</b> \(dW=F_xdx+F_ydy\). Segment horizontal : dy = 0 ; vertical : dx = 0 ; droite \(y=kx\) : \(dy=k\,dx\). Indépendance ⇔ \(\partial F_y/\partial x=\partial F_x/\partial y\).</p><p class="res"><b>Résultat.</b> \(-2=-a\Rightarrow a=2\). \(E_p=-\tfrac{x^2}2+2xy-\tfrac{3y^2}2+C\). \(W_{OA}=E_p(O)-E_p(A)=10\) J (droite \(y=2x\) : \(\int_0^25x\,dx=10\)).</p><p class="trap"><b>Piège.</b> Contrôle final : \(W_{O\to A}=E_p(O)-E_p(A)\), dans ce sens.</p></div>
+</div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M15</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Énergie potentielle, équilibres, stabilité</p><p class="enon">\(\vec F=(x-2x^3)\vec i+y\,\vec j+z\,\vec k\) : \(E_p\), positions d'équilibre, stabilité.</p><p class="src">Série 4 · Ex. 5 → Éval. 1 2024/25 Ex. 3, Contrôle 2025/26 Ex. 3</p></div>
+<div class="a"><p><b>Méthode.</b> \(\vec{\mathrm{rot}}\vec F=\vec 0\), intégrer composante par composante. Équilibre : \(\vec F=\vec 0\). Stabilité : signes de \(\partial^2E_p/\partial x^2,\ \partial y^2,\ \partial z^2\).</p><p class="res"><b>Résultat.</b> \(E_p=-\tfrac{x^2}2+\tfrac{x^4}2-\tfrac{y^2}2-\tfrac{z^2}2\). Équilibres : \(x=0,\pm\tfrac1{\sqrt2}\), \(y=z=0\). \(\partial^2E_p/\partial y^2=-1<0\) ⇒ tous instables.</p><p class="trap"><b>Piège.</b> Une seule dérivée seconde négative suffit pour « instable ».</p></div>
+</div>
+<div class="keep"><h3 class="grp meca">Forces centrales et chocs</h3>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M16</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Trajectoire sous force centrale (Binet)</p><p class="enon">Force \(-\dfrac{k\,m}{r^2}\vec e_r\) : constante des aires, formule de Binet, équation de la trajectoire.</p><p class="src">Série 5 · Ex. 1 à 3</p></div>
+<div class="a"><p><b>Méthode.</b> \(C=r^2\dot\varphi\) constante. Binet avec \(u=1/r\) : \(\vec\gamma=-C^2u^2(u''+u)\vec e_r\). PFD ⇒ \(u''+u=k/C^2\).</p><p class="res"><b>Résultat.</b> Conique \(r=\dfrac{p}{1+e\cos\varphi}\), \(p=C^2/k\). e = 0 cercle, e < 1 ellipse, e = 1 parabole, e > 1 hyperbole. \(V^2=k\left(\tfrac2r-\tfrac1a\right)\).</p><p class="trap"><b>Piège.</b> \(k=GM\) pour un satellite ; ne pas oublier m dans \(\vec F\), pas dans \(\vec\gamma\).</p></div>
+</div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M17</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Satellite : énergie, r_min, r_max</p><p class="enon">Satellite sur une ellipse : \(E_m\), péricentre, apocentre, \(\vec\sigma\) conservé, travail sur un tour.</p><p class="src">Série 5 · Ex. 4 → Éval. 2 2024/25 Ex. 1 (10 pts)</p></div>
+<div class="a"><p><b>Méthode.</b> \(E_m=\tfrac12mV^2-\dfrac{GmM}{r}\), constante. \(r_{min}\) à \(\varphi=0\), \(r_{max}\) à \(\varphi=\pi\). Force conservative ⇒ W sur un tour = 0.</p><p class="res"><b>Résultat.</b> \(E_m=\dfrac{GmM(e^2-1)}{2p}\), \(r_{min}=\dfrac p{1+e}\), \(r_{max}=\dfrac p{1-e}\). Circulaire : \(V=\sqrt{GM/r}\) ; libération : \(V=\sqrt{2GM/r}\).</p><p class="trap"><b>Piège.</b> Lié ⇔ \(E_m<0\) ⇔ e < 1. W sur un tour : justifier, pas calculer.</p></div>
+</div>
+<div class="fc meca">
+<div class="q"><div class="top"><span class="id">M18</span><span class="st" title="pas encore tombé">★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Chocs (cours seulement)</p><p class="enon">Deux masses \(m_1,m_2\) se heurtent : choc élastique, choc mou.</p><p class="src">Cours p. 61–64 · aucun TD, jamais tombé</p></div>
+<div class="a"><p><b>Méthode.</b> Toujours : quantité de mouvement conservée. Élastique : \(E_c\) conservée aussi. Mou : les deux repartent ensemble.</p><p class="res"><b>Résultat.</b> Mou : \(v'=\dfrac{m_1v_1+m_2v_2}{m_1+m_2}\). Élastique (1D) : \(v_1'=\dfrac{(m_1-m_2)v_1+2m_2v_2}{m_1+m_2}\).</p><p class="trap"><b>Piège.</b> Dans un choc mou, \(E_c\) diminue.</p></div>
+</div>
+<h2 class="thermo">Thermodynamique · 24 cartes</h2>
+<div class="keep"><h3 class="grp thermo">Outils et coefficients</h3>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T1</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Différentielle totale exacte</p><p class="enon">\(\delta F=a\,xy^3dx+3x^2y^2dy\) : a pour que \(\delta F\) soit exacte, puis F. Idem \((x-y)dx+(x+y)dy\).</p><p class="src">TD 1 · Ex. 3 → Ratt 2025/26 Ex. 1 (indication)</p></div>
+<div class="a"><p><b>Méthode.</b> \(A\,dx+B\,dy\) exacte ⇔ \(\dfrac{\partial A}{\partial y}=\dfrac{\partial B}{\partial x}\). Puis intégrer A en x, ajouter g(y), dériver en y.</p><p class="res"><b>Résultat.</b> \(3axy^2=6xy^2\Rightarrow a=2\), \(F=x^2y^3+C\). \((x-y)dx+(x+y)dy\) : \(-1\neq1\), pas exacte.</p><p class="trap"><b>Piège.</b> Ne pas oublier la « constante » g(y) à l'intégration.</p></div>
+</div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T2</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Relations entre dérivées partielles</p><p class="enon">Pour f(x, y, z) = 0 : relation inverse et relation cyclique ; application à PV = RT.</p><p class="src">TD 1 · Ex. 4 → sert pour α = χβP (T3)</p></div>
+<div class="a"><p><b>Méthode.</b> Écrire dx et dy, éliminer. Vérifier sur PV = RT.</p><p class="res"><b>Résultat.</b> \(\left(\tfrac{\partial x}{\partial y}\right)_z=\dfrac1{(\partial y/\partial x)_z}\) ; \(\left(\tfrac{\partial x}{\partial y}\right)_z\left(\tfrac{\partial y}{\partial z}\right)_x\left(\tfrac{\partial z}{\partial x}\right)_y=-1\).</p><p class="trap"><b>Piège.</b> Le produit cyclique vaut <b>−1</b>, pas +1.</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T3</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Coefficients α, β, χ</p><p class="enon">Définitions, unités, relation \(\alpha=\chi\beta P\), \(\dfrac{\partial\alpha}{\partial P}+\dfrac{\partial\chi}{\partial T}=0\), valeurs pour le gaz parfait.</p><p class="src">TD 2 · Ex. 2 → Ratt 2025/26 Ex. 1, Ratt 2023/24 Ex. 2, SMIA ratt 2020-21 Ex. 1</p></div>
+<div class="a"><p><b>Méthode.</b> \(\alpha=\tfrac1V(\partial_TV)_P\), \(\beta=\tfrac1P(\partial_TP)_V\), \(\chi=-\tfrac1V(\partial_PV)_T\). Relation cyclique ⇒ \(\alpha=\chi\beta P\). \(\tfrac{dV}V=\alpha dT-\chi dP\) exacte ⇒ 2ᵉ relation.</p><p class="res"><b>Résultat.</b> α, β en K⁻¹ ; χ en Pa⁻¹. Gaz parfait : \(\alpha_0=\beta_0=\tfrac1T\), \(\chi_0=\tfrac1P\).</p><p class="trap"><b>Piège.</b> Le signe moins de χ (V diminue quand P augmente).</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T4</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Gaz réel P(V − b) = RT</p><p class="enon">Donnés \(\beta=\dfrac{R}{P(V-b)}\), \(\chi=\dfrac{(V-b)^2}{RTV}\) : retrouver l'équation d'état, comparer au gaz parfait.</p><p class="src">TD 2 · Ex. 3 → Ratt 2024/25 Ex. 1, Ratt 2023/24 Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> Intégrer \((\partial P/\partial T)_V=\beta P\) en T, puis fixer la fonction de V avec χ.</p><p class="res"><b>Résultat.</b> \(P(V-b)=RT\). \(\beta=\tfrac1T=\beta_0\), \(\alpha=\tfrac1T(1-\tfrac bV)\), \(\chi=\tfrac1P(1-\tfrac bV)\).</p><p class="trap"><b>Piège.</b> Vérifier à la fin : \(\alpha=\chi\beta P\).</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T5</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Van der Waals et point critique</p><p class="enon">\(\left(P+\dfrac{n^2a}{V^2}\right)(V-nb)=nRT\) : unités de a et b, α, β, χ, point critique.</p><p class="src">TD 2 · Ex. 4–5, TD 5 · Ex. 3 → Normale 2024/25 Ex. 2 (8 pts)</p></div>
+<div class="a"><p><b>Méthode.</b> Point critique : \(\left(\tfrac{\partial P}{\partial V}\right)_T=0\) et \(\left(\tfrac{\partial^2P}{\partial V^2}\right)_T=0\) (point d'inflexion horizontal).</p><p class="res"><b>Résultat.</b> a en Pa·m⁶·mol⁻², b en m³·mol⁻¹. \(V_c=3nb\), \(T_c=\dfrac{8a}{27Rb}\), \(P_c=\dfrac{a}{27b^2}\).</p><p class="trap"><b>Piège.</b> Écrire d'abord \(P=\dfrac{nRT}{V-nb}-\dfrac{n^2a}{V^2}\), puis dériver.</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T6</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Hydrostatique : P(z) dans l&#x27;atmosphère</p><p class="enon">\(dP=-\rho g\,dz\), air gaz parfait : P(z) si T constante ; si \(T=T_0-az\) ; si \(T=T_0z_0/(z+z_0)\).</p><p class="src">TD 2 · Ex. 1 → SMIA éval 2020-21 Ex. 2 (presque identique)</p></div>
+<div class="a"><p><b>Méthode.</b> \(\rho=\dfrac{PM}{RT}\) ⇒ \(\dfrac{dP}{P}=-\dfrac{Mg}{RT(z)}dz\), puis intégrer.</p><p class="res"><b>Résultat.</b> T constante : \(P=P_0e^{-Mgz/RT}\). \(T=T_0-az\) : \(P=P_0\left(1-\tfrac{az}{T_0}\right)^{Mg/Ra}\). SMIA : \(P=P_0\exp\!\left[-\dfrac{Mg(z^2+2z_0z)}{2RT_0z_0}\right]\).</p><p class="trap"><b>Piège.</b> ρ est la masse volumique (question de cours de 1 pt).</p></div>
+</div>
+<div class="keep"><h3 class="grp thermo">Premier principe</h3>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T7</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">W et Q pour les 4 transformations (gaz parfait)</p><p class="enon">Travail reçu et chaleur reçue : isochore, isobare, isotherme, adiabatique ; cas irréversible.</p><p class="src">TD 3 · Ex. 1 et 3 → tous les cycles ; SMIA ratt 2020-21 Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> \(\delta W=-P_{ext}dV\), \(\Delta U=nC_v\Delta T\) toujours (Joule), \(Q=\Delta U-W\).</p><p class="res"><b>Résultat.</b> Isochore : W = 0, \(Q=nC_v\Delta T\). Isobare : \(W=-P\Delta V\), \(Q=nC_p\Delta T\). Isotherme : \(W=-nRT\ln\tfrac{V_2}{V_1}=-Q\). Adiabatique : \(W=\dfrac{P_2V_2-P_1V_1}{\gamma-1}\), Q = 0. Irréversible : \(W=-P_{ext}(V_2-V_1)\).</p><p class="trap"><b>Piège.</b> W est <b>reçu</b> par le gaz : compression ⇒ W > 0.</p></div>
+</div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T8</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Coefficients calorimétriques et lois de Laplace</p><p class="enon">\(\delta Q=C_vdT+l\,dV=C_pdT+h\,dP=\lambda dP+\mu dV\) : l, h, λ, μ pour le gaz parfait ; équations de l'adiabatique.</p><p class="src">TD 3 · Ex. 3 → SMIA ratt 2020-21 Ex. 2, normale 2025/26 Q6</p></div>
+<div class="a"><p><b>Méthode.</b> Gaz parfait : \(l=P\), \(h=-V\). Adiabatique : \(\delta Q=0\) ⇒ \(\dfrac{dP}P+\gamma\dfrac{dV}V=0\).</p><p class="res"><b>Résultat.</b> \(PV^\gamma\), \(TV^{\gamma-1}\), \(T^\gamma P^{1-\gamma}\) constants. \(\lambda=\dfrac V{\gamma-1}\), \(\mu=\dfrac{\gamma P}{\gamma-1}\). \(C_p-C_v=nR\), \(C_v=\dfrac{nR}{\gamma-1}\).</p><p class="trap"><b>Piège.</b> Laplace : seulement pour une adiabatique <b>réversible</b>.</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T9</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Deux chemins entre les mêmes états</p><p class="enon">A (10⁵ Pa, 1 L) → C (\(P_C=3P_A\)) : (I) adiabatique ; (II) isochore puis isobare. γ = 1,4. \(V_C\), W, Q, ΔU.</p><p class="src">TD 3 · Ex. 4 → Normale 2024/25 (8 pts)</p></div>
+<div class="a"><p><b>Méthode.</b> \(V_C\) par Laplace. Chemin I : formule adiabatique. Chemin II : W seulement sur l'isobare. ΔU identique ⇒ Q_II = ΔU − W_II.</p><p class="res"><b>Résultat.</b> \(V_C=V_A3^{-1/\gamma}=0{,}456\) L. \(W_I=92\) J, \(Q_I=0\). \(W_{II}=-3P_A(V_C-V_A)=163\) J, \(Q_{II}=-71\) J. \(\Delta U=92\) J pour les deux.</p><p class="trap"><b>Piège.</b> Conclusion attendue : W et Q dépendent du chemin, ΔU non (fonction d'état).</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T10</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Isotherme puis adiabatique</p><p class="enon">A (10⁵ Pa, 1 L, 300 K) → B isotherme (\(P_B=10P_A\)) → C adiabatique (\(P_C=P_A\)), γ = 1,4.</p><p class="src">TD 3 · Ex. 5</p></div>
+<div class="a"><p><b>Méthode.</b> Isotherme : \(V_B=V_A/10\). Laplace pour C. \(W_{AB}=P_AV_A\ln10\). Joule : ΔU = ΔH = 0 sur l'isotherme ; \(\Delta H=\gamma\Delta U\).</p><p class="res"><b>Résultat.</b> \(V_B=0{,}1\) L, \(V_C=0{,}518\) L, \(T_C=155\) K. \(W_{AB}=230\) J \(=-Q_{AB}\). \(W_{BC}=\Delta U_{BC}=-120\) J, \(\Delta H_{BC}=-169\) J.</p><p class="trap"><b>Piège.</b> \(nRT_A=P_AV_A=100\) J : pas besoin de calculer n.</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T11</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Détente de Joule–Gay-Lussac</p><p class="enon">Gaz qui se détend dans le vide (récipients rigides et isolés) : réversible ? ΔU ? \(T_f-T_i\) ? ΔS ?</p><p class="src">TD 3 · Ex. 6 + TD 4 · Ex. 3</p></div>
+<div class="a"><p><b>Méthode.</b> W = 0 (vide, parois rigides), Q = 0 (isolé) ⇒ ΔU = 0. Irréversible. ΔS par un chemin réversible fictif (\(dS=\tfrac{dU+PdV}T\)).</p><p class="res"><b>Résultat.</b> Gaz parfait : \(T_f=T_i\), \(\Delta S=nR\ln\dfrac{V_1+V_2}{V_1}>0\). VdW : \(T_f-T_i=\dfrac{n^2a}{mc_v}\left(\dfrac1{V_1+V_2}-\dfrac1{V_1}\right)<0\) (refroidit).</p><p class="trap"><b>Piège.</b> ΔS > 0 alors que Q = 0 : l'entropie est <b>créée</b>.</p></div>
+</div>
+<div class="keep"><h3 class="grp thermo">Cycles</h3>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T12</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Cycle à 3 transformations (méthode type)</p><p class="enon">Cycle de gaz parfait (isotherme, isobare ou isochore, adiabatique) : P(V), T(S), états, W, Q, ΔU, ΔS, rendement.</p><p class="src">TD 3 · Ex. 7, TD 4 · Ex. 4 → Normale 2025/26 Ex. 1 (14 pts), SMIA éval 2020-21 Ex. 1 (16 pts)</p></div>
+<div class="a"><p><b>Méthode.</b> 1) Sens : horaire dans P(V) ⇒ moteur (W < 0). 2) États par Laplace et PV = nRT. 3) Q par T7. 4) \(\Delta U_{cycle}=0\), \(\Delta S_{cycle}=0\). 5) \(\eta=-W/Q_{reçue}\).</p><p class="res"><b>Résultat.</b> ΔS : isotherme \(nR\ln\tfrac{V_2}{V_1}\), isochore \(nC_v\ln\tfrac{T_2}{T_1}\), isobare \(nC_p\ln\tfrac{T_2}{T_1}\), adiabatique réversible 0.</p><p class="trap"><b>Piège.</b> Le rendement utilise la chaleur <b>reçue</b> seulement, pas la somme.</p></div>
+</div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T13</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Normale 2025/26 Ex. 1 : isotherme, isobare, adiabatique</p><p class="enon">Gaz monoatomique, A (10⁵ Pa, 10 L, 300 K), \(P_B=2P_A\). \(T_C\), Q, W, ΔS, η.</p><p class="src">Sujet le plus récent : à faire en examen blanc</p></div>
+<div class="a"><p><b>Méthode.</b> \(V_B=V_A/2\). C et A sur la même adiabatique : \(\dfrac{T_C}{T_A}=\left(\dfrac{P_B}{P_A}\right)^{(\gamma-1)/\gamma}\). \(P_AV_A=1000\) J.</p><p class="res"><b>Résultat.</b> \(T_C=300\cdot2^{0,4}=396\) K. \(Q_{AB}=-693\) J, \(Q_{BC}=799\) J, \(W_{cycle}=-106\) J, \(\eta\approx13\,\%\). \(\Delta S_{AB}=-2{,}31\) J/K \(=-\Delta S_{BC}\).</p><p class="trap"><b>Piège.</b> η est bien inférieur au rendement de Carnot entre 300 K et 396 K (24 %).</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T14</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">SMIA 2020-21 : adiabatique, isotherme, isochore</p><p class="enon">A (10⁵ Pa, 10 L, 300 K) → B adiabatique (\(V_B=V_A/2\)) → C isotherme → A isochore, γ = 1,4.</p><p class="src">SMIA éval 2020-21 Ex. 1 (16 pts)</p></div>
+<div class="a"><p><b>Méthode.</b> Laplace pour B. C : \(V_C=V_A\), \(T_C=T_B\). Même méthode que T12.</p><p class="res"><b>Résultat.</b> \(T_B=396\) K, \(P_B=2{,}64\cdot10^5\) Pa, \(P_C=1{,}32\cdot10^5\) Pa. \(W_{AB}=799\) J, \(W_{BC}=-915\) J, \(W_{cycle}=-116\) J (moteur). \(\Delta S_{BC}=-\Delta S_{CA}=2{,}31\) J/K.</p><p class="trap"><b>Piège.</b> \(T_B>T_A\) « sans calcul » : une compression adiabatique chauffe.</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T15</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Cycle rectangle (2 isochores, 2 isobares)</p><p class="enon">A(\(V_A,P_A\)) → B(\(V_A,3P_A\)) → C(\(3V_A,3P_A\)) → D(\(3V_A,P_A\)) → A.</p><p class="src">Ratt 2025/26 Ex. 3 (14 pts)</p></div>
+<div class="a"><p><b>Méthode.</b> Températures par PV = nRT. W = aire du rectangle. Q par T7 avec \(nC_v=\tfrac{P_AV_A}{T_A(\gamma-1)}\).</p><p class="res"><b>Résultat.</b> \(T_B=T_D=3T_A\), \(T_C=9T_A\). \(W_{cycle}=-4P_AV_A\) (moteur, sens horaire). \(Q_{cycle}=+4P_AV_A\).</p><p class="trap"><b>Piège.</b> Retrouver W « graphiquement » = aire (2V_A × 2P_A).</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T16</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Hélium : adiabatique, isochore, isotherme</p><p class="enon">A (10 L, 1 atm, 300 K), \(V_B=2V_A\), γ = 5/3 : sens du cycle, états, W, Q, vérifier \(Q_{BC}=-W_{AB}\).</p><p class="src">TD 3 · Ex. 7</p></div>
+<div class="a"><p><b>Méthode.</b> C sur l'isotherme de A : \(T_C=T_A\), \(V_C=V_B\). Laplace pour B.</p><p class="res"><b>Résultat.</b> \(T_B=189\) K, \(P_B=0{,}315\) atm, \(P_C=0{,}5\) atm. \(W_{AB}=-562\) J \(=-Q_{BC}\), \(W_{CA}=P_AV_A\ln2=702\) J. Sens trigonométrique : récepteur.</p><p class="trap"><b>Piège.</b> Le cycle tourne dans le sens trigonométrique ⇒ W > 0 reçu.</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T17</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Cycle Otto (2 adiabatiques, 2 isochores)</p><p class="enon">Rapport de compression \(a=V_A/V_B\), γ : rendement en fonction de a et γ.</p><p class="src">TD 4 · Ex. 7 → cousin du Diesel (Ratt 2024/25 Ex. 2)</p></div>
+<div class="a"><p><b>Méthode.</b> \(\eta=1+\dfrac{Q_{DA}}{Q_{BC}}=1-\dfrac{T_D-T_A}{T_C-T_B}\). Laplace : \(\dfrac{T_A}{T_B}=\dfrac{T_D}{T_C}=a^{1-\gamma}\).</p><p class="res"><b>Résultat.</b> \(\eta=1-a^{1-\gamma}\). a = 7, γ = 1,4 : \(\eta\approx54\,\%\). Diesel : \(\eta=1-\dfrac{T_D-T_A}{\gamma(T_C-T_B)}\).</p><p class="trap"><b>Piège.</b> Diesel : la chaleur est reçue à pression constante ⇒ \(C_p\), d'où le γ.</p></div>
+</div>
+<div class="keep"><h3 class="grp thermo">Second principe et machines</h3>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T18</span><span class="st" title="tombé 1 fois ou très proche">★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Contact thermique, corps dans un thermostat</p><p class="enon">Deux solides mis en contact ; un métal (1 kg, 880 J/kg/K, 28 °C) plongé dans une source à 100 °C : \(T_f\), ΔS, entropie créée.</p><p class="src">TD 4 · Ex. 1 et 2</p></div>
+<div class="a"><p><b>Méthode.</b> \(\sum m_ic_i(T_f-T_i)=0\). Corps : \(\Delta S=mc\ln\tfrac{T_f}{T_i}\). Source : \(\Delta S=\dfrac{Q_{reçue}}{T_0}\).</p><p class="res"><b>Résultat.</b> \(T_f=\dfrac{m_1c_1T_1+m_2c_2T_2}{m_1c_1+m_2c_2}\). Métal : \(\Delta S=+189\) J/K, source : \(-170\) J/K, créée \(\approx19\) J/K > 0.</p><p class="trap"><b>Piège.</b> Températures en <b>kelvins</b> dans les logarithmes.</p></div>
+</div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T19</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Moteur de Carnot</p><p class="enon">Cycle de Carnot (2 isothermes, 2 adiabatiques) : schéma, P(V) et T(S), Clausius, rendement.</p><p class="src">TD 4 · Ex. 5 → SMIA ratt 2020-21 Ex. 3 (11 pts, presque identique)</p></div>
+<div class="a"><p><b>Méthode.</b> 1er principe : \(W+Q_1+Q_2=0\). 2e principe (réversible) : \(\dfrac{Q_1}{T_1}+\dfrac{Q_2}{T_2}=0\). \(\eta=\dfrac{-W}{Q_1}\).</p><p class="res"><b>Résultat.</b> \(\eta=1-\dfrac{T_2}{T_1}\). 250 °C / 25 °C : 43 %. 200 °C / 20 °C : 38 %. T(S) : rectangle parcouru dans le sens horaire.</p><p class="trap"><b>Piège.</b> Signes : \(Q_1>0\), \(Q_2<0\), W < 0 pour un moteur.</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T20</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Pompe à chaleur et réfrigérateur</p><p class="enon">Carnot parcouru à l'envers : efficacités ; PAC 10 °C / 25 °C ; frigo W = 170 J, \(Q_2\) = 1382 J ; réversible ?</p><p class="src">TD 4 · Ex. 6 → Ratt 2023/24 Ex. 1, Ratt 2025/26 Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> PAC : \(e=\dfrac{-Q_1}{W}\) (chaleur donnée au chaud). Frigo : \(e=\dfrac{Q_2}{W}\) (chaleur prise au froid). Réversible : remplacer par les températures.</p><p class="res"><b>Résultat.</b> \(e_{PAC}^{rév}=\dfrac{T_1}{T_1-T_2}=19{,}9\). Frigo : e = 8,13 ⇒ \(T_2=\dfrac{eT_1}{1+e}=268\) K (−5 °C). Ratt 2025/26 : e = 7 < 15 ⇒ irréversible.</p><p class="trap"><b>Piège.</b> Pour tester la réversibilité : comparer e à \(e_{rév}\) (e < e_rév ⇒ irréversible).</p></div>
+</div>
+<div class="keep"><h3 class="grp thermo">Fonctions d&#x27;état et changements d&#x27;état</h3>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T21</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Énergie libre, enthalpie libre, Maxwell</p><p class="enon">dU, dH, dF, dG ; les 4 relations de Maxwell ; \(P=-(\partial F/\partial V)_T\) ; ΔF isotherme du gaz parfait.</p><p class="src">TD 5 · Ex. 1 → Normale 2025/26 Ex. 2 (4 pts), Normale 2023/24 Q3</p></div>
+<div class="a"><p><b>Méthode.</b> \(dU=TdS-PdV\), \(dH=TdS+VdP\), \(dF=-SdT-PdV\), \(dG=-SdT+VdP\). Maxwell = égalité des dérivées croisées.</p><p class="res"><b>Résultat.</b> \(\left(\tfrac{\partial S}{\partial V}\right)_T=\left(\tfrac{\partial P}{\partial T}\right)_V\), \(\left(\tfrac{\partial S}{\partial P}\right)_T=-\left(\tfrac{\partial V}{\partial T}\right)_P\). \(l=T(\partial_TP)_V\), \(h=-T(\partial_TV)_P\). Gaz parfait isotherme : \(\Delta F=nRT\ln\tfrac{V_1}{V_2}=W_{12}\).</p><p class="trap"><b>Piège.</b> TD 5 Q2 : \(Q=l\,\Delta V=300\times8{,}32\cdot10^3\times10^{-6}\approx2{,}5\) J.</p></div>
+</div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T22</span><span class="st" title="pas encore tombé">★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Glace dans l&#x27;eau</p><p class="enon">1 kg d'eau à 20 °C + 500 g de glace à 0 °C : \(T_f\), masse fondue, ΔS.</p><p class="src">TD 5 · Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> La glace ne fond pas entièrement ⇒ \(T_f=0\) °C. Bilan : \(m_1c(T_1-T_0)=xL\). \(\Delta S=m_1c\ln\tfrac{T_0}{T_1}+\dfrac{xL}{T_0}\).</p><p class="res"><b>Résultat.</b> x = 250 g fondus : 250 g de glace et 1250 g d'eau. \(\Delta S_1=-297\) J/K, \(\Delta S_2=+308\) J/K, total ≈ +11 J/K : irréversible.</p><p class="trap"><b>Piège.</b> \(T_f=0\) °C se justifie par la glace restante, pas par le calcul.</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T23</span><span class="st" title="pas encore tombé">★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Vapeur saturante, Clapeyron</p><p class="enon">Duperray \(P=(t/100)^4\) atm ; Rankine \(\ln P=a-\tfrac bT\) : chaleur latente, ΔV, Q pour vaporiser 10 kg d'eau à 40 °C, ΔS.</p><p class="src">TD 5 · Ex. 3 à 5 (pas tombé)</p></div>
+<div class="a"><p><b>Méthode.</b> Clapeyron : \(L=T(v_v-v_l)\dfrac{dP}{dT}\), avec \(v_v=\dfrac{RT}{MP}\) et \(v_l\) négligé.</p><p class="res"><b>Résultat.</b> À 100 °C : P = 1 atm, vapeur 5,9 g dans 10 L. \(L=\dfrac{bR}M=2{,}37\) MJ/kg. ΔV = 17 m³. Q = 26,2 MJ, ΔS ≈ 71 kJ/K.</p><p class="trap"><b>Piège.</b> Eau : la pente de fusion est <b>négative</b> dans le diagramme (P, T).</p></div>
+</div>
+<div class="fc thermo">
+<div class="q"><div class="top"><span class="id">T24</span><span class="st" title="tombé au moins 2 fois">★★★</span><span class="box">☐ ✓ ☐ ✗</span></div>
+<p class="lab">Questions de cours (QCM)</p><p class="enon">Système fermé, grandeur intensive, adiabatique, système isolé, fonction d'état, premier principe.</p><p class="src">Normale 2025/26 (2 pts), Normale 2024/25, Normale 2023/24, SMIA ratt 2020-21 Ex. 2</p></div>
+<div class="a"><p><b>Méthode.</b> Réponses courtes à connaître par cœur.</p><p class="res"><b>Résultat.</b> Fermé : échange d'énergie seulement. Intensive : T, P. Adiabatique : Q = 0. Isolé : ΔS ≥ 0. Fonctions d'état : U, H, S, F, G. \(\Delta U=W+Q\).</p><p class="trap"><b>Piège.</b> Adiabatique ≠ isotherme ; « sans échange de chaleur » ≠ « à T constante ».</p></div>
+</div>
+</main>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.dispatchEvent(new Event('katex-ready'))"></script>
+</body></html>
