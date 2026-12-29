@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informatique 1 : ce qui tombe à l'examen</title>
+<meta name="claude:search" content="Analyse en français des examens d'Informatique 1, Algorithmique 1 et Python (Université Mohammed V, Faculté des Sciences de Rabat, tronc commun MI et MIP : contrôle final 2023/24 et examen final de février 2026) : thèmes qui reviennent, QCM corrigé, algorithme de l'hôtel (réductions selon l'âge), expressions logiques MOD et DIV, trace de boucles, tableaux, tri par sélection, tri rapide (quicksort), recherche dichotomique, listes Python et listes en compréhension, lien avec les TD et TP, corrigés express, pronostic et plan de révision. Aussi appelée annales, sujets d'examen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--hero:#0d4f4a;--bg:light-dark(#ffffff,#08130f);--ink:light-dark(#10201c,#e2f2ec);--mut:light-dark(#46605a,#a3c2b9);--blue:light-dark(#0b6e62,#6fe0cc);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#ecf6f3,#0f1f1b);--line:light-dark(#cbe3dc,#24413a);--card:light-dark(#ffffff,#0d1a17);--ok:light-dark(#d3efe7,#1b3d35);--h1:light-dark(#d6eee7,#173830);--h2:light-dark(#7cc5b5,#2f7a6a);--h3:light-dark(#0b6e62,#6fe0cc);--h3t:light-dark(#ffffff,#08130f);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:var(--hero);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:rgba(255,255,255,.88);max-width:44em}
+.hero .lead{font-size:19px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;align-items:end}
+.stair div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.stair b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c}
+.stair span{font-size:15px;color:rgba(255,255,255,.9)}
+.stair div:nth-child(1){min-height:120px}.stair div:nth-child(2){min-height:150px}.stair div:nth-child(3){min-height:180px}.stair div:nth-child(4){min-height:210px}
+.stair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stair2 div{background:rgba(255,228,92,.12);border:1px solid rgba(255,228,92,.4);border-radius:12px;padding:10px 14px}
+.stair2 b{color:#ffe45c;font-family:Archivo,sans-serif}
+.stair2 span{color:rgba(255,255,255,.9);font-size:15px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+figure{margin:12px 0}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+/* explorateur Z/nZ */
+.zctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+.zctl label{font-weight:700}
+input[type=range]{width:min(280px,100%);accent-color:var(--blue);height:44px}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}
+#zgrid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Source Sans 3",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zgrid button small{font-size:12px;font-weight:700;color:var(--mut)}
+#zgrid button.inv{background:var(--ok)}
+#zgrid button.dz{border-color:var(--red)}
+#zgrid button.dz small{color:var(--red)}
+#zgrid button.sg{outline:3px solid var(--blue);outline-offset:-6px}
+#zgrid button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+#zgrid button[aria-pressed=true] small{color:var(--bg)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut)}
+.zleg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+#zinfo{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:700px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.stair div{min-height:0!important}.stair2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:rgba(255,255,255,.9);font-size:16px}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+.tbl{overflow-x:auto;margin:18px 0}
+.tbl table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;font-size:16px}
+.tbl th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+.tbl th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tbl td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+.mrow .same{border:2px solid var(--red)}
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}/* additions v3 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.io{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.io label{font-weight:700}
+.io input[type=number],.io select{font:600 17px "Source Sans 3",sans-serif;min-height:44px;width:7.5em;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.io select{width:auto}
+.out{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px;margin:10px 0;overflow-x:auto}
+.out table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.out td,.out th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.vals b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+.vals span{font-size:14px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+svg .ax{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg .cv{stroke:var(--blue);stroke-width:3;fill:none}
+svg .cv2{stroke:var(--red);stroke-width:2.5;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ar{fill:var(--blue)}
+svg .dot{fill:var(--red)}
+svg .area{fill:var(--blue);opacity:.14}
+svg text.s{font-size:13px;fill:var(--mut)}
+.note{font-size:15px;color:var(--mut)}
+.tw,.tbl,.key,.out,.katex-display{position:relative}
+
+
+pre.algo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+main .grid:has(pre){grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.arr span{min-width:34px!important}
+@media(max-width:600px){pre.algo{font-size:13.5px;padding:8px 10px}}
+@media print{table.t td code{white-space:normal!important;word-break:break-word}.tw{overflow:visible}table.t{font-size:13px}pre.algo{white-space:pre-wrap;overflow:visible;break-inside:avoid}}
+code{font:0.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border-radius:5px;padding:0 4px}
+.arr{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;align-items:center}
+.arr span{min-width:38px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--card);font-weight:700;font-variant-numeric:tabular-nums}
+.arr span.p{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.arr span.g{background:var(--ok)}
+.arr em{font-style:normal;color:var(--mut);font-size:14px;margin-right:6px;min-width:7em}
+table.t td code{white-space:nowrap}
+
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<h1>Informatique 1 : ce qui tombe vraiment à l'examen</h1>
+<p class="lead">Analyse des 2 sujets d'Algorithmique 1 / Python trouvés dans « Les examens S1 » : le contrôle final 2023/24 et l'examen final de février 2026. Chaque question est reliée au TD, au TP ou à l'exemple du cours qui la prépare.</p>
+<div class="stats">
+<div class="stat"><b>2 / 2</b><span>sujets contiennent le <strong>même exercice de l'hôtel</strong> : un tarif total avec des réductions selon l'âge des enfants.</span></div>
+<div class="stat"><b>12</b><span>questions de Python en 2026, presque copiées de la série « Exercices pratiques » (Gestion des notes).</span></div>
+<div class="stat"><b>= cours</b><span>Le tableau du tri rapide de 2026 (4, 23, 3, 42, 2, 14, 45, 18, 38, 16) est <strong>exactement</strong> l'exemple du cours.</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#verdict">Verdict</a><a href="#carte">Carte des sujets</a><a href="#questions">Questions fréquentes</a><a href="#types">Les exercices-types</a><a href="#reprises">Lien avec les TD et TP</a><a href="#prono">Pronostic</a><a href="#plan">Plan de révision</a><a href="#pieges">Pièges</a>
+</div></nav>
+
+<main>
+<section id="verdict">
+<div class="wrap">
+<h2>Le verdict en 30 secondes</h2>
+<ol class="rules">
+<li><strong>L'exercice de l'hôtel tombe à chaque fois :</strong> lire le nombre de personnes, le tarif adulte TP, l'âge de chacun, puis cumuler le tarif total TT avec des Si imbriqués dans une boucle Pour. Apprends-le par cœur (corrigé plus bas).</li>
+<li><strong>Le début du sujet est une série de petites questions</strong> (QCM en 2023/24, questions courtes en 2026) : instruction erronée, expression logique avec MOD et DIV, trace d'une boucle, contenu d'un tableau. Ce sont des points rapides si tu sais exécuter un algorithme à la main.</li>
+<li><strong>Tri et recherche :</strong> tri par sélection à écrire, recherche dichotomique (et son nombre d'itérations), tri rapide à décrire et à appliquer, sur l'exemple du cours.</li>
+<li><strong>Python = listes :</strong> <code>len</code>, <code>min</code>, <code>max</code>, <code>remove</code>, <code>insert</code>, <code>append</code>, <code>pop</code>, <code>del</code>, <code>reverse</code>, <code>sort</code>, tranches <code>[:5]</code> et listes en compréhension. La série « Exercices pratiques » est la répétition générale.</li>
+<li><strong>Les TD suffisent :</strong> chaque question des deux sujets se prépare avec un exercice de TD, de TP ou un exemple du cours (voir la section « Lien avec les TD et TP »).</li>
+</ol>
+<p>Le cours lui-même est réexpliqué dans la fiche <a href="https://claude.ai/artifact/E5AgcvzHqV35zH9C5dfXUb">« Informatique 1, version facile »</a>.</p>
+<div class="clair"><strong>Ce qu'on a, et ce qui manque</strong>Le fichier contient 2 sujets d'informatique : le contrôle final 2023/24 (pages 1 à 3 sur 4 ; la page 4 n'est pas dans le scan) et l'examen final de février 2026 (complet). Il n'y a pas de barème détaillé : la carte compte donc les questions. Le dossier Drive n'a pas de sujets d'examen d'informatique.</div>
+</div>
+</section>
+
+<section id="carte" class="alt">
+<div class="wrap">
+<h2>Carte des sujets : combien de questions par thème</h2>
+<p class="intro">Chaque ligne est un thème, chaque colonne un sujet. Le nombre compte les questions (une question de QCM = 1). Plus la case est foncée, plus le thème pèse dans le sujet.</p>
+<div class="tbl">
+<table>
+<thead><tr><th scope="col">Thème</th><th scope="col">Contrôle final<small>2023/24 (MIP)</small></th><th scope="col">Examen final<small>février 2026 (MI)</small></th><th scope="col">Total sur 37</th></tr></thead>
+<tbody id="mat"></tbody>
+</table>
+</div>
+<div class="scale"><span>Questions :</span><i style="background:var(--h1)"></i>1<i style="background:var(--h2)"></i>2 à 4<i style="background:var(--h3)"></i>5 ou plus<span>· une case pointillée signifie que le thème n'est pas dans ce sujet.</span></div>
+<div class="clair"><strong>Ce que la carte montre</strong>Le sujet 2023/24 est un QCM centré sur la lecture d'algorithmes (trace, boucles). Le sujet 2026 est plus long et ajoute le chapitre 5 entier (tri, recherche) et une partie Python sur les listes. L'exercice de l'hôtel est présent dans les deux ; il rapporte beaucoup de points, car c'est le seul algorithme complet à écrire.</div>
+</div>
+</section>
+
+<section id="questions">
+<div class="wrap">
+<h2>Les questions qui reviennent</h2>
+<p class="intro">Dans combien des 2 sujets chaque question apparaît. Un rond plein = un sujet.</p>
+<div class="freq" id="freq"></div>
+</div>
+</section>
+
+<section id="types" class="alt">
+<div class="wrap">
+<h2>Les exercices-types</h2>
+<p class="intro">Pour chaque thème : la méthode, puis le corrigé des vrais sujets. Le fichier d'examens ne contient pas de corrigés : ceux-ci ont été rédigés pour cette fiche, et chaque trace, calcul et opération sur liste a été vérifié en l'exécutant. Cherche la question seul avant d'ouvrir le corrigé.</p>
+
+<div class="type" id="tE">
+<div class="thead"><h3>E. L'algorithme de l'hôtel</h3><span class="badge hot">2 sujets sur 2</span><span class="badge warm">le gros exercice à écrire</span></div>
+<p>Énoncé (identique en 2023/24 et 2026) : TP est le tarif d'une nuit pour un adulte. Les enfants mineurs (moins de 18 ans) ont une réduction : <strong>−90 %</strong> avant 3 ans, <strong>−50 %</strong> de 3 à 10 ans, <strong>−30 %</strong> au-delà de 10 ans. Écrire un algorithme qui lit le nombre de personnes de la famille, le tarif TP et l'âge de chacun, puis affiche le tarif total TT par nuit.</p>
+<div class="grid">
+<div class="card"><strong>Méthode (le schéma « accumulateur »)</strong>
+<ol class="meth">
+<li><strong>Entrées :</strong> N (nombre de personnes), TP (tarif adulte).</li>
+<li><strong>Initialiser</strong> l'accumulateur : TT ← 0, avant la boucle.</li>
+<li><strong>Boucle Pour</strong> de 1 à N (on connaît le nombre de tours) : lire l'âge, puis ajouter le bon tarif avec des Si imbriqués.</li>
+<li><strong>Sortie</strong> après la boucle : Écrire(TT).</li>
+</ol>
+<p>Une réduction de 90 % = on paie 10 % : <code>TP * 0.1</code>. −50 % → <code>TP * 0.5</code>, −30 % → <code>TP * 0.7</code>.</p></div>
+<details open><summary>Corrigé : l'algorithme complet</summary><div>
+<pre class="algo">Algorithme Hotel
+Variables : N, i, age : entier
+            TP, TT : réel
+Début
+  Écrire("Nombre de personnes : ");  Lire(N);
+  Écrire("Tarif adulte TP : ");      Lire(TP);
+  TT ← 0;
+  Pour i ← 1 jusqu'à N faire
+    Écrire("Âge de la personne ", i, " : ");
+    Lire(age);
+    Si (age &lt; 3) alors
+      TT ← TT + TP * 0.1;        // −90 %
+    Sinon Si (age &lt;= 10) alors
+      TT ← TT + TP * 0.5;        // −50 %
+    Sinon Si (age &lt; 18) alors
+      TT ← TT + TP * 0.7;        // −30 %
+    Sinon
+      TT ← TT + TP;              // adulte
+    FinSi FinSi FinSi
+  FinPour
+  Écrire("Tarif total par nuit : ", TT);
+Fin</pre>
+<p>Exemple pour vérifier : TP = 400, âges 40, 38, 12, 5, 1 → 400 + 400 + 280 + 200 + 40 = <strong>1 320</strong>.</p>
+</div></details>
+</div>
+<div class="piege"><strong>Les points perdus sur cet exercice</strong>Oublier <code>TT ← 0</code> ; mettre <code>Écrire(TT)</code> dans la boucle ; oublier le cas adulte (18 ans et plus) ; écrire <code>TP * 0.9</code> pour « réduction de 90 % » (c'est ce qu'on <em>retire</em>, pas ce qu'on paie) ; ne pas déclarer les variables avec leur type.</div>
+<div class="td"><span>Préparé par :</span><a href="#reprises">TD2 Ex. 5 (cinéma)</a><a href="#reprises">TP2 Ex. 4 (musée)</a><a href="#reprises">TD3 Ex. 7 (notes)</a></div>
+</div>
+
+<div class="type" id="tB">
+<div class="thead"><h3>B. Expressions logiques, MOD et DIV</h3><span class="badge hot">2 sujets · 4 questions</span></div>
+<div class="grid">
+<div class="card"><strong>Méthode</strong>
+<ol class="meth">
+<li>Remplace chaque variable par sa valeur.</li>
+<li>Calcule l'arithmétique : <code>a MOD b</code> = reste, <code>a DIV b</code> = quotient entier (25 DIV 3 = 8).</li>
+<li>Évalue chaque comparaison : Vrai ou Faux.</li>
+<li>Combine dans l'ordre de priorité : <strong>NON</strong>, puis <strong>ET</strong>, puis <strong>OU</strong>.</li>
+</ol>
+<p>Raccourci : <code>Faux ET …</code> = Faux, <code>Vrai OU …</code> = Vrai.</p></div>
+<div class="card"><strong>Réécrire un Si avec une seule expression</strong>
+<p>Si plusieurs branches donnent <code>c ← True</code> et la dernière <code>c ← False</code>, alors <code>c</code> reçoit le <strong>OU</strong> des conditions qui mènent à True.</p>
+<p>Dans un Sinon Si, la 2ᵉ condition n'est testée que si la 1ʳᵉ est fausse, mais avec OU le résultat est le même.</p></div>
+</div>
+<details><summary>Corrigé : 2026, Ex. 1 Q2 (a = 3, b = 28, c = 7, d = 25)</summary><div>
+<p>Expression : <code>((b mod c) + (d DIV a) &gt; c) ET (d mod a = b mod c) OU ((d − b) DIV c &lt; a)</code></p>
+<p>• b mod c = 28 mod 7 = 0 ; d DIV a = 25 DIV 3 = 8 ; 0 + 8 = 8 &gt; 7 → <strong>Vrai</strong>.</p>
+<p>• d mod a = 25 mod 3 = 1 ; b mod c = 0 ; 1 = 0 → <strong>Faux</strong>.</p>
+<p>• (d − b) DIV c = (−3) DIV 7 = 0 (ou −1 en Python avec <code>//</code>) ; dans les deux cas &lt; 3 → <strong>Vrai</strong>.</p>
+<p>ET avant OU : (Vrai ET Faux) OU Vrai = Faux OU Vrai = <strong>True</strong>.</p>
+</div></details>
+<details><summary>Corrigé : 2026, Ex. 1 Q4 (une seule instruction logique)</summary><div>
+<p>Le code donne c ← True si a = b, sinon True si a &gt; b + 10, sinon False. Donc :</p>
+<pre class="algo">c ← (a = b) OU (a &gt; b + 10);</pre>
+</div></details>
+<details><summary>Corrigé : 2023/24, QCM Q4 et Q5</summary><div>
+<p><strong>Q4.</strong> E = (sqrt(b) MOD a &gt; c) OR (d/(a+3) &lt;&gt; b) avec a = 2, b = 4, c = 1, d = 10. sqrt(4) = 2, 2 MOD 2 = 0, 0 &gt; 1 → Faux. 10/5 = 2, 2 &lt;&gt; 4 → Vrai. Faux OR Vrai → <strong>c) True</strong>.</p>
+<p><strong>Q5.</strong> A = 2, B = 3, C = 10 : (A &gt; 0 ET B &lt; 5) est Vrai, donc toute la condition est vraie (Vrai OU …) → <strong>a) Condition vérifiée</strong>.</p>
+</div></details>
+<div class="td"><span>Préparé par :</span><a href="#reprises">TD1 Ex. 3, 4, 5, 6</a></div>
+</div>
+
+<div class="type" id="tC">
+<div class="thead"><h3>C. Exécuter un algorithme à la main (trace et boucles)</h3><span class="badge hot">2 sujets · 7 questions</span></div>
+<div class="grid">
+<div class="card"><strong>Méthode : le tableau de trace</strong>
+<ol class="meth">
+<li>Une colonne par variable, une ligne par tour de boucle.</li>
+<li>À chaque affectation, recopie la nouvelle valeur (l'ancienne est perdue).</li>
+<li>Pour une boucle TantQue : teste la condition <em>avant</em> chaque tour ; note la dernière valeur qui rend la condition fausse.</li>
+<li>Pour « combien de fois » : compte les tours, pas les valeurs de départ.</li>
+</ol></div>
+<div class="card"><strong>Pour → TantQue</strong>
+<pre class="algo">Pour i ← 1 jusqu'à N faire
+  instructions
+FinPour</pre>
+<p>s'écrit aussi :</p>
+<pre class="algo">i ← 1;
+TantQue (i &lt;= N) faire
+  instructions
+  i ← i + 1;
+FinTantQue</pre>
+<p>Sans <code>i ← i + 1</code>, la boucle TantQue ne s'arrête jamais.</p></div>
+</div>
+<details><summary>Corrigé : 2026, Ex. 1 Q3 (afficher 11 entiers consécutifs)</summary><div>
+<p>N ← 15 ; Val ← N + 10 = 25. Chaque tour affiche N + 1 puis augmente N. Les tours avec N = 15, 16, …, 25 affichent 16, 17, …, 26 : c'est 11 tours. Il faut donc que la condition soit vraie jusqu'à N = 25, et fausse à N = 26 :</p>
+<pre class="algo">TANTQUE (N &lt;= Val) Faire</pre>
+<p>Attention : <code>N &lt; Val</code> ne donne que 10 entiers (16 à 25).</p>
+</div></details>
+<details><summary>Corrigé : 2026, Ex. 1 Q5 (le tableau t)</summary><div>
+<p>Première boucle : t = [1, 2, 3, 4, 5, 6, 7]. Deuxième boucle : t[8 − i] ← t[i]. Pour i = 1 à 3, on écrase la fin : t[7] ← 1, t[6] ← 2, t[5] ← 3. Pour i = 4, rien ne change. Pour i = 5 à 7, on recopie les valeurs <em>déjà modifiées</em> : t[3] ← t[5] = 3, t[2] ← t[6] = 2, t[1] ← t[7] = 1.</p>
+<div class="arr"><em>t final</em><span>1</span><span>2</span><span>3</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+<p>Le piège : on n'obtient <strong>pas</strong> le tableau inversé, car on n'utilise pas de variable temporaire.</p>
+</div></details>
+<details><summary>Corrigé : 2023/24, QCM Q6 à Q9</summary><div>
+<p><strong>Q6.</strong> I ← 2 ; T[2] ← 8 ; l'instruction affiche « La valeur de T[2] est : 8 » → <strong>b)</strong>.</p>
+<p><strong>Q7.</strong> Val = 231, Double = 462. Deux Écrire = deux lignes → <strong>c) 231 / 462</strong>.</p>
+<p><strong>Q8.</strong> <code>&amp;</code> colle deux chaînes : C ← "423 " &amp; "12 " = "423 12 " → <strong>c)</strong>. Remarque : l'algorithme n'a aucun Écrire, donc il n'affiche rien ; la question porte sur la valeur de C.</p>
+<p><strong>Q9.1.</strong> N = 3, X = 2 :</p>
+<div class="tw"><table class="t"><tr><th>I</th><th>T ← T·X·X</th><th>S ← S + T/I</th></tr><tr><td>1</td><td>4</td><td>4</td></tr><tr><td>2</td><td>16</td><td>4 + 8 = 12</td></tr><tr><td>3</td><td>64</td><td>12 + 21,33 = 33,33</td></tr></table></div>
+<p>→ <strong>a) 33,33</strong>. <strong>Q9.2.</strong> T vaut X², X⁴, X⁶… et on divise par I : S = X²/1 + X⁴/2 + … + X²ᴺ/N → <strong>a)</strong>.</p>
+<p><strong>Q9.3.</strong> La version b) n'a pas <code>I ← I + 1</code> : boucle infinie. Réponse <strong>a)</strong>.</p>
+</div></details>
+<div class="td"><span>Préparé par :</span><a href="#reprises">TD3 (toutes les boucles)</a><a href="#reprises">cours, ex. 4.3 (boucle infinie)</a></div>
+</div>
+
+<div class="type" id="tA">
+<div class="thead"><h3>A. Bases : identificateurs, instructions, affectation</h3><span class="badge warm">2 sujets · 3 questions</span></div>
+<div class="grid">
+<div class="card"><strong>Identificateur valide</strong>
+<p>Commence par une lettre ou <code>_</code>, puis lettres, chiffres, <code>_</code>. Pas d'espace, pas de tiret, pas de mot réservé (Début, Fin, Si, Écrire, Lire…).</p>
+<p>✔ <code>Prix_achat</code>, <code>Temperature</code>, <code>_vente</code> ✘ <code>2par2</code>, <code>Prix unitaire</code>, <code>qte-stock</code>, <code>Debut</code></p></div>
+<div class="card"><strong>Affectation correcte</strong>
+<p>À gauche de ←, <strong>une seule variable</strong>. À droite, une expression du bon type.</p>
+<p>✔ <code>x ← x + 1</code>, <code>j ← 1</code>, <code>Lire(a, b, c)</code> ✘ <code>4 ← 8</code>, <code>i + 1 ← i</code></p></div>
+</div>
+<details><summary>Corrigé : 2023/24 QCM Q1 à Q3 et 2026 Ex. 1 Q1</summary><div>
+<p><strong>Q1.</strong> Valides : <strong>a) Prix_achat, c) Temperature, d) _vente</strong>. Non valides : 2par2 (commence par un chiffre), ecrire et Debut (mots réservés du langage algorithmique).</p>
+<p><strong>Q2.</strong> Erronées : <strong>a) 4 ← 8</strong> et <strong>b) I+1 ← 1</strong> (pas une variable à gauche). e) i ← 2.5 n'est erronée que si i est déclaré entier.</p>
+<p><strong>Q3.</strong> 2ᵉ ligne → indice 1, 3ᵉ colonne → indice 2 : <strong>c) T[1][2]</strong>.</p>
+<p><strong>2026 Q1.</strong> <strong>B. i + 1 ← i</strong> est erronée : on ne peut pas affecter une valeur à une expression.</p>
+</div></details>
+<div class="td"><span>Préparé par :</span><a href="#reprises">TD1 Ex. 2 (identificateurs)</a></div>
+</div>
+
+<div class="type" id="tD">
+<div class="thead"><h3>D. Tableaux : parcours, maximum, inversion</h3><span class="badge warm">2 sujets · 4 questions</span></div>
+<div class="grid">
+<div class="card"><strong>Inverser un tableau de n cases (indices 0 à n − 1)</strong>
+<pre class="algo">Pour i ← 0 jusqu'à n DIV 2 − 1 faire
+  x ← T[i];
+  T[i] ← T[n − 1 − i];
+  T[n − 1 − i] ← x;
+FinPour</pre>
+<p>On s'arrête <strong>au milieu</strong>, sinon on ré-inverse et on revient au départ.</p></div>
+<div class="card"><strong>Max et comptage (2026, Ex. 3 Q1)</strong>
+<pre class="algo">Lire(N);
+Pour i ← 0 jusqu'à N − 1 faire
+  Lire(Notes[i]);
+FinPour
+max ← Notes[0];  nb ← 0;
+Pour i ← 0 jusqu'à N − 1 faire
+  Si (Notes[i] &gt; max) alors max ← Notes[i]; FinSi
+  Si (Notes[i] &gt;= 10) alors nb ← nb + 1; FinSi
+FinPour
+Écrire("Note max : ", max);
+Écrire("Ont validé : ", nb);</pre></div>
+</div>
+<details><summary>Corrigé : 2023/24, QCM Q10 (permutation du tableau)</summary><div>
+<p>T final est T initial à l'envers. La bonne structure est celle de <strong>a)</strong> : K part de la fin et recule, I part du début, et la boucle s'arrête au milieu (5 échanges pour 10 cases, indices 0 à 9). La version b) fait 6 échanges avec K qui part de 7 : elle mélange le tableau et ne l'inverse pas.</p>
+<p>Remarque : le tableau de l'énoncé a 9 valeurs (indices 0 à 8) ; pour 9 cases exactement, il faudrait K ← 8 et I de 0 à 3. La réponse attendue reste a).</p>
+</div></details>
+<div class="td"><span>Préparé par :</span><a href="#reprises">TD4 Ex. 2 (inverser 8 éléments)</a><a href="#reprises">TD4 Ex. 5</a><a href="#reprises">TP4 Ex. 1 et 2</a></div>
+</div>
+
+<div class="type" id="tF">
+<div class="thead"><h3>F. Tri et recherche</h3><span class="badge warm">2026 · 5 questions</span><span class="badge">même tableau que le cours</span></div>
+<p>2026, Ex. 3 : notes sur 50 de 10 élèves :</p>
+<div class="arr"><em>Notes</em><span>4</span><span>23</span><span>3</span><span>42</span><span>2</span><span>14</span><span>45</span><span>18</span><span>38</span><span>16</span></div>
+<div class="grid">
+<div class="card"><strong>Q2 : tri par sélection (croissant)</strong>
+<pre class="algo">Pour i ← 0 jusqu'à N − 2 faire
+  posmin ← i;
+  Pour j ← i + 1 jusqu'à N − 1 faire
+    Si (T[j] &lt; T[posmin]) alors
+      posmin ← j;
+    FinSi
+  FinPour
+  x ← T[posmin];
+  T[posmin] ← T[i];
+  T[i] ← x;
+FinPour</pre>
+<p>Idée : à chaque tour, on cherche le plus petit du reste et on le met à la place i.</p></div>
+<div class="card"><strong>Q3 : recherche dichotomique</strong>
+<p>a) Le tableau est trié, donc on utilise la <strong>recherche dichotomique</strong> : on compare la valeur cherchée à l'élément du milieu, puis on garde seulement la bonne moitié.</p>
+<p>b) Tableau trié : 2, 3, 4, 14, 16, 18, 23, 38, 42, 45.</p>
+<div class="tw"><table class="t"><tr><th>tour</th><th>inf</th><th>sup</th><th>mil</th><th>T[mil]</th><th>décision</th></tr>
+<tr><td>1</td><td>0</td><td>9</td><td>4</td><td>16</td><td>38 &gt; 16 → inf ← 5</td></tr>
+<tr><td>2</td><td>5</td><td>9</td><td>7</td><td>38</td><td>trouvé</td></tr></table></div>
+<p>→ <strong>2 itérations</strong>. Une recherche séquentielle en aurait fait 8.</p></div>
+</div>
+<details><summary>Corrigé : Q4 et Q5, le tri rapide (pivot = dernier élément)</summary><div>
+<p><strong>Principe (Q4).</strong> 1) Choisir un pivot (ici le dernier élément). 2) Partitionner : les éléments plus petits que le pivot à gauche, les plus grands à droite ; le pivot est alors à sa place définitive. 3) Recommencer sur la partie gauche et sur la partie droite, jusqu'à des morceaux d'une seule case. C'est « diviser pour régner ».</p>
+<p><strong>Application (Q5)</strong>, comme dans le cours :</p>
+<div class="arr"><em>pivot 16</em><span class="g">4</span><span class="g">3</span><span class="g">2</span><span class="g">14</span><span class="p">16</span><span>42</span><span>45</span><span>18</span><span>38</span><span>23</span></div>
+<div class="arr"><em>gauche, pivot 14</em><span class="g">4</span><span class="g">3</span><span class="g">2</span><span class="p">14</span></div>
+<div class="arr"><em>pivot 2, puis 4</em><span class="p">2</span><span>3</span><span class="p">4</span></div>
+<div class="arr"><em>droite, pivot 23</em><span class="g">18</span><span class="p">23</span><span>42</span><span>38</span><span>45</span></div>
+<div class="arr"><em>pivot 45, puis 38</em><span class="p">38</span><span>42</span><span class="p">45</span></div>
+<div class="arr"><em>trié</em><span>2</span><span>3</span><span>4</span><span>14</span><span>16</span><span>18</span><span>23</span><span>38</span><span>42</span><span>45</span></div>
+<p>Le cours donne exactement la 1ʳᵉ ligne : gauche [4, 3, 2, 14], droite [42, 45, 18, 38, 23].</p>
+</div></details>
+<div class="td"><span>Préparé par :</span><a href="#reprises">TD5 Ex. 4 et 5</a><a href="#reprises">TP5 Ex. 3</a><a href="#reprises">cours, ex. 5.12</a></div>
+</div>
+
+<div class="type" id="tG">
+<div class="thead"><h3>G. Python : les listes</h3><span class="badge warm">2026 · 12 questions</span></div>
+<p>Notes = [12, 15, 8, 10, 17, 5, 14, 10, 19, 7, 10]. Les opérations s'enchaînent : chaque question part du résultat de la précédente.</p>
+<div class="tw"><table class="t">
+<tr><th>Q</th><th>Instruction</th><th>Résultat</th></tr>
+<tr><td>1</td><td><code>print(len(Notes), min(Notes), max(Notes), sum(Notes)/len(Notes))</code></td><td>11 5 19 11.545…</td></tr>
+<tr><td>2</td><td><code>while 10 in Notes: Notes.remove(10)</code></td><td>[12, 15, 8, 17, 5, 14, 19, 7]</td></tr>
+<tr><td>3</td><td><code>Notes.insert(0, 20)</code> puis <code>Notes.append(0)</code></td><td>[20, 12, 15, 8, 17, 5, 14, 19, 7, 0]</td></tr>
+<tr><td>4</td><td><code>for n in [13, 16, 18]: Notes.append(n)</code></td><td>… 7, 0, 13, 16, 18]</td></tr>
+<tr><td>5</td><td><code>x = Notes.pop(4)</code></td><td>x = 17</td></tr>
+<tr><td>6</td><td><code>del Notes[2:6]</code></td><td>[20, 12, 19, 7, 0, 13, 16, 18]</td></tr>
+<tr><td>7</td><td><code>Notes.reverse()</code></td><td>[18, 16, 13, 0, 7, 19, 12, 20]</td></tr>
+<tr><td>8</td><td><code>Notes.sort(reverse=True)</code></td><td>[20, 19, 18, 16, 13, 12, 7, 0]</td></tr>
+<tr><td>9</td><td><code>sous_liste = Notes[:5]</code></td><td>[20, 19, 18, 16, 13]</td></tr>
+<tr><td>10</td><td colspan="2"><code>for n in Notes: print(n, "validée" if n &gt;= 10 else "non validée")</code></td></tr>
+<tr><td>11</td><td><code>Notes_doublons = [n * 2 for n in Notes]</code></td><td>[40, 38, 36, 32, 26, 24, 14, 0]</td></tr>
+<tr><td>12</td><td><code>notes_validees = [n for n in Notes if n &gt;= 10]</code></td><td>[20, 19, 18, 16, 13, 12]</td></tr>
+</table></div>
+<div class="piege"><strong>Les pièges de cette partie</strong><code>remove(10)</code> n'enlève que la <em>première</em> occurrence : il faut une boucle ou une liste en compréhension. <code>del Notes[2:6]</code> enlève les indices 2, 3, 4, 5 (le 6 est exclu). <code>pop(4)</code> retire l'élément d'<em>indice</em> 4 et le renvoie, <code>remove(4)</code> retire la <em>valeur</em> 4. <code>sort()</code> et <code>reverse()</code> modifient la liste et renvoient None : n'écris pas <code>Notes = Notes.sort()</code>.<br>Q11 : « notes doublées » se lit comme « chaque note multipliée par 2 » (comme dans « Exercices pratiques », Ex. 5 Q1). Si ton enseignant voulait dire « les notes en double », la réponse serait <code>[n for n in Notes if Notes.count(n) &gt; 1]</code>.</div>
+<div class="td"><span>Préparé par :</span><a href="#reprises">Exercices pratiques, Ex. 1, 3 et 5</a><a href="#reprises">TP4 Ex. 3</a></div>
+</div>
+</div>
+</section>
+
+<section id="reprises">
+<div class="wrap">
+<h2>Lien avec les TD, les TP et le cours</h2>
+<p class="intro">À gauche, l'exercice du Drive ; à droite, la question d'examen qu'il prépare. Un cadre rouge signale une reprise presque mot pour mot.</p>
+<div class="map">
+<div class="mrow"><div class="same"><strong>Sujet 2023/24 · Ex. 2</strong><small>hôtel, réductions selon l'âge</small></div><b>=</b><div class="same"><strong>Sujet 2026 · Ex. 2</strong><small>même énoncé, mot pour mot</small></div></div>
+<div class="mrow"><div class="same"><strong>Exercices pratiques · Ex. 1</strong><small>Gestion des notes : len, min, max, remove, insert, pop, del, reverse, sort, sous-liste</small></div><b>=</b><div class="same"><strong>Sujet 2026 · Partie Python</strong><small>mêmes 10 opérations, dans le même ordre, plus 2 listes en compréhension</small></div></div>
+<div class="mrow"><div class="same"><strong>Cours · exemple 5.12</strong><small>tri rapide de [4, 23, 3, 42, 2, 14, 45, 18, 38, 16]</small></div><b>=</b><div class="same"><strong>Sujet 2026 · Ex. 3 Q5</strong><small>tri rapide du même tableau</small></div></div>
+<div class="mrow"><div><strong>Exercices pratiques · Ex. 5</strong><small>listes en compréhension (doubler, filtrer ≥ 10)</small></div><b>→</b><div><strong>Sujet 2026 · Python Q11 et Q12</strong><small>Notes_doublons, notes_validees</small></div></div>
+<div class="mrow"><div><strong>TD2 Ex. 5 · TP2 Ex. 4</strong><small>cinéma et musée : tarif selon l'âge</small></div><b>→</b><div><strong>Hôtel (les 2 sujets)</strong><small>même logique, plus la boucle sur la famille</small></div></div>
+<div class="mrow"><div><strong>TD5 Ex. 4 · TD5 Ex. 5 · TP5 Ex. 3</strong><small>tri par sélection, dichotomie et nombre d'itérations</small></div><b>→</b><div><strong>Sujet 2026 · Ex. 3 Q2 et Q3</strong><small>tri par sélection, recherche de 38</small></div></div>
+<div class="mrow"><div><strong>TD4 Ex. 2</strong><small>inverser un tableau de 8 éléments</small></div><b>→</b><div><strong>Sujet 2023/24 · QCM Q10</strong><small>choisir l'algorithme qui inverse T</small></div></div>
+<div class="mrow"><div><strong>TD1 Ex. 3 à 6</strong><small>évaluer des expressions avec DIV, MOD, ET, OU, NON</small></div><b>→</b><div><strong>2023/24 Q4, Q5 · 2026 Ex. 1 Q2 et Q4</strong><small>même travail</small></div></div>
+<div class="mrow"><div><strong>TD1 Ex. 2</strong><small>identificateurs valides ou non</small></div><b>→</b><div><strong>Sujet 2023/24 · QCM Q1</strong><small>même question</small></div></div>
+<div class="mrow"><div><strong>TD3 · cours ex. 4.3</strong><small>boucles Pour, TantQue ; boucle infinie</small></div><b>→</b><div><strong>2023/24 Q9 · 2026 Ex. 1 Q3</strong><small>trace, Pour → TantQue, condition d'arrêt</small></div></div>
+<div class="mrow"><div><strong>TD4 Ex. 5 · TP4 Ex. 1</strong><small>compter les moyennes ≥ 10, max et min d'un tableau</small></div><b>→</b><div><strong>Sujet 2026 · Ex. 3 Q1</strong><small>note max, nombre de validés</small></div></div>
+</div>
+<div class="clair"><strong>Au programme, mais pas encore tombé (candidats)</strong>
+Conversions de bases et code ASCII (TD1 Ex. 1) · tri par insertion et tri à bulles (TD5 Ex. 2 et 3, TP5) · tableaux à deux dimensions et produit de matrices (TD4 Ex. 6, TD5 Ex. 1, TP4 Ex. 4) · Selon / match-case (TD2 Ex. 6, TP3) · chiffres d'un entier avec MOD 10 et DIV 10 (TD3 Ex. 2 et 9, TP1 Ex. 3) · PGCD par Euclide (TD3 Ex. 10) · méthodes de chaînes Python (Exercices pratiques, Ex. 6).</div>
+</div>
+</section>
+
+<section id="prono" class="alt">
+<div class="wrap">
+<h2>Pronostic pour le prochain examen</h2>
+<p class="intro">C'est une tendance tirée de 2 sujets seulement ; le format de 2026 (le plus récent, en tronc commun MI) est le plus probable. Il n'y a pas de barème sur les sujets : les points ci-dessous sont des estimations.</p>
+<div class="exam">
+<h3>Examen probable · 1h30 · 20 points</h3>
+<div class="ex"><b class="p">≈ 5</b><div><strong>Exercice 1 : questions courtes ou QCM.</strong> Instruction erronée, expression logique (MOD, DIV, ET, OU), condition de boucle, trace d'un tableau.<br><small>Très probable : 2 sujets sur 2.</small></div></div>
+<div class="ex"><b class="p">≈ 4</b><div><strong>Exercice 2 : un algorithme complet</strong> du type hôtel (lire, boucle, Si imbriqués, accumulateur).<br><small>Très probable : 2 sujets sur 2.</small></div></div>
+<div class="ex"><b class="p">≈ 6</b><div><strong>Exercice 3 : tableaux, tri et recherche</strong> : max et comptage, tri par sélection, dichotomie, tri rapide.<br><small>Probable : 1 sujet sur 2, le plus récent.</small></div></div>
+<div class="ex"><b class="p">≈ 5</b><div><strong>Partie Python : listes</strong>, opérations enchaînées et listes en compréhension.<br><small>Probable : 1 sujet sur 2, le plus récent.</small></div></div>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="wrap">
+<h2>Plan de révision, dans l'ordre</h2>
+<p class="intro">Coche au fur et à mesure ; tes cases restent cochées sur cet appareil.</p>
+<div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+<p id="ptxt" style="font-weight:700"></p>
+<ul class="plan" id="plist">
+<li><label><input type="checkbox"><span class="txt">Écrire l'algorithme de l'hôtel sans regarder, puis le comparer au corrigé. Le refaire le lendemain.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">TD1 Ex. 2 à 6 : identificateurs, DIV, MOD, priorités, ET et OU. Puis les Q1 à Q5 du QCM 2023/24.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Faire les tableaux de trace : QCM 2023/24 Q6 à Q9, puis 2026 Ex. 1 Q3 et Q5.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">TD2 Ex. 3 et 5, TP2 Ex. 4 : les Si imbriqués avec des intervalles.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">TD3 Ex. 6, 7, 8 : Pour, TantQue, Répéter, et savoir passer de Pour à TantQue.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">TD4 Ex. 2 et 5 : inverser un tableau, compter, max. Puis 2026 Ex. 3 Q1.</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Apprendre le tri par sélection et la dichotomie (TD5 Ex. 4 et 5) ; refaire la recherche de 38.</span><span class="tm">45 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Tri rapide : refaire à la main l'exemple du cours [4, 23, 3, 42, 2, 14, 45, 18, 38, 16].</span><span class="tm">30 min</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Exercices pratiques Ex. 1, 3 et 5, puis la partie Python de 2026 en notant la liste après chaque étape.</span><span class="tm">1 h</span></label></li>
+<li><label><input type="checkbox"><span class="txt">Bonus si tu as le temps : tri par insertion et tri à bulles (TP5), conversions de bases (TD1 Ex. 1).</span><span class="tm">45 min</span></label></li>
+</ul>
+<button type="button" id="reset">Tout décocher</button>
+</div>
+</section>
+
+<section id="pieges" class="alt">
+<div class="wrap">
+<h2>Pièges fréquents</h2>
+<ul class="err">
+<li><strong>Affectation :</strong> à gauche de ←, une variable seule. <code>i + 1 ← i</code> et <code>4 ← 8</code> sont faux.</li>
+<li><strong>Priorité :</strong> NON, puis ET, puis OU. <code>A ET B OU C</code> se lit <code>(A ET B) OU C</code>.</li>
+<li><strong>DIV et MOD :</strong> 25 DIV 3 = 8, 25 MOD 3 = 1. Avec un nombre négatif, Python arrondit vers le bas : <code>-3 // 7</code> = −1.</li>
+<li><strong>Compter les tours :</strong> une boucle de 15 à 25 fait 11 tours, pas 10. Vérifie la première et la dernière valeur affichée.</li>
+<li><strong>Indices :</strong> un tableau de n cases va de 0 à n − 1. La 2ᵉ ligne et la 3ᵉ colonne sont T[1][2].</li>
+<li><strong>Échanger deux cases</strong> demande une variable temporaire ; sinon on écrase une valeur (2026, Ex. 1 Q5).</li>
+<li><strong>Accumulateur :</strong> on l'initialise <em>avant</em> la boucle et on affiche <em>après</em>.</li>
+<li><strong>Dichotomie :</strong> uniquement sur un tableau <em>trié</em>. Il faut le dire dans la réponse.</li>
+<li><strong>Python :</strong> <code>remove</code> enlève la première occurrence d'une valeur, <code>pop</code> enlève par indice, et une tranche <code>[2:6]</code> exclut l'indice 6.</li>
+<li><strong>QCM 2023/24 :</strong> une réponse fausse retire 0,25 point. Si tu hésites vraiment, ne réponds pas.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Sources : deux sujets d'Informatique 1 (Algorithmique 1 / Python) de la Faculté des Sciences de Rabat, tirés du fichier « Les examens S1 » : contrôle final 2023/24 (tronc commun MIP, pages 1 à 3 sur 4) et examen final, session normale du 10 février 2026 (tronc commun MI). Cours, TD1 à TD5, TP1 à TP5 et « Exercices pratiques » du Pr. O. Ibrihich (Drive, 2026-2027). Les corrigés ont été rédigés pour cette fiche et les calculs vérifiés en exécutant le code ; en cas de doute, vérifie-les avec ton enseignant. Fiche de cours associée : <a href="https://claude.ai/artifact/E5AgcvzHqV35zH9C5dfXUb">« Informatique 1, version facile »</a>.</div></footer>
+
+<script>
+window.PAGE={key:'plan-informatique1',unit:'questions',unitShort:'q.',levels:[2,5],topFreq:2,
+papers:["Contrôle final 2023/24","Examen final 2026"],
+rows:[
+ ["A. Identificateurs, instructions, affectation","#tA",[2,1]],
+ ["B. Expressions logiques, MOD, DIV","#tB",[2,2]],
+ ["C. Trace d'algorithme et boucles","#tC",[6,1]],
+ ["D. Tableaux : parcours, max, inversion","#tD",[2,2]],
+ ["E. Algorithme complet : l'hôtel","#tE",[1,1]],
+ ["F. Tri et recherche","#tF",[0,5]],
+ ["G. Python : listes","#tG",[0,12]]],
+freq:[
+ ["Algorithme de l'hôtel : tarif total avec réductions selon l'âge",2],
+ ["Repérer une instruction (affectation) erronée",2],
+ ["Évaluer une expression logique avec MOD, DIV, ET, OU",2],
+ ["Exécuter une boucle à la main ou trouver sa condition",2],
+ ["Contenu d'un tableau après une boucle, ou l'inverser",2],
+ ["Tri par sélection à écrire",1],
+ ["Recherche dichotomique et nombre d'itérations",1],
+ ["Tri rapide : principe et application",1],
+ ["Opérations sur une liste Python (insert, pop, del, sort…)",1],
+ ["Listes en compréhension",1],
+ ["Remplacer une boucle Pour par TantQue",1],
+ ["Identificateurs valides",1],
+ ["Indice dans un tableau à deux dimensions",1],
+ ["Concaténation de chaînes",1]]};
+</script>
+<script>
+(function(){
+const P=window.PAGE;
+const mat=document.getElementById('mat');
+if(mat){const max=Math.max(...P.rows.map(r=>r[2].reduce((a,b)=>a+b,0)));
+P.rows.forEach(([name,href,v])=>{const tot=v.reduce((a,b)=>a+b,0);const tr=document.createElement('tr');
+ let h=`<td class="n"><a href="${href}">${name}</a></td>`;
+ v.forEach((x,i)=>{if(!x){h+=`<td class="c z" title="${P.papers[i]} : absent">—</td>`;return}
+  const l=x>=P.levels[1]?'l3':x>=P.levels[0]?'l2':'l1';
+  h+=`<td class="c ${l}" title="${P.papers[i]} : ${name}, ${x} ${P.unit}">${x}</td>`});
+ h+=`<td class="t"><div class="tb"><i style="width:${tot/max*100}px"></i><span>${tot} ${P.unitShort}</span></div></td>`;
+ tr.innerHTML=h;mat.appendChild(tr)});}
+const fr=document.getElementById('freq');const N=P.papers.length;
+if(fr)P.freq.forEach(([t,n])=>{const d=document.createElement('div');d.className='fr'+(n>=P.topFreq?' top':'');
+ d.innerHTML=`<span>${t}</span><span class="dots" role="img" aria-label="${n} sujets sur ${N}" title="${n} sujets sur ${N}">${Array.from({length:N},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<b>${n}/${N}</b></span>`;fr.appendChild(d)});
+const boxes=[...document.querySelectorAll('#plist input')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem(P.key)||'[]')}catch(e){}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',upd)});
+function upd(){const s=boxes.map(b=>b.checked);try{localStorage.setItem(P.key,JSON.stringify(s))}catch(e){}
+ const n=s.filter(Boolean).length;document.getElementById('pbar').style.width=(n/boxes.length*100)+'%';
+ document.getElementById('ptxt').textContent=`${n} étape${n>1?'s':''} sur ${boxes.length} terminée${n>1?'s':''}`}
+const r=document.getElementById('reset');if(r)r.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd()});
+upd();})();
+
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.dispatchEvent(new Event('katex-ready'))"></script>
+</body>
+</html>

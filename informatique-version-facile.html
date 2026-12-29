@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informatique 1, version facile</title>
+<meta name="claude:search" content="Cours d'Informatique 1, Algorithmique 1 et Python (S1, tronc commun MI, Faculté des Sciences de Rabat, Pr. O. Ibrihich) réexpliqué simplement en français avec des schémas : architecture de l'ordinateur, bits et octets, conversions binaire, octal, hexadécimal, code ASCII, algorithme et pseudo-code, variables, types, affectation, opérateurs DIV et MOD, ET OU NON, priorités, Lire et Écrire, input et print, Si Sinon, Selon, if elif else, match case, boucles Pour, TantQue, Répéter, for range while, break continue, tableaux et listes Python, méthodes de listes, listes en compréhension, tableaux à deux dimensions, tri par sélection, insertion, à bulles, tri rapide, recherche séquentielle et dichotomique, avec un convertisseur de bases, un tri pas à pas, un formulaire algorithmique-Python et un quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--hero:#0d4f4a;--bg:light-dark(#ffffff,#08130f);--ink:light-dark(#10201c,#e2f2ec);--mut:light-dark(#46605a,#a3c2b9);--blue:light-dark(#0b6e62,#6fe0cc);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#ecf6f3,#0f1f1b);--line:light-dark(#cbe3dc,#24413a);--card:light-dark(#ffffff,#0d1a17);--ok:light-dark(#d3efe7,#1b3d35);--h1:light-dark(#d6eee7,#173830);--h2:light-dark(#7cc5b5,#2f7a6a);--h3:light-dark(#0b6e62,#6fe0cc);--h3t:light-dark(#ffffff,#08130f);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:var(--hero);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:rgba(255,255,255,.88);max-width:44em}
+.hero .lead{font-size:19px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;align-items:end}
+.stair div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.stair b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c}
+.stair span{font-size:15px;color:rgba(255,255,255,.9)}
+.stair div:nth-child(1){min-height:120px}.stair div:nth-child(2){min-height:150px}.stair div:nth-child(3){min-height:180px}.stair div:nth-child(4){min-height:210px}
+.stair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stair2 div{background:rgba(255,228,92,.12);border:1px solid rgba(255,228,92,.4);border-radius:12px;padding:10px 14px}
+.stair2 b{color:#ffe45c;font-family:Archivo,sans-serif}
+.stair2 span{color:rgba(255,255,255,.9);font-size:15px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+figure{margin:12px 0}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+/* explorateur Z/nZ */
+.zctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+.zctl label{font-weight:700}
+input[type=range]{width:min(280px,100%);accent-color:var(--blue);height:44px}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}
+#zgrid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Source Sans 3",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zgrid button small{font-size:12px;font-weight:700;color:var(--mut)}
+#zgrid button.inv{background:var(--ok)}
+#zgrid button.dz{border-color:var(--red)}
+#zgrid button.dz small{color:var(--red)}
+#zgrid button.sg{outline:3px solid var(--blue);outline-offset:-6px}
+#zgrid button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+#zgrid button[aria-pressed=true] small{color:var(--bg)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut)}
+.zleg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+#zinfo{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:700px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.stair div{min-height:0!important}.stair2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:rgba(255,255,255,.9);font-size:16px}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+.tbl{overflow-x:auto;margin:18px 0}
+.tbl table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;font-size:16px}
+.tbl th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+.tbl th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tbl td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+.mrow .same{border:2px solid var(--red)}
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}/* additions v3 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.io{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.io label{font-weight:700}
+.io input[type=number],.io select{font:600 17px "Source Sans 3",sans-serif;min-height:44px;width:7.5em;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.io select{width:auto}
+.out{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px;margin:10px 0;overflow-x:auto}
+.out table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.out td,.out th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.vals b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+.vals span{font-size:14px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+svg .ax{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg .cv{stroke:var(--blue);stroke-width:3;fill:none}
+svg .cv2{stroke:var(--red);stroke-width:2.5;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ar{fill:var(--blue)}
+svg .dot{fill:var(--red)}
+svg .area{fill:var(--blue);opacity:.14}
+svg text.s{font-size:13px;fill:var(--mut)}
+.note{font-size:15px;color:var(--mut)}
+.tw,.tbl,.key,.out,.katex-display{position:relative}
+
+
+pre.algo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+pre.py{border-left-color:var(--red)}
+main .grid:has(pre){grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.arr span{min-width:34px!important}
+@media(max-width:600px){pre.algo{font-size:13.5px;padding:8px 10px}}
+@media print{table.t td code{white-space:normal!important;word-break:break-word}.tw{overflow:visible}table.t{font-size:13px}pre.algo{white-space:pre-wrap;overflow:visible;break-inside:avoid}}
+code{font:0.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border-radius:5px;padding:0 4px}
+.lab{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:12px 0 -4px}
+.arr{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;align-items:center}
+.arr span{min-width:40px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--card);font-weight:700;font-variant-numeric:tabular-nums}
+.arr span.p{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.arr span.g{background:var(--ok)}
+.arr span.x{outline:3px solid var(--red);outline-offset:-3px}
+.arr span.o{opacity:.35}
+.arr em{font-style:normal;color:var(--mut);font-size:14px;margin-right:6px;min-width:6.5em}
+.io input[type=text]{font:600 17px "Source Sans 3",sans-serif;min-height:44px;width:min(22em,100%);padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.ok{font-weight:700;color:var(--blue)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<h1>Informatique 1, en version facile</h1>
+<p class="lead">Algorithmique 1 et Python, réexpliqués simplement : l'idée avec un dessin, la syntaxe exacte en pseudo-code <em>et</em> en Python, puis la méthode qui sert à l'examen.</p>
+<p>Fiche construite à partir du cours du Pr. O. Ibrihich (chapitres 1 à 5), des TD1 à TD5, des TP1 à TP5 et des deux sujets d'examen disponibles.</p>
+<div class="stair">
+<div><b>Ch. 1-2</b><span>ordinateur, binaire, ASCII, algorithme</span></div>
+<div><b>Ch. 3</b><span>variables, types, opérateurs, Lire et Écrire</span></div>
+<div><b>Ch. 4</b><span>Si, Selon, boucles Pour, TantQue, Répéter</span></div>
+<div><b>Ch. 5</b><span>tableaux, listes Python, tri et recherche</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#codage">Ordinateur et codage</a><a href="#algo">Algorithme</a><a href="#var">Variables et opérateurs</a><a href="#cond">Conditions</a><a href="#boucles">Boucles</a><a href="#tab">Tableaux et listes</a><a href="#tri">Tri et recherche</a><a href="#labo">Labo interactif</a><a href="#formules">Mémo</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<main>
+<section id="codage">
+<div class="wrap">
+<h2>1 · L'ordinateur et le codage de l'information</h2>
+<p class="intro">L'informatique, c'est le traitement <strong>automatique</strong> de l'information : on prend des données, on les traite, on communique le résultat. L'ordinateur ne comprend que des 0 et des 1.</p>
+<figure>
+<svg class="fig" viewBox="0 0 520 220" role="img" aria-label="Architecture de Von Neumann : l'unité centrale avec l'UAL et l'unité de contrôle, reliée par le bus à la mémoire et aux périphériques d'entrée et de sortie">
+<rect x="170" y="20" width="180" height="110" rx="12" fill="var(--soft)" stroke="var(--blue)" stroke-width="2"/>
+<text x="188" y="42" style="font-weight:700">Processeur (CPU)</text>
+<rect x="185" y="55" width="70" height="60" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="203" y="82">UAL</text><text x="193" y="102" class="s">calculs</text>
+<rect x="265" y="55" width="72" height="60" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="287" y="82">UC</text><text x="272" y="102" class="s">contrôle</text>
+<rect x="380" y="35" width="135" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text x="392" y="58" style="font-weight:700">Mémoire</text><text x="392" y="80" class="s">RAM : vive, s'efface</text><text x="392" y="100" class="s">ROM : morte, reste</text>
+<rect x="15" y="35" width="115" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text x="27" y="58" style="font-weight:700">Entrées</text><text x="27" y="80" class="s">clavier, souris</text><text x="27" y="100" class="s">→ Lire, input()</text>
+<path d="M60 160 H470" style="stroke:var(--h2);stroke-width:8;stroke-linecap:round;fill:none"/><text x="230" y="185" style="font-weight:700">bus</text>
+<path class="ax" d="M260 130 V158 M447 115 V158 M72 115 V158 M330 158 V180"/>
+<rect x="270" y="180" width="160" height="34" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="280" y="202">Sorties → Écrire, print()</text>
+</svg>
+<figcaption>Architecture de Von Neumann : les programmes et les données sont dans la même mémoire.</figcaption>
+</figure>
+<div class="grid">
+<div class="card"><strong>Les unités</strong>
+<p><strong>bit</strong> = un 0 ou un 1 (la plus petite unité). <strong>octet</strong> = 8 bits.</p>
+<p>1 Ko = 1 024 octets, 1 Mo = 1 024 Ko, 1 Go = 1 024 Mo…</p>
+<p>Avec n bits, on code 2ⁿ valeurs (8 bits → 256 valeurs).</p></div>
+<div class="card"><strong>Les 4 bases</strong>
+<table class="t"><tr><th>base</th><th>chiffres</th></tr>
+<tr><td>2 binaire</td><td>0 1</td></tr><tr><td>8 octale</td><td>0 … 7 (3 bits)</td></tr><tr><td>10 décimale</td><td>0 … 9</td></tr><tr><td>16 hexa</td><td>0 … 9, A=10 … F=15 (4 bits)</td></tr></table></div>
+<div class="card"><strong>Code ASCII</strong>
+<p>Chaque caractère est un nombre (7 bits, 128 caractères).</p>
+<p><code>'0'</code> = 48, <code>'A'</code> = 65 (41 en hexa), <code>'a'</code> = 97.</p>
+<p>Ordre : <strong>chiffres &lt; majuscules &lt; minuscules</strong>. Donc <code>'A' &lt; 'a'</code> est Vrai, et <code>"maman" &gt; "Papa"</code> aussi.</p>
+<p>En Python : <code>ord('A')</code> → 65, <code>chr(97)</code> → 'a'.</p></div>
+</div>
+<h3>Les conversions, en 3 recettes</h3>
+<div class="grid">
+<div class="card"><strong>Décimal → base b : divisions successives</strong>
+<pre class="algo">37 = 18×2 + 1
+18 =  9×2 + 0
+ 9 =  4×2 + 1
+ 4 =  2×2 + 0
+ 2 =  1×2 + 0
+ 1 =  0×2 + 1</pre>
+<p>On lit les restes <strong>de bas en haut</strong> :</p>
+<p>37 = <span class="ok">(100101)₂</span></p></div>
+<div class="card"><strong>Base b → décimal : somme des puissances</strong>
+<p>(100101)₂ = 1·2⁵ + 0·2⁴ + 0·2³ + 1·2² + 0·2¹ + 1·2⁰ = 32 + 4 + 1 = <span class="ok">37</span></p>
+<p>(753)₈ = 7·64 + 5·8 + 3 = <span class="ok">491</span></p></div>
+<div class="card"><strong>Binaire ↔ octal ou hexa : par paquets</strong>
+<p>Octal : paquets de <strong>3 bits</strong> depuis la droite. Hexa : paquets de <strong>4 bits</strong>.</p>
+<p>On coupe <strong>toujours depuis la droite</strong> (on complète à gauche par des 0) :</p><p>(10110110001)₂ → 10 | 110 | 110 | 001 = (2661)₈<br>(10110110001)₂ → 101 | 1011 | 0001 = (5B1)₁₆</p><p>Les deux valent 1 457 en décimal.</p>
+<p>Le convertisseur du <a href="#labo">labo</a> montre toutes les étapes.</p></div>
+</div>
+</div>
+</section>
+
+<section id="algo" class="alt">
+<div class="wrap">
+<h2>2 · Qu'est-ce qu'un algorithme ?</h2>
+<p class="intro">Un algorithme est une <strong>suite finie et ordonnée d'instructions</strong> qui, à partir de données (entrées), donne un résultat (sorties) en un nombre fini d'étapes. Le mot vient du savant Al-Khwarizmi. Une recette de cuisine est un algorithme.</p>
+<div class="chain"><span>Entrées (Lire)</span><i>→</i><span>Traitement</span><i>→</i><span>Sorties (Écrire)</span></div>
+<div class="grid">
+<div class="card"><strong>Structure d'un algorithme</strong>
+<pre class="algo">Algorithme Surface
+Variables : L, l, S : réel
+Début
+  Écrire("Donner les côtés");
+  Lire(L, l);
+  S ← L * l;
+  Écrire("Surface = ", S);
+Fin</pre>
+<p>Trois parties : l'<strong>en-tête</strong> (Algorithme + nom), les <strong>déclarations</strong> (Variables, Constantes), le <strong>corps</strong> (entre Début et Fin). Chaque instruction se termine par <code>;</code>.</p></div>
+<div class="card"><strong>Le même programme en Python</strong>
+<pre class="algo py">L = float(input("Longueur : "))
+l = float(input("Largeur : "))
+S = L * l
+print("Surface =", S)</pre>
+<p>En Python, pas de déclaration : la variable est créée à la première affectation.</p></div>
+<div class="card"><strong>Vocabulaire du cours</strong>
+<p><strong>Pseudo-code</strong> : l'algorithme écrit en texte (préféré). <strong>Organigramme</strong> : le même en dessin (losanges pour les tests).</p>
+<p><strong>Compilateur</strong> : traduit tout le programme en langage machine, puis on l'exécute (C, C++).</p>
+<p><strong>Interpréteur</strong> : exécute ligne par ligne. <strong>Python est interprété</strong>, de haut niveau, orienté objet, gratuit, multi-plateforme (créé en 1991 par Guido van Rossum).</p>
+<p>Étapes : analyse → conception → implantation → test.</p></div>
+</div>
+</div>
+</section>
+
+<section id="var">
+<div class="wrap">
+<h2>3 · Variables, types et opérateurs</h2>
+<p class="intro">Une variable est une <strong>boîte</strong> en mémoire avec une étiquette (son nom), un contenu (sa valeur) et un type (ce qu'on a le droit d'y mettre).</p>
+<figure>
+<svg class="fig" viewBox="0 0 520 120" role="img" aria-label="Une variable est une boîte nommée age, de type entier, qui contient 19 ; l'affectation age reçoit 20 remplace l'ancienne valeur">
+<rect x="40" y="35" width="110" height="60" rx="8" fill="var(--soft)" stroke="var(--blue)" stroke-width="2"/><text x="78" y="72" style="font-weight:700;font-size:22px">19</text>
+<rect x="55" y="15" width="80" height="24" rx="6" fill="var(--blue)"/><text x="72" y="32" style="fill:var(--bg);font-weight:700">age</text>
+<text x="45" y="115" class="s">type : entier</text>
+<path class="cv" d="M165 65 H300"/><path class="ar" d="M300 58 L314 65 L300 72z"/><text x="180" y="55">age ← 20</text>
+<rect x="330" y="35" width="110" height="60" rx="8" fill="var(--soft)" stroke="var(--blue)" stroke-width="2"/><text x="368" y="72" style="font-weight:700;font-size:22px">20</text>
+<rect x="345" y="15" width="80" height="24" rx="6" fill="var(--blue)"/><text x="362" y="32" style="fill:var(--bg);font-weight:700">age</text>
+<text x="335" y="115" class="s">l'ancienne valeur est perdue</text>
+</svg>
+<figcaption>On lit <code>age ← 20</code> « age <strong>reçoit</strong> 20 », pas « age égale 20 ».</figcaption>
+</figure>
+<div class="grid">
+<div class="card"><strong>Règles des identificateurs (noms)</strong>
+<p>• Commence par une <strong>lettre</strong> ou <code>_</code>.</p>
+<p>• Ensuite : lettres, chiffres, <code>_</code>. <strong>Pas d'espace, pas de tiret, pas d'accent conseillé.</strong></p>
+<p>• Pas de mot réservé (Si, Pour, Début, Fin ; en Python <code>if</code>, <code>for</code>, <code>and</code>, <code>True</code>…).</p>
+<p>• Majuscules ≠ minuscules : <code>toto</code> et <code>Toto</code> sont deux variables.</p>
+<p>✔ <code>x1</code>, <code>prix_achat</code>, <code>_vente</code> ✘ <code>12K</code>, <code>Prix unitaire</code>, <code>qte-stock</code>, <code>sinon</code></p></div>
+<div class="card"><strong>Les types</strong>
+<table class="t"><tr><th>algo</th><th>Python</th><th>exemple</th></tr>
+<tr><td>entier</td><td><code>int</code></td><td>8, −10</td></tr>
+<tr><td>réel</td><td><code>float</code></td><td>3.14, 3.45E2</td></tr>
+<tr><td>booléen</td><td><code>bool</code></td><td>Vrai / True</td></tr>
+<tr><td>caractère</td><td><code>str</code> (1 car.)</td><td>'a', '3'</td></tr>
+<tr><td>chaîne</td><td><code>str</code></td><td>"Bonjour"</td></tr></table>
+<p><strong>Constante</strong> : valeur fixée au début, ne change jamais. <code>Constante PI ← 3.14 : réel</code></p></div>
+<div class="card"><strong>Lire et Écrire</strong>
+<table class="t"><tr><th>algo</th><th>Python</th></tr>
+<tr><td><code>Lire(a)</code></td><td><code>a = int(input())</code></td></tr>
+<tr><td><code>Écrire("x = ", x)</code></td><td><code>print("x =", x)</code></td></tr></table>
+<div class="piege"><strong>Piège</strong><code>input()</code> renvoie <strong>toujours une chaîne</strong>. Il faut convertir avec <code>int()</code> ou <code>float()</code>, sinon <code>"3" + 1</code> provoque une TypeError.</div>
+<p><code>print(a, b, sep="-", end="")</code> : <code>sep</code> change le séparateur, <code>end</code> la fin de ligne.</p></div>
+</div>
+<h3>Les opérateurs</h3>
+<div class="grid">
+<div class="card"><strong>Arithmétiques</strong>
+<table class="t"><tr><th>algo</th><th>Python</th><th>7 et 2</th></tr>
+<tr><td><code>/</code> division</td><td><code>/</code></td><td>3.5</td></tr>
+<tr><td><code>DIV</code> quotient entier</td><td><code>//</code></td><td>3</td></tr>
+<tr><td><code>MOD</code> reste</td><td><code>%</code></td><td>1</td></tr>
+<tr><td>puissance</td><td><code>**</code></td><td>49</td></tr></table>
+<p><strong>Astuces MOD / DIV :</strong> n MOD 2 = 0 ⇔ n pair ; n MOD 10 = dernier chiffre ; n DIV 10 = n sans son dernier chiffre (528 → 52).</p></div>
+<div class="card"><strong>Logiques et comparaisons</strong>
+<table class="t"><tr><th>algo</th><th>Python</th></tr>
+<tr><td>NON, ET, OU</td><td><code>not</code>, <code>and</code>, <code>or</code></td></tr>
+<tr><td>=, ≠</td><td><code>==</code>, <code>!=</code></td></tr>
+<tr><td>&lt;, ≤, &gt;, ≥</td><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td></tr></table>
+<p><strong>De Morgan :</strong> NON(P ET Q) = NON P OU NON Q ; NON(P OU Q) = NON P ET NON Q.</p>
+<p>Exemple : NON(Note &lt; 0 OU Note &gt; 20) = (Note ≥ 0 ET Note ≤ 20).</p></div>
+<div class="card"><strong>L'ordre de priorité</strong>
+<ol class="meth">
+<li>Parenthèses</li>
+<li><code>**</code></li>
+<li><code>*</code>, <code>/</code>, DIV, MOD</li>
+<li><code>+</code>, <code>−</code></li>
+<li>comparaisons <code>&lt; &gt; = ≠</code></li>
+<li>NON</li>
+<li>ET</li>
+<li>OU</li>
+</ol>
+<p>Exemple : 4*2 + 5 = 13 ; 5 + 3*2 − 6 = 5.</p></div>
+</div>
+<h3>Les chaînes de caractères en Python</h3>
+<div class="grid">
+<div class="card"><strong>Indices et tranches</strong>
+<div class="arr"><em>s = "Rayon X"</em><span>R</span><span>a</span><span>y</span><span>o</span><span>n</span><span>&nbsp;</span><span>X</span></div>
+<div class="arr"><em>indice</em><span class="o">0</span><span class="o">1</span><span class="o">2</span><span class="o">3</span><span class="o">4</span><span class="o">5</span><span class="o">6</span></div>
+<p><code>s[0]</code> → 'R', <code>s[-1]</code> → 'X', <code>s[1:4]</code> → 'ayo' (4 exclu), <code>s[::-1]</code> → 'X noyaR', <code>len(s)</code> → 7.</p>
+<p>Une chaîne n'est <strong>pas modifiable</strong> : <code>s[0] = "r"</code> est une erreur.</p></div>
+<div class="card"><strong>Méthodes utiles</strong>
+<table class="t"><tr><td><code>s.upper()</code> / <code>s.lower()</code></td><td>tout en majuscules / minuscules</td></tr>
+<tr><td><code>s.capitalize()</code></td><td>1ʳᵉ lettre en majuscule, le reste en minuscules</td></tr>
+<tr><td><code>s.title()</code></td><td>1ʳᵉ lettre de chaque mot</td></tr>
+<tr><td><code>s.swapcase()</code></td><td>inverse la casse</td></tr>
+<tr><td><code>s.isupper()</code>, <code>s.islower()</code>, <code>s.istitle()</code></td><td>tests</td></tr>
+<tr><td><code>"a" + "b"</code>, <code>"ab" * 3</code></td><td>concaténation (<code>&amp;</code> en algo), répétition</td></tr></table></div>
+</div>
+</div>
+</section>
+
+<section id="cond" class="alt">
+<div class="wrap">
+<h2>4 · Les conditions</h2>
+<p class="intro">Une condition est une expression qui vaut Vrai ou Faux. Selon le résultat, on exécute un bloc ou un autre.</p>
+<figure>
+<svg class="fig" viewBox="0 0 520 170" role="img" aria-label="Organigramme du Si : un losange teste la condition ; si vrai on exécute le bloc 1, sinon le bloc 2, puis on continue">
+<path d="M260 15 L330 60 L260 105 L190 60z" fill="var(--soft)" stroke="var(--blue)" stroke-width="2"/><text x="228" y="65" style="font-weight:700">condition ?</text>
+<path class="ax" d="M190 60 H110 V120 M330 60 H410 V120"/><text x="140" y="52">Vrai</text><text x="345" y="52">Faux</text>
+<rect x="50" y="120" width="120" height="36" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="72" y="143">instructions 1</text>
+<rect x="350" y="120" width="120" height="36" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="372" y="143">instructions 2</text>
+</svg>
+</figure>
+<div class="grid">
+<div class="card"><strong>Si … Sinon (pseudo-code)</strong>
+<pre class="algo">Si (n MOD 2 = 0) alors
+  Écrire(n, " est pair");
+Sinon
+  Écrire(n, " est impair");
+FinSi</pre>
+<p><strong>Imbriqué</strong> (plusieurs cas) : un Sinon se rapporte au dernier Si qui n'a pas encore de Sinon.</p>
+<pre class="algo">Si (t &lt;= 0) alors      Écrire("solide");
+Sinon Si (t &lt; 100) alors Écrire("liquide");
+      Sinon            Écrire("gaz");
+      FinSi
+FinSi</pre></div>
+<div class="card"><strong>if / elif / else (Python)</strong>
+<pre class="algo py">if t &lt;= 0:
+    print("solide")
+elif t &lt; 100:
+    print("liquide")
+else:
+    print("gaz")</pre>
+<p>Les <code>:</code> et l'<strong>indentation</strong> (4 espaces) remplacent Alors et FinSi. Une mauvaise indentation donne une IndentationError.</p></div>
+<div class="card"><strong>Selon / match-case (choix multiple)</strong>
+<pre class="algo">Selon mois faire
+  12, 1, 2 : Écrire("Hiver");
+  3, 4, 5  : Écrire("Printemps");
+  Sinon      Écrire("Autre");
+FinSelon</pre>
+<pre class="algo py">match mois:
+    case 12 | 1 | 2:
+        print("Hiver")
+    case 3 | 4 | 5:
+        print("Printemps")
+    case _:
+        print("Autre")</pre>
+<p>Le sélecteur est un entier, un caractère ou un booléen. <code>case _</code> = cas par défaut.</p></div>
+</div>
+<div class="clair"><strong>Méthode pour les tarifs par tranches (cinéma, musée, hôtel, mention)</strong>Range les cas dans l'ordre croissant et utilise des Si imbriqués : à chaque Sinon, tu sais déjà que les conditions d'avant sont fausses, donc tu n'as qu'une borne à tester. Exemple mention : <code>Si moy &lt; 10 … Sinon Si moy &lt; 12 … Sinon Si moy &lt; 14 …</code></div>
+</div>
+</section>
+
+<section id="boucles">
+<div class="wrap">
+<h2>5 · Les boucles</h2>
+<p class="intro">Une boucle répète un bloc d'instructions. Le choix dépend d'une seule question : <strong>connaît-on le nombre de tours à l'avance ?</strong></p>
+<div class="chain"><span>Nombre de tours connu</span><i>→</i><span>Pour</span><i>·</i><span>Inconnu, tester avant</span><i>→</i><span>TantQue</span><i>·</i><span>Inconnu, au moins 1 fois</span><i>→</i><span>Répéter … Jusqu'à</span></div>
+<div class="grid">
+<div class="card"><strong>Pour</strong>
+<pre class="algo">S ← 0;
+Pour i ← 1 jusqu'à N faire
+  S ← S + i;
+FinPour</pre>
+<pre class="algo py">S = 0
+for i in range(1, N + 1):
+    S = S + i</pre>
+<p><code>range(a, b)</code> va de a à <strong>b − 1</strong>. <code>range(5)</code> = 0, 1, 2, 3, 4. <code>range(10, 0, -1)</code> = 10 … 1.</p></div>
+<div class="card"><strong>TantQue</strong>
+<pre class="algo">i ← 1; S ← 0;
+TantQue (i &lt;= N) faire
+  S ← S + i;
+  i ← i + 1;
+FinTantQue</pre>
+<pre class="algo py">i, S = 1, 0
+while i &lt;= N:
+    S = S + i
+    i = i + 1</pre>
+<p>La condition est testée <strong>avant</strong> chaque tour : la boucle peut ne jamais s'exécuter. Il faut modifier la variable testée, sinon c'est une boucle infinie.</p></div>
+<div class="card"><strong>Répéter … Jusqu'à</strong>
+<pre class="algo">Répéter
+  Écrire("Note (0 à 20) : ");
+  Lire(note);
+Jusqu'à (note &gt;= 0 ET note &lt;= 20)</pre>
+<p>Exécutée <strong>au moins une fois</strong> ; on s'arrête quand la condition devient <strong>vraie</strong> (l'inverse de TantQue). Idéal pour contrôler une saisie. Pas d'équivalent direct en Python : <code>while True:</code> … <code>break</code>.</p></div>
+</div>
+<h3>Les schémas à connaître par cœur</h3>
+<div class="grid">
+<div class="card"><strong>Accumulateur et compteur</strong>
+<p>Somme : <code>S ← 0</code> avant, <code>S ← S + x</code> dans la boucle.</p>
+<p>Produit (factorielle) : <code>P ← 1</code> avant, <code>P ← P * i</code>.</p>
+<p>Compteur : <code>nb ← 0</code> avant, <code>Si (…) alors nb ← nb + 1</code>.</p>
+<p>Maximum : <code>max ← premier élément</code>, puis <code>Si (x &gt; max) alors max ← x</code>.</p></div>
+<div class="card"><strong>Chiffres d'un entier (TD3, TP1, TP3)</strong>
+<pre class="algo">nb ← 0;
+TantQue (N &gt; 0) faire
+  c ← N MOD 10;    // dernier chiffre
+  …                // traiter c
+  N ← N DIV 10;    // l'enlever
+FinTantQue</pre>
+<p>Sert à compter les chiffres, les sommer, inverser 1234 en 4321 (<code>inv ← inv*10 + c</code>), ou écrire en base 2 avec MOD 2 et DIV 2.</p></div>
+<div class="card"><strong>Sortie au milieu : break et continue (Python)</strong>
+<pre class="algo py">for x in range(1, 11):
+    if x == 5:
+        break      # sort de la boucle
+    print(x)       # 1 2 3 4</pre>
+<p><code>continue</code> saute seulement le tour en cours (avec continue, on afficherait 1 2 3 4 6 7 8 9 10).</p></div>
+</div>
+<div class="clair"><strong>Compter les tours d'une boucle</strong>De a à b inclus, il y a <strong>b − a + 1</strong> tours. Une boucle « TantQue (N &lt;= 25) » qui part de N = 15 fait 11 tours. C'est une question d'examen (février 2026).</div>
+</div>
+</section>
+
+<section id="tab" class="alt">
+<div class="wrap">
+<h2>6 · Tableaux et listes</h2>
+<p class="intro">Un tableau regroupe plusieurs valeurs <strong>du même type</strong> sous un seul nom. On accède à chaque case par son <strong>indice</strong>, qui commence à 0.</p>
+<figure>
+<svg class="fig" viewBox="0 0 520 110" role="img" aria-label="Le tableau Notes de 6 cases, indices 0 à 5 ; Notes[2] vaut 8">
+<g style="font-weight:700">
+<rect x="60" y="30" width="66" height="44" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/><text x="84" y="58">12</text>
+<rect x="126" y="30" width="66" height="44" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/><text x="150" y="58">15</text>
+<rect x="192" y="30" width="66" height="44" fill="var(--hl)" stroke="var(--blue)" stroke-width="2"/><text x="220" y="58">8</text>
+<rect x="258" y="30" width="66" height="44" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/><text x="282" y="58">10</text>
+<rect x="324" y="30" width="66" height="44" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/><text x="348" y="58">17</text>
+<rect x="390" y="30" width="66" height="44" fill="var(--card)" stroke="var(--blue)" stroke-width="2"/><text x="418" y="58">5</text></g>
+<text x="88" y="95" class="s">0</text><text x="154" y="95" class="s">1</text><text x="220" y="95" class="s">2</text><text x="286" y="95" class="s">3</text><text x="352" y="95" class="s">4</text><text x="418" y="95" class="s">5</text>
+<text x="6" y="58" style="font-weight:700">Notes</text><text x="190" y="20">Notes[2] = 8</text><text x="380" y="20" class="s">n = 6 cases : indices 0 à 5</text>
+</svg>
+</figure>
+<div class="grid">
+<div class="card"><strong>Déclarer, remplir, afficher (algo)</strong>
+<pre class="algo">Tableau T[10] : entier;
+Pour i ← 0 jusqu'à 9 faire
+  Écrire("T[", i, "] = ");
+  Lire(T[i]);
+FinPour
+Pour i ← 0 jusqu'à 9 faire
+  Écrire(T[i], " ");
+FinPour</pre>
+<p>Tableau ↔ boucle Pour : c'est presque toujours ensemble.</p></div>
+<div class="card"><strong>En Python : la liste</strong>
+<pre class="algo py">T = []
+for i in range(10):
+    T.append(int(input()))
+for x in T:
+    print(x, end=" ")</pre>
+<p>Une liste peut mélanger les types et changer de taille. Un <strong>tuple</strong> <code>(1, 5, 9)</code> est une liste non modifiable.</p></div>
+<div class="card"><strong>Tableau à deux dimensions</strong>
+<p><code>T[i][j]</code> = ligne i, colonne j (à partir de 0). La 2ᵉ ligne et 3ᵉ colonne : <code>T[1][2]</code>.</p>
+<pre class="algo">Pour i ← 0 jusqu'à N-1 faire      // lignes
+  Pour j ← 0 jusqu'à M-1 faire    // colonnes
+    Lire(T[i][j]);
+  FinPour
+FinPour</pre>
+<p>Python : <code>M = [[1, 2, 3], [4, 5, 6]]</code>, <code>M[1][0]</code> → 4.</p></div>
+</div>
+<h3>Les méthodes de listes (la partie Python de l'examen)</h3>
+<div class="tw"><table class="t">
+<tr><th>Instruction</th><th>Effet</th><th>L = [7, 3, 9, 3] devient…</th></tr>
+<tr><td><code>len(L)</code>, <code>min(L)</code>, <code>max(L)</code>, <code>sum(L)</code></td><td>taille, plus petit, plus grand, somme</td><td>4, 3, 9, 22</td></tr>
+<tr><td><code>L.append(5)</code></td><td>ajoute à la fin</td><td>[7, 3, 9, 3, 5]</td></tr>
+<tr><td><code>L.insert(0, 20)</code></td><td>insère 20 à l'indice 0</td><td>[20, 7, 3, 9, 3]</td></tr>
+<tr><td><code>L.extend([4, 6])</code></td><td>ajoute plusieurs valeurs</td><td>[7, 3, 9, 3, 4, 6]</td></tr>
+<tr><td><code>L.remove(3)</code></td><td>enlève la <strong>première</strong> valeur 3</td><td>[7, 9, 3]</td></tr>
+<tr><td><code>x = L.pop(1)</code></td><td>enlève l'élément d'<strong>indice</strong> 1 et le renvoie</td><td>x = 3, L = [7, 9, 3]</td></tr>
+<tr><td><code>del L[1:3]</code></td><td>supprime les indices 1 et 2 (3 exclu)</td><td>[7, 3]</td></tr>
+<tr><td><code>L.reverse()</code></td><td>inverse l'ordre</td><td>[3, 9, 3, 7]</td></tr>
+<tr><td><code>L.sort()</code> / <code>L.sort(reverse=True)</code></td><td>trie croissant / décroissant</td><td>[3, 3, 7, 9] / [9, 7, 3, 3]</td></tr>
+<tr><td><code>L.count(3)</code>, <code>L.index(9)</code></td><td>nombre de 3 ; indice du premier 9</td><td>2 ; 2</td></tr>
+<tr><td><code>9 in L</code></td><td>test d'appartenance</td><td>True</td></tr>
+<tr><td><code>L[:2]</code>, <code>L[-2:]</code></td><td>2 premiers, 2 derniers</td><td>[7, 3], [9, 3]</td></tr>
+<tr><td><code>S = L.copy()</code></td><td>vraie copie (<code>S = L</code> donne la <em>même</em> liste)</td><td></td></tr>
+<tr><td><code>L.clear()</code></td><td>vide la liste</td><td>[]</td></tr>
+</table></div>
+<div class="grid">
+<div class="card"><strong>Listes en compréhension</strong>
+<div class="key" style="font-family:ui-monospace,monospace">[expression for x in séquence if condition]</div>
+<p><code>[2*x for x in L]</code> → chaque valeur doublée.</p>
+<p><code>[x**2 for x in range(6)]</code> → [0, 1, 4, 9, 16, 25].</p>
+<p><code>[x for x in Notes if x &gt;= 10]</code> → les notes validées.</p>
+<p><code>[c for c in "Informatique" if c in "aeiouy"]</code> → les voyelles.</p></div>
+<div class="piege"><strong>Les 4 pièges des listes</strong>
+<p>1. <code>remove(v)</code> n'enlève qu'<strong>une</strong> occurrence. Pour toutes : <code>L = [x for x in L if x != v]</code>.</p>
+<p>2. <code>pop(i)</code> = par indice ; <code>remove(v)</code> = par valeur.</p>
+<p>3. Dans une tranche <code>[a:b]</code>, b est <strong>exclu</strong>.</p>
+<p>4. <code>L.sort()</code> renvoie None : écris <code>L.sort()</code> seul, ou <code>M = sorted(L)</code>.</p></div>
+</div>
+</div>
+</section>
+
+<section id="tri">
+<div class="wrap">
+<h2>7 · Trier et chercher</h2>
+<p class="intro">Trier = ranger dans l'ordre (croissant ici). Quatre tris au programme ; deux recherches. Teste-les sur tes propres valeurs dans le <a href="#labo">labo</a>.</p>
+<div class="grid">
+<div class="card"><strong>Tri par sélection</strong>
+<p>À chaque tour i, on <strong>cherche le plus petit</strong> du reste et on l'échange avec T[i].</p>
+<div class="arr"><em>départ</em><span>10</span><span>7</span><span>3</span><span>9</span><span>6</span></div>
+<div class="arr"><em>tour 0</em><span class="g">3</span><span>7</span><span>10</span><span>9</span><span>6</span></div>
+<div class="arr"><em>tour 1</em><span class="g">3</span><span class="g">6</span><span>10</span><span>9</span><span>7</span></div>
+<div class="arr"><em>tour 2</em><span class="g">3</span><span class="g">6</span><span class="g">7</span><span>9</span><span>10</span></div>
+<pre class="algo">Pour i ← 0 jusqu'à n-2 faire
+  posmin ← i;
+  Pour j ← i+1 jusqu'à n-1 faire
+    Si (T[j] &lt; T[posmin]) alors posmin ← j; FinSi
+  FinPour
+  x ← T[posmin]; T[posmin] ← T[i]; T[i] ← x;
+FinPour</pre></div>
+<div class="card"><strong>Tri par insertion</strong>
+<p>Comme on range des cartes en main : on prend l'élément suivant et on le <strong>glisse</strong> à sa place dans la partie déjà triée, en décalant les plus grands vers la droite.</p>
+<div class="arr"><em>départ</em><span class="g">10</span><span>7</span><span>3</span><span>9</span><span>6</span></div>
+<div class="arr"><em>insère 7</em><span class="g">7</span><span class="g">10</span><span>3</span><span>9</span><span>6</span></div>
+<div class="arr"><em>insère 3</em><span class="g">3</span><span class="g">7</span><span class="g">10</span><span>9</span><span>6</span></div>
+<pre class="algo">Pour i ← 1 jusqu'à n-1 faire
+  e ← T[i]; j ← i - 1;
+  TantQue (j &gt;= 0 ET e &lt; T[j]) faire
+    T[j+1] ← T[j];   // décalage
+    j ← j - 1;
+  FinTantQue
+  T[j+1] ← e;        // insertion
+FinPour</pre></div>
+<div class="card"><strong>Tri à bulles</strong>
+<p>On compare les <strong>voisins</strong> deux à deux et on les échange s'ils sont dans le mauvais ordre. Après chaque passage, le plus grand « remonte » à la fin. On s'arrête quand un passage ne fait aucun échange.</p>
+<pre class="algo">Pour i ← 0 jusqu'à n-2 faire
+  Pour j ← 0 jusqu'à n-2-i faire
+    Si (T[j] &gt; T[j+1]) alors
+      x ← T[j]; T[j] ← T[j+1]; T[j+1] ← x;
+    FinSi
+  FinPour
+FinPour</pre></div>
+<div class="card"><strong>Tri rapide (quicksort)</strong>
+<p><strong>Diviser pour régner :</strong> 1) choisir un pivot (le dernier élément) ; 2) mettre les plus petits à gauche, les plus grands à droite : le pivot est à sa place ; 3) recommencer sur chaque côté.</p>
+<div class="arr"><em>départ</em><span>4</span><span>23</span><span>3</span><span>42</span><span>2</span><span>14</span><span>45</span><span>18</span><span>38</span><span class="x">16</span></div>
+<div class="arr"><em>pivot 16</em><span class="g">4</span><span class="g">3</span><span class="g">2</span><span class="g">14</span><span class="p">16</span><span>42</span><span>45</span><span>18</span><span>38</span><span>23</span></div>
+<p>Puis on trie [4, 3, 2, 14] et [42, 45, 18, 38, 23] de la même façon. C'est l'exemple du cours… et l'exercice de l'examen de 2026.</p></div>
+</div>
+<h3>Chercher une valeur</h3>
+<div class="grid">
+<div class="card"><strong>Recherche séquentielle (tableau non trié)</strong>
+<p>On regarde les cases une par une depuis le début, et on s'arrête dès qu'on trouve. Si la valeur est absente, on parcourt tout le tableau.</p>
+<pre class="algo">i ← 0; trouve ← Faux;
+TantQue (trouve = Faux ET i &lt; N) faire
+  Si (T[i] = v) alors trouve ← Vrai; FinSi
+  i ← i + 1;
+FinTantQue</pre></div>
+<div class="card"><strong>Recherche dichotomique (tableau TRIÉ)</strong>
+<p>On compare v à l'élément du <strong>milieu</strong> ; s'il est plus petit, on garde la moitié gauche, sinon la droite. Chaque tour divise la zone par 2.</p>
+<pre class="algo">inf ← 0; sup ← n-1; trouve ← Faux;
+TantQue (inf &lt;= sup ET NON trouve) faire
+  mil ← (inf + sup) DIV 2;
+  Si (T[mil] = v) alors trouve ← Vrai;
+  Sinon Si (v &lt; T[mil]) alors sup ← mil - 1;
+        Sinon inf ← mil + 1;
+        FinSi
+  FinSi
+FinTantQue</pre>
+<p>Nombre de tours au maximum : le plus petit k tel que 2ᵏ &gt; n. Pour 1 000 éléments : <strong>10</strong> (2¹⁰ = 1 024). Sur [−4, 1, 3, 0, 5, 8], c'est impossible : le tableau n'est pas trié.</p></div>
+</div>
+</div>
+</section>
+
+<section id="labo" class="alt">
+<div class="wrap">
+<h2>8 · Labo interactif</h2>
+<p class="intro">Choisis un outil, change les valeurs : les étapes s'affichent comme on doit les écrire sur la copie.</p>
+<div id="ilab">
+<div class="tabs" role="group" aria-label="Outil">
+<button type="button" data-p="0" aria-selected="true">Conversion de base</button>
+<button type="button" data-p="1" aria-selected="false">Tri pas à pas</button>
+<button type="button" data-p="2" aria-selected="false">Recherche dichotomique</button>
+<button type="button" data-p="3" aria-selected="false">Code ASCII</button>
+</div>
+<div class="pane" data-p="0"><div class="io"><label for="c1">Nombre</label><input id="c1" type="text" value="2021"><label for="c2">écrit en base</label><select id="c2"><option>10</option><option>2</option><option>8</option><option>16</option></select></div><div class="out" aria-live="polite"></div></div>
+<div class="pane" data-p="1" hidden><div class="io"><label for="s1">Tableau</label><input id="s1" type="text" value="10, 7, 3, 9, 6"><label for="s2">Tri</label><select id="s2"><option value="sel">par sélection</option><option value="ins">par insertion</option><option value="bul">à bulles</option><option value="qs">rapide</option></select></div><div class="out" aria-live="polite"></div></div>
+<div class="pane" data-p="2" hidden><div class="io"><label for="d1">Tableau</label><input id="d1" type="text" value="2, 5, 8, 12, 16, 23, 38, 45, 56, 72"><label for="d2">valeur cherchée</label><input id="d2" type="number" value="23"></div><div class="out" aria-live="polite"></div></div>
+<div class="pane" data-p="3" hidden><div class="io"><label for="a1">Texte</label><input id="a1" type="text" value="CODE"></div><div class="out" aria-live="polite"></div></div>
+</div>
+</div>
+</section>
+
+<section id="formules">
+<div class="wrap">
+<h2>9 · Mémo : pseudo-code ↔ Python</h2>
+<div class="tw"><table class="t">
+<tr><th>Pseudo-code</th><th>Python</th></tr>
+<tr><td><code>x ← 5</code></td><td><code>x = 5</code></td></tr>
+<tr><td><code>Lire(x)</code></td><td><code>x = int(input())</code> ou <code>float(input())</code></td></tr>
+<tr><td><code>Écrire("x =", x)</code></td><td><code>print("x =", x)</code></td></tr>
+<tr><td><code>a DIV b</code>, <code>a MOD b</code></td><td><code>a // b</code>, <code>a % b</code></td></tr>
+<tr><td><code>ET</code>, <code>OU</code>, <code>NON</code>, <code>=</code>, <code>≠</code></td><td><code>and</code>, <code>or</code>, <code>not</code>, <code>==</code>, <code>!=</code></td></tr>
+<tr><td><code>Si … alors … Sinon … FinSi</code></td><td><code>if …:</code> / <code>elif …:</code> / <code>else:</code></td></tr>
+<tr><td><code>Selon x faire … FinSelon</code></td><td><code>match x:</code> / <code>case …:</code> / <code>case _:</code></td></tr>
+<tr><td><code>Pour i ← 0 jusqu'à n-1 faire</code></td><td><code>for i in range(n):</code></td></tr>
+<tr><td><code>Pour i ← a jusqu'à b Pas p</code></td><td><code>for i in range(a, b + 1, p):</code></td></tr>
+<tr><td><code>TantQue (c) faire … FinTantQue</code></td><td><code>while c:</code></td></tr>
+<tr><td><code>Répéter … Jusqu'à (c)</code></td><td><code>while True:</code> … <code>if c: break</code></td></tr>
+<tr><td><code>Tableau T[n] : entier</code></td><td><code>T = [0] * n</code> ou <code>T = []</code></td></tr>
+<tr><td><code>// commentaire</code>, <code>/* … */</code></td><td><code># commentaire</code>, <code>'''…'''</code></td></tr>
+<tr><td>conversion</td><td><code>int("15")</code>, <code>float("2.5")</code>, <code>str(78)</code>, <code>int(15.56)</code> → 15</td></tr>
+</table></div>
+<h3>Les erreurs Python à reconnaître</h3>
+<div class="fgrid">
+<div class="card"><strong>SyntaxError</strong> : code mal écrit (oubli de <code>:</code>, parenthèse).</div>
+<div class="card"><strong>IndentationError</strong> : mauvais décalage du bloc.</div>
+<div class="card"><strong>NameError</strong> : variable inconnue (faute de frappe, pas encore créée).</div>
+<div class="card"><strong>TypeError</strong> : opération sur un mauvais type (<code>"3" + 1</code>).</div>
+<div class="card"><strong>ValueError</strong> : mauvais format (<code>int("abc")</code>).</div>
+<div class="card"><strong>IndexError</strong> : indice hors de la liste (<code>L[10]</code> avec 5 éléments).</div>
+<div class="card"><strong>ZeroDivisionError</strong> : division par zéro.</div>
+<div class="card"><strong>Erreur sémantique</strong> : pas de message, mais résultat faux (logique). La plus difficile à trouver.</div>
+</div>
+<p>Bibliothèques : <strong>standard</strong>, déjà installées (<code>import math</code>, <code>random</code>, <code>datetime</code>, <code>statistics</code>, <code>os</code>, <code>sys</code>) ; <strong>externes</strong>, à installer avec <code>pip install numpy</code> (numpy, pandas, matplotlib, scikit-learn, requests, flask).</p>
+</div>
+</section>
+
+<section id="quiz" class="alt">
+<div class="wrap">
+<h2>Quiz : teste-toi</h2>
+<p class="intro">Réponds dans ta tête, puis clique sur la question pour voir la réponse.</p>
+<details><summary>1. Convertis (64)₁₀ en binaire.</summary><div>64 = 2⁶ : (1000000)₂.</div></details>
+<details><summary>2. Quel mot cache le code ASCII 01000011 01001111 01000100 01000101 ?</summary><div>67, 79, 68, 69 → « CODE ».</div></details>
+<details><summary>3. Valeurs de 7/2, 7 DIV 2 et 7 MOD 2 ?</summary><div>3,5 ; 3 ; 1.</div></details>
+<details><summary>4. « qte-stock » est-il un identificateur valide ?</summary><div>Non : le tiret est interdit (il serait lu comme une soustraction). On écrit qte_stock.</div></details>
+<details><summary>5. Que vaut (4 &lt; 6) ET (9 &gt; 2) ? Et (2 &lt; 0) OU (4 ≠ 4) ?</summary><div>Vrai ; Faux.</div></details>
+<details><summary>6. Équivalent de NON(x ≥ 0) sans NON ?</summary><div>x &lt; 0.</div></details>
+<details><summary>7. Combien de tours fait « Pour i ← 3 jusqu'à 10 » ?</summary><div>10 − 3 + 1 = 8 tours.</div></details>
+<details><summary>8. Que donne list(range(2, 12, 3)) ?</summary><div>[2, 5, 8, 11].</div></details>
+<details><summary>9. Quelle boucle choisir pour « au bout de combien d'années le capital dépasse 8000 DH » ?</summary><div>TantQue : on ne connaît pas le nombre de tours à l'avance (TD3, Ex. 8).</div></details>
+<details><summary>10. L = [5, 1, 5, 2]. Que vaut L après L.remove(5) ?</summary><div>[1, 5, 2] : seule la première occurrence est retirée.</div></details>
+<details><summary>11. Combien d'itérations pour trouver 15 dans [1, 2, 15, 17, 30] par dichotomie ?</summary><div>Une seule : mil = (0 + 4) DIV 2 = 2, et T[2] = 15 (TD5, Ex. 5).</div></details>
+<details><summary>12. Quelle est la seule condition pour utiliser la recherche dichotomique ?</summary><div>Le tableau doit être trié.</div></details>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Fiche de révision d'Informatique 1 (Algorithmique 1 / Python, S1, tronc commun MI, Faculté des Sciences de Rabat), construite à partir du cours du Pr. O. Ibrihich (chapitres 1 à 5), des TD1 à TD5, TP1 à TP5 et de la série « Exercices pratiques » (Drive, 2026-2027). Les explications simplifiées sont propres à cette fiche ; compare-les avec ton cours en cas de doute. Fiche associée : <a href="https://claude.ai/artifact/EVmcE8fKyZLCRbgLTi5oqo">« Informatique 1 : ce qui tombe à l'examen »</a>.</div></footer>
+
+<script>
+(function(){
+const R=document.getElementById('ilab');if(!R)return;
+const D='0123456789ABCDEF';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const parseArr=s=>s.split(/[,;\s]+/).filter(x=>x!=='').map(Number);
+const row=(lab,a,cls)=>`<div class="arr"><em>${lab}</em>${a.map((x,i)=>`<span class="${cls?cls(i)||'':''}">${x}</span>`).join('')}</div>`;
+function conv(){
+ const raw=document.getElementById('c1').value.trim().toUpperCase(),b=+document.getElementById('c2').value;
+ if(!raw||raw.length>16)return'<p>Entre un nombre entier positif (16 chiffres au plus).</p>';
+ for(const c of raw){const v=D.indexOf(c);if(v<0||v>=b)return`<p>« ${esc(c)} » n'est pas un chiffre de la base ${b}.</p>`}
+ let n=0;for(const c of raw)n=n*b+D.indexOf(c);
+ if(n>1e12)return'<p>Nombre trop grand pour l\'outil.</p>';
+ let t='';
+ if(b!==10){const L=raw.split('');t+=`<p><strong>Vers le décimal</strong> (somme des puissances de ${b}) :<br>(${raw})<sub>${b}</sub> = ${L.map((c,i)=>D.indexOf(c)+'·'+b+'<sup>'+(L.length-1-i)+'</sup>').join(' + ')} = <span class="ok">${n}</span></p>`}
+ const steps=k=>{if(n===0)return{s:'0',h:''};const r=[];let m=n;while(m>0){r.push([m,Math.floor(m/k),m%k]);m=Math.floor(m/k)}
+  return{s:r.map(x=>D[x[2]]).reverse().join(''),h:'<table><tr><th>nombre</th><th>=</th><th>quotient × '+k+'</th><th>+ reste</th></tr>'+r.map(x=>`<tr><td>${x[0]}</td><td>=</td><td>${x[1]} × ${k}</td><td>+ <b>${D[x[2]]}</b></td></tr>`).join('')+'</table>'}};
+ const s2=steps(2);
+ t+=`<p><strong>Vers le binaire</strong> : divisions successives par 2, on lit les restes de bas en haut.</p>${s2.h}<p>${n} = <span class="ok">(${s2.s})<sub>2</sub></span></p>`;
+ const grp=k=>{let s=s2.s;while(s.length%k)s='0'+s;const g=s.match(new RegExp('.{'+k+'}','g'));return{g,v:g.map(x=>D[parseInt(x,2)]).join('')}};
+ const o=grp(3),h=grp(4);
+ t+=`<p><strong>Vers l'octal</strong> : paquets de 3 bits depuis la droite : ${o.g.join(' | ')} → <span class="ok">(${o.v})<sub>8</sub></span></p>`;
+ t+=`<p><strong>Vers l'hexadécimal</strong> : paquets de 4 bits : ${h.g.join(' | ')} → <span class="ok">(${h.v})<sub>16</sub></span></p>`;
+ return t}
+function sorts(){
+ const a=parseArr(document.getElementById('s1').value),k=document.getElementById('s2').value;
+ if(a.length<2||a.length>12||a.some(x=>!isFinite(x)))return'<p>Entre de 2 à 12 nombres séparés par des virgules.</p>';
+ const T=a.slice(),n=T.length;let t=row('départ',T);
+ if(k==='sel'){for(let i=0;i<n-1;i++){let p=i;for(let j=i+1;j<n;j++)if(T[j]<T[p])p=j;const m=T[p];[T[i],T[p]]=[T[p],T[i]];
+  t+=row('tour '+i,T,j=>j<=i?'g':'')+`<p class="note">Plus petit de T[${i}..${n-1}] : ${m} (indice ${p})${p===i?', déjà à sa place':', échangé avec T['+i+']'}.</p>`}}
+ else if(k==='ins'){for(let i=1;i<n;i++){const e=T[i];let j=i-1,d=0;while(j>=0&&e<T[j]){T[j+1]=T[j];j--;d++}T[j+1]=e;
+  t+=row('étape '+i,T,x=>x===j+1?'p':x<=i?'g':'')+`<p class="note">On insère ${e} : ${d} décalage${d>1?'s':''}, placé à l'indice ${j+1}.</p>`}}
+ else if(k==='bul'){for(let i=0;i<n-1;i++){let s=0;for(let j=0;j<n-1-i;j++)if(T[j]>T[j+1]){[T[j],T[j+1]]=[T[j+1],T[j]];s++}
+  t+=row('passage '+(i+1),T,x=>x>=n-1-i?'g':'')+`<p class="note">${s} échange${s>1?'s':''}${s===0?' : le tableau est trié, on peut s\'arrêter.':''}</p>`;if(s===0)break}}
+ else{let c=0;const qs=(lo,hi)=>{if(lo>=hi||c>30)return;c++;const pv=T[hi];let i=lo-1;for(let j=lo;j<hi;j++)if(T[j]<pv){i++;[T[i],T[j]]=[T[j],T[i]]}[T[i+1],T[hi]]=[T[hi],T[i+1]];const p=i+1;
+  t+=row('pivot '+pv,T.slice(lo,hi+1),x=>x+lo===p?'p':x+lo<p?'g':'')+`<p class="note">Indices ${lo} à ${hi} : à gauche [${T.slice(lo,p).join(', ')}], à droite [${T.slice(p+1,hi+1).join(', ')}].</p>`;qs(lo,p-1);qs(p+1,hi)};qs(0,n-1)}
+ return t+row('trié',T,()=> 'g')}
+function dicho(){
+ const a=parseArr(document.getElementById('d1').value),v=+document.getElementById('d2').value;
+ if(a.length<1||a.length>20||a.some(x=>!isFinite(x))||!isFinite(v))return'<p>Entre de 1 à 20 nombres et une valeur.</p>';
+ for(let i=1;i<a.length;i++)if(a[i]<a[i-1])return'<p class="ok">Le tableau n\'est pas trié : la recherche dichotomique ne s\'applique pas. Il faut le trier d\'abord (ou faire une recherche séquentielle).</p>';
+ let inf=0,sup=a.length-1,k=0,f=-1,t='<table><tr><th>tour</th><th>inf</th><th>sup</th><th>mil</th><th>T[mil]</th><th>décision</th></tr>';
+ while(inf<=sup){const m=Math.floor((inf+sup)/2);k++;let d;if(a[m]===v){d='trouvé';f=m}else if(v<a[m]){d=`${v} &lt; ${a[m]} → sup ← ${m-1}`}else{d=`${v} &gt; ${a[m]} → inf ← ${m+1}`}
+  t+=`<tr><td>${k}</td><td>${inf}</td><td>${sup}</td><td>${m}</td><td>${a[m]}</td><td>${d}</td></tr>`;if(f>=0)break;if(v<a[m])sup=m-1;else inf=m+1}
+ t+='</table>';t+=f>=0?`<p class="ok">${v} est à l'indice ${f}, trouvé en ${k} itération${k>1?'s':''}.</p>`:`<p class="ok">${v} n'est pas dans le tableau (inf &gt; sup après ${k} itérations).</p>`;
+ return t}
+function ascii(){
+ const s=document.getElementById('a1').value.slice(0,12);if(!s)return'<p>Entre un texte.</p>';
+ return'<table><tr><th>car.</th><th>décimal</th><th>hexa</th><th>binaire (8 bits)</th></tr>'+[...s].map(c=>{const n=c.codePointAt(0);return n>255?`<tr><td>${esc(c)}</td><td colspan="3">hors ASCII (Unicode ${n})</td></tr>`:`<tr><td>${c===' '?'espace':esc(c)}</td><td>${n}</td><td>${n.toString(16).toUpperCase()}</td><td>${n.toString(2).padStart(8,'0')}</td></tr>`}).join('')+'</table><p class="note">Rappel : chiffres (48 à 57) &lt; majuscules (65 à 90) &lt; minuscules (97 à 122).</p>'}
+const F=[conv,sorts,dicho,ascii];
+const panes=[...R.querySelectorAll('.pane')],tabs=[...R.querySelectorAll('.tabs button')];
+function run(i){const o=panes[i].querySelector('.out');try{o.innerHTML=F[i]()}catch(e){o.innerHTML='<p>Valeurs invalides.</p>'}}
+panes.forEach((p,i)=>{p.querySelectorAll('input,select').forEach(x=>{x.addEventListener('input',()=>run(i));x.addEventListener('change',()=>run(i))});run(i)});
+tabs.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.p;tabs.forEach(t=>t.setAttribute('aria-selected',t===b));panes.forEach((p,j)=>p.hidden=j!==i)}));
+})();
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.dispatchEvent(new Event('katex-ready'))"></script>
+</body>
+</html>
