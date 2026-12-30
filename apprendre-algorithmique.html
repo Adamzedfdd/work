@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprendre l'algorithmique : cours facile avec exemples et exercices</title>
+<meta name="claude:search" content="Cours d'algorithmique en français pour débutants (Informatique 1, Algorithmique 1, S1, tronc commun MI, Faculté des Sciences de Rabat) : ordinateur, architecture de Von Neumann, bit, octet, bases 2 8 10 16, conversions, code ASCII, définition d'un algorithme, structure Algorithme Variables Début Fin, identificateurs, types entier réel booléen caractère chaîne, affectation, Lire, Écrire, opérateurs DIV MOD, priorités, ET OU NON, tables de vérité, Si Alors Sinon FinSi, Selon, boucles Pour, TantQue, Répéter Jusqu'à, tableau de suivi (trace), tableaux à une et deux dimensions, tri par sélection, insertion, bulles, tri rapide, recherche séquentielle et dichotomique, avec exemples tracés pas à pas et les exercices des TD1 à TD5 et des examens corrigés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--hero:#0d4f4a;--bg:light-dark(#ffffff,#08130f);--ink:light-dark(#10201c,#e2f2ec);--mut:light-dark(#46605a,#a3c2b9);--blue:light-dark(#0b6e62,#6fe0cc);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#ecf6f3,#0f1f1b);--line:light-dark(#cbe3dc,#24413a);--card:light-dark(#ffffff,#0d1a17);--ok:light-dark(#d3efe7,#1b3d35);--h1:light-dark(#d6eee7,#173830);--h2:light-dark(#7cc5b5,#2f7a6a);--h3:light-dark(#0b6e62,#6fe0cc);--h3t:light-dark(#ffffff,#08130f);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:var(--hero);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:rgba(255,255,255,.88);max-width:44em}
+.hero .lead{font-size:19px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;align-items:end}
+.stair div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.stair b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c}
+.stair span{font-size:15px;color:rgba(255,255,255,.9)}
+.stair div:nth-child(1){min-height:120px}.stair div:nth-child(2){min-height:150px}.stair div:nth-child(3){min-height:180px}.stair div:nth-child(4){min-height:210px}
+.stair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stair2 div{background:rgba(255,228,92,.12);border:1px solid rgba(255,228,92,.4);border-radius:12px;padding:10px 14px}
+.stair2 b{color:#ffe45c;font-family:Archivo,sans-serif}
+.stair2 span{color:rgba(255,255,255,.9);font-size:15px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+figure{margin:12px 0}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+/* explorateur Z/nZ */
+.zctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+.zctl label{font-weight:700}
+input[type=range]{width:min(280px,100%);accent-color:var(--blue);height:44px}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}
+#zgrid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Source Sans 3",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zgrid button small{font-size:12px;font-weight:700;color:var(--mut)}
+#zgrid button.inv{background:var(--ok)}
+#zgrid button.dz{border-color:var(--red)}
+#zgrid button.dz small{color:var(--red)}
+#zgrid button.sg{outline:3px solid var(--blue);outline-offset:-6px}
+#zgrid button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+#zgrid button[aria-pressed=true] small{color:var(--bg)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut)}
+.zleg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+#zinfo{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:700px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.stair div{min-height:0!important}.stair2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:rgba(255,255,255,.9);font-size:16px}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+.tbl{overflow-x:auto;margin:18px 0}
+.tbl table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;font-size:16px}
+.tbl th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+.tbl th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tbl td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+.mrow .same{border:2px solid var(--red)}
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}/* additions v3 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.io{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.io label{font-weight:700}
+.io input[type=number],.io select{font:600 17px "Source Sans 3",sans-serif;min-height:44px;width:7.5em;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.io select{width:auto}
+.out{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px;margin:10px 0;overflow-x:auto}
+.out table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.out td,.out th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.vals b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+.vals span{font-size:14px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+svg .ax{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg .cv{stroke:var(--blue);stroke-width:3;fill:none}
+svg .cv2{stroke:var(--red);stroke-width:2.5;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ar{fill:var(--blue)}
+svg .dot{fill:var(--red)}
+svg .area{fill:var(--blue);opacity:.14}
+svg text.s{font-size:13px;fill:var(--mut)}
+.note{font-size:15px;color:var(--mut)}
+.tw,.tbl,.key,.out,.katex-display{position:relative}
+
+
+pre.algo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+pre.py{border-left-color:var(--red)}
+pre.out{background:var(--soft);border:1px dashed var(--mut);border-radius:10px;padding:8px 14px;margin:6px 0 10px;overflow-x:auto;font:14.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+pre.out b{color:var(--blue)}
+.lab{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:10px 0 -4px}
+code{font:0.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border-radius:5px;padding:0 4px}
+main .grid:has(pre){grid-template-columns:1fr}
+.exo{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--h2);border-radius:12px;padding:12px 18px;margin:14px 0}
+.exo .exh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.exo .exh b{font-family:Archivo,sans-serif;font-size:18px;color:var(--blue)}
+.exo .src{font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;background:var(--soft);border:1px solid var(--line)}
+.exo .src.ex{background:var(--red);color:var(--bg);border-color:var(--red)}
+.exo details{margin:8px 0 2px}
+.tw{overflow-x:auto}
+section .wrap>.card{margin:16px 0}
+.arr{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;align-items:center}
+.arr span{min-width:34px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--card);font-weight:700;font-variant-numeric:tabular-nums}
+.arr span.p{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.arr span.g{background:var(--ok)}
+.arr span.o{opacity:.45;font-weight:400}
+.arr em{font-style:normal;color:var(--mut);font-size:14px;margin-right:6px;min-width:6.5em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:16px 0}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.toc a b{display:block;color:var(--blue);font-family:Archivo,sans-serif}
+.toc a span{font-size:15px;color:var(--mut)}
+.toc a:hover{border-color:var(--blue)}
+@media(max-width:600px){pre.algo,pre.out{font-size:13.5px;padding:8px 10px}}
+@media print{table.t td,table.t th{padding:3px 8px!important;font-size:12.5px}pre.algo,pre.out{font-size:12px!important;line-height:1.35!important;padding:5px 10px!important;margin:5px 0!important}.exo{padding:8px 14px;margin:8px 0}.lab{margin:5px 0 -2px}.card{padding:12px 16px}pre.algo,pre.out{white-space:pre-wrap;overflow:visible;break-inside:avoid}table.t td code{white-space:normal!important}.tw{overflow:visible}.exo{break-inside:avoid}details>summary{display:none}details>div::before{content:"Solution";display:block;font-weight:700;color:var(--blue);margin-top:6px}}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<h1>Apprendre l'algorithmique, facilement</h1>
+<p class="lead">Tout le cours d'Algorithmique 1, du binaire au tri rapide. Chaque notion a un <strong>exemple simple</strong> suivi pas à pas avec un tableau de suivi, puis les <strong>exercices des TD corrigés</strong> et les questions d'examen.</p>
+<p>Les conversions, les traces et les étapes de tri ont été calculées par programme, pour être sûres. Pour écrire ces mêmes algorithmes en Python, vois la fiche <a href="https://claude.ai/artifact/Hex5onR4b5CMHRzqps2Ltj">« Apprendre Python »</a>.</p>
+<div class="stair">
+<div><b>1</b><span>ordinateur, binaire, ASCII</span></div>
+<div><b>2 → 3</b><span>algorithme, variables, opérateurs</span></div>
+<div><b>4 → 5</b><span>Si, Selon, Pour, TantQue, Répéter</span></div>
+<div><b>6 → 7</b><span>tableaux, tris, recherche</span></div>
+</div>
+</div>
+</header>
+<nav aria-label="Sections"><div class="scroll">
+<a href="#start">Mode d'emploi</a><a href="#code">1 · Codage</a><a href="#algo">2 · Algorithme</a><a href="#var">3 · Variables</a><a href="#si">4 · Conditions</a><a href="#bcl">5 · Boucles</a><a href="#tab">6 · Tableaux</a><a href="#tri">7 · Tris</a><a href="#exam">Examen</a><a href="#memo">Mémo</a>
+</div></nav>
+<main>
+<section id="start">
+<div class="wrap">
+<h2>Mode d'emploi : peu de temps ?</h2>
+<p class="intro">Pour chaque section : lis l'explication, regarde l'exemple et <strong>refais la trace toi-même</strong> sur une feuille. Ensuite, fais les exercices sans regarder la solution.</p>
+<div class="toc">
+<a href="#code"><b>1 · Ordinateur et codage</b><span>bases 2, 8, 10, 16, ASCII</span></a>
+<a href="#algo"><b>2 · Qu'est-ce qu'un algorithme ?</b><span>structure, en-tête, Début / Fin</span></a>
+<a href="#var"><b>3 · Variables et opérateurs</b><span>types, ←, Lire, Écrire, DIV, MOD, ET, OU</span></a>
+<a href="#si"><b>4 · Les conditions</b><span>Si, Sinon, imbriqués, Selon</span></a>
+<a href="#bcl"><b>5 · Les boucles</b><span>Pour, TantQue, Répéter, traces</span></a>
+<a href="#tab"><b>6 · Les tableaux</b><span>1 et 2 dimensions</span></a>
+<a href="#tri"><b>7 · Trier et chercher</b><span>4 tris, 2 recherches</span></a>
+<a href="#exam"><b>Questions d'examen</b><span>hôtel, traces, expressions</span></a>
+</div>
+<div class="clair"><strong>Le plan express (environ 3 heures)</strong>Section 3 (opérateurs, 30 min), puis les sections 4 et 5 avec leurs traces (1 h 15), la section 7 (45 min) et les questions d'examen (30 min). Les sections 1 et 6 se lisent vite.</div>
+<div class="key"><strong>Qu'est-ce qu'une trace ?</strong>C'est un tableau avec une colonne par variable et une ligne par instruction (ou par tour de boucle). On y écrit la valeur des variables après chaque étape. C'est <strong>la</strong> méthode pour répondre aux questions « que fait cet algorithme ? » ou « qu'affiche-t-il ? ».</div>
+</div>
+</section>
+
+<section id="code" class="alt">
+<div class="wrap">
+<h2>1 · L'ordinateur et le codage de l'information</h2>
+<p class="intro">L'informatique, c'est le traitement <strong>automatique</strong> de l'information. L'ordinateur ne connaît que deux états (courant ou pas), donc tout est codé en binaire.</p>
+<div class="grid">
+<div class="card"><strong>L'ordinateur (architecture de Von Neumann)</strong><p>Un ordinateur a 4 parties :</p><ul>
+<li><strong>Unités d'entrée</strong> : clavier, souris (c'est le <code>Lire</code>).</li>
+<li><strong>Processeur (CPU)</strong> : l'UAL fait les calculs, l'UC (unité de contrôle) dirige.</li>
+<li><strong>Mémoire</strong> : la RAM (vive, effacée à l'arrêt) contient le programme <em>et</em> les données ; la ROM (morte) ne s'efface pas.</li>
+<li><strong>Unités de sortie</strong> : écran, imprimante (c'est le <code>Écrire</code>).</li></ul>
+<p>Le tout est relié par un <strong>bus</strong>. L'ordinateur ne comprend que des 0 et des 1.</p></div>
+<div class="card"><strong>Les unités</strong><ul><li><strong>bit</strong> = un 0 ou un 1 (binary digit).</li><li><strong>octet</strong> = 8 bits, soit 2⁸ = 256 valeurs (0 à 255).</li><li>1 Ko = 1 024 octets ; 1 Mo = 1 024 Ko ; 1 Go = 1 024 Mo.</li><li>Avec n bits, on code 2ⁿ valeurs.</li></ul><div class="tw"><table class="t"><tr><th>base</th><th>chiffres</th></tr><tr><td>2 (binaire)</td><td>0 1</td></tr><tr><td>8 (octal)</td><td>0 à 7</td></tr><tr><td>10 (décimal)</td><td>0 à 9</td></tr><tr><td>16 (hexadécimal)</td><td>0 à 9 puis A=10, B=11, C=12, D=13, E=14, F=15</td></tr></table></div></div>
+</div>
+<h3>Les conversions : 3 recettes</h3><div class="grid">
+<div class="card"><strong>Recette 1 : décimal → base b</strong><p>On divise par b jusqu'à obtenir un quotient 0. On lit les <strong>restes de bas en haut</strong>.</p><p><strong>Exemple :</strong> 13 en base 2.</p><div class="tw"><table class="t"><tr><th>nombre</th><th>quotient</th><th>reste</th></tr><tr><td>13</td><td>6</td><td>1</td></tr><tr><td>6</td><td>3</td><td>0</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr></table></div><p>Restes de bas en haut : 13 = (1101)₂.</p></div>
+<div class="card"><strong>Recette 2 : base b → décimal</strong><p>On multiplie chaque chiffre par la puissance de b de sa position (0 à droite), puis on additionne.</p><p><strong>Exemples :</strong></p><p>(1101)₂ = 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 8 + 4 + 0 + 1 = <strong>13</strong></p><p>(753)₈ = 7×8² + 5×8 + 3 = 448 + 40 + 3 = <strong>491</strong></p><p>(2F)₁₆ = 2×16 + 15 = <strong>47</strong></p></div>
+<div class="card"><strong>Recette 3 : binaire ↔ octal / hexa</strong><p>On coupe le binaire en paquets <strong>depuis la droite</strong> : 3 bits pour l'octal, 4 bits pour l'hexa (on complète à gauche par des 0). Chaque paquet donne un chiffre.</p><p><strong>Exemple :</strong> (101110011100011)₂</p><p>Octal : 101 | 110 | 011 | 100 | 011 → <strong>(56343)₈</strong></p><p>Hexa : 0101 | 1100 | 1110 | 0011 → 5 | C | E | 3 → <strong>(5CE3)₁₆</strong></p><p>Dans l'autre sens, chaque chiffre octal donne 3 bits : (753)₈ = 111 | 101 | 011 = (111101011)₂.</p></div>
+<div class="card"><strong>Le code ASCII</strong><p>Chaque caractère a un numéro de 0 à 127, codé sur un octet.</p><div class="tw"><table class="t"><tr><td>'0' à '9'</td><td>48 à 57</td></tr><tr><td>'A' à 'Z'</td><td>65 à 90</td></tr><tr><td>'a' à 'z'</td><td>97 à 122</td></tr><tr><td>espace</td><td>32</td></tr></table></div><p>Donc <strong>chiffres &lt; majuscules &lt; minuscules</strong>, et 'A' &lt; 'a'. Pour comparer deux mots, on compare lettre par lettre : "Maman" &lt; "Papa" car 'M' (77) &lt; 'P' (80).</p></div>
+</div>
+<h3>Exercices (TD1, Ex. 1)</h3>
+<div class="exo"><div class="exh"><b>Exercice 1</b><strong>Conversions</strong><span class="src">TD1 Ex. 1 Q1</span></div><p>Convertir : (2021)₁₀ en base 2 ; (753)₈ en base 2 et en base 10 ; (10110110001)₂ en base 10 ; (101110011100011)₂ en base 8 et 16 ; (AB0793)₁₆ en base 8 ; (64)₁₀ en base 2 ; (75732015)₈ en base 16.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><div class="tw"><table class="t"><tr><th>nombre</th><th>÷ 2</th><th>reste</th></tr><tr><td>2021</td><td>1010</td><td>1</td></tr><tr><td>1010</td><td>505</td><td>0</td></tr><tr><td>505</td><td>252</td><td>1</td></tr><tr><td>252</td><td>126</td><td>0</td></tr><tr><td>126</td><td>63</td><td>0</td></tr><tr><td>63</td><td>31</td><td>1</td></tr><tr><td>31</td><td>15</td><td>1</td></tr><tr><td>15</td><td>7</td><td>1</td></tr><tr><td>7</td><td>3</td><td>1</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr></table></div><p>(2021)₁₀ = <strong>(11111100101)₂</strong> (restes de bas en haut).</p><p>(753)₈ = 111 101 011 = <strong>(111101011)₂</strong> = 7×64 + 5×8 + 3 = <strong>(491)₁₀</strong>.</p><p>(10110110001)₂ = 1024 + 256 + 128 + 32 + 16 + 1 = <strong>(1457)₁₀</strong>.</p><p>(101110011100011)₂ = <strong>(56343)₈</strong> = <strong>(5CE3)₁₆</strong> (voir la recette 3).</p><p>(AB0793)₁₆ : on passe par le binaire (4 bits par chiffre) : 1010 1011 0000 0111 1001 0011, puis on regroupe par 3 depuis la droite : 101 010 110 000 011 110 010 011 = <strong>(52603623)₈</strong>.</p><p>(64)₁₀ = 2⁶ = <strong>(1000000)₂</strong>.</p><p>(75732015)₈ : 3 bits par chiffre : 111 101 111 011 010 000 001 101, puis paquets de 4 depuis la droite : 1111 0111 1011 0100 0000 1101 = <strong>(F7B40D)₁₆</strong>.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 2</b><strong>Le message caché et le mot « informatique »</strong><span class="src">TD1 Ex. 1 Q2 et Q3</span></div><p>1) Quel message cache 01000011 01001111 01000100 01000101 ? 2) Écrire « informatique » en ASCII binaire sur 8 bits.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>1) 01000011 = 64 + 2 + 1 = 67 = 'C' ; 01001111 = 79 = 'O' ; 01000100 = 68 = 'D' ; 01000101 = 69 = 'E'. Le message est <strong>CODE</strong>.</p><p>2) <div class="tw"><table class="t"><tr><th>lettre</th><th>code</th><th>binaire</th></tr><tr><td>i</td><td>105</td><td>01101001</td></tr><tr><td>n</td><td>110</td><td>01101110</td></tr><tr><td>f</td><td>102</td><td>01100110</td></tr><tr><td>o</td><td>111</td><td>01101111</td></tr><tr><td>r</td><td>114</td><td>01110010</td></tr><tr><td>m</td><td>109</td><td>01101101</td></tr><tr><td>a</td><td>97</td><td>01100001</td></tr><tr><td>t</td><td>116</td><td>01110100</td></tr><tr><td>i</td><td>105</td><td>01101001</td></tr><tr><td>q</td><td>113</td><td>01110001</td></tr><tr><td>u</td><td>117</td><td>01110101</td></tr><tr><td>e</td><td>101</td><td>01100101</td></tr></table></div></p></div></details></div>
+</div>
+</section>
+
+<section id="algo">
+<div class="wrap">
+<h2>2 · Qu'est-ce qu'un algorithme ?</h2>
+<p class="intro">Avant d'écrire du code, on décrit la méthode en pseudo-code. À l'examen, on te demande presque toujours d'écrire un algorithme <strong>complet</strong>, avec l'en-tête et les déclarations.</p>
+<div class="grid">
+<div class="card"><strong>Définition</strong><p>Un <strong>algorithme</strong> est une suite <strong>finie</strong> et <strong>ordonnée</strong> d'instructions qui, à partir de données (entrées), donne un résultat (sorties) en un nombre fini d'étapes. Le mot vient du savant Al-Khwârizmî.</p><p>Exemple de la vie : une recette de cuisine (ingrédients = entrées, étapes = traitement, plat = sortie).</p><div class="chain"><span>Entrées (Lire)</span><span>Traitement</span><span>Sorties (Écrire)</span></div><p><strong>Étapes pour résoudre un problème :</strong> analyse → écriture de l'algorithme → traduction en programme (Python) → test.</p></div>
+<div class="card"><strong>La structure d'un algorithme</strong><pre class="algo">Algorithme Surface_Rectangle
+Variables L, l, S : réel
+Début
+   Écrire(&quot;Donner la longueur et la largeur&quot;);
+   Lire(L, l);
+   S ← L * l;
+   Écrire(&quot;Surface = &quot;, S);
+Fin</pre><p>Trois parties : l'<strong>en-tête</strong> (Algorithme + nom), les <strong>déclarations</strong> (Constantes, Variables, avec leur type), le <strong>corps</strong> entre Début et Fin. Chaque instruction se termine par <code>;</code>.</p></div>
+</div>
+<div class="grid">
+<div class="card"><strong>Vocabulaire</strong><ul><li><strong>Pseudo-code</strong> : l'algorithme écrit en français structuré (ce qu'on fait ici).</li><li><strong>Organigramme</strong> : le même algorithme en dessin (rectangles, losanges pour les tests).</li><li><strong>Programme</strong> : l'algorithme traduit dans un langage (Python, C…).</li><li><strong>Compilateur</strong> : traduit tout le programme d'un coup en langage machine. <strong>Interpréteur</strong> : exécute ligne par ligne (Python).</li></ul></div>
+<div class="card"><strong>Exemple complet : prix TTC</strong><pre class="algo">Algorithme Prix_TTC
+Constante TVA = 0.2
+Variables HT, TTC : réel
+Début
+   Écrire(&quot;Prix HT : &quot;);
+   Lire(HT);
+   TTC ← HT + HT * TVA;
+   Écrire(&quot;Prix TTC = &quot;, TTC);
+Fin</pre><p>Si l'utilisateur tape 100, l'algorithme affiche <code>Prix TTC = 120</code>. Une <strong>constante</strong> ne change jamais pendant l'exécution.</p></div>
+</div>
+</div>
+</section>
+
+<section id="var" class="alt">
+<div class="wrap">
+<h2>3 · Variables, types et opérateurs</h2>
+<p class="intro">C'est la base de tout : déclarer, affecter, lire, afficher et calculer. Les premières questions d'examen (QCM, expressions) portent sur cette section.</p>
+<div class="grid">
+<div class="card"><strong>Variable et identificateur</strong><p>Une <strong>variable</strong> est une case mémoire avec un <strong>nom</strong> (identificateur), un <strong>type</strong> et une <strong>valeur</strong> qui peut changer.</p><p><strong>Règles pour un identificateur :</strong></p><ul><li>commence par une <strong>lettre</strong> (ou <code>_</code>) ;</li><li>ensuite lettres, chiffres, <code>_</code> ;</li><li><strong>pas d'espace, pas de tiret, pas d'accent</strong> ;</li><li>pas un mot réservé (Si, Pour, Début…).</li></ul><p>✓ <code>x1</code>, <code>prix_achat</code> ✗ <code>2x</code>, <code>prix achat</code>, <code>qte-stock</code>, <code>Si</code></p></div>
+<div class="card"><strong>Les types</strong><div class="tw"><table class="t"><tr><th>type</th><th>contient</th><th>exemple</th></tr><tr><td>entier</td><td>nombres sans virgule</td><td>5, −12</td></tr><tr><td>réel</td><td>nombres à virgule</td><td>3.14, −0.5</td></tr><tr><td>booléen</td><td>Vrai ou Faux</td><td>Vrai</td></tr><tr><td>caractère</td><td>un seul symbole, entre ' '</td><td>'a', '7'</td></tr><tr><td>chaîne</td><td>du texte, entre " "</td><td>"Bonjour"</td></tr></table></div><p><strong>Déclaration :</strong> <code>Variables a, b : entier ; moy : réel ; nom : chaîne</code></p></div>
+</div><div class="grid">
+<div class="card"><strong>Affectation ←</strong><p><code>x ← 5</code> se lit « x reçoit 5 ». On <strong>calcule d'abord à droite</strong>, puis on range le résultat à gauche, ce qui <strong>efface</strong> l'ancienne valeur.</p><pre class="algo">a ← 3;
+b ← a + 2;
+a ← a * b;
+b ← b - 1;</pre><div class="lab">Trace (tableau de suivi)</div><div class="tw"><table class="t"><tr><th>instruction</th><th>a</th><th>b</th></tr><tr><td>a ← 3</td><td>3</td><td>?</td></tr><tr><td>b ← a + 2</td><td>3</td><td>5</td></tr><tr><td>a ← a * b</td><td>15</td><td>5</td></tr><tr><td>b ← b − 1</td><td>15</td><td>4</td></tr></table></div><p>À gauche de ←, il y a <strong>toujours une seule variable</strong> : <code>a + 1 ← b</code> et <code>5 ← x</code> sont faux.</p></div>
+<div class="card"><strong>Lire et Écrire</strong><p><code>Lire(x)</code> : l'utilisateur tape une valeur, rangée dans x.<br><code>Écrire("texte", x)</code> : affiche le texte puis la valeur de x.</p><pre class="algo">Écrire(&quot;Ton âge : &quot;);
+Lire(age);
+Écrire(&quot;Dans 10 ans tu auras &quot;, age + 10, &quot; ans&quot;);</pre><p>Si on tape 19, on voit : <code>Dans 10 ans tu auras 29 ans</code>.</p><p>Le texte entre guillemets est affiché tel quel ; un nom sans guillemets affiche la <strong>valeur</strong> de la variable.</p></div>
+</div><div class="grid">
+<div class="card"><strong>Opérateurs</strong><div class="tw"><table class="t"><tr><th>opérateur</th><th>rôle</th><th>exemple</th></tr><tr><td>+ − *</td><td>opérations usuelles</td><td>7 * 2 = 14</td></tr><tr><td>/</td><td>division réelle</td><td>7 / 2 = 3.5</td></tr><tr><td>DIV</td><td>quotient entier</td><td>7 DIV 2 = 3</td></tr><tr><td>MOD</td><td>reste</td><td>7 MOD 2 = 1</td></tr><tr><td>= ≠ &lt; ≤ &gt; ≥</td><td>comparaisons (donnent un booléen)</td><td>5 ≠ 2 → Vrai</td></tr><tr><td>ET, OU, NON</td><td>logique</td><td>Vrai ET Faux → Faux</td></tr></table></div><p><strong>Les astuces DIV / MOD :</strong> n pair ⇔ <code>n MOD 2 = 0</code> ; dernier chiffre = <code>n MOD 10</code> ; enlever le dernier chiffre = <code>n DIV 10</code> ; a divisible par b ⇔ <code>a MOD b = 0</code>.</p></div>
+<div class="card"><strong>Priorités et tables de vérité</strong><ol class="meth"><li>parenthèses</li><li>puissance</li><li>* / DIV MOD</li><li>+ −</li><li>comparaisons</li><li>NON</li><li>ET</li><li>OU</li></ol><div class="tw"><table class="t"><tr><th>A</th><th>B</th><th>A ET B</th><th>A OU B</th></tr><tr><td>Vrai</td><td>Vrai</td><td>Vrai</td><td>Vrai</td></tr><tr><td>Vrai</td><td>Faux</td><td>Faux</td><td>Vrai</td></tr><tr><td>Faux</td><td>Vrai</td><td>Faux</td><td>Vrai</td></tr><tr><td>Faux</td><td>Faux</td><td>Faux</td><td>Faux</td></tr></table></div><p><strong>ET</strong> : vrai seulement si les deux sont vrais. <strong>OU</strong> : faux seulement si les deux sont faux. <strong>De Morgan</strong> : NON(A ET B) = NON A OU NON B ; NON(A OU B) = NON A ET NON B.</p></div>
+</div>
+<div class="clair"><strong>Exemple d'évaluation pas à pas</strong>Avec a = 13 et b = 5 : <code>a &gt; b ET 7 = 2 OU a &lt; b</code>. D'abord les comparaisons : <code>Vrai ET Faux OU Faux</code>. Puis ET : <code>Faux OU Faux</code>. Puis OU : <strong>Faux</strong>.</div>
+<h3>Exercices (TD1)</h3>
+<div class="exo"><div class="exh"><b>Exercice 3</b><strong>Identificateurs valides ?</strong><span class="src">TD1 Ex. 2</span></div><p>Valide ou non (et pourquoi) : <code>12K</code> ; <code>a</code>, <code>x1</code>, <code>k12</code> ; <code>Prix unitaire</code> ; <code>qte-stock</code> ; <code>sinon</code>, <code>tant que</code> ; <code>hauteur</code>, <code>largeur</code>.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><div class="tw"><table class="t"><tr><th>mot</th><th>valide ?</th><th>pourquoi</th></tr><tr><td>12K</td><td>✗</td><td>commence par un chiffre</td></tr><tr><td>a, x1, k12</td><td>✓</td><td></td></tr><tr><td>Prix unitaire</td><td>✗</td><td>contient un espace</td></tr><tr><td>qte-stock</td><td>✗</td><td>contient un tiret (lu comme une soustraction)</td></tr><tr><td>sinon, tant que</td><td>✗</td><td>mots réservés (et espace dans « tant que »)</td></tr><tr><td>hauteur, largeur</td><td>✓</td><td></td></tr></table></div></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 4</b><strong>Évaluer des expressions</strong><span class="src">TD1 Ex. 3</span></div><p>a = 1, b = 2, c = 3, d = 6. Évaluer en donnant l'ordre : 1) <code>(a + b) + (c + a * (d / 3)) + 6 / c + 2 * a</code> ; 2) <code>(a + b) &lt; (c + a * (d / 3)) + 6 / c + 2 * a</code> ; 3) <code>(a &gt; b) ET NON(c + a &gt; d / 3) OU (6 MOD c = 2 DIV c)</code>.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>1) Parenthèses : a + b = 3 ; d / 3 = 2, a * 2 = 2, c + 2 = 5. Puis 6 / c = 2 et 2 * a = 2. Total : 3 + 5 + 2 + 2 = <strong>12</strong>.</p><p>2) Les calculs d'abord : à gauche 3, à droite 5 + 2 + 2 = 9. Puis la comparaison 3 &lt; 9 : <strong>Vrai</strong>.</p><p>3) a &gt; b → Faux. c + a = 4 &gt; d / 3 = 2 → Vrai, donc NON(…) → Faux. 6 MOD 3 = 0 et 2 DIV 3 = 0, donc 0 = 0 → Vrai. Ensuite ET avant OU : Faux ET Faux = Faux, puis Faux OU Vrai = <strong>Vrai</strong>.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 5</b><strong>Valeurs des variables</strong><span class="src">TD1 Ex. 4</span></div><p>Donner : a ← 7/2 ; b ← 7 DIV 2 ; c ← 7 MOD 2 ; d ← 't' &lt; 'w' ; e ← "Maman" &gt; "Papa" ; f ← (5 ≠ 2) ; g ← "maman" &gt; "Papa" ; h ← NON(5 = 2) ; i ← (4 &lt; 6) ET (9 &gt; 2) ; j ← (2 &lt; 0) OU (4 ≠ 4) ; k ← 'A' &lt; 'a'.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><div class="tw"><table class="t"><tr><th>variable</th><th>valeur</th><th>pourquoi</th></tr><tr><td>a</td><td>3.5</td><td>division réelle</td></tr><tr><td>b</td><td>3</td><td>quotient</td></tr><tr><td>c</td><td>1</td><td>reste</td></tr><tr><td>d</td><td>Vrai</td><td>'t' vient avant 'w'</td></tr><tr><td>e</td><td>Faux</td><td>'M' (77) &lt; 'P' (80)</td></tr><tr><td>f</td><td>Vrai</td><td></td></tr><tr><td>g</td><td>Vrai</td><td>'m' (109) &gt; 'P' (80) : les minuscules sont après</td></tr><tr><td>h</td><td>Vrai</td><td>NON(Faux)</td></tr><tr><td>i</td><td>Vrai</td><td>Vrai ET Vrai</td></tr><tr><td>j</td><td>Faux</td><td>Faux OU Faux</td></tr><tr><td>k</td><td>Vrai</td><td>65 &lt; 97</td></tr></table></div></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 6</b><strong>Réécrire avec ET, OU, NON</strong><span class="src">TD1 Ex. 5</span></div><p>Écrire sans <code>=</code> combiné, sans double inégalité ni XOR : x = 2 ; x &lt; 6 (avec NON) ; x − 2 &gt; 7 ; 0 &lt; x &lt; 3 ; 3x &gt; 18 ; a XOR b ; NON(x ≥ 0) ; NON(Note &lt; 0 OU Note &gt; 20).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><div class="tw"><table class="t"><tr><th>expression</th><th>équivalent</th></tr><tr><td>x = 2</td><td>(x ≥ 2) ET (x ≤ 2)</td></tr><tr><td>x &lt; 6</td><td>NON(x ≥ 6)</td></tr><tr><td>x − 2 &gt; 7</td><td>x &gt; 9</td></tr><tr><td>0 &lt; x &lt; 3</td><td>(x &gt; 0) ET (x &lt; 3)</td></tr><tr><td>3x &gt; 18</td><td>x &gt; 6</td></tr><tr><td>a XOR b</td><td>(a ET NON b) OU (NON a ET b)</td></tr><tr><td>NON(x ≥ 0)</td><td>x &lt; 0</td></tr><tr><td>NON(Note &lt; 0 OU Note &gt; 20)</td><td>(Note ≥ 0) ET (Note ≤ 20) (De Morgan)</td></tr></table></div><p class="note">Une double inégalité comme 0 &lt; x &lt; 3 <strong>doit</strong> s'écrire avec ET en algorithmique.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 7</b><strong>Priorités</strong><span class="src">TD1 Ex. 6</span></div><p>Donner a ← 4*2 + 5 ; b ← 5 + 3*2 − 6 ; d ← a &gt; b ET 7 = 2 OU a &lt; b.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>a = 8 + 5 = <strong>13</strong> ; b = 5 + 6 − 6 = <strong>5</strong> ; d = (Vrai ET Faux) OU Faux = <strong>Faux</strong>.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 8</b><strong>Écrire des formules mathématiques</strong><span class="src">TD1 Ex. 7</span></div><p>Écrire en algorithmique : b² − 4ac et (−b − √Δ) / (2a).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">delta ← b * b - 4 * a * c;
+x1 ← (-b - racine(delta)) / (2 * a);</pre><p>Les parenthèses autour de <code>2 * a</code> sont <strong>obligatoires</strong> : sans elles, on diviserait par 2 puis on multiplierait par a.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 9</b><strong>Moyenne de deux entiers</strong><span class="src">TD1 Ex. 8</span></div><p>Écrire un algorithme qui calcule la moyenne de deux entiers.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Moyenne
+Variables x, y : entier ; moy : réel
+Début
+   Écrire(&quot;Donner deux entiers : &quot;);
+   Lire(x, y);
+   moy ← (x + y) / 2;
+   Écrire(&quot;Moyenne = &quot;, moy);
+Fin</pre><p>moy est <strong>réel</strong> : la moyenne de 3 et 4 vaut 3.5.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 10</b><strong>Permuter deux variables</strong><span class="src">TD1 Ex. 9</span></div><p>Échanger les valeurs de deux variables lues au clavier.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Permutation
+Variables a, b, tmp : entier
+Début
+   Lire(a, b);
+   tmp ← a;
+   a ← b;
+   b ← tmp;
+   Écrire(&quot;a = &quot;, a, &quot; b = &quot;, b);
+Fin</pre><div class="lab">Trace (tableau de suivi)</div><div class="tw"><table class="t"><tr><th>instruction</th><th>a</th><th>b</th><th>tmp</th></tr><tr><td>Lire(a, b)</td><td>3</td><td>8</td><td>?</td></tr><tr><td>tmp ← a</td><td>3</td><td>8</td><td>3</td></tr><tr><td>a ← b</td><td>8</td><td>8</td><td>3</td></tr><tr><td>b ← tmp</td><td>8</td><td>3</td><td>3</td></tr></table></div><p>Sans tmp, <code>a ← b</code> efface l'ancienne valeur de a et on la perd.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 11</b><strong>La remise de 3 %</strong><span class="src">TD1 Ex. 10</span></div><p>Saisir le montant d'achat MA, calculer la remise R (3 %) et le montant à payer MP.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Remise
+Variables MA, R, MP : réel
+Début
+   Écrire(&quot;Montant d&#x27;achat : &quot;);
+   Lire(MA);
+   R ← MA * 3 / 100;
+   MP ← MA - R;
+   Écrire(&quot;Remise : &quot;, R, &quot; À payer : &quot;, MP);
+Fin</pre><p>Pour MA = 1500 : R = 45 et MP = 1455.</p></div></details></div>
+</div>
+</section>
+
+<section id="si">
+<div class="wrap">
+<h2>4 · Les conditions : Si, Sinon, Selon</h2>
+<p class="intro">Une condition est une expression booléenne (Vrai ou Faux). Elle permet de choisir quelles instructions exécuter.</p>
+<div class="grid">
+<div class="card"><strong>Si … Alors … Sinon … FinSi</strong><pre class="algo">Si condition alors
+   instructions 1
+Sinon
+   instructions 2
+FinSi</pre><p>Si la condition est vraie, on exécute le bloc 1, sinon le bloc 2. La partie <code>Sinon</code> est facultative.</p><p><strong>Exemple simple :</strong> pair ou impair.</p><pre class="algo">Lire(n);
+Si n MOD 2 = 0 alors
+   Écrire(n, &quot; est pair&quot;);
+Sinon
+   Écrire(n, &quot; est impair&quot;);
+FinSi</pre><p>Avec n = 7 : 7 MOD 2 = 1, la condition est fausse, on affiche « 7 est impair ».</p></div>
+<div class="card"><strong>Si imbriqués (plusieurs cas)</strong><p>Un Si dans le Sinon d'un autre Si. Chaque Si a son FinSi.</p><pre class="algo">Lire(t);
+Si t &lt;= 0 alors
+   Écrire(&quot;solide&quot;);
+Sinon
+   Si t &lt; 100 alors
+      Écrire(&quot;liquide&quot;);
+   Sinon
+      Écrire(&quot;gaz&quot;);
+   FinSi
+FinSi</pre><p>Avec t = 25 : 25 ≤ 0 est faux, on va dans le Sinon ; 25 &lt; 100 est vrai : « liquide ». Dans le Sinon, on <strong>sait déjà</strong> que t &gt; 0 : pas besoin de le retester.</p></div>
+</div><div class="grid">
+<div class="card"><strong>Selon … faire (choix multiple)</strong><pre class="algo">Selon jour faire
+   1 : Écrire(&quot;Lundi&quot;);
+   2 : Écrire(&quot;Mardi&quot;);
+   6, 7 : Écrire(&quot;Week-end&quot;);
+   Sinon : Écrire(&quot;Autre jour&quot;);
+FinSelon</pre><p>Remplace une série de Si quand on compare <strong>une seule variable</strong> à des valeurs précises (entier ou caractère).</p></div>
+<div class="card"><strong>Exemple : le maximum de trois nombres</strong><pre class="algo">Algorithme Max3
+Variables a, b, c, max : réel
+Début
+   Lire(a, b, c);
+   max ← a;
+   Si b &gt; max alors max ← b; FinSi
+   Si c &gt; max alors max ← c; FinSi
+   Écrire(&quot;Maximum : &quot;, max);
+Fin</pre><div class="lab">Trace (tableau de suivi) : avec a = 4, b = 9, c = 6</div><div class="tw"><table class="t"><tr><th>instruction</th><th>max</th></tr><tr><td>max ← a (a = 4)</td><td>4</td></tr><tr><td>b = 9 &gt; 4 ? oui</td><td>9</td></tr><tr><td>c = 6 &gt; 9 ? non</td><td>9</td></tr></table></div></div>
+</div>
+<h3>Exercices (TD2)</h3>
+<div class="exo"><div class="exh"><b>Exercice 12</b><strong>Signe du quotient, sans diviser</strong><span class="src">TD2 Ex. 1</span></div><p>Lire a et b, puis dire si a / b est positif, négatif ou nul, ou si la division est impossible, <strong>sans faire la division</strong>.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Signe_Quotient
+Variables a, b : réel
+Début
+   Lire(a, b);
+   Si b = 0 alors
+      Écrire(&quot;Division impossible&quot;);
+   Sinon Si a = 0 alors
+      Écrire(&quot;Quotient nul&quot;);
+   Sinon Si (a &gt; 0 ET b &gt; 0) OU (a &lt; 0 ET b &lt; 0) alors
+      Écrire(&quot;Quotient positif&quot;);
+   Sinon
+      Écrire(&quot;Quotient négatif&quot;);
+   FinSi FinSi FinSi
+Fin</pre><p>Règle des signes : même signe → positif. On teste b = 0 <strong>en premier</strong>.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 13</b><strong>Année bissextile</strong><span class="src">TD2 Ex. 2</span></div><p>Divisible par 4, sauf les multiples de 100 qui doivent aussi être divisibles par 400.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Bissextile
+Variables an : entier
+Début
+   Lire(an);
+   Si (an MOD 4 = 0 ET an MOD 100 &lt;&gt; 0) OU (an MOD 400 = 0) alors
+      Écrire(an, &quot; est bissextile&quot;);
+   Sinon
+      Écrire(an, &quot; n&#x27;est pas bissextile&quot;);
+   FinSi
+Fin</pre><div class="tw"><table class="t"><tr><th>année</th><th>bissextile ?</th></tr><tr><td>2024</td><td>oui (÷4, pas ÷100)</td></tr><tr><td>1900</td><td>non (÷100 mais pas ÷400)</td></tr><tr><td>2000</td><td>oui (÷400)</td></tr><tr><td>2026</td><td>non</td></tr></table></div></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 14</b><strong>Mention</strong><span class="src">TD2 Ex. 3</span></div><p>Insuffisant (&lt; 10), Passable (10 à &lt; 12), Assez Bien (12 à &lt; 14), Bien (14 à &lt; 16), Très Bien (≥ 16).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Mention
+Variables moy : réel
+Début
+   Lire(moy);
+   Si moy &lt; 10 alors Écrire(&quot;Insuffisant&quot;);
+   Sinon Si moy &lt; 12 alors Écrire(&quot;Passable&quot;);
+   Sinon Si moy &lt; 14 alors Écrire(&quot;Assez Bien&quot;);
+   Sinon Si moy &lt; 16 alors Écrire(&quot;Bien&quot;);
+   Sinon Écrire(&quot;Très Bien&quot;);
+   FinSi FinSi FinSi FinSi
+Fin</pre><p>Grâce aux Sinon, une seule borne par test. Pour moy = 13.5 : « Assez Bien ».</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 15</b><strong>Facture d'électricité</strong><span class="src">TD2 Ex. 4</span></div><p>1,20 DH le kWh pour les 100 premiers, 1,50 DH pour les 200 suivants, 2,00 DH au-delà.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Facture
+Variables k, f : réel
+Début
+   Lire(k);
+   Si k &lt;= 100 alors
+      f ← k * 1.20;
+   Sinon Si k &lt;= 300 alors
+      f ← 100 * 1.20 + (k - 100) * 1.50;
+   Sinon
+      f ← 100 * 1.20 + 200 * 1.50 + (k - 300) * 2.00;
+   FinSi FinSi
+   Écrire(&quot;Montant : &quot;, f, &quot; DH&quot;);
+Fin</pre><p>Pour 350 kWh : 120 + 300 + 50 × 2 = <strong>520 DH</strong>. Attention : « les 200 suivants » va de 101 à <strong>300</strong>.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 16</b><strong>Le cinéma</strong><span class="src">TD2 Ex. 5</span></div><p>Plein tarif 50 DH. Moins de 12 ans : gratuit. Étudiants avec carte de 12 à 25 ans : −30 %. Les autres : plein tarif. Lire l'âge et la réponse (O/N) à « carte étudiant ? ».</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Cinema
+Variables age : entier ; carte : caractère ; prix : réel
+Début
+   Lire(age);
+   Lire(carte);
+   Si age &lt; 12 alors
+      prix ← 0;
+   Sinon Si carte = &#x27;O&#x27; ET age &lt;= 25 alors
+      prix ← 50 * 0.7;
+   Sinon
+      prix ← 50;
+   FinSi FinSi
+   Écrire(&quot;Tarif : &quot;, prix, &quot; DH&quot;);
+Fin</pre><p>Un étudiant de 20 ans avec carte paie 35 DH. −30 % veut dire qu'on paie <strong>70 %</strong>.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 17</b><strong>Les saisons</strong><span class="src">TD2 Ex. 6</span></div><p>Lire un numéro de mois et afficher la saison.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Saison
+Variables m : entier
+Début
+   Lire(m);
+   Selon m faire
+      12, 1, 2 : Écrire(&quot;Hiver&quot;);
+      3, 4, 5  : Écrire(&quot;Printemps&quot;);
+      6, 7, 8  : Écrire(&quot;Été&quot;);
+      9, 10, 11 : Écrire(&quot;Automne&quot;);
+      Sinon : Écrire(&quot;Mois invalide&quot;);
+   FinSelon
+Fin</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 18</b><strong>Convertisseur d'unités</strong><span class="src">TD2 Ex. 7</span></div><p>Selon un caractère : k (km → miles, × 0,621), p (kg → livres, × 2,205), c (°C → °F, C × 9/5 + 32).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Convertisseur
+Variables choix : caractère ; v : réel
+Début
+   Écrire(&quot;Choix (k, p, c) : &quot;); Lire(choix);
+   Écrire(&quot;Valeur : &quot;);          Lire(v);
+   Selon choix faire
+      &#x27;k&#x27; : Écrire(v * 0.621, &quot; miles&quot;);
+      &#x27;p&#x27; : Écrire(v * 2.205, &quot; livres&quot;);
+      &#x27;c&#x27; : Écrire(v * 9 / 5 + 32, &quot; °F&quot;);
+      Sinon : Écrire(&quot;Choix inconnu&quot;);
+   FinSelon
+Fin</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 19</b><strong>FizzBuzz</strong><span class="src">TD2 Ex. 8</span></div><p>FizzBuzz (multiple de 3 et 5), Fizz (de 3), Buzz (de 5), sinon le nombre.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Lire(n);
+Si n MOD 15 = 0 alors Écrire(&quot;FizzBuzz&quot;);
+Sinon Si n MOD 3 = 0 alors Écrire(&quot;Fizz&quot;);
+Sinon Si n MOD 5 = 0 alors Écrire(&quot;Buzz&quot;);
+Sinon Écrire(n);
+FinSi FinSi FinSi</pre><p>Le test « 3 et 5 » (= multiple de 15) doit venir <strong>en premier</strong> : sinon 15 donnerait « Fizz ».</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 20</b><strong>Système de deux équations</strong><span class="src">TD2 Ex. 9</span></div><p>a1x + b1y = c1 et a2x + b2y = c2. D = a1b2 − a2b1. Si D ≠ 0 : x = (c1b2 − c2b1)/D, y = (a1c2 − a2c1)/D ; sinon « Pas de solution unique ».</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Systeme
+Variables a1, b1, c1, a2, b2, c2, D, x, y : réel
+Début
+   Lire(a1, b1, c1, a2, b2, c2);
+   D ← a1 * b2 - a2 * b1;
+   Si D &lt;&gt; 0 alors
+      x ← (c1 * b2 - c2 * b1) / D;
+      y ← (a1 * c2 - a2 * c1) / D;
+      Écrire(&quot;x = &quot;, x, &quot; y = &quot;, y);
+   Sinon
+      Écrire(&quot;Pas de solution unique&quot;);
+   FinSi
+Fin</pre><p>Vérification avec x + y = 3 et x − y = 1 : D = 1×(−1) − 1×1 = −2, x = (3×(−1) − 1×1)/(−2) = 2, y = (1×1 − 1×3)/(−2) = 1. ✓</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 21</b><strong>Triangle</strong><span class="src">TD2 Ex. 10</span></div><p>Vérifier l'inégalité triangulaire, puis dire si le triangle est équilatéral, isocèle ou scalène, et s'il est rectangle.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Triangle
+Variables a, b, c : réel
+Début
+   Lire(a, b, c);
+   Si a &lt; b + c ET b &lt; a + c ET c &lt; a + b alors
+      Si a = b ET b = c alors Écrire(&quot;équilatéral&quot;);
+      Sinon Si a = b OU b = c OU a = c alors Écrire(&quot;isocèle&quot;);
+      Sinon Écrire(&quot;scalène&quot;);
+      FinSi FinSi
+      Si a*a + b*b = c*c OU a*a + c*c = b*b OU b*b + c*c = a*a alors
+         Écrire(&quot;et rectangle&quot;);
+      FinSi
+   Sinon
+      Écrire(&quot;Ce n&#x27;est pas un triangle&quot;);
+   FinSi
+Fin</pre><p>Pour 3, 4, 5 : « scalène » puis « et rectangle » (9 + 16 = 25).</p></div></details></div>
+</div>
+</section>
+
+<section id="bcl" class="alt">
+<div class="wrap">
+<h2>5 · Les boucles : Pour, TantQue, Répéter</h2>
+<p class="intro">Une boucle répète des instructions. C'est la partie la plus importante : les questions « que fait cet algorithme ? » se résolvent avec une trace.</p>
+<div class="grid">
+<div class="card"><strong>Pour : le nombre de tours est connu</strong><pre class="algo">Pour i ← 1 jusqu&#x27;à N faire
+   instructions
+FinPour</pre><p>i part de 1, augmente de 1 à chaque tour <strong>tout seul</strong>, et la boucle s'arrête après N. Elle fait <strong>N − 1 + 1 = N tours</strong> (de a à b : b − a + 1 tours).</p><p><strong>Exemple simple :</strong> somme 1 + 2 + … + N.</p><pre class="algo">S ← 0;
+Pour i ← 1 jusqu&#x27;à N faire
+   S ← S + i;
+FinPour
+Écrire(S);</pre><div class="lab">Trace (tableau de suivi) : avec N = 5</div><div class="tw"><table class="t"><tr><th>moment</th><th>i</th><th>S</th></tr><tr><td>avant</td><td>—</td><td>0</td></tr><tr><td>tour 1</td><td>1</td><td>1</td></tr><tr><td>tour 2</td><td>2</td><td>3</td></tr><tr><td>tour 3</td><td>3</td><td>6</td></tr><tr><td>tour 4</td><td>4</td><td>10</td></tr><tr><td>tour 5</td><td>5</td><td>15</td></tr></table></div></div>
+<div class="card"><strong>TantQue : tant que la condition est vraie</strong><pre class="algo">TantQue condition faire
+   instructions
+FinTantQue</pre><p>La condition est testée <strong>avant</strong> chaque tour : la boucle peut faire 0 tour. Il faut <strong>initialiser</strong> la variable avant et la <strong>modifier</strong> dans la boucle, sinon la boucle ne s'arrête jamais.</p><p><strong>Exemple :</strong> la même somme avec TantQue.</p><pre class="algo">S ← 0;
+i ← 1;               // initialisation
+TantQue i &lt;= N faire
+   S ← S + i;
+   i ← i + 1;        // évolution
+FinTantQue</pre></div>
+</div><div class="grid">
+<div class="card"><strong>Répéter … Jusqu'à : au moins un tour</strong><pre class="algo">Répéter
+   instructions
+Jusqu&#x27;à condition</pre><p>Le test est fait <strong>après</strong> : au moins un tour. On s'arrête quand la condition devient <strong>vraie</strong> (c'est l'inverse de TantQue).</p><p><strong>Exemple :</strong> contrôle de saisie.</p><pre class="algo">Répéter
+   Écrire(&quot;Note (0 à 20) : &quot;);
+   Lire(note);
+Jusqu&#x27;à note &gt;= 0 ET note &lt;= 20</pre></div>
+<div class="card"><strong>Quelle boucle choisir ?</strong><div class="tw"><table class="t"><tr><th>situation</th><th>boucle</th></tr><tr><td>nombre de tours connu</td><td>Pour</td></tr><tr><td>inconnu, peut-être 0 tour</td><td>TantQue</td></tr><tr><td>inconnu, au moins 1 tour (saisie)</td><td>Répéter … Jusqu'à</td></tr></table></div><p><strong>Passer de Pour à TantQue :</strong></p><pre class="algo">Pour i ← 1 jusqu&#x27;à 10 faire      i ← 1;
+   Écrire(i);                    TantQue i &lt;= 10 faire
+FinPour                             Écrire(i);
+                                    i ← i + 1;
+                                 FinTantQue</pre></div>
+</div>
+<h3>Les schémas à reconnaître</h3><div class="grid">
+<div class="card"><strong>Accumuler, compter, chercher le max</strong><pre class="algo">S ← 0; nb ← 0;
+Pour i ← 1 jusqu&#x27;à N faire
+   Lire(x);
+   S ← S + x;                              // somme
+   Si x &gt;= 10 alors nb ← nb + 1; FinSi     // compteur
+   Si i = 1 OU x &gt; max alors max ← x; FinSi  // maximum
+FinPour</pre><p>Somme : on part de 0. <strong>Produit</strong> (factorielle) : on part de <strong>1</strong>. Maximum : on part de la première valeur.</p></div>
+<div class="card"><strong>Exemple : factorielle de 5</strong><pre class="algo">F ← 1;
+Pour i ← 1 jusqu&#x27;à N faire
+   F ← F * i;
+FinPour</pre><div class="lab">Trace (tableau de suivi) : avec N = 5</div><div class="tw"><table class="t"><tr><th>moment</th><th>i</th><th>F</th></tr><tr><td>avant</td><td>—</td><td>1</td></tr><tr><td>tour 1</td><td>1</td><td>1</td></tr><tr><td>tour 2</td><td>2</td><td>2</td></tr><tr><td>tour 3</td><td>3</td><td>6</td></tr><tr><td>tour 4</td><td>4</td><td>24</td></tr><tr><td>tour 5</td><td>5</td><td>120</td></tr></table></div><p>5! = 120.</p></div>
+</div>
+<div class="card"><strong>Exemple : parcourir les chiffres d'un nombre (MOD 10, DIV 10)</strong><pre class="algo">nb ← 0;
+TantQue N &gt; 0 faire
+   c ← N MOD 10;              // dernier chiffre
+   Si c MOD 2 = 0 alors nb ← nb + 1; FinSi
+   N ← N DIV 10;              // on l&#x27;enlève
+FinTantQue</pre><div class="lab">Trace (tableau de suivi) : avec N = 58324</div><div class="tw"><table class="t"><tr><th>N</th><th>c = N MOD 10</th><th>pair ?</th><th>N DIV 10</th></tr><tr><td>58324</td><td>4</td><td>oui</td><td>5832</td></tr><tr><td>5832</td><td>2</td><td>oui</td><td>583</td></tr><tr><td>583</td><td>3</td><td>non</td><td>58</td></tr><tr><td>58</td><td>8</td><td>oui</td><td>5</td></tr><tr><td>5</td><td>5</td><td>non</td><td>0</td></tr></table></div><p>3 chiffres pairs (8, 2, 4). C'est le TD3, Ex. 2.</p></div>
+<h3>Exercices (TD3)</h3>
+<div class="exo"><div class="exh"><b>Exercice 22</b><strong>Compter les A jusqu'à *</strong><span class="src">TD3 Ex. 1</span></div><p>Saisir des caractères jusqu'à « * », puis afficher le nombre de « A ».</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Compter_A
+Variables c : caractère ; nb : entier
+Début
+   nb ← 0;
+   Lire(c);
+   TantQue c &lt;&gt; &#x27;*&#x27; faire
+      Si c = &#x27;A&#x27; alors nb ← nb + 1; FinSi
+      Lire(c);
+   FinTantQue
+   Écrire(&quot;Nombre de A : &quot;, nb);
+Fin</pre><p>On lit le premier caractère <strong>avant</strong> la boucle, puis le suivant à la fin de chaque tour (lecture « en avance »).</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 23</b><strong>Écriture en base 2</strong><span class="src">TD3 Ex. 3</span></div><p>Afficher n en base 2 par divisions successives (les restes lus du dernier au premier).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Base2
+Variables n : entier ; b : chaîne
+Début
+   Lire(n);
+   b ← &quot;&quot;;
+   TantQue n &gt; 0 faire
+      b ← Chaine(n MOD 2) + b;   // on colle le reste devant
+      n ← n DIV 2;
+   FinTantQue
+   Écrire(b);
+Fin</pre><div class="lab">Trace (tableau de suivi) : avec n = 13</div><div class="tw"><table class="t"><tr><th>n</th><th>n DIV 2</th><th>reste</th></tr><tr><td>13</td><td>6</td><td>1</td></tr><tr><td>6</td><td>3</td><td>0</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr></table></div><p>Résultat : 1101. Coller le reste <strong>devant</strong> évite d'avoir à inverser à la fin.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 24</b><strong>L'épargne mensuelle</strong><span class="src">TD3 Ex. 4</span></div><p>On dépose 250 DH chaque mois ; la banque ajoute 1 % d'intérêts à la fin de chaque mois. Montant disponible après N mois ?</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Epargne
+Variables N, i : entier ; M : réel
+Début
+   Lire(N);
+   M ← 0;
+   Pour i ← 1 jusqu&#x27;à N faire
+      M ← M + 250;          // dépôt
+      M ← M * 1.01;         // intérêts de 1 %
+   FinPour
+   Écrire(&quot;Montant : &quot;, M);
+Fin</pre><div class="lab">Trace (tableau de suivi)</div><div class="tw"><table class="t"><tr><th>mois</th><th>M</th></tr><tr><td>1</td><td>252.50</td></tr><tr><td>2</td><td>507.52</td></tr><tr><td>3</td><td>765.10</td></tr></table></div><p>Après 12 mois : environ <strong>3202.33 DH</strong>. (Si ton enseignant compte les intérêts avant le dépôt, inverse les deux lignes.)</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 25</b><strong>Diviseurs</strong><span class="src">TD3 Ex. 6</span></div><p>Afficher les diviseurs de N et leur nombre.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Diviseurs
+Variables N, d, nb : entier
+Début
+   Lire(N);
+   nb ← 0;
+   Pour d ← 1 jusqu&#x27;à N faire
+      Si N MOD d = 0 alors
+         Écrire(d);
+         nb ← nb + 1;
+      FinSi
+   FinPour
+   Écrire(&quot;Nombre de diviseurs : &quot;, nb);
+Fin</pre><p>Pour N = 12 : 1, 2, 3, 4, 6, 12, soit 6 diviseurs.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 26</b><strong>Notes jusqu'à une valeur négative</strong><span class="src">TD3 Ex. 7</span></div><p>Lire des notes jusqu'à une valeur négative (non comptée), puis afficher le nombre de notes, la moyenne et la meilleure.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Notes
+Variables note, S, best : réel ; nb : entier
+Début
+   nb ← 0; S ← 0; best ← 0;
+   Lire(note);
+   TantQue note &gt;= 0 faire
+      nb ← nb + 1;
+      S ← S + note;
+      Si note &gt; best alors best ← note; FinSi
+      Lire(note);
+   FinTantQue
+   Si nb &gt; 0 alors
+      Écrire(nb, &quot; notes, moyenne &quot;, S / nb, &quot;, meilleure &quot;, best);
+   FinSi
+Fin</pre><div class="lab">Trace (tableau de suivi) : notes 12, 15, 9, 18, puis −1</div><div class="tw"><table class="t"><tr><th>note lue</th><th>nb</th><th>S</th><th>best</th></tr><tr><td>12</td><td>1</td><td>12</td><td>12</td></tr><tr><td>15</td><td>2</td><td>27</td><td>15</td></tr><tr><td>9</td><td>3</td><td>36</td><td>15</td></tr><tr><td>18</td><td>4</td><td>54</td><td>18</td></tr><tr><td>-1</td><td>arrêt</td><td></td><td></td></tr></table></div><p>4 notes, moyenne 54 / 4 = 13.5, meilleure 18. Le test <code>nb &gt; 0</code> évite une division par 0.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 27</b><strong>Le capital de Youssef</strong><span class="src">TD3 Ex. 8</span></div><p>5 000 DH à 4 % par an. Au bout de combien d'années le capital dépasse-t-il 8 000 DH ?</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Capital
+Variables C : réel ; an : entier
+Début
+   C ← 5000;
+   an ← 0;
+   TantQue C &lt;= 8000 faire
+      C ← C * 1.04;
+      an ← an + 1;
+   FinTantQue
+   Écrire(an, &quot; ans, capital = &quot;, C);
+Fin</pre><div class="lab">Trace (tableau de suivi)</div><div class="tw"><table class="t"><tr><th>année</th><th>capital</th></tr><tr><td>1</td><td>5200.00</td></tr><tr><td>2</td><td>5408.00</td></tr><tr><td>3</td><td>5624.32</td></tr><tr><td>…</td><td>…</td></tr><tr><td>11</td><td>7697.27</td></tr><tr><td>12</td><td>8005.16</td></tr></table></div><p>Réponse : <strong>12 ans</strong> (8005.16 DH). Nombre de tours inconnu, donc TantQue.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 28</b><strong>Inverse d'un nombre</strong><span class="src">TD3 Ex. 9</span></div><p>Lire 1234 et afficher 4321.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Inverse
+Variables n, inv : entier
+Début
+   Lire(n);
+   inv ← 0;
+   TantQue n &gt; 0 faire
+      inv ← inv * 10 + n MOD 10;
+      n ← n DIV 10;
+   FinTantQue
+   Écrire(inv);
+Fin</pre><div class="lab">Trace (tableau de suivi)</div><div class="tw"><table class="t"><tr><th>n (après)</th><th>inv</th></tr><tr><td>1234</td><td>0</td></tr><tr><td>123</td><td>4</td></tr><tr><td>12</td><td>43</td></tr><tr><td>1</td><td>432</td></tr><tr><td>0</td><td>4321</td></tr></table></div></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 29</b><strong>PGCD et PPCM</strong><span class="src">TD3 Ex. 10</span></div><p>Calculer PPCM(A, B) = A × B / PGCD(A, B), le PGCD par l'algorithme d'Euclide.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme PPCM
+Variables A, B, x, y, r : entier
+Début
+   Lire(A, B);
+   x ← A; y ← B;
+   TantQue y &lt;&gt; 0 faire
+      r ← x MOD y;
+      x ← y;
+      y ← r;
+   FinTantQue
+   Écrire(&quot;PGCD = &quot;, x, &quot; PPCM = &quot;, A * B DIV x);
+Fin</pre><div class="lab">Trace (tableau de suivi) : A = 12, B = 18</div><div class="tw"><table class="t"><tr><th>x</th><th>y</th><th>r = x MOD y</th></tr><tr><td>12</td><td>18</td><td>12</td></tr><tr><td>18</td><td>12</td><td>6</td></tr><tr><td>12</td><td>6</td><td>0</td></tr></table></div><p>PGCD = 6, PPCM = 12 × 18 / 6 = <strong>36</strong>. On garde A et B intacts pour le calcul final.</p></div></details></div>
+</div>
+</section>
+
+<section id="tab">
+<div class="wrap">
+<h2>6 · Les tableaux</h2>
+<p class="intro">Un tableau permet de garder beaucoup de valeurs pour les retraiter ensuite (trier, chercher, compter). On le parcourt presque toujours avec une boucle Pour.</p>
+<div class="grid">
+<div class="card"><strong>Déclarer, remplir, afficher</strong><div class="arr"><em>T</em><span class="">12</span><span class="">15</span><span class="">8</span><span class="">10</span><span class="">17</span></div><div class="arr"><em>indice</em><span class="o">0</span><span class="o">1</span><span class="o">2</span><span class="o">3</span><span class="o">4</span></div><p>Un tableau regroupe N valeurs <strong>du même type</strong> sous un seul nom. <code>T[i]</code> est la case d'indice i ; les indices vont de <strong>0 à N − 1</strong>.</p><pre class="algo">Variables T : Tableau[5] de entier ; i : entier
+Pour i ← 0 jusqu&#x27;à 4 faire
+   Écrire(&quot;T[&quot;, i, &quot;] = &quot;);
+   Lire(T[i]);
+FinPour
+Pour i ← 0 jusqu&#x27;à 4 faire
+   Écrire(T[i], &quot; &quot;);
+FinPour</pre></div>
+<div class="card"><strong>Somme et maximum d'un tableau</strong><pre class="algo">S ← 0;
+max ← T[0];
+Pour i ← 0 jusqu&#x27;à N - 1 faire
+   S ← S + T[i];
+   Si T[i] &gt; max alors max ← T[i]; FinSi
+FinPour
+Écrire(&quot;Moyenne : &quot;, S / N, &quot; Max : &quot;, max);</pre><p>Avec T = [12, 15, 8, 10, 17] : S = 62, moyenne 12.4, max 17.</p></div>
+</div><div class="grid">
+<div class="card"><strong>Tableaux à deux dimensions</strong><p><code>M[i][j]</code> : ligne i, colonne j. Deux boucles imbriquées : la boucle sur j fait tous ses tours pour chaque i.</p><pre class="algo">Variables M : Tableau[2][3] de entier
+Pour i ← 0 jusqu&#x27;à 1 faire          // lignes
+   Pour j ← 0 jusqu&#x27;à 2 faire       // colonnes
+      Lire(M[i][j]);
+   FinPour
+FinPour</pre><div class="tw"><table class="t"><tr><th>col 0</th><th>col 1</th><th>col 2</th></tr><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td></tr></table></div><p>Ici M[1][0] = 4 et M[0][2] = 3. La 2ᵉ ligne, 3ᵉ colonne s'écrit <strong>M[1][2]</strong>.</p></div>
+<div class="card"><strong>Les erreurs classiques</strong><ul><li>Aller jusqu'à N au lieu de N − 1 : la case T[N] n'existe pas.</li><li>Oublier que le premier indice est 0.</li><li>Initialiser le max à 0 : faux si toutes les valeurs sont négatives. Utilise T[0].</li><li>Pour inverser, ne parcourir que <strong>la moitié</strong> : sinon on remet tout comme avant.</li></ul></div>
+</div>
+<h3>Exercices (TD4 et TD5)</h3>
+<div class="exo"><div class="exh"><b>Exercice 30</b><strong>Occurrences de « a »</strong><span class="src">TD4 Ex. 1</span></div><p>Saisir 10 caractères dans un tableau et compter les « a ».</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Compter_a
+Variables T : Tableau[10] de caractère ; i, nb : entier
+Début
+   Pour i ← 0 jusqu&#x27;à 9 faire Lire(T[i]); FinPour
+   nb ← 0;
+   Pour i ← 0 jusqu&#x27;à 9 faire
+      Si T[i] = &#x27;a&#x27; alors nb ← nb + 1; FinSi
+   FinPour
+   Écrire(nb);
+Fin</pre><p>Pour (a, b, c, a, d, e, a, f, g, a), on affiche 4.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 31</b><strong>Inverser un tableau</strong><span class="src">TD4 Ex. 2</span></div><p>Inverser l'ordre des 8 éléments de [15, 20, 13, 98, 75, 12, 23, 65].</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Pour i ← 0 jusqu&#x27;à 3 faire          // N DIV 2 - 1
+   tmp ← T[i];
+   T[i] ← T[7 - i];
+   T[7 - i] ← tmp;
+FinPour</pre><div class="arr"><em>départ</em><span class="">15</span><span class="">20</span><span class="">13</span><span class="">98</span><span class="">75</span><span class="">12</span><span class="">23</span><span class="">65</span></div><div class="arr"><em>i = 0 : T[0] ↔ T[7]</em><span class="p">65</span><span class="">20</span><span class="">13</span><span class="">98</span><span class="">75</span><span class="">12</span><span class="">23</span><span class="p">15</span></div><div class="arr"><em>i = 1 : T[1] ↔ T[6]</em><span class="">65</span><span class="p">23</span><span class="">13</span><span class="">98</span><span class="">75</span><span class="">12</span><span class="p">20</span><span class="">15</span></div><div class="arr"><em>i = 2 : T[2] ↔ T[5]</em><span class="">65</span><span class="">23</span><span class="p">12</span><span class="">98</span><span class="">75</span><span class="p">13</span><span class="">20</span><span class="">15</span></div><div class="arr"><em>i = 3 : T[3] ↔ T[4]</em><span class="">65</span><span class="">23</span><span class="">12</span><span class="p">75</span><span class="p">98</span><span class="">13</span><span class="">20</span><span class="">15</span></div></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 32</b><strong>Valeurs impaires, puis pairs et impairs</strong><span class="src">TD4 Ex. 3</span></div><p>a) Lire N valeurs et afficher les impaires. c) Ranger les pairs dans un tableau P et les impairs dans un tableau I.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">np ← 0; ni ← 0;
+Pour i ← 0 jusqu&#x27;à N - 1 faire
+   Si T[i] MOD 2 = 0 alors
+      P[np] ← T[i];  np ← np + 1;
+   Sinon
+      I[ni] ← T[i];  ni ← ni + 1;
+      Écrire(T[i]);              // a) on affiche l&#x27;impair
+   FinSi
+FinPour</pre><p>np et ni servent à la fois de <strong>compteurs</strong> et d'<strong>indice de la prochaine case libre</strong>.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 33</b><strong>Deux tableaux égaux ?</strong><span class="src">TD4 Ex. 4</span></div><p>Afficher VRAI si T1 et T2 (10 entiers) sont égaux case par case, sinon FAUX.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">egal ← Vrai;
+i ← 0;
+TantQue i &lt;= 9 ET egal faire
+   Si T1[i] &lt;&gt; T2[i] alors egal ← Faux; FinSi
+   i ← i + 1;
+FinTantQue
+Si egal alors Écrire(&quot;VRAI&quot;); Sinon Écrire(&quot;FAUX&quot;); FinSi</pre><p>On s'arrête dès la première différence. Un booléen « drapeau » est très utilisé.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 34</b><strong>Moyennes au moins égales à 10</strong><span class="src">TD4 Ex. 5</span></div><p>Saisir n moyennes (n ≤ 100) et compter celles qui sont ≥ 10.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Variables M : Tableau[100] de réel ; n, i, nb : entier
+Répéter Lire(n); Jusqu&#x27;à n &gt;= 1 ET n &lt;= 100
+nb ← 0;
+Pour i ← 0 jusqu&#x27;à n - 1 faire
+   Lire(M[i]);
+   Si M[i] &gt;= 10 alors nb ← nb + 1; FinSi
+FinPour
+Écrire(nb, &quot; moyennes &gt;= 10&quot;);</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 35</b><strong>Moyennes d'une classe (2 dimensions)</strong><span class="src">TD4 Ex. 6</span></div><p>Notes de 5 étudiants dans 4 matières : moyenne de chaque étudiant, puis de chaque matière.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Variables N : Tableau[5][4] de réel ; i, j : entier ; s : réel
+// moyenne de chaque étudiant (ligne)
+Pour i ← 0 jusqu&#x27;à 4 faire
+   s ← 0;
+   Pour j ← 0 jusqu&#x27;à 3 faire s ← s + N[i][j]; FinPour
+   Écrire(&quot;Étudiant &quot;, i + 1, &quot; : &quot;, s / 4);
+FinPour
+// moyenne de chaque matière (colonne)
+Pour j ← 0 jusqu&#x27;à 3 faire
+   s ← 0;
+   Pour i ← 0 jusqu&#x27;à 4 faire s ← s + N[i][j]; FinPour
+   Écrire(&quot;Matière &quot;, j + 1, &quot; : &quot;, s / 5);
+FinPour</pre><p>Pour une colonne, on inverse l'ordre des boucles : j dehors, i dedans. Ne pas oublier <code>s ← 0</code> <strong>avant</strong> chaque boucle intérieure.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 36</b><strong>Triangles de +</strong><span class="src">TD4 Ex. 7</span></div><p>Afficher un triangle et un triangle isocèle de hauteur n avec des +.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Pour i ← 1 jusqu&#x27;à n faire              // triangle
+   Pour j ← 1 jusqu&#x27;à i faire Écrire(&quot;+ &quot;); FinPour
+   Écrire(&quot;\n&quot;);                         // retour à la ligne
+FinPour
+Pour i ← 1 jusqu&#x27;à n faire              // isocèle
+   Pour j ← 1 jusqu&#x27;à n - i faire Écrire(&quot;  &quot;); FinPour
+   Pour j ← 1 jusqu&#x27;à 2 * i - 1 faire Écrire(&quot;+ &quot;); FinPour
+   Écrire(&quot;\n&quot;);
+FinPour</pre><pre class="out">+
++ +
++ + +
+
+    +
+  + + +
++ + + + +</pre><p>Ligne i : i signes (triangle) ; n − i espaces puis 2i − 1 signes (isocèle).</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 37</b><strong>Produit de deux matrices</strong><span class="src">TD5 Ex. 1</span></div><p>C[i][j] = somme pour k de 0 à p − 1 de A[i][k] × B[k][j]. Exemple : A = (1 2 3 / 4 5 6) et B = (7 8 / 9 10 / 11 12).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Pour i ← 0 jusqu&#x27;à n - 1 faire
+   Pour j ← 0 jusqu&#x27;à m - 1 faire
+      C[i][j] ← 0;
+      Pour k ← 0 jusqu&#x27;à p - 1 faire
+         C[i][j] ← C[i][j] + A[i][k] * B[k][j];
+      FinPour
+   FinPour
+FinPour</pre><p>C[0][0] = 1×7 + 2×9 + 3×11 = 58 ; C[0][1] = 1×8 + 2×10 + 3×12 = 64 ; C[1][0] = 4×7 + 5×9 + 6×11 = 139 ; C[1][1] = 4×8 + 5×10 + 6×12 = 154. Donc <strong>C = (58 64 / 139 154)</strong>.</p></div></details></div>
+</div>
+</section>
+
+<section id="tri" class="alt">
+<div class="wrap">
+<h2>7 · Trier et chercher</h2>
+<p class="intro">Quatre tris et deux recherches. À l'examen, on demande d'<strong>écrire</strong> un tri, de <strong>dérouler</strong> un tri sur un tableau donné, et de compter les étapes d'une dichotomie.</p>
+<div class="grid">
+<div class="card"><strong>Tri par sélection</strong><p>À chaque tour i, on <strong>cherche le plus petit</strong> élément entre i et la fin, puis on l'échange avec T[i]. En vert : la partie triée.</p><div class="arr"><em>départ</em><span class="">10</span><span class="">7</span><span class="">3</span><span class="">9</span><span class="">6</span></div><div class="arr"><em>tour i = 0</em><span class="g">3</span><span class="">7</span><span class="">10</span><span class="">9</span><span class="">6</span></div><div class="arr"><em>tour i = 1</em><span class="g">3</span><span class="g">6</span><span class="">10</span><span class="">9</span><span class="">7</span></div><div class="arr"><em>tour i = 2</em><span class="g">3</span><span class="g">6</span><span class="g">7</span><span class="">9</span><span class="">10</span></div><div class="arr"><em>tour i = 3</em><span class="g">3</span><span class="g">6</span><span class="g">7</span><span class="g">9</span><span class="">10</span></div><pre class="algo">Pour i ← 0 jusqu&#x27;à N - 2 faire
+   posmin ← i;
+   Pour j ← i + 1 jusqu&#x27;à N - 1 faire
+      Si T[j] &lt; T[posmin] alors posmin ← j; FinSi
+   FinPour
+   tmp ← T[i]; T[i] ← T[posmin]; T[posmin] ← tmp;
+FinPour</pre></div>
+<div class="card"><strong>Tri par insertion</strong><p>Comme des cartes en main : on prend l'élément suivant et on le <strong>glisse</strong> à sa place dans la partie déjà triée, en décalant les plus grands vers la droite.</p><div class="arr"><em>départ</em><span class="">10</span><span class="">7</span><span class="">3</span><span class="">9</span><span class="">6</span></div><div class="arr"><em>insère 7</em><span class="g">7</span><span class="g">10</span><span class="">3</span><span class="">9</span><span class="">6</span></div><div class="arr"><em>insère 3</em><span class="g">3</span><span class="g">7</span><span class="g">10</span><span class="">9</span><span class="">6</span></div><div class="arr"><em>insère 9</em><span class="g">3</span><span class="g">7</span><span class="g">9</span><span class="g">10</span><span class="">6</span></div><div class="arr"><em>insère 6</em><span class="g">3</span><span class="g">6</span><span class="g">7</span><span class="g">9</span><span class="g">10</span></div><pre class="algo">Pour i ← 1 jusqu&#x27;à N - 1 faire
+   e ← T[i];
+   j ← i - 1;
+   TantQue j &gt;= 0 ET e &lt; T[j] faire
+      T[j + 1] ← T[j];      // décalage
+      j ← j - 1;
+   FinTantQue
+   T[j + 1] ← e;            // insertion
+FinPour</pre></div>
+</div><div class="grid">
+<div class="card"><strong>Tri à bulles</strong><p>On compare les <strong>voisins</strong> T[j] et T[j + 1] et on les échange s'ils sont mal rangés. Après chaque passage, le plus grand restant est à sa place à droite. On s'arrête si un passage ne fait aucun échange.</p><div class="arr"><em>départ</em><span class="">10</span><span class="">7</span><span class="">3</span><span class="">9</span><span class="">6</span></div><div class="arr"><em>passage 1 (4 éch.)</em><span class="">7</span><span class="">3</span><span class="">9</span><span class="">6</span><span class="g">10</span></div><div class="arr"><em>passage 2 (2 éch.)</em><span class="">3</span><span class="">7</span><span class="">6</span><span class="g">9</span><span class="g">10</span></div><div class="arr"><em>passage 3 (1 éch.)</em><span class="">3</span><span class="">6</span><span class="g">7</span><span class="g">9</span><span class="g">10</span></div><div class="arr"><em>passage 4 (0 éch.)</em><span class="">3</span><span class="g">6</span><span class="g">7</span><span class="g">9</span><span class="g">10</span></div><pre class="algo">Pour i ← 0 jusqu&#x27;à N - 2 faire
+   Pour j ← 0 jusqu&#x27;à N - 2 - i faire
+      Si T[j] &gt; T[j + 1] alors
+         tmp ← T[j]; T[j] ← T[j + 1]; T[j + 1] ← tmp;
+      FinSi
+   FinPour
+FinPour</pre></div>
+<div class="card"><strong>Tri rapide (quicksort)</strong><p><strong>Diviser pour régner :</strong> 1) on prend un <strong>pivot</strong> (le dernier élément) ; 2) on met les plus petits à gauche, les plus grands à droite : le pivot est à sa place définitive ; 3) on recommence sur chaque partie.</p><p>Exemple du cours (tombé à l'examen 2026) :</p><div class="arr"><em>départ</em><span class="">4</span><span class="">23</span><span class="">3</span><span class="">42</span><span class="">2</span><span class="">14</span><span class="">45</span><span class="">18</span><span class="">38</span><span class="">16</span></div><div class="arr"><em>pivot 16 (indices 0 à 9)</em><span class="">4</span><span class="">3</span><span class="">2</span><span class="">14</span><span class="p">16</span><span class="">42</span><span class="">45</span><span class="">18</span><span class="">38</span><span class="">23</span></div><div class="arr"><em>pivot 14 (indices 0 à 3)</em><span class="">4</span><span class="">3</span><span class="">2</span><span class="p">14</span><span class="o">16</span><span class="o">42</span><span class="o">45</span><span class="o">18</span><span class="o">38</span><span class="o">23</span></div><div class="arr"><em>pivot 2 (indices 0 à 2)</em><span class="p">2</span><span class="">3</span><span class="">4</span><span class="o">14</span><span class="o">16</span><span class="o">42</span><span class="o">45</span><span class="o">18</span><span class="o">38</span><span class="o">23</span></div><div class="arr"><em>pivot 4 (indices 1 à 2)</em><span class="o">2</span><span class="">3</span><span class="p">4</span><span class="o">14</span><span class="o">16</span><span class="o">42</span><span class="o">45</span><span class="o">18</span><span class="o">38</span><span class="o">23</span></div><div class="arr"><em>pivot 23 (indices 5 à 9)</em><span class="o">2</span><span class="o">3</span><span class="o">4</span><span class="o">14</span><span class="o">16</span><span class="">18</span><span class="p">23</span><span class="">42</span><span class="">38</span><span class="">45</span></div><div class="arr"><em>pivot 45 (indices 7 à 9)</em><span class="o">2</span><span class="o">3</span><span class="o">4</span><span class="o">14</span><span class="o">16</span><span class="o">18</span><span class="o">23</span><span class="">42</span><span class="">38</span><span class="p">45</span></div><div class="arr"><em>pivot 38 (indices 7 à 8)</em><span class="o">2</span><span class="o">3</span><span class="o">4</span><span class="o">14</span><span class="o">16</span><span class="o">18</span><span class="o">23</span><span class="p">38</span><span class="">42</span><span class="o">45</span></div><p>Résultat : 2, 3, 4, 14, 16, 18, 23, 38, 42, 45. En bleu : le pivot à sa place ; en gris : hors de la zone traitée.</p></div>
+</div>
+<div class="grid">
+<div class="card"><strong>Recherche séquentielle</strong><p>On regarde les cases une par une depuis le début. Marche sur n'importe quel tableau (trié ou non). Jusqu'à N comparaisons.</p><pre class="algo">i ← 0;
+trouve ← Faux;
+TantQue i &lt;= N - 1 ET NON trouve faire
+   Si T[i] = v alors trouve ← Vrai;
+   Sinon i ← i + 1;
+   FinSi
+FinTantQue
+Si trouve alors Écrire(&quot;trouvé à l&#x27;indice &quot;, i);
+Sinon Écrire(&quot;absent&quot;); FinSi</pre></div>
+<div class="card"><strong>Recherche dichotomique (tableau TRIÉ)</strong><p>On compare v à la case du <strong>milieu</strong> ; selon le résultat, on garde la moitié gauche ou droite. Au plus environ log₂(N) étapes : 10 pour 1 000 éléments.</p><pre class="algo">inf ← 0; sup ← N - 1; trouve ← Faux;
+TantQue inf &lt;= sup ET NON trouve faire
+   mil ← (inf + sup) DIV 2;
+   Si T[mil] = v alors trouve ← Vrai;
+   Sinon Si v &lt; T[mil] alors sup ← mil - 1;
+   Sinon inf ← mil + 1;
+   FinSi FinSi
+FinTantQue</pre><div class="arr"><em>T</em><span class="">2</span><span class="">5</span><span class="">8</span><span class="">12</span><span class="">16</span><span class="">23</span><span class="">38</span><span class="">45</span><span class="">56</span><span class="">72</span></div><div class="lab">Trace (tableau de suivi) : recherche de 23 (TP5)</div><div class="tw"><table class="t"><tr><th>inf</th><th>sup</th><th>mil</th><th>T[mil]</th><th>décision</th></tr><tr><td>0</td><td>9</td><td>4</td><td>16</td><td>23 &gt; 16 → inf ← 5</td></tr><tr><td>5</td><td>9</td><td>7</td><td>45</td><td>23 &lt; 45 → sup ← 6</td></tr><tr><td>5</td><td>6</td><td>5</td><td>23</td><td>trouvé</td></tr></table></div></div>
+</div>
+<h3>Exercices (TD5)</h3>
+<div class="exo"><div class="exh"><b>Exercice 38</b><strong>Tri par insertion en pseudo-code</strong><span class="src">TD5 Ex. 2</span></div><p>Écrire l'algorithme complet qui trie un tableau T de n réels (n ≤ 100) par insertion.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Tri_Insertion
+Variables T : Tableau[100] de réel ; n, i, j : entier ; e : réel
+Début
+   Répéter Lire(n); Jusqu&#x27;à n &gt;= 0 ET n &lt;= 100
+   Pour i ← 0 jusqu&#x27;à n - 1 faire Lire(T[i]); FinPour
+   Pour i ← 1 jusqu&#x27;à n - 1 faire
+      e ← T[i];
+      j ← i - 1;
+      TantQue j &gt;= 0 ET e &lt; T[j] faire
+         T[j + 1] ← T[j];
+         j ← j - 1;
+      FinTantQue
+      T[j + 1] ← e;
+   FinPour
+   Pour i ← 0 jusqu&#x27;à n - 1 faire Écrire(T[i], &quot; &quot;); FinPour
+Fin</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 39</b><strong>Tri par sélection des âges</strong><span class="src">TD5 Ex. 4</span></div><p>Écrire le tri par sélection d'un tableau d'âges (ordre croissant), et l'appliquer à [21, 18, 35, 19].</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Tri_Selection
+Variables Age : Tableau[100] de entier ; n, i, j, posmin, tmp : entier
+Début
+   Lire(n);
+   Pour i ← 0 jusqu&#x27;à n - 1 faire Lire(Age[i]); FinPour
+   Pour i ← 0 jusqu&#x27;à n - 2 faire
+      posmin ← i;
+      Pour j ← i + 1 jusqu&#x27;à n - 1 faire
+         Si Age[j] &lt; Age[posmin] alors posmin ← j; FinSi
+      FinPour
+      tmp ← Age[i]; Age[i] ← Age[posmin]; Age[posmin] ← tmp;
+   FinPour
+Fin</pre><div class="arr"><em>départ</em><span class="">21</span><span class="">18</span><span class="">35</span><span class="">19</span></div><div class="arr"><em>tour i = 0</em><span class="g">18</span><span class="">21</span><span class="">35</span><span class="">19</span></div><div class="arr"><em>tour i = 1</em><span class="g">18</span><span class="g">19</span><span class="">35</span><span class="">21</span></div><div class="arr"><em>tour i = 2</em><span class="g">18</span><span class="g">19</span><span class="g">21</span><span class="">35</span></div></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 40</b><strong>Questions sur la dichotomie</strong><span class="src">TD5 Ex. 5</span></div><p>1) Peut-on chercher 2 par dichotomie dans [−4, 1, 3, 0, 5, 8] ? 2) Combien d'itérations pour trouver 15 dans [1, 2, 15, 17, 30] ? 3) Écrire l'algorithme qui renvoie l'indice de x, ou −1 s'il est absent.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>1) <strong>Non</strong> : le tableau n'est pas trié (3 &gt; 0). Il faut d'abord le trier, ou faire une recherche séquentielle.</p><p>2) <strong>1 itération</strong> : mil = (0 + 4) DIV 2 = 2 et T[2] = 15.</p><pre class="algo">inf ← 0; sup ← n - 1; pos ← -1;
+TantQue inf &lt;= sup ET pos = -1 faire
+   mil ← (inf + sup) DIV 2;
+   Si T[mil] = x alors pos ← mil;
+   Sinon Si x &lt; T[mil] alors sup ← mil - 1;
+   Sinon inf ← mil + 1;
+   FinSi FinSi
+FinTantQue
+Écrire(pos);</pre></div></details></div>
+</div>
+</section>
+
+<section id="exam">
+<div class="wrap">
+<h2>Les questions d'examen, corrigées</h2>
+<p class="intro">Les vraies questions des contrôles 2023/24 et 2026. Fais-les sur papier avant de regarder.</p>
+<div class="exo"><div class="exh"><b>Exercice 41</b><strong>L'hôtel (tombé en 2023/24 et en 2026)</strong><span class="src ex">Examen</span></div><p>TP est le tarif d'une nuit pour un adulte. Les mineurs ont une réduction : −90 % avant 3 ans, −50 % de 3 à 10 ans, −30 % au-delà de 10 ans. Lire le nombre de personnes N, le tarif TP et l'âge de chacun, puis afficher le tarif total TT par nuit.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo">Algorithme Hotel
+Variables N, i, age : entier
+          TP, TT : réel
+Début
+   Écrire(&quot;Nombre de personnes : &quot;);  Lire(N);
+   Écrire(&quot;Tarif adulte TP : &quot;);      Lire(TP);
+   TT ← 0;
+   Pour i ← 1 jusqu&#x27;à N faire
+      Écrire(&quot;Âge de la personne &quot;, i, &quot; : &quot;);
+      Lire(age);
+      Si age &lt; 3 alors
+         TT ← TT + TP * 0.1;          // -90 %
+      Sinon Si age &lt;= 10 alors
+         TT ← TT + TP * 0.5;          // -50 %
+      Sinon Si age &lt; 18 alors
+         TT ← TT + TP * 0.7;          // -30 %
+      Sinon
+         TT ← TT + TP;                // adulte
+      FinSi FinSi FinSi
+   FinPour
+   Écrire(&quot;Tarif total par nuit : &quot;, TT);
+Fin</pre><div class="lab">Trace (tableau de suivi) : TP = 400</div><div class="tw"><table class="t"><tr><th>i</th><th>âge</th><th>calcul</th><th>TT</th></tr><tr><td>1</td><td>40</td><td>adulte</td><td>400</td></tr><tr><td>2</td><td>38</td><td>adulte</td><td>800</td></tr><tr><td>3</td><td>12</td><td>−30 % : 400 × 0.7 = 280</td><td>1080</td></tr><tr><td>4</td><td>5</td><td>−50 % : 400 × 0.5 = 200</td><td>1280</td></tr><tr><td>5</td><td>1</td><td>−90 % : 400 × 0.1 = 40</td><td>1320</td></tr></table></div><p><strong>Les points perdus :</strong> oublier <code>TT ← 0</code> ; mettre <code>Écrire(TT)</code> dans la boucle ; écrire <code>TP * 0.9</code> pour « −90 % » ; oublier le cas adulte ; oublier les déclarations.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 42</b><strong>Afficher 11 entiers consécutifs</strong><span class="src ex">Examen 2026, Ex. 1 Q3</span></div><p>N ← 15 et Val ← N + 10. Dans la boucle : on affiche N + 1, puis N ← N + 1. Quelle condition mettre dans <code>TantQue (…) Faire</code> pour afficher 11 entiers consécutifs ?</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>Les tours avec N = 15, 16, …, 25 affichent 16, 17, …, 26 : 11 tours. La condition doit être vraie jusqu'à N = 25 = Val et fausse à N = 26 : <code>TantQue (N &lt;= Val) Faire</code>. Avec <code>N &lt; Val</code>, on n'aurait que 10 entiers (piège classique « ≤ ou &lt; »).</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 43</b><strong>Le tableau qui se recopie</strong><span class="src ex">Examen 2026, Ex. 1 Q5</span></div><p>Tableau t d'indices 1 à 7. Première boucle : <code>Pour i ← 1 à 7 : t[i] ← i</code>. Deuxième boucle : <code>Pour i ← 1 à 7 : t[8 − i] ← t[i]</code>. Contenu final de t ?</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>Après la 1re boucle : [1, 2, 3, 4, 5, 6, 7]. Dans la 2e, i = 1 à 3 écrase la fin : t[7] ← 1, t[6] ← 2, t[5] ← 3. Pour i = 5 à 7, on recopie des valeurs <strong>déjà modifiées</strong> : t[3] ← t[5] = 3, t[2] ← t[6] = 2, t[1] ← t[7] = 1.</p><div class="arr"><em>t final</em><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">3</span><span class="">2</span><span class="">1</span></div><p>Ce n'est <strong>pas</strong> une inversion : il fallait une variable temporaire et s'arrêter à la moitié.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 44</b><strong>Une seule instruction logique</strong><span class="src ex">Examen 2026, Ex. 1 Q4</span></div><p>Remplacer « Si a = b alors c ← Vrai Sinon Si a &gt; b + 10 alors c ← Vrai Sinon c ← Faux » par une seule affectation.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p><code>c ← (a = b) OU (a &gt; b + 10)</code>. Une condition est déjà un booléen : on peut l'affecter directement.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 45</b><strong>Que vaut cette expression ?</strong><span class="src ex">Examen 2023/24, QCM Q4</span></div><p>a = 2, b = 4, c = 1, d = 10. Valeur de <code>(racine(b) MOD a &gt; c) OU (d / (a + 3) ≠ b)</code> ?</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>racine(4) = 2, 2 MOD 2 = 0, 0 &gt; 1 → Faux. 10 / 5 = 2, 2 ≠ 4 → Vrai. Faux OU Vrai = <strong>Vrai</strong>.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 46</b><strong>Dichotomie de l'examen 2026</strong><span class="src ex">Examen 2026, Ex. 3</span></div><p>Dans le tableau trié [2, 3, 4, 14, 16, 18, 23, 38, 42, 45], combien d'itérations pour trouver 38 ?</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>Itération 1 : inf = 0, sup = 9, mil = 4, T[4] = 16 &lt; 38 → inf = 5. Itération 2 : mil = (5 + 9) DIV 2 = 7, T[7] = 38 : <strong>trouvé en 2 itérations</strong>.</p></div></details></div>
+</div>
+</section>
+
+<section id="memo" class="alt">
+<div class="wrap">
+<h2>Mémo d'algorithmique sur une page</h2>
+<p class="intro">À relire juste avant l'examen.</p>
+<div class="tw"><table class="t"><tr><th>quoi</th><th>à retenir</th></tr><tr><td>structure</td><td><code>Algorithme Nom</code> / <code>Variables x : entier</code> / <code>Début … Fin</code></td></tr><tr><td>affecter, lire, écrire</td><td><code>x ← 5</code> · <code>Lire(x)</code> · <code>Écrire("x = ", x)</code></td></tr><tr><td>calculs</td><td><code>/</code> réel · <code>DIV</code> quotient · <code>MOD</code> reste · priorité : ( ) puis * / DIV MOD puis + −</td></tr><tr><td>logique</td><td>comparaisons, puis NON, puis ET, puis OU · De Morgan</td></tr><tr><td>conditions</td><td><code>Si … alors … Sinon … FinSi</code> · <code>Selon x faire … FinSelon</code></td></tr><tr><td>boucles</td><td><code>Pour i ← a jusqu'à b</code> (b − a + 1 tours) · <code>TantQue</code> (test avant) · <code>Répéter … Jusqu'à</code> (test après, ≥ 1 tour)</td></tr><tr><td>schémas</td><td>somme ← 0 · produit ← 1 · compteur ← 0 · max ← T[0] · chiffres : MOD 10 et DIV 10</td></tr><tr><td>tableaux</td><td>indices de 0 à N − 1 · <code>M[i][j]</code> ligne i, colonne j · inverser : jusqu'à la moitié</td></tr><tr><td>tris</td><td>sélection : le min du reste · insertion : glisser à sa place · bulles : voisins · rapide : pivot</td></tr><tr><td>recherche</td><td>séquentielle : partout · dichotomique : tableau trié, mil ← (inf + sup) DIV 2</td></tr><tr><td>conversions</td><td>décimal → base b : divisions, restes de bas en haut · paquets de 3 bits (octal), 4 bits (hexa)</td></tr></table></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Fiche d'apprentissage de l'algorithmique pour Informatique 1 (Algorithmique 1 / Python, S1, tronc commun MI, Faculté des Sciences de Rabat), construite à partir du cours du Pr. O. Ibrihich, des TD1 à TD5, du TP5 et des sujets 2023/24 et 2026. Les conversions, traces et étapes de tri ont été calculées par programme. Fiche associée : <a href="https://claude.ai/artifact/Hex5onR4b5CMHRzqps2Ltj">« Apprendre Python »</a>.</div></footer>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.dispatchEvent(new Event('katex-ready'))"></script>
+</body>
+</html>

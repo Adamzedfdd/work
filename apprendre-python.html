@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprendre Python : cours facile avec exemples et exercices</title>
+<meta name="claude:search" content="Cours de Python en français pour débutants (Informatique 1, Algorithmique 1 / Python, S1, tronc commun MI, Faculté des Sciences de Rabat) : print, input, variables, types int float bool str complex, conversions, opérateurs // % **, priorités, chaînes de caractères, indices et tranches, méthodes upper lower capitalize title swapcase, formatage, if elif else, match case, boucles while et for, range, break, continue, indentation, commentaires, listes et méthodes append insert remove pop del sort reverse, listes en compréhension, tuples, matrices, tri par sélection, insertion, bulles, tri rapide, recherche dichotomique, erreurs et bibliothèques, avec des exemples exécutés et les exercices des TP1 à TP5 et de l'examen corrigés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--hero:#0d4f4a;--bg:light-dark(#ffffff,#08130f);--ink:light-dark(#10201c,#e2f2ec);--mut:light-dark(#46605a,#a3c2b9);--blue:light-dark(#0b6e62,#6fe0cc);--red:light-dark(#c42222,#ff8585);--hl:light-dark(#fff1a0,#47401a);--soft:light-dark(#ecf6f3,#0f1f1b);--line:light-dark(#cbe3dc,#24413a);--card:light-dark(#ffffff,#0d1a17);--ok:light-dark(#d3efe7,#1b3d35);--h1:light-dark(#d6eee7,#173830);--h2:light-dark(#7cc5b5,#2f7a6a);--h3:light-dark(#0b6e62,#6fe0cc);--h3t:light-dark(#ffffff,#08130f);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);color:var(--blue)}
+h3{font-size:22px;margin-top:1.6em}
+p{margin:.6em 0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{background-color:var(--hero);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero .wrap{padding-top:44px;padding-bottom:40px}
+.hero p{color:rgba(255,255,255,.88);max-width:44em}
+.hero .lead{font-size:19px}
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px;align-items:end}
+.stair div{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.stair b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:#ffe45c}
+.stair span{font-size:15px;color:rgba(255,255,255,.9)}
+.stair div:nth-child(1){min-height:120px}.stair div:nth-child(2){min-height:150px}.stair div:nth-child(3){min-height:180px}.stair div:nth-child(4){min-height:210px}
+.stair2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stair2 div{background:rgba(255,228,92,.12);border:1px solid rgba(255,228,92,.4);border-radius:12px;padding:10px 14px}
+.stair2 b{color:#ffe45c;font-family:Archivo,sans-serif}
+.stair2 span{color:rgba(255,255,255,.9);font-size:15px}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1180px;margin:0 auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.intro{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.clair{background:var(--hl);border-radius:12px;padding:12px 18px;margin:14px 0}
+.clair strong:first-child{display:block}
+.piege{border:2px solid var(--red);border-radius:12px;padding:10px 18px;margin:14px 0;background:var(--card)}
+.piege strong:first-child{color:var(--red);display:block}
+.key{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0;font-size:16px}
+.chain>span{background:var(--card);border:2px solid var(--blue);border-radius:10px;padding:4px 12px;font-weight:700;max-width:100%}
+.chain>i{font-style:normal;color:var(--mut)}
+ol.meth{padding-left:1.3em;margin:8px 0}ol.meth li{margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details>div{padding:0 0 14px}
+figure{margin:12px 0}
+figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+svg text{font:15px "Source Sans 3",sans-serif;fill:var(--ink)}
+/* explorateur Z/nZ */
+.zctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+.zctl label{font-weight:700}
+input[type=range]{width:min(280px,100%);accent-color:var(--blue);height:44px}
+#zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}
+#zgrid button{min-height:58px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Source Sans 3",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+#zgrid button small{font-size:12px;font-weight:700;color:var(--mut)}
+#zgrid button.inv{background:var(--ok)}
+#zgrid button.dz{border-color:var(--red)}
+#zgrid button.dz small{color:var(--red)}
+#zgrid button.sg{outline:3px solid var(--blue);outline-offset:-6px}
+#zgrid button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+#zgrid button[aria-pressed=true] small{color:var(--bg)}
+.zleg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut)}
+.zleg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid var(--line)}
+#zinfo{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px}
+button.b{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+ul.err{padding-left:1.2em}ul.err li{margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:36px 0;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:700px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.stair div{min-height:0!important}.stair2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.stat{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1;color:#ffe45c}
+.stat span{color:rgba(255,255,255,.9);font-size:16px}
+ol.rules{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+ol.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 62px;position:relative}
+ol.rules li::before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);font:800 19px/36px Archivo,sans-serif;text-align:center}
+.tbl{overflow-x:auto;margin:18px 0}
+.tbl table{border-collapse:separate;border-spacing:3px;width:100%;min-width:600px;font-size:16px}
+.tbl th{font-weight:700;text-align:left;padding:6px 8px;vertical-align:bottom}
+.tbl th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tbl td{padding:0}
+td.c{text-align:center;font-weight:700;border-radius:6px;height:44px;font-variant-numeric:tabular-nums}
+td.z{color:var(--mut);background:transparent;border:1px dashed var(--line);font-weight:400}
+td.l1{background:var(--h1)}td.l2{background:var(--h2)}td.l3{background:var(--h3);color:var(--h3t)}
+td.t{padding:0 8px}
+.tb{display:flex;align-items:center;gap:8px}
+.tb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue)}
+.tb span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{padding:4px 8px;font-weight:600}
+.scale{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.scale i{display:inline-block;width:26px;height:16px;border-radius:4px}
+.freq{display:grid;gap:6px;margin:18px 0}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.dots b{margin-left:6px;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fr.top{border:2px solid var(--blue)}
+.type{border-top:1px solid var(--line);padding-top:30px;margin-top:40px}
+.type:first-of-type{border-top:0;margin-top:10px}
+.thead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+.thead h3{margin:0;font-size:clamp(24px,3.2vw,30px)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.badge.hot{background:var(--red);color:var(--bg);border-color:var(--red)}
+.badge.warm{background:var(--hl);border-color:transparent;color:var(--ink)}
+.td{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.td a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.td a:hover{border-color:var(--blue)}
+.map{display:grid;gap:10px;margin:18px 0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:10px;align-items:center}
+.mrow>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow>b{text-align:center;color:var(--blue);font-size:26px}
+.mrow small{display:block;color:var(--mut)}
+.mrow .same{border:2px solid var(--red)}
+.exam{border:3px solid var(--ink);border-radius:14px;padding:18px 22px;background:var(--card);max-width:760px}
+.exam h3{margin-top:0}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ex b.p{font-family:Archivo,sans-serif;font-size:22px;color:var(--blue)}
+.ex small{color:var(--mut)}
+.plan{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.plan label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.plan input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue)}
+.plan .tm{color:var(--mut);font-size:14px;white-space:nowrap}
+.plan label:has(input:checked){opacity:.6}
+.plan label:has(input:checked) span.txt{text-decoration:line-through}
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+@media(max-width:600px){body{font-size:16px}.katex-display>.katex{font-size:1.02em}.key{padding:6px 10px}.mrow{grid-template-columns:minmax(0,1fr);gap:2px}.mrow>b{transform:rotate(90deg)}.ex{grid-template-columns:minmax(0,1fr);gap:2px}.stat b{font-size:36px}}/* additions v3 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.io{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.io label{font-weight:700}
+.io input[type=number],.io select{font:600 17px "Source Sans 3",sans-serif;min-height:44px;width:7.5em;padding:4px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.io select{width:auto}
+.out{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 16px;margin:10px 0;overflow-x:auto}
+.out table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.out td,.out th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.vals b{display:block;font-family:Archivo,sans-serif;font-size:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+.vals span{font-size:14px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+svg .ax{stroke:var(--mut);stroke-width:1.5;fill:none}
+svg .cv{stroke:var(--blue);stroke-width:3;fill:none}
+svg .cv2{stroke:var(--red);stroke-width:2.5;fill:none}
+svg .gr{stroke:var(--line);stroke-width:1;fill:none}
+svg .ar{fill:var(--blue)}
+svg .dot{fill:var(--red)}
+svg .area{fill:var(--blue);opacity:.14}
+svg text.s{font-size:13px;fill:var(--mut)}
+.note{font-size:15px;color:var(--mut)}
+.tw,.tbl,.key,.out,.katex-display{position:relative}
+
+
+pre.algo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+pre.py{border-left-color:var(--red)}
+pre.out{background:var(--soft);border:1px dashed var(--mut);border-radius:10px;padding:8px 14px;margin:6px 0 10px;overflow-x:auto;font:14.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+pre.out b{color:var(--blue)}
+.lab{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:10px 0 -4px}
+code{font:0.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border-radius:5px;padding:0 4px}
+main .grid:has(pre){grid-template-columns:1fr}
+.exo{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--h2);border-radius:12px;padding:12px 18px;margin:14px 0}
+.exo .exh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.exo .exh b{font-family:Archivo,sans-serif;font-size:18px;color:var(--blue)}
+.exo .src{font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;background:var(--soft);border:1px solid var(--line)}
+.exo .src.ex{background:var(--red);color:var(--bg);border-color:var(--red)}
+.exo details{margin:8px 0 2px}
+.tw{overflow-x:auto}
+section .wrap>.card{margin:16px 0}
+.arr{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;align-items:center}
+.arr span{min-width:34px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--card);font-weight:700;font-variant-numeric:tabular-nums}
+.arr span.p{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.arr span.g{background:var(--ok)}
+.arr span.o{opacity:.45;font-weight:400}
+.arr em{font-style:normal;color:var(--mut);font-size:14px;margin-right:6px;min-width:6.5em}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:16px 0}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.toc a b{display:block;color:var(--blue);font-family:Archivo,sans-serif}
+.toc a span{font-size:15px;color:var(--mut)}
+.toc a:hover{border-color:var(--blue)}
+@media(max-width:600px){pre.algo,pre.out{font-size:13.5px;padding:8px 10px}}
+@media print{table.t td,table.t th{padding:3px 8px!important;font-size:12.5px}pre.algo,pre.out{font-size:12px!important;line-height:1.35!important;padding:5px 10px!important;margin:5px 0!important}.exo{padding:8px 14px;margin:8px 0}.lab{margin:5px 0 -2px}.card{padding:12px 16px}pre.algo,pre.out{white-space:pre-wrap;overflow:visible;break-inside:avoid}table.t td code{white-space:normal!important}.tw{overflow:visible}.exo{break-inside:avoid}details>summary{display:none}details>div::before{content:"Solution";display:block;font-weight:700;color:var(--blue);margin-top:6px}}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<h1>Apprendre Python, facilement</h1>
+<p class="lead">Tout le Python du cours Informatique 1, expliqué pas à pas. Chaque notion a un <strong>exemple simple</strong> (avec le vrai résultat affiché par Python), puis des <strong>exercices de TP et de TD corrigés</strong> pour t'entraîner.</p>
+<p>Les résultats affichés sous chaque code ont été obtenus en exécutant réellement le code. Quand un programme demande une saisie, ce que tape l'utilisateur est en <b>gras</b>.</p>
+<div class="stair">
+<div><b>1 → 3</b><span>afficher, lire, variables, calculs, chaînes</span></div>
+<div><b>4 → 5</b><span>if, match, boucles for et while</span></div>
+<div><b>6</b><span>listes, compréhensions, matrices</span></div>
+<div><b>7 → 8</b><span>tris, recherche, erreurs, examen</span></div>
+</div>
+</div>
+</header>
+<nav aria-label="Sections"><div class="scroll">
+<a href="#start">Mode d'emploi</a><a href="#bases">1 · Bases</a><a href="#calc">2 · Calculs</a><a href="#str">3 · Chaînes</a><a href="#if">4 · Conditions</a><a href="#loop">5 · Boucles</a><a href="#list">6 · Listes</a><a href="#sort">7 · Tris</a><a href="#err">8 · Erreurs</a><a href="#exam">Examen</a><a href="#memo">Mémo</a>
+</div></nav>
+<main>
+<section id="start">
+<div class="wrap">
+<h2>Mode d'emploi : peu de temps ?</h2>
+<p class="intro">Lis chaque section dans l'ordre : l'explication, puis l'exemple. Ensuite, fais les exercices <strong>sans regarder la solution</strong>, sur papier ou sur ton ordinateur. Ouvre la solution seulement après.</p>
+<div class="toc">
+<a href="#bases"><b>1 · Les bases</b><span>print, input, variables, types</span></a>
+<a href="#calc"><b>2 · Les calculs</b><span>// % **, priorités, and / or / not</span></a>
+<a href="#str"><b>3 · Les chaînes</b><span>indices, tranches, méthodes</span></a>
+<a href="#if"><b>4 · Les conditions</b><span>if, elif, else, match</span></a>
+<a href="#loop"><b>5 · Les boucles</b><span>for, range, while, break</span></a>
+<a href="#list"><b>6 · Les listes</b><span>méthodes, compréhension, matrices</span></a>
+<a href="#sort"><b>7 · Trier et chercher</b><span>sélection, insertion, bulles, dichotomie</span></a>
+<a href="#err"><b>8 · Erreurs et bibliothèques</b><span>lire un message d'erreur, import</span></a>
+<a href="#exam"><b>Sujet d'examen 2026</b><span>la partie Python, corrigée</span></a>
+</div>
+<div class="clair"><strong>Le plan express (environ 3 heures)</strong>Sections 1 à 5 avec leurs exemples (1 h 30), puis la section 6 sur les listes (45 min) et la partie Python de l'examen 2026 (30 min). S'il te reste du temps : la section 7.</div>
+</div>
+</section>
+
+<section id="bases" class="alt">
+<div class="wrap">
+<h2>1 · Les bases : afficher, lire, variables, types</h2>
+<p class="intro">Un programme Python s'exécute ligne par ligne (Python est un langage <strong>interprété</strong>). On écrit, on exécute, on voit le résultat tout de suite.</p>
+<div class="grid">
+<div class="card"><strong>print() : afficher</strong><p><code>print</code> affiche ses arguments séparés par un espace, puis va à la ligne.</p><pre class="algo py">print(&quot;Bonjour&quot;)
+print(&quot;2 + 3 =&quot;, 2 + 3)
+a, b = 2, 5
+print(a, b)
+print(a, b, sep=&quot;-&quot;)        # change le séparateur
+print(&quot;sans retour&quot;, end=&quot; &quot;)
+print(&quot;à la ligne&quot;)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Bonjour
+2 + 3 = 5
+2 5
+2-5
+sans retour à la ligne</pre></div>
+<div class="card"><strong>input() : lire au clavier</strong><p><code>input</code> affiche un message, attend que l'utilisateur tape quelque chose et renvoie <strong>toujours une chaîne</strong> (str).</p><pre class="algo py">nom = input(&quot;Ton prénom : &quot;)
+age = int(input(&quot;Ton âge : &quot;))   # int() convertit en entier
+print(&quot;Bonjour&quot;, nom, &quot;! Dans 1 an tu auras&quot;, age + 1, &quot;ans.&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Ton prénom : <b>Sara</b>
+Ton âge : <b>19</b>
+Bonjour Sara ! Dans 1 an tu auras 20 ans.</pre></div>
+</div><div class="grid">
+<div class="card"><strong>Variables et affectation</strong><p>Une variable est une boîte avec un nom. <code>=</code> veut dire « reçoit » (en algorithmique : <code>←</code>). Pas de déclaration : la variable est créée à la première affectation.</p><pre class="algo py">x = 10
+x = x + 1        # on calcule à droite, puis on range à gauche
+x += 5           # même chose que x = x + 5
+a, b = 3, 7      # affectation multiple
+a, b = b, a      # échange en une ligne !
+print(x, a, b)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">16 7 3</pre></div>
+<div class="card"><strong>Les types de base</strong><p><code>type()</code> donne le type d'une valeur.</p><pre class="algo py">print(type(7))          # entier
+print(type(3.14))       # réel (flottant)
+print(type(True))       # booléen
+print(type(&quot;salut&quot;))    # chaîne
+print(type(2 + 3j))     # complexe
+print((9 + 5j).real, (9 + 5j).imag)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+&lt;class &#x27;bool&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;complex&#x27;&gt;
+9.0 5.0</pre></div>
+</div>
+<h3>Conversions de type (transtypage)</h3><div class="grid">
+<div class="card"><strong>int(), float(), str()</strong><pre class="algo py">print(int(&quot;15&quot;) + 1)      # chaîne -&gt; entier
+print(float(&quot;2.5&quot;) * 2)   # chaîne -&gt; réel
+print(int(15.56))         # tronque (ne fait pas d&#x27;arrondi)
+print(round(15.56))       # arrondi
+print(str(78) + &quot;3&quot;)      # entier -&gt; chaîne, puis on colle
+print(int(&quot;101&quot;, 2))      # &quot;101&quot; lu en base 2</pre><div class="lab">Ce qui s'affiche</div><pre class="out">16
+5.0
+15
+16
+783
+5</pre></div>
+<div class="piege"><strong>Le piège n°1 des débutants</strong><p>Sans conversion, <code>input()</code> renvoie du texte : <code>"3" + "4"</code> donne <code>"34"</code>, et <code>"3" + 1</code> provoque une erreur.</p><pre class="algo py">n = input(&quot;Un nombre : &quot;)
+print(n + n)          # colle deux chaînes !
+print(int(n) + int(n))</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Un nombre : <b>4</b>
+44
+8</pre></div>
+</div>
+<h3>Exercices (TP1)</h3>
+<div class="exo"><div class="exh"><b>Exercice 1</b><strong>Message de bienvenue</strong><span class="src">TP1 Ex. 1</span></div><p>Demander le prénom et l'année de naissance, puis afficher « Bonjour Sara, vous avez 20 ans. » (âge calculé pour l'année 2026).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">prenom = input(&quot;Prénom : &quot;)
+annee = int(input(&quot;Année de naissance : &quot;))
+age = 2026 - annee
+print(&quot;Bonjour &quot; + prenom + &quot;, vous avez&quot;, age, &quot;ans.&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Prénom : <b>Sara</b>
+Année de naissance : <b>2006</b>
+Bonjour Sara, vous avez 20 ans.</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 2</b><strong>Prix TTC</strong><span class="src">TP1 Ex. 2</span></div><p>Saisir un prix hors taxe et un taux de TVA en %, puis afficher le montant de la TVA et le prix TTC.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">ht = float(input(&quot;Prix HT : &quot;))
+taux = float(input(&quot;TVA en % : &quot;))
+tva = ht * taux / 100
+print(&quot;TVA :&quot;, tva, &quot;DH et prix TTC :&quot;, ht + tva, &quot;DH&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Prix HT : <b>250</b>
+TVA en % : <b>20</b>
+TVA : 50.0 DH et prix TTC : 300.0 DH</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 3</b><strong>Les chiffres d'un nombre à 3 chiffres</strong><span class="src">TP1 Ex. 3</span></div><p>Lire un entier à trois chiffres et afficher ses centaines, dizaines, unités et la somme des trois chiffres. <em>Indice : // et %.</em></p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">n = int(input(&quot;Nombre à 3 chiffres : &quot;))
+c = n // 100          # 528 // 100 = 5
+d = (n // 10) % 10    # 52 % 10 = 2
+u = n % 10            # 528 % 10 = 8
+print(&quot;Centaines :&quot;, c, &quot;, dizaines :&quot;, d, &quot;, unités :&quot;, u, &quot;, somme :&quot;, c + d + u)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Nombre à 3 chiffres : <b>528</b>
+Centaines : 5 , dizaines : 2 , unités : 8 , somme : 15</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 4</b><strong>Températures</strong><span class="src">TP1 Ex. 4</span></div><p>Lire une température en °C et l'afficher en °F (F = 9/5 × C + 32) et en kelvins (K = C + 273.15).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">C = float(input(&quot;Température en °C : &quot;))
+F = 9 / 5 * C + 32
+K = C + 273.15
+print(C, &quot;°C =&quot;, F, &quot;°F =&quot;, K, &quot;K&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Température en °C : <b>25</b>
+25.0 °C = 77.0 °F = 298.15 K</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 5</b><strong>Volume d'un cône</strong><span class="src">TP1 Ex. 5</span></div><p>Lire le rayon r et la hauteur h, puis afficher V = (1/3) × π × r² × h, arrondi à 2 chiffres.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">import math
+r = float(input(&quot;Rayon : &quot;))
+h = float(input(&quot;Hauteur : &quot;))
+V = 1 / 3 * math.pi * r ** 2 * h
+print(&quot;Volume =&quot;, round(V, 2))</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Rayon : <b>3</b>
+Hauteur : <b>5</b>
+Volume = 47.12</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 6</b><strong>Échanger deux variables</strong><span class="src">TD1 Ex. 9 en Python</span></div><p>Lire deux valeurs a et b, les échanger, puis les afficher. Fais-le avec une variable temporaire, puis à la manière de Python.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">a = int(input(&quot;a = &quot;))
+b = int(input(&quot;b = &quot;))
+tmp = a          # méthode de l&#x27;algorithmique
+a = b
+b = tmp
+print(&quot;a =&quot;, a, &quot;b =&quot;, b)
+a, b = b, a      # méthode Python : on les remet comme avant
+print(&quot;a =&quot;, a, &quot;b =&quot;, b)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">a = <b>3</b>
+b = <b>8</b>
+a = 8 b = 3
+a = 3 b = 8</pre></div></details></div>
+</div>
+</section>
+
+<section id="calc">
+<div class="wrap">
+<h2>2 · Les calculs et les expressions logiques</h2>
+<p class="intro">Python calcule comme en mathématiques, avec en plus la division entière <code>//</code> et le reste <code>%</code>, très utilisés dans les exercices.</p>
+<div class="grid">
+<div class="card"><strong>Les opérateurs arithmétiques</strong><div class="tw"><table class="t"><tr><th>op.</th><th>rôle</th><th>exemple</th></tr><tr><td><code>+ - *</code></td><td>addition, soustraction, multiplication</td><td><code>7 * 2</code> → 14</td></tr><tr><td><code>/</code></td><td>division (donne toujours un réel)</td><td><code>7 / 2</code> → 3.5</td></tr><tr><td><code>//</code></td><td>quotient entier (DIV)</td><td><code>7 // 2</code> → 3</td></tr><tr><td><code>%</code></td><td>reste (MOD)</td><td><code>7 % 2</code> → 1</td></tr><tr><td><code>**</code></td><td>puissance</td><td><code>2 ** 10</code> → 1024</td></tr></table></div><p><strong>Astuces à retenir :</strong> <code>n % 2 == 0</code> ⇔ n pair ; <code>n % 10</code> = dernier chiffre ; <code>n // 10</code> = n sans son dernier chiffre.</p></div>
+<div class="card"><strong>Exemple : DIV, MOD et puissance</strong><pre class="algo py">print(17 // 5, 17 % 5)     # 17 = 3 × 5 + 2
+print(-3 // 7)             # vers le bas : -1
+print(2 ** 3, 9 ** 0.5)    # puissance, racine carrée
+print(1234 % 10, 1234 // 10)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">3 2
+-1
+8 3.0
+4 123</pre></div>
+</div><div class="grid">
+<div class="card"><strong>Comparaisons et logique</strong><div class="tw"><table class="t"><tr><td><code>==</code> <code>!=</code></td><td>égal, différent</td></tr><tr><td><code>&lt; &lt;= &gt; &gt;=</code></td><td>comparaisons</td></tr><tr><td><code>and</code></td><td>ET : vrai si les deux sont vrais</td></tr><tr><td><code>or</code></td><td>OU : vrai si au moins un est vrai</td></tr><tr><td><code>not</code></td><td>NON : inverse</td></tr><tr><td><code>in</code></td><td>appartient à (liste, chaîne)</td></tr></table></div><pre class="algo py">x = 7
+print(x &gt; 5 and x &lt; 10)
+print(x == 3 or x % 2 == 1)
+print(not x &gt; 5)
+print(0 &lt; x &lt; 10)          # Python accepte les doubles comparaisons
+print(&quot;a&quot; in &quot;Python&quot;, &quot;y&quot; in &quot;Python&quot;)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">True
+True
+False
+True
+False True</pre></div>
+<div class="card"><strong>L'ordre de priorité</strong><ol class="meth"><li>parenthèses <code>( )</code></li><li><code>**</code></li><li><code>*  /  //  %</code></li><li><code>+  -</code></li><li>comparaisons <code>&lt; &gt; == !=</code></li><li><code>not</code></li><li><code>and</code></li><li><code>or</code></li></ol><pre class="algo py">print(4 * 2 + 5)              # 13 : * avant +
+print(5 + 3 * 2 - 6)          # 5
+print(2 + 3 ** 2)             # 11 : ** avant +
+print(True or False and False)  # and avant or : True</pre><div class="lab">Ce qui s'affiche</div><pre class="out">13
+5
+11
+True</pre></div>
+</div>
+<h3>Exercices</h3>
+<div class="exo"><div class="exh"><b>Exercice 7</b><strong>Évaluer des expressions</strong><span class="src">TD1 Ex. 3 et 4 en Python</span></div><p>Avec a = 1, b = 2, c = 3, d = 6, donner (sans ordinateur) la valeur de : <code>(a + b) + (c + a * (d / 3)) + 6 / c + 2 * a</code>, puis de <code>7 / 2</code>, <code>7 // 2</code>, <code>7 % 2</code>, <code>"t" &lt; "w"</code>, <code>"Maman" &gt; "Papa"</code>, <code>"maman" &gt; "Papa"</code>, <code>"A" &lt; "a"</code>.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>Les chaînes se comparent avec les codes ASCII : majuscules (65 à 90) &lt; minuscules (97 à 122). « M » (77) &lt; « P » (80), mais « m » (109) &gt; « P ».</p><pre class="algo py">a, b, c, d = 1, 2, 3, 6
+print((a + b) + (c + a * (d / 3)) + 6 / c + 2 * a)   # 3 + 5 + 2 + 2
+print(7 / 2, 7 // 2, 7 % 2)
+print(&quot;t&quot; &lt; &quot;w&quot;, &quot;Maman&quot; &gt; &quot;Papa&quot;, &quot;maman&quot; &gt; &quot;Papa&quot;, &quot;A&quot; &lt; &quot;a&quot;)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">12.0
+3.5 3 1
+True False True True</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 8</b><strong>Calcul d'une remise</strong><span class="src">TD1 Ex. 10 en Python</span></div><p>Un magasin fait 3 % de remise. Lire le montant d'achat MA, puis afficher la remise R et le montant à payer MP.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">MA = float(input(&quot;Montant d&#x27;achat : &quot;))
+R = MA * 3 / 100
+MP = MA - R
+print(&quot;Remise :&quot;, R, &quot;- À payer :&quot;, MP)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Montant d&#x27;achat : <b>1500</b>
+Remise : 45.0 - À payer : 1455.0</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 9</b><strong>Moyenne de deux entiers</strong><span class="src">TD1 Ex. 8 en Python</span></div><p>Lire deux entiers et afficher leur moyenne.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">x = int(input(&quot;x = &quot;))
+y = int(input(&quot;y = &quot;))
+print(&quot;Moyenne :&quot;, (x + y) / 2)    # les parenthèses sont obligatoires !</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">x = <b>12</b>
+y = <b>15</b>
+Moyenne : 13.5</pre></div></details></div>
+</div>
+</section>
+
+<section id="str" class="alt">
+<div class="wrap">
+<h2>3 · Les chaînes de caractères</h2>
+<p class="intro">Une chaîne (<code>str</code>) est une suite de caractères entre guillemets. Chaque caractère a une position (un indice) qui commence à 0.</p>
+<div class="grid">
+<div class="card"><strong>Indices et tranches</strong><div class="arr"><em>s = "Rayon X"</em><span class="">R</span><span class="">a</span><span class="">y</span><span class="">o</span><span class="">n</span><span class="">␣</span><span class="">X</span></div><div class="arr"><em>indice</em><span class="o">0</span><span class="o">1</span><span class="o">2</span><span class="o">3</span><span class="o">4</span><span class="o">5</span><span class="o">6</span></div><div class="arr"><em>indice négatif</em><span class="o">-7</span><span class="o">-6</span><span class="o">-5</span><span class="o">-4</span><span class="o">-3</span><span class="o">-2</span><span class="o">-1</span></div><p><code>s[i]</code> : un caractère. <code>s[a:b]</code> : de a <strong>inclus</strong> à b <strong>exclu</strong>. <code>s[::-1]</code> : à l'envers.</p><pre class="algo py">s = &quot;Rayon X&quot;
+print(len(s), s[0], s[2], s[-1])
+print(s[1:4], s[:3], s[3:], s[::2])
+print(s[::-1])</pre><div class="lab">Ce qui s'affiche</div><pre class="out">7 R y X
+ayo Ray on X RynX
+X noyaR</pre></div>
+<div class="card"><strong>Opérations et méthodes</strong><pre class="algo py">s = &quot;python est un langage&quot;
+t = &quot;PYTHON Est UN Langage&quot;
+print(s.upper())        # tout en majuscules
+print(t.lower())        # tout en minuscules
+print(s.capitalize())   # 1re lettre en majuscule
+print(s.title())        # 1re lettre de chaque mot
+print(t.swapcase())     # inverse la casse
+print(&quot;ALI&quot;.isupper(), &quot;ali&quot;.islower(), &quot;Ali&quot;.istitle())
+print(&quot;ab&quot; + &quot;cd&quot;, &quot;ab&quot; * 3, s.count(&quot;a&quot;), s.replace(&quot;python&quot;, &quot;Java&quot;))</pre><div class="lab">Ce qui s'affiche</div><pre class="out">PYTHON EST UN LANGAGE
+python est un langage
+Python est un langage
+Python Est Un Langage
+python eST un lANGAGE
+True True True
+abcd ababab 2 Java est un langage</pre></div>
+</div><div class="grid">
+<div class="card"><strong>Parcourir une chaîne</strong><p>Une boucle <code>for</code> prend les caractères un par un.</p><pre class="algo py">nb = 0
+for c in &quot;Python est un langage tres sympa&quot;:
+    if c in &quot;aeiouy&quot;:
+        nb = nb + 1
+print(&quot;Nombre de voyelles :&quot;, nb)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Nombre de voyelles : 10</pre></div>
+<div class="card"><strong>ASCII, formatage, caractères spéciaux</strong><pre class="algo py">print(ord(&quot;A&quot;), ord(&quot;a&quot;), chr(66))      # code ASCII &lt;-&gt; caractère
+print(&quot;%.2f euros&quot; % 2.394765)           # 2 chiffres après la virgule
+print(&quot;{} + {} = {}&quot;.format(2, 3, 5))
+x = 3.14159
+print(f&quot;x vaut {x:.1f}&quot;)                 # f-string
+print(&quot;Ligne 1\nLigne 2\tTab&quot;)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">65 97 B
+2.39 euros
+2 + 3 = 5
+x vaut 3.1
+Ligne 1
+Ligne 2	Tab</pre></div>
+</div>
+<div class="piege"><strong>Une chaîne n'est pas modifiable</strong><p><code>s[0] = "r"</code> provoque une erreur. Pour « changer » une chaîne, on en crée une nouvelle : <code>s = "r" + s[1:]</code>.</p></div>
+<h3>Exercices</h3>
+<div class="exo"><div class="exh"><b>Exercice 10</b><strong>Manipulation de la casse</strong><span class="src">Exercices pratiques, Ex. 6</span></div><p>Avec <code>s = "python est un langage"</code> : 1) mettre la première lettre de s en majuscule <strong>sans modifier le reste</strong> ; 2) mettre seulement la première lettre de <code>t = "PYTHON Est UN Langage"</code> en minuscule.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p><code>capitalize()</code> met le reste en minuscules : ici, on veut toucher seulement au premier caractère, donc on utilise une tranche.</p><pre class="algo py">s = &quot;python est un langage&quot;
+t = &quot;PYTHON Est UN Langage&quot;
+print(s[0].upper() + s[1:])
+print(t[0].lower() + t[1:])</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Python est un langage
+pYTHON Est UN Langage</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 11</b><strong>Les voyelles d'un mot</strong><span class="src">Exercices pratiques, Ex. 5 Q7</span></div><p>Afficher les voyelles du mot « Informatique », puis leur nombre.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">mot = &quot;Informatique&quot;
+v = &quot;&quot;
+for c in mot.lower():
+    if c in &quot;aeiouy&quot;:
+        v = v + c
+print(v, len(v))</pre><div class="lab">Ce qui s'affiche</div><pre class="out">ioaiue 6</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 12</b><strong>Le message caché</strong><span class="src">TD1 Ex. 1 Q2 en Python</span></div><p>Quel mot cache le code binaire ASCII 01000011 01001111 01000100 01000101 ? Écrire le programme qui le décode.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">code = &quot;01000011 01001111 01000100 01000101&quot;
+mot = &quot;&quot;
+for octet in code.split():      # split() coupe aux espaces
+    mot = mot + chr(int(octet, 2))
+print(mot)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">CODE</pre></div></details></div>
+</div>
+</section>
+
+<section id="if">
+<div class="wrap">
+<h2>4 · Les conditions : if, elif, else, match</h2>
+<p class="intro">Une condition est une expression qui vaut <code>True</code> ou <code>False</code>. Selon le résultat, Python exécute un bloc ou un autre.</p>
+<div class="grid">
+<div class="card"><strong>if / elif / else</strong><p>Après la condition : deux-points <code>:</code>, puis le bloc <strong>décalé de 4 espaces</strong> (l'indentation remplace Alors… FinSi).</p><pre class="algo py">t = float(input(&quot;Température de l&#x27;eau : &quot;))
+if t &lt;= 0:
+    print(&quot;État solide&quot;)
+elif t &lt; 100:
+    print(&quot;État liquide&quot;)
+else:
+    print(&quot;État gazeux&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Température de l&#x27;eau : <b>25</b>
+État liquide</pre></div>
+<div class="card"><strong>match / case (choix multiple, Python 3.10+)</strong><p>Équivalent de <code>Selon … faire</code>. <code>|</code> veut dire « ou », <code>case _</code> est le cas par défaut.</p><pre class="algo py">mois = int(input(&quot;Numéro du mois : &quot;))
+match mois:
+    case 12 | 1 | 2:
+        print(&quot;Hiver&quot;)
+    case 3 | 4 | 5:
+        print(&quot;Printemps&quot;)
+    case 6 | 7 | 8:
+        print(&quot;Été&quot;)
+    case 9 | 10 | 11:
+        print(&quot;Automne&quot;)
+    case _:
+        print(&quot;Mois invalide&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Numéro du mois : <b>4</b>
+Printemps</pre></div>
+</div>
+<div class="grid">
+<div class="card"><strong>Exemple simple : le minimum</strong><pre class="algo py">x, y = 4, 3
+if x &lt; y:
+    plus_petit = x
+else:
+    plus_petit = y
+print(&quot;Plus petit :&quot;, plus_petit)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Plus petit : 3</pre></div>
+<div class="card"><strong>Exemple : pair ou impair, positif ou négatif</strong><pre class="algo py">n = int(input(&quot;n = &quot;))
+if n % 2 == 0:
+    print(n, &quot;est pair&quot;)
+else:
+    print(n, &quot;est impair&quot;)
+if n &gt; 0:
+    print(&quot;positif&quot;)
+elif n == 0:
+    print(&quot;nul&quot;)
+else:
+    print(&quot;négatif&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">n = <b>-7</b>
+-7 est impair
+négatif</pre></div>
+</div>
+<div class="clair"><strong>Méthode pour les tarifs par tranches</strong>Range les cas dans l'ordre croissant et utilise <code>elif</code> : à chaque <code>elif</code>, tu sais que les conditions d'avant sont fausses, donc tu n'as qu'une borne à tester.</div>
+<h3>Exercices (TP2 et TD2)</h3>
+<div class="exo"><div class="exh"><b>Exercice 13</b><strong>Équation ax + b = 0</strong><span class="src">TP2 Ex. 1</span></div><p>Lire a et b, puis afficher la solution unique, « Tout réel est solution » ou « L'équation n'a pas de solution ».</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>Il faut traiter a = 0 à part (on ne divise pas par 0).</p><pre class="algo py">a = float(input(&quot;a = &quot;))
+b = float(input(&quot;b = &quot;))
+if a != 0:
+    print(&quot;x =&quot;, -b / a)
+elif b == 0:
+    print(&quot;Tout réel est solution&quot;)
+else:
+    print(&quot;L&#x27;équation n&#x27;a pas de solution&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">a = <b>2</b>
+b = <b>-6</b>
+x = 3.0</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 14</b><strong>Triangle</strong><span class="src">TP2 Ex. 2 · TD2 Ex. 10</span></div><p>Lire trois longueurs a, b, c. Dire si elles forment un triangle (a &lt; b + c, b &lt; a + c, c &lt; a + b), puis s'il est équilatéral, isocèle ou scalène.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">a = float(input(&quot;a = &quot;))
+b = float(input(&quot;b = &quot;))
+c = float(input(&quot;c = &quot;))
+if a &lt; b + c and b &lt; a + c and c &lt; a + b:
+    if a == b == c:
+        print(&quot;Triangle équilatéral&quot;)
+    elif a == b or b == c or a == c:
+        print(&quot;Triangle isocèle&quot;)
+    else:
+        print(&quot;Triangle scalène&quot;)
+    if a**2 + b**2 == c**2 or a**2 + c**2 == b**2 or b**2 + c**2 == a**2:
+        print(&quot;Il est aussi rectangle&quot;)
+else:
+    print(&quot;Pas un triangle&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">a = <b>3</b>
+b = <b>4</b>
+c = <b>5</b>
+Triangle scalène
+Il est aussi rectangle</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 15</b><strong>Voyelle, consonne, chiffre ?</strong><span class="src">TP2 Ex. 3</span></div><p>Lire un caractère et dire si c'est une voyelle, une consonne, un chiffre ou un autre symbole.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">c = input(&quot;Un caractère : &quot;).lower()
+if c in &quot;aeiouy&quot;:
+    print(&quot;voyelle&quot;)
+elif &quot;a&quot; &lt;= c &lt;= &quot;z&quot;:
+    print(&quot;consonne&quot;)
+elif &quot;0&quot; &lt;= c &lt;= &quot;9&quot;:
+    print(&quot;chiffre&quot;)
+else:
+    print(&quot;autre symbole&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Un caractère : <b>k</b>
+consonne</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 16</b><strong>Tarif du musée</strong><span class="src">TP2 Ex. 4</span></div><p>Tarif de base 80 DH : gratuit avant 6 ans, demi-tarif de 6 à 17 ans, plein tarif de 18 à 59 ans, −30 % à partir de 60 ans. Afficher un message d'erreur si l'âge est négatif.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">age = int(input(&quot;Âge : &quot;))
+if age &lt; 0:
+    print(&quot;Erreur : âge négatif&quot;)
+elif age &lt; 6:
+    print(&quot;Entrée gratuite&quot;)
+elif age &lt;= 17:
+    print(&quot;Prix :&quot;, 80 / 2, &quot;DH&quot;)
+elif age &lt;= 59:
+    print(&quot;Prix :&quot;, 80, &quot;DH&quot;)
+else:
+    print(&quot;Prix :&quot;, 80 * 0.7, &quot;DH&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Âge : <b>65</b>
+Prix : 56.0 DH</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 17</b><strong>Année bissextile</strong><span class="src">TD2 Ex. 2 en Python</span></div><p>Une année est bissextile si elle est divisible par 4, sauf les multiples de 100, qui doivent aussi être divisibles par 400.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">for an in [2024, 1900, 2000, 2026]:
+    if (an % 4 == 0 and an % 100 != 0) or an % 400 == 0:
+        print(an, &quot;bissextile&quot;)
+    else:
+        print(an, &quot;non bissextile&quot;)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">2024 bissextile
+1900 non bissextile
+2000 bissextile
+2026 non bissextile</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 18</b><strong>Mention</strong><span class="src">TD2 Ex. 3 en Python</span></div><p>Lire la moyenne et afficher : Insuffisant (&lt; 10), Passable (10 à &lt; 12), Assez Bien (12 à &lt; 14), Bien (14 à &lt; 16), Très Bien (≥ 16).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">moy = float(input(&quot;Moyenne : &quot;))
+if moy &lt; 10:
+    print(&quot;Insuffisant&quot;)
+elif moy &lt; 12:
+    print(&quot;Passable&quot;)
+elif moy &lt; 14:
+    print(&quot;Assez Bien&quot;)
+elif moy &lt; 16:
+    print(&quot;Bien&quot;)
+else:
+    print(&quot;Très Bien&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Moyenne : <b>13.5</b>
+Assez Bien</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 19</b><strong>Facture d'électricité</strong><span class="src">TD2 Ex. 4 en Python</span></div><p>1,20 DH le kWh pour les 100 premiers kWh, 1,50 DH pour les 200 suivants, 2,00 DH au-delà. Lire la consommation et afficher la facture.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">k = float(input(&quot;Consommation (kWh) : &quot;))
+if k &lt;= 100:
+    f = k * 1.20
+elif k &lt;= 300:
+    f = 100 * 1.20 + (k - 100) * 1.50
+else:
+    f = 100 * 1.20 + 200 * 1.50 + (k - 300) * 2.00
+print(&quot;Montant :&quot;, f, &quot;DH&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Consommation (kWh) : <b>350</b>
+Montant : 520.0 DH</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 20</b><strong>FizzBuzz</strong><span class="src">TD2 Ex. 8 en Python</span></div><p>Afficher FizzBuzz si n est multiple de 3 et de 5, Fizz si multiple de 3, Buzz si multiple de 5, sinon le nombre. <em>Attention à l'ordre des tests !</em></p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>On teste d'abord le cas « 3 et 5 », sinon un multiple de 15 s'arrêterait à « Fizz ».</p><pre class="algo py">for n in [9, 10, 15, 7]:
+    if n % 3 == 0 and n % 5 == 0:
+        print(&quot;FizzBuzz&quot;)
+    elif n % 3 == 0:
+        print(&quot;Fizz&quot;)
+    elif n % 5 == 0:
+        print(&quot;Buzz&quot;)
+    else:
+        print(n)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Fizz
+Buzz
+FizzBuzz
+7</pre></div></details></div>
+</div>
+</section>
+
+<section id="loop" class="alt">
+<div class="wrap">
+<h2>5 · Les boucles : for, range, while</h2>
+<p class="intro">Une boucle répète un bloc. Règle simple : nombre de tours <strong>connu</strong> → <code>for</code> ; <strong>inconnu</strong> → <code>while</code>.</p>
+<div class="grid">
+<div class="card"><strong>for et range() : nombre de tours connu</strong><div class="tw"><table class="t"><tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td></tr><tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5 (6 exclu)</td></tr><tr><td><code>range(1, 11, 2)</code></td><td>1, 3, 5, 7, 9 (pas de 2)</td></tr><tr><td><code>range(10, 0, -1)</code></td><td>10, 9, …, 1</td></tr></table></div><pre class="algo py">for i in range(1, 6):
+    print(i, &quot;au carré =&quot;, i ** 2)
+for lettre in &quot;ciao&quot;:          # for marche aussi sur une chaîne
+    print(lettre, end=&quot; &quot;)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">1 au carré = 1
+2 au carré = 4
+3 au carré = 9
+4 au carré = 16
+5 au carré = 25
+c i a o </pre></div>
+<div class="card"><strong>while : tant que la condition est vraie</strong><p>On ne connaît pas le nombre de tours. Il faut <strong>initialiser</strong> avant et <strong>faire évoluer</strong> la variable dans la boucle, sinon la boucle ne s'arrête jamais.</p><pre class="algo py">N = int(input(&quot;N = &quot;))
+somme = 0
+i = 1
+while i &lt;= N:
+    somme = somme + i
+    i = i + 1          # sans cette ligne : boucle infinie
+print(&quot;1 + 2 + ... + N =&quot;, somme)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">N = <b>10</b>
+1 + 2 + ... + N = 55</pre></div>
+</div><div class="grid">
+<div class="card"><strong>break et continue</strong><pre class="algo py">for x in range(1, 11):
+    if x == 5:
+        break          # sort de la boucle
+    print(x, end=&quot; &quot;)
+print()
+for x in range(1, 11):
+    if x == 5:
+        continue       # saute seulement ce tour
+    print(x, end=&quot; &quot;)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">1 2 3 4 
+1 2 3 4 6 7 8 9 10 </pre></div>
+<div class="card"><strong>« Répéter … jusqu'à » en Python</strong><p>Python n'a pas de boucle Répéter : on utilise <code>while True</code> et <code>break</code>. Très utile pour contrôler une saisie.</p><pre class="algo py">while True:
+    note = float(input(&quot;Note entre 0 et 20 : &quot;))
+    if 0 &lt;= note &lt;= 20:
+        break
+    print(&quot;Note invalide, recommence.&quot;)
+print(&quot;Note acceptée :&quot;, note)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Note entre 0 et 20 : <b>25</b>
+Note invalide, recommence.
+Note entre 0 et 20 : <b>14</b>
+Note acceptée : 14.0</pre></div>
+</div>
+<h3>Les 4 schémas à connaître par cœur</h3><div class="grid">
+<div class="card"><strong>Somme, compteur, maximum</strong><pre class="algo py">notes = [12, 8, 15, 9, 17]
+somme, nb, maxi = 0, 0, notes[0]
+for n in notes:
+    somme = somme + n          # accumulateur
+    if n &gt;= 10:
+        nb = nb + 1            # compteur
+    if n &gt; maxi:
+        maxi = n               # maximum
+print(somme, nb, maxi, somme / len(notes))</pre><div class="lab">Ce qui s'affiche</div><pre class="out">61 3 17 12.2</pre></div>
+<div class="card"><strong>Les chiffres d'un entier (avec % et //)</strong><pre class="algo py">n = 58324
+nb_pairs = 0
+while n &gt; 0:
+    c = n % 10         # dernier chiffre
+    if c % 2 == 0:
+        nb_pairs += 1
+    n = n // 10        # on l&#x27;enlève
+print(&quot;Chiffres pairs :&quot;, nb_pairs)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Chiffres pairs : 3</pre></div>
+</div>
+<h3>Exercices (TP3 et TD3)</h3>
+<div class="exo"><div class="exh"><b>Exercice 21</b><strong>Nombre de chiffres</strong><span class="src">TP3 Ex. 4</span></div><p>Lire un entier strictement positif et afficher combien il a de chiffres.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">n = int(input(&quot;Entier : &quot;))
+nb = 0
+while n &gt; 0:
+    n = n // 10
+    nb = nb + 1
+print(nb, &quot;chiffres&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Entier : <b>5082</b>
+4 chiffres</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 22</b><strong>Divisibles par la somme de leurs chiffres</strong><span class="src">TP3 Ex. 1</span></div><p>Afficher les entiers de 1 à N divisibles par la somme de leurs chiffres (12 oui car 1 + 2 = 3 divise 12).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">N = int(input(&quot;N = &quot;))
+for k in range(1, N + 1):
+    s, m = 0, k
+    while m &gt; 0:
+        s = s + m % 10
+        m = m // 10
+    if k % s == 0:
+        print(k, end=&quot; &quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">N = <b>30</b>
+1 2 3 4 5 6 7 8 9 10 12 18 20 21 24 27 30 </pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 23</b><strong>Nombres premiers</strong><span class="src">TP3 Ex. 2</span></div><p>Afficher les nombres premiers de 2 à N, puis leur nombre. Arrêter la recherche de diviseurs dès qu'on en trouve un.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">N = int(input(&quot;N = &quot;))
+nb = 0
+for k in range(2, N + 1):
+    premier = True
+    for d in range(2, k):
+        if k % d == 0:
+            premier = False
+            break            # inutile de continuer
+    if premier:
+        print(k, end=&quot; &quot;)
+        nb = nb + 1
+print()
+print(nb, &quot;nombres premiers&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">N = <b>20</b>
+2 3 5 7 11 13 17 19 
+8 nombres premiers</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 24</b><strong>Compter avec match / case</strong><span class="src">TP3 Ex. 3</span></div><p>Pour une chaîne saisie, compter les voyelles, les chiffres et les autres caractères, avec <code>match / case</code>.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">s = input(&quot;Texte : &quot;)
+v = ch = autres = 0
+for c in s.lower():
+    match c:
+        case &quot;a&quot; | &quot;e&quot; | &quot;i&quot; | &quot;o&quot; | &quot;u&quot; | &quot;y&quot;:
+            v += 1
+        case &quot;0&quot; | &quot;1&quot; | &quot;2&quot; | &quot;3&quot; | &quot;4&quot; | &quot;5&quot; | &quot;6&quot; | &quot;7&quot; | &quot;8&quot; | &quot;9&quot;:
+            ch += 1
+        case _:
+            autres += 1
+print(v, &quot;voyelles,&quot;, ch, &quot;chiffres,&quot;, autres, &quot;autres caractères&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Texte : <b>Python 3.10</b>
+2 voyelles, 3 chiffres, 6 autres caractères</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 25</b><strong>Diviseurs d'un entier</strong><span class="src">TD3 Ex. 6 en Python</span></div><p>Afficher tous les diviseurs de N et leur nombre.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">N = int(input(&quot;N = &quot;))
+nb = 0
+for d in range(1, N + 1):
+    if N % d == 0:
+        print(d, end=&quot; &quot;)
+        nb += 1
+print(&quot;\nNombre de diviseurs :&quot;, nb)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">N = <b>12</b>
+1 2 3 4 6 12 
+Nombre de diviseurs : 6</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 26</b><strong>Inverser un nombre</strong><span class="src">TD3 Ex. 9 en Python</span></div><p>Lire 1234 et afficher 4321, uniquement avec des calculs.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">n = int(input(&quot;n = &quot;))
+inv = 0
+while n &gt; 0:
+    inv = inv * 10 + n % 10
+    n = n // 10
+print(inv)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">n = <b>1234</b>
+4321</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 27</b><strong>Écriture en base 2</strong><span class="src">TD3 Ex. 3 en Python</span></div><p>Écrire n en binaire par divisions successives par 2 (les restes lus à l'envers).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">n = int(input(&quot;n = &quot;))
+b = &quot;&quot;
+while n &gt; 0:
+    b = str(n % 2) + b      # on ajoute le reste devant
+    n = n // 2
+print(b)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">n = <b>13</b>
+1101</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 28</b><strong>Le capital qui dépasse 8000 DH</strong><span class="src">TD3 Ex. 8 en Python</span></div><p>5000 DH placés à 4 % par an. Au bout de combien d'années le capital dépasse-t-il 8000 DH ? On ne connaît pas le nombre d'années : quelle boucle ?</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>Nombre de tours inconnu, donc <strong>while</strong>.</p><pre class="algo py">capital = 5000
+annees = 0
+while capital &lt;= 8000:
+    capital = capital * 1.04
+    annees = annees + 1
+print(annees, &quot;ans, capital =&quot;, round(capital, 2))</pre><div class="lab">Ce qui s'affiche</div><pre class="out">12 ans, capital = 8005.16</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 29</b><strong>Notes jusqu'à une valeur négative</strong><span class="src">TD3 Ex. 7 en Python</span></div><p>Lire des notes jusqu'à une valeur négative (non comptée), puis afficher le nombre de notes, la moyenne et la meilleure.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">nb, somme, best = 0, 0, 0
+note = float(input(&quot;Note : &quot;))
+while note &gt;= 0:
+    nb += 1
+    somme += note
+    if note &gt; best:
+        best = note
+    note = float(input(&quot;Note : &quot;))
+print(nb, &quot;notes, moyenne =&quot;, somme / nb, &quot;, meilleure =&quot;, best)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Note : <b>12</b>
+Note : <b>15</b>
+Note : <b>9</b>
+Note : <b>18</b>
+Note : <b>-1</b>
+4 notes, moyenne = 13.5 , meilleure = 18.0</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 30</b><strong>PGCD (Euclide) et PPCM</strong><span class="src">TD3 Ex. 10 en Python</span></div><p>Calculer le PGCD par divisions successives, puis PPCM(A, B) = A × B / PGCD(A, B).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">A = int(input(&quot;A = &quot;))
+B = int(input(&quot;B = &quot;))
+a, b = A, B
+while b != 0:
+    a, b = b, a % b       # on remplace (a, b) par (b, reste)
+print(&quot;PGCD =&quot;, a, &quot;PPCM =&quot;, A * B // a)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">A = <b>12</b>
+B = <b>18</b>
+PGCD = 6 PPCM = 36</pre></div></details></div>
+</div>
+</section>
+
+<section id="list">
+<div class="wrap">
+<h2>6 · Les listes (les tableaux de Python)</h2>
+<p class="intro">Une liste regroupe plusieurs valeurs sous un seul nom. C'est la partie Python la plus importante pour l'examen.</p>
+<div class="grid">
+<div class="card"><strong>Créer et lire une liste</strong><p>Une liste est une suite de valeurs entre crochets, modifiable, avec des indices qui commencent à 0.</p><pre class="algo py">L = [11, 67, &quot;abc&quot;, 3.14, 42]
+print(L[0], L[1], L[-1])      # premier, deuxième, dernier
+print(L[1:3], L[:2], L[2:])  # tranches
+print(len(L))
+L[2] = 99                     # une liste se modifie
+print(L)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">11 67 42
+[67, &#x27;abc&#x27;] [11, 67] [&#x27;abc&#x27;, 3.14, 42]
+5
+[11, 67, 99, 3.14, 42]</pre></div>
+<div class="card"><strong>Remplir et parcourir</strong><pre class="algo py">T = []
+for i in range(4):
+    T.append(int(input(&quot;Valeur : &quot;)))
+for x in T:                       # par valeur
+    print(x, end=&quot; &quot;)
+print()
+for i in range(len(T)):           # par indice
+    print(&quot;T[&quot;, i, &quot;] =&quot;, T[i])</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Valeur : <b>5</b>
+Valeur : <b>8</b>
+Valeur : <b>2</b>
+Valeur : <b>9</b>
+5 8 2 9 
+T[ 0 ] = 5
+T[ 1 ] = 8
+T[ 2 ] = 2
+T[ 3 ] = 9</pre></div>
+</div>
+<h3>Toutes les méthodes du cours, sur un même exemple</h3><pre class="algo py">L = [7, 3, 9, 3]
+print(len(L), min(L), max(L), sum(L))
+L.append(5);        print(&quot;append(5)      &quot;, L)
+L.insert(0, 20);    print(&quot;insert(0, 20)  &quot;, L)
+L.extend([4, 6]);   print(&quot;extend([4, 6]) &quot;, L)
+L.remove(3);        print(&quot;remove(3)      &quot;, L, &quot; &lt;- seul le 1er 3&quot;)
+x = L.pop(1);       print(&quot;pop(1)         &quot;, L, &quot; x =&quot;, x)
+del L[0:2];         print(&quot;del L[0:2]     &quot;, L)
+print(&quot;count(3) =&quot;, L.count(3), &quot; index(5) =&quot;, L.index(5), &quot; 6 in L :&quot;, 6 in L)
+L.sort();           print(&quot;sort()         &quot;, L)
+L.sort(reverse=True); print(&quot;sort(reverse)  &quot;, L)
+L.reverse();        print(&quot;reverse()      &quot;, L)
+L.clear();          print(&quot;clear()        &quot;, L)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">4 3 9 22
+append(5)       [7, 3, 9, 3, 5]
+insert(0, 20)   [20, 7, 3, 9, 3, 5]
+extend([4, 6])  [20, 7, 3, 9, 3, 5, 4, 6]
+remove(3)       [20, 7, 9, 3, 5, 4, 6]  &lt;- seul le 1er 3
+pop(1)          [20, 9, 3, 5, 4, 6]  x = 7
+del L[0:2]      [3, 5, 4, 6]
+count(3) = 1  index(5) = 1  6 in L : True
+sort()          [3, 4, 5, 6]
+sort(reverse)   [6, 5, 4, 3]
+reverse()       [3, 4, 5, 6]
+clear()         []</pre>
+<div class="grid">
+<div class="card"><strong>Copier une liste : le piège</strong><p><code>B = A</code> ne copie pas : A et B sont <strong>la même liste</strong>. Pour une vraie copie : <code>A.copy()</code> ou <code>A[:]</code>.</p><pre class="algo py">A = [1, 2, 3]
+B = A           # même liste
+C = A.copy()    # vraie copie
+A.append(4)
+print(A, B, C)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3]</pre></div>
+<div class="card"><strong>Listes en compréhension</strong><p>Forme : <code>[expression for x in séquence if condition]</code>. C'est une boucle + un append, en une ligne.</p><pre class="algo py">L = [3, 12, 7, 15, 9, 10]
+print([2 * x for x in L])                 # doubler
+print([x ** 2 for x in range(6)])         # carrés de 0 à 5
+print([x for x in L if x &gt;= 10])          # filtrer
+print([x ** 3 for x in range(0, 21, 2)])  # cubes des pairs
+print([p for p in [&quot;ali&quot;, &quot;oussama&quot;, &quot;fatima&quot;, &quot;omar&quot;] if p[0] == &quot;o&quot;])</pre><div class="lab">Ce qui s'affiche</div><pre class="out">[6, 24, 14, 30, 18, 20]
+[0, 1, 4, 9, 16, 25]
+[12, 15, 10]
+[0, 8, 64, 216, 512, 1000, 1728, 2744, 4096, 5832, 8000]
+[&#x27;oussama&#x27;, &#x27;omar&#x27;]</pre></div>
+</div><div class="grid">
+<div class="card"><strong>Tuples</strong><p>Un tuple est une liste <strong>non modifiable</strong>, écrite entre parenthèses.</p><pre class="algo py">t = (1, 5, 9)
+print(t[0], len(t), 5 in t)
+a, b, c = t          # « déballage »
+print(a + b + c)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">1 3 True
+15</pre></div>
+<div class="card"><strong>Matrices (listes de listes)</strong><p><code>M[i][j]</code> = ligne i, colonne j. On parcourt avec deux boucles imbriquées.</p><pre class="algo py">M = [[1, 2, 3],
+     [4, 5, 6]]
+print(M[1][0], len(M), len(M[0]))
+for ligne in M:
+    for x in ligne:
+        print(x, end=&quot; &quot;)
+    print()</pre><div class="lab">Ce qui s'affiche</div><pre class="out">4 2 3
+1 2 3 
+4 5 6 </pre></div>
+</div>
+<h3>Exercices (TP4, Exercices pratiques, TD4)</h3>
+<div class="exo"><div class="exh"><b>Exercice 31</b><strong>Gestion des notes</strong><span class="src">Exercices pratiques, Ex. 1</span></div><p><code>Notes = [14, 8, 17, 8, 12, 19, 8, 11, 15, 6, 10]</code>. Dans l'ordre : 1) nombre, min, max, somme ; 2) supprimer toutes les notes 8 ; 3) insérer 20 au début et 0 à la fin ; 4) ajouter 13, 9, 16 une par une ; 5) enregistrer dans x la valeur retirée en position 2 ; 6) supprimer les indices 3 à 7 inclus ; 7) inverser ; 8) trier ; 9) sous-liste des 3 derniers ; 10) vider la liste.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">Notes = [14, 8, 17, 8, 12, 19, 8, 11, 15, 6, 10]
+print(len(Notes), min(Notes), max(Notes), sum(Notes))
+while 8 in Notes:
+    Notes.remove(8)
+print(Notes)
+Notes.insert(0, 20); Notes.append(0); print(Notes)
+for v in [13, 9, 16]:
+    Notes.append(v)
+print(Notes)
+x = Notes.pop(2); print(&quot;x =&quot;, x, Notes)
+del Notes[3:8]; print(Notes)          # 8 exclu, donc 3 à 7 inclus
+Notes.reverse(); print(Notes)
+Notes.sort(); print(Notes)
+print(Notes[-3:])
+Notes.clear(); print(Notes)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">11 6 19 128
+[14, 17, 12, 19, 11, 15, 6, 10]
+[20, 14, 17, 12, 19, 11, 15, 6, 10, 0]
+[20, 14, 17, 12, 19, 11, 15, 6, 10, 0, 13, 9, 16]
+x = 17 [20, 14, 12, 19, 11, 15, 6, 10, 0, 13, 9, 16]
+[20, 14, 12, 0, 13, 9, 16]
+[16, 9, 13, 0, 12, 14, 20]
+[0, 9, 12, 13, 14, 16, 20]
+[14, 16, 20]
+[]</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 32</b><strong>Analyse de scores</strong><span class="src">Exercices pratiques, Ex. 3</span></div><p><code>Scores = [7, 3, 9, 3, 5, 3, 8]</code> : 1) nombre de 3 et indice du premier 9 ; 2) copie de sauvegarde ; 3) ajouter [4, 6] en une instruction ; 4) remplacer l'indice 1 par 10 ; 5) supprimer tous les 3 ; 6) trier en décroissant ; 7) 8 est-il dans Scores ? 8) afficher Scores et Sauvegarde.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">Scores = [7, 3, 9, 3, 5, 3, 8]
+print(Scores.count(3), Scores.index(9))
+Sauvegarde = Scores.copy()
+Scores.extend([4, 6])
+Scores[1] = 10
+Scores = [s for s in Scores if s != 3]
+Scores.sort(reverse=True)
+print(8 in Scores)
+print(Scores)
+print(Sauvegarde)     # inchangée grâce à copy()</pre><div class="lab">Ce qui s'affiche</div><pre class="out">3 2
+True
+[10, 9, 8, 7, 6, 5, 4]
+[7, 3, 9, 3, 5, 3, 8]</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 33</b><strong>Températures de la semaine</strong><span class="src">TP4 Ex. 1</span></div><p>Lire 7 températures, puis afficher la max et la min avec le numéro du jour (de 1 à 7).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">T = []
+for j in range(7):
+    T.append(float(input(&quot;Jour &quot; + str(j + 1) + &quot; : &quot;)))
+imax = imin = 0
+for i in range(1, 7):
+    if T[i] &gt; T[imax]:
+        imax = i
+    if T[i] &lt; T[imin]:
+        imin = i
+print(&quot;Température maximale :&quot;, T[imax], &quot;(jour&quot;, imax + 1, &quot;)&quot;)
+print(&quot;Température minimale :&quot;, T[imin], &quot;(jour&quot;, imin + 1, &quot;)&quot;)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Jour 1 : <b>17</b>
+Jour 2 : <b>19</b>
+Jour 3 : <b>22</b>
+Jour 4 : <b>25</b>
+Jour 5 : <b>21</b>
+Jour 6 : <b>16</b>
+Jour 7 : <b>18</b>
+Température maximale : 25.0 (jour 4 )
+Température minimale : 16.0 (jour 6 )</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 34</b><strong>Tableau symétrique</strong><span class="src">TP4 Ex. 2</span></div><p>Tester si un tableau de 8 entiers est symétrique (1er = dernier, 2e = avant-dernier…).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">T = [1, 2, 7, 3, 3, 7, 2, 1]
+sym = True
+for i in range(len(T) // 2):
+    if T[i] != T[len(T) - 1 - i]:
+        sym = False
+print(&quot;VRAI&quot; if sym else &quot;FAUX&quot;)
+print(T == T[::-1])        # la version courte en Python</pre><div class="lab">Ce qui s'affiche</div><pre class="out">VRAI
+True</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 35</b><strong>Occurrences d'une valeur</strong><span class="src">TP4 Ex. 3</span></div><p>a) Afficher les positions de X dans T et son nombre d'occurrences. b) Construire T2, une copie de T sans aucun X, avec <code>remove</code>, sans modifier T.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">T = [4, 7, 2, 7, 9, 7, 1]
+X = 7
+pos = [i for i in range(len(T)) if T[i] == X]
+print(&quot;Positions :&quot;, pos, &quot;- occurrences :&quot;, len(pos))
+T2 = T.copy()
+while X in T2:
+    T2.remove(X)
+print(&quot;T2 =&quot;, T2, &quot; T =&quot;, T)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Positions : [1, 3, 5] - occurrences : 3
+T2 = [4, 2, 9, 1]  T = [4, 7, 2, 7, 9, 7, 1]</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 36</b><strong>Inverser un tableau</strong><span class="src">TD4 Ex. 2 en Python</span></div><p>Inverser [15, 20, 13, 98, 75, 12, 23, 65] <strong>avec une boucle</strong> (comme en algorithmique), puis avec Python.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">T = [15, 20, 13, 98, 75, 12, 23, 65]
+n = len(T)
+for i in range(n // 2):               # jusqu&#x27;au milieu seulement
+    T[i], T[n - 1 - i] = T[n - 1 - i], T[i]
+print(T)
+print(T[::-1])                         # retour à l&#x27;ordre d&#x27;origine</pre><div class="lab">Ce qui s'affiche</div><pre class="out">[65, 23, 12, 75, 98, 13, 20, 15]
+[15, 20, 13, 98, 75, 12, 23, 65]</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 37</b><strong>Pairs et impairs</strong><span class="src">TD4 Ex. 3 c en Python</span></div><p>Séparer un tableau en deux : une liste des valeurs paires et une liste des valeurs impaires (exemple : [100, 20, 75, 95, 0, -3, 15, 80, -45, 60]).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">T = [100, 20, 75, 95, 0, -3, 15, 80, -45, 60]
+pairs = [x for x in T if x % 2 == 0]
+impairs = [x for x in T if x % 2 != 0]
+print(pairs)
+print(impairs)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">[100, 20, 0, 80, 60]
+[75, 95, -3, 15, -45]</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 38</b><strong>Moyennes d'une classe (2 dimensions)</strong><span class="src">TD4 Ex. 6 en Python</span></div><p>Notes de 5 étudiants dans 4 matières (une ligne par étudiant). Afficher la moyenne de chaque étudiant, puis la moyenne de la classe dans chaque matière.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">notes = [[12, 15, 9, 14],
+         [8, 11, 13, 10],
+         [16, 14, 17, 15],
+         [10, 9, 12, 11],
+         [14, 13, 15, 16]]
+for i in range(len(notes)):
+    print(&quot;Étudiant&quot;, i + 1, &quot;:&quot;, sum(notes[i]) / 4)
+for j in range(4):
+    s = 0
+    for i in range(len(notes)):
+        s = s + notes[i][j]
+    print(&quot;Matière&quot;, j + 1, &quot;:&quot;, round(s / len(notes), 2))</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Étudiant 1 : 12.5
+Étudiant 2 : 10.5
+Étudiant 3 : 15.5
+Étudiant 4 : 10.5
+Étudiant 5 : 14.5
+Matière 1 : 12.0
+Matière 2 : 12.4
+Matière 3 : 13.2
+Matière 4 : 13.2</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 39</b><strong>Produit de deux matrices</strong><span class="src">TP4 Ex. 4 · TD5 Ex. 1</span></div><p>C[i][j] = somme sur k de A[i][k] × B[k][j]. Le produit n'existe que si le nombre de colonnes de A est égal au nombre de lignes de B.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">A = [[1, 2, 3], [4, 5, 6]]
+B = [[7, 8], [9, 10], [11, 12]]      # l&#x27;exemple du TD5
+if len(A[0]) != len(B):
+    print(&quot;Produit impossible&quot;)
+else:
+    C = []
+    for i in range(len(A)):
+        ligne = []
+        for j in range(len(B[0])):
+            s = 0
+            for k in range(len(B)):
+                s = s + A[i][k] * B[k][j]
+            ligne.append(s)
+        C.append(ligne)
+    print(C)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">[[58, 64], [139, 154]]</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 40</b><strong>Triangles d'étoiles</strong><span class="src">TD4 Ex. 7 en Python</span></div><p>Afficher un triangle de hauteur n avec des +, puis un triangle isocèle.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">n = 3
+for i in range(1, n + 1):
+    print(&quot;+ &quot; * i)
+for i in range(1, n + 1):
+    print(&quot;  &quot; * (n - i) + &quot;+ &quot; * (2 * i - 1))</pre><div class="lab">Ce qui s'affiche</div><pre class="out">+ 
++ + 
++ + + 
+    + 
+  + + + 
++ + + + + </pre></div></details></div>
+</div>
+</section>
+
+<section id="sort" class="alt">
+<div class="wrap">
+<h2>7 · Trier et chercher</h2>
+<p class="intro">Les mêmes algorithmes qu'en algorithmique, écrits en Python. L'échange de deux cases s'écrit en une ligne : <code>T[i], T[j] = T[j], T[i]</code>.</p>
+<div class="grid">
+<div class="card"><strong>Tri par sélection</strong><p>À chaque tour i, on cherche le <strong>plus petit</strong> élément du reste et on l'échange avec T[i].</p><pre class="algo py">T = [10, 7, 3, 9, 6]
+n = len(T)
+for i in range(n - 1):
+    posmin = i
+    for j in range(i + 1, n):
+        if T[j] &lt; T[posmin]:
+            posmin = j
+    T[i], T[posmin] = T[posmin], T[i]
+    print(&quot;tour&quot;, i, &quot;:&quot;, T)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">tour 0 : [3, 7, 10, 9, 6]
+tour 1 : [3, 6, 10, 9, 7]
+tour 2 : [3, 6, 7, 9, 10]
+tour 3 : [3, 6, 7, 9, 10]</pre></div>
+<div class="card"><strong>Tri par insertion</strong><p>On prend l'élément suivant et on le <strong>glisse</strong> à sa place dans la partie déjà triée, en décalant les plus grands vers la droite.</p><pre class="algo py">T = [10, 7, 3, 9, 6]
+for i in range(1, len(T)):
+    elt = T[i]
+    j = i - 1
+    while j &gt;= 0 and elt &lt; T[j]:
+        T[j + 1] = T[j]      # décalage
+        j = j - 1
+    T[j + 1] = elt           # insertion
+    print(&quot;étape&quot;, i, &quot;:&quot;, T)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">étape 1 : [7, 10, 3, 9, 6]
+étape 2 : [3, 7, 10, 9, 6]
+étape 3 : [3, 7, 9, 10, 6]
+étape 4 : [3, 6, 7, 9, 10]</pre></div>
+</div><div class="grid">
+<div class="card"><strong>Tri à bulles (avec arrêt anticipé)</strong><p>On compare les <strong>voisins</strong> et on les échange s'ils sont mal rangés. Le plus grand « remonte » à la fin. On s'arrête si un passage ne fait aucun échange.</p><pre class="algo py">T = [4, -2, 7, 1, 0, 3]
+n = len(T)
+for i in range(n - 1):
+    echange = False
+    for j in range(n - 1 - i):
+        if T[j] &gt; T[j + 1]:
+            T[j], T[j + 1] = T[j + 1], T[j]
+            echange = True
+    print(&quot;Étape&quot;, i + 1, &quot;:&quot;, T)
+    if not echange:
+        break</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Étape 1 : [-2, 4, 1, 0, 3, 7]
+Étape 2 : [-2, 1, 0, 3, 4, 7]
+Étape 3 : [-2, 0, 1, 3, 4, 7]
+Étape 4 : [-2, 0, 1, 3, 4, 7]</pre></div>
+<div class="card"><strong>Tri rapide (quicksort)</strong><p>On choisit un <strong>pivot</strong> (le dernier élément), on met les plus petits à gauche et les plus grands à droite, puis on recommence de chaque côté.</p><pre class="algo py">def tri_rapide(T):
+    if len(T) &lt;= 1:
+        return T
+    pivot = T[-1]
+    gauche = [x for x in T[:-1] if x &lt; pivot]
+    droite = [x for x in T[:-1] if x &gt;= pivot]
+    return tri_rapide(gauche) + [pivot] + tri_rapide(droite)
+
+Notes = [4, 23, 3, 42, 2, 14, 45, 18, 38, 16]
+print(tri_rapide(Notes))</pre><div class="lab">Ce qui s'affiche</div><pre class="out">[2, 3, 4, 14, 16, 18, 23, 38, 42, 45]</pre><p class="note">Version simplifiée avec une fonction (<code>def</code>), pour comprendre l'idée. À l'examen, on demande surtout de <em>décrire</em> les étapes à la main.</p></div>
+</div>
+<div class="grid">
+<div class="card"><strong>Recherche dichotomique (tableau trié)</strong><p>On compare v à l'élément du <strong>milieu</strong>, puis on ne garde que la bonne moitié. Ne marche que si le tableau est <strong>trié</strong>.</p><pre class="algo py">T = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72]
+v = 23
+inf, sup = 0, len(T) - 1
+trouve = False
+etape = 0
+while inf &lt;= sup and not trouve:
+    mil = (inf + sup) // 2
+    etape += 1
+    print(&quot;Étape&quot;, etape, &quot;: inf =&quot;, inf, &quot;sup =&quot;, sup, &quot;mil =&quot;, mil)
+    if T[mil] == v:
+        trouve = True
+    elif v &lt; T[mil]:
+        sup = mil - 1
+    else:
+        inf = mil + 1
+print(&quot;Trouvé à l&#x27;indice&quot;, mil if trouve else &quot;aucun&quot;)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Étape 1 : inf = 0 sup = 9 mil = 4
+Étape 2 : inf = 5 sup = 9 mil = 7
+Étape 3 : inf = 5 sup = 6 mil = 5
+Trouvé à l&#x27;indice 5</pre></div>
+<div class="card"><strong>Recherche séquentielle et outils Python</strong><pre class="algo py">T = [31, 7, 12, 45, 3]
+v = 12
+i = 0
+while i &lt; len(T) and T[i] != v:
+    i += 1
+print(&quot;trouvé en&quot;, i if i &lt; len(T) else &quot;absent&quot;)
+print(v in T, T.index(v), sorted(T), sorted(T, reverse=True))</pre><div class="lab">Ce qui s'affiche</div><pre class="out">trouvé en 2
+True 2 [3, 7, 12, 31, 45] [45, 31, 12, 7, 3]</pre><p>À l'examen, on te demande d'<strong>écrire</strong> l'algorithme : n'utilise <code>sort()</code> ou <code>in</code> que si on ne demande pas la méthode.</p></div>
+</div>
+<h3>Exercices (TP5 et TD5)</h3>
+<div class="exo"><div class="exh"><b>Exercice 41</b><strong>Trier des prénoms par insertion</strong><span class="src">TP5 Ex. 2</span></div><p>Trier [« Zineb », « hamza », « Meryem », « ali », « Salma », « bilal »] par ordre alphabétique <strong>sans distinguer majuscules et minuscules</strong>, en gardant l'écriture d'origine.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>On compare les versions en minuscules (<code>lower()</code>), mais on déplace les prénoms d'origine.</p><pre class="algo py">T = [&quot;Zineb&quot;, &quot;hamza&quot;, &quot;Meryem&quot;, &quot;ali&quot;, &quot;Salma&quot;, &quot;bilal&quot;]
+for i in range(1, len(T)):
+    elt = T[i]
+    j = i - 1
+    while j &gt;= 0 and elt.lower() &lt; T[j].lower():
+        T[j + 1] = T[j]
+        j -= 1
+    T[j + 1] = elt
+    print(&quot;Étape&quot;, i, &quot;:&quot;, T)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">Étape 1 : [&#x27;hamza&#x27;, &#x27;Zineb&#x27;, &#x27;Meryem&#x27;, &#x27;ali&#x27;, &#x27;Salma&#x27;, &#x27;bilal&#x27;]
+Étape 2 : [&#x27;hamza&#x27;, &#x27;Meryem&#x27;, &#x27;Zineb&#x27;, &#x27;ali&#x27;, &#x27;Salma&#x27;, &#x27;bilal&#x27;]
+Étape 3 : [&#x27;ali&#x27;, &#x27;hamza&#x27;, &#x27;Meryem&#x27;, &#x27;Zineb&#x27;, &#x27;Salma&#x27;, &#x27;bilal&#x27;]
+Étape 4 : [&#x27;ali&#x27;, &#x27;hamza&#x27;, &#x27;Meryem&#x27;, &#x27;Salma&#x27;, &#x27;Zineb&#x27;, &#x27;bilal&#x27;]
+Étape 5 : [&#x27;ali&#x27;, &#x27;bilal&#x27;, &#x27;hamza&#x27;, &#x27;Meryem&#x27;, &#x27;Salma&#x27;, &#x27;Zineb&#x27;]</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 42</b><strong>Combien d'étapes au maximum ?</strong><span class="src">TP5 Ex. 3 b · TD5 Ex. 5</span></div><p>1) Combien d'étapes faut-il au maximum pour une recherche dichotomique dans 1 000 éléments ? 2) Peut-on chercher 2 par dichotomie dans [−4, 1, 3, 0, 5, 8] ? 3) Combien d'itérations pour trouver 15 dans [1, 2, 15, 17, 30] ?</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><p>1) Chaque étape divise la zone par 2 : 1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1. Il faut <strong>10 étapes</strong> au maximum (2¹⁰ = 1 024 ≥ 1 000). 2) <strong>Non</strong> : le tableau n'est pas trié (3 &gt; 0). 3) <strong>Une seule</strong> : mil = (0 + 4) // 2 = 2 et T[2] = 15.</p><pre class="algo py">n, etapes = 1000, 0
+while n &gt;= 1:
+    n = n // 2
+    etapes += 1
+print(etapes)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">10</pre></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 43</b><strong>Tri par sélection des âges</strong><span class="src">TD5 Ex. 4 en Python</span></div><p>Trier une liste d'âges en ordre croissant avec le tri par sélection, en saisissant les valeurs.</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">n = int(input(&quot;Combien d&#x27;âges ? &quot;))
+T = [int(input(&quot;Âge : &quot;)) for i in range(n)]
+for i in range(n - 1):
+    posmin = i
+    for j in range(i + 1, n):
+        if T[j] &lt; T[posmin]:
+            posmin = j
+    T[i], T[posmin] = T[posmin], T[i]
+print(T)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Combien d&#x27;âges ? <b>4</b>
+Âge : <b>21</b>
+Âge : <b>18</b>
+Âge : <b>35</b>
+Âge : <b>19</b>
+[18, 19, 21, 35]</pre></div></details></div>
+</div>
+</section>
+
+<section id="err">
+<div class="wrap">
+<h2>8 · Erreurs, bibliothèques et syntaxe</h2>
+<p class="intro">Savoir reconnaître une erreur fait gagner beaucoup de temps en TP et à l'examen.</p>
+<div class="grid">
+<div class="card"><strong>Lire un message d'erreur</strong><p>Python indique le <strong>type</strong> d'erreur : c'est ta piste pour la corriger.</p><div class="tw"><table class="t"><tr><td>SyntaxError</td><td>code mal écrit (oubli de <code>:</code>, parenthèse)</td></tr><tr><td>IndentationError</td><td>mauvais décalage du bloc</td></tr><tr><td>NameError</td><td>variable inconnue (faute de frappe)</td></tr><tr><td>TypeError</td><td>mauvais type : <code>"3" + 1</code></td></tr><tr><td>ValueError</td><td>mauvais format : <code>int("abc")</code></td></tr><tr><td>IndexError</td><td>indice hors de la liste</td></tr><tr><td>ZeroDivisionError</td><td>division par 0</td></tr><tr><td>AttributeError</td><td>méthode qui n'existe pas</td></tr><tr><td>ImportError</td><td>module introuvable</td></tr></table></div></div>
+<div class="card"><strong>Exemples d'erreurs</strong><pre class="algo py">print(&quot;3&quot; + 1)</pre><div class="lab">Résultat</div><pre class="out">TypeError: can only concatenate str (not &quot;int&quot;) to str</pre><pre class="algo py">L = [1, 2, 3]
+print(L[5])</pre><div class="lab">Résultat</div><pre class="out">IndexError: list index out of range</pre><pre class="algo py">print(int(&quot;abc&quot;))</pre><div class="lab">Résultat</div><pre class="out">ValueError: invalid literal for int() with base 10: &#x27;abc&#x27;</pre><p>Il existe aussi l'<strong>erreur sémantique</strong> (de logique) : pas de message, mais un résultat faux. Exemple : écrire <code>(a + b) / 2</code> sans parenthèses.</p></div>
+</div><div class="grid">
+<div class="card"><strong>Bibliothèques (modules)</strong><p><strong>Standard</strong> (déjà installées) : math, random, datetime, statistics, os, sys. <strong>Externes</strong>, à installer avec <code>pip install numpy</code> : numpy, pandas, matplotlib, scikit-learn, requests, flask.</p><pre class="algo py">import math
+from math import sqrt, pi
+import random
+print(math.sqrt(16), sqrt(81), round(pi, 4))
+print(math.ceil(2.1), math.floor(2.9))
+random.seed(1)
+print(random.randint(1, 6))      # dé au hasard</pre><div class="lab">Ce qui s'affiche</div><pre class="out">4.0 9.0 3.1416
+3 2
+2</pre></div>
+<div class="card"><strong>Indentation et commentaires</strong><p>En Python, l'<strong>indentation</strong> (4 espaces) délimite les blocs : c'est obligatoire, pas décoratif. Toutes les lignes d'un même bloc ont le même décalage.</p><pre class="algo py"># Ceci est un commentaire (ignoré par Python)
+x = 10   # commentaire en fin de ligne
+&#x27;&#x27;&#x27;
+Commentaire sur
+plusieurs lignes
+&#x27;&#x27;&#x27;
+if x &gt; 5:
+    print(&quot;bloc du if&quot;)      # 4 espaces
+    print(&quot;toujours dans le if&quot;)
+print(&quot;hors du if&quot;)</pre><div class="lab">Ce qui s'affiche</div><pre class="out">bloc du if
+toujours dans le if
+hors du if</pre></div>
+</div>
+<div class="clair"><strong>Python en bref (cours, chapitre 2)</strong>Créé en 1991 par Guido van Rossum. Langage <strong>interprété</strong> (pas compilé), de haut niveau, orienté objet, gratuit, multi-plateforme. On l'utilise avec IDLE, Anaconda (Jupyter), Google Colab ou PyCharm. Python 3 ≠ Python 2 : en Python 3, on écrit <code>print("Bonjour")</code> avec des parenthèses, et <code>6/4</code> donne 1.5.</div>
+</div>
+</section>
+
+<section id="exam" class="alt">
+<div class="wrap">
+<h2>Sujet d'examen : la partie Python corrigée</h2>
+<p class="intro">C'est la meilleure répétition : fais-le en entier sur papier, en écrivant la liste après chaque étape, puis compare.</p>
+<p>Partie Python de l'examen final du 10 février 2026 : <code>Notes = [12, 15, 8, 10, 17, 5, 14, 10, 19, 7, 10]</code>. Réaliser les opérations dans l'ordre et afficher le résultat après chacune.</p>
+<div class="exo"><div class="exh"><b>Exercice 44</b><strong>La partie Python de l'examen 2026</strong><span class="src ex">Examen 2026</span></div><p>1) nombre de notes, min, max, moyenne ; 2) supprimer tous les 10 ; 3) ajouter 20 au début et 0 à la fin ; 4) ajouter 13, 16, 18 une par une ; 5) enregistrer dans x la note retirée en position 4 ; 6) supprimer les indices 2 à 5 inclus ; 7) inverser ; 8) trier en décroissant ; 9) sous_liste des 5 premières ; 10) afficher chaque note avec « validée » (≥ 10) ou « non validée » ; 11) Notes_doublons : chaque note multipliée par 2 (compréhension) ; 12) notes_validees (compréhension).</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">Notes = [12, 15, 8, 10, 17, 5, 14, 10, 19, 7, 10]
+print(len(Notes), min(Notes), max(Notes), sum(Notes) / len(Notes))   # 1
+while 10 in Notes:                                                   # 2
+    Notes.remove(10)
+print(Notes)
+Notes.insert(0, 20); Notes.append(0); print(Notes)                   # 3
+for n in [13, 16, 18]:                                               # 4
+    Notes.append(n)
+print(Notes)
+x = Notes.pop(4); print(&quot;x =&quot;, x, Notes)                             # 5
+del Notes[2:6]; print(Notes)                                         # 6
+Notes.reverse(); print(Notes)                                        # 7
+Notes.sort(reverse=True); print(Notes)                               # 8
+sous_liste = Notes[:5]; print(sous_liste)                            # 9
+for n in Notes:                                                      # 10
+    if n &gt;= 10:
+        print(n, &quot;validée&quot;)
+    else:
+        print(n, &quot;non validée&quot;)
+Notes_doublons = [n * 2 for n in Notes]; print(Notes_doublons)       # 11
+notes_validees = [n for n in Notes if n &gt;= 10]; print(notes_validees)  # 12</pre><div class="lab">Ce qui s'affiche</div><pre class="out">11 5 19 11.545454545454545
+[12, 15, 8, 17, 5, 14, 19, 7]
+[20, 12, 15, 8, 17, 5, 14, 19, 7, 0]
+[20, 12, 15, 8, 17, 5, 14, 19, 7, 0, 13, 16, 18]
+x = 17 [20, 12, 15, 8, 5, 14, 19, 7, 0, 13, 16, 18]
+[20, 12, 19, 7, 0, 13, 16, 18]
+[18, 16, 13, 0, 7, 19, 12, 20]
+[20, 19, 18, 16, 13, 12, 7, 0]
+[20, 19, 18, 16, 13]
+20 validée
+19 validée
+18 validée
+16 validée
+13 validée
+12 validée
+7 non validée
+0 non validée
+[40, 38, 36, 32, 26, 24, 14, 0]
+[20, 19, 18, 16, 13, 12]</pre><p>Q11 : si ton enseignant voulait dire « les notes présentes en double », la réponse serait <code>[n for n in Notes if Notes.count(n) &gt; 1]</code>.</p></div></details></div>
+<div class="exo"><div class="exh"><b>Exercice 45</b><strong>L'hôtel, en Python</strong><span class="src ex">Examen 2023/24 et 2026</span></div><p>Tarif adulte TP par nuit. Réduction pour les moins de 18 ans : −90 % avant 3 ans, −50 % de 3 à 10 ans, −30 % au-delà de 10 ans. Lire le nombre de personnes, TP et l'âge de chacun, puis afficher le tarif total TT. (À l'examen, on le demande en pseudo-code ; le voici en Python pour le tester.)</p><details><summary>Voir la solution (essaie d'abord !)</summary><div><pre class="algo py">N = int(input(&quot;Nombre de personnes : &quot;))
+TP = float(input(&quot;Tarif adulte : &quot;))
+TT = 0
+for i in range(N):
+    age = int(input(&quot;Âge : &quot;))
+    if age &lt; 3:
+        TT = TT + TP * 0.1
+    elif age &lt;= 10:
+        TT = TT + TP * 0.5
+    elif age &lt; 18:
+        TT = TT + TP * 0.7
+    else:
+        TT = TT + TP
+print(&quot;Tarif total par nuit :&quot;, TT)</pre><div class="lab">Ce qui s'affiche (en gras : ce que tape l'utilisateur)</div><pre class="out">Nombre de personnes : <b>5</b>
+Tarif adulte : <b>400</b>
+Âge : <b>40</b>
+Âge : <b>38</b>
+Âge : <b>12</b>
+Âge : <b>5</b>
+Âge : <b>1</b>
+Tarif total par nuit : 1320.0</pre></div></details></div>
+</div>
+</section>
+
+<section id="memo">
+<div class="wrap">
+<h2>Mémo Python sur une page</h2>
+<p class="intro">À relire juste avant l'examen.</p>
+<div class="tw"><table class="t"><tr><th>quoi</th><th>comment</th></tr><tr><td>afficher / lire</td><td><code>print(a, b, sep=" ", end="\n")</code> · <code>x = int(input("msg"))</code></td></tr><tr><td>convertir</td><td><code>int()</code> <code>float()</code> <code>str()</code> <code>bool()</code> · <code>type(x)</code></td></tr><tr><td>calculs</td><td><code>//</code> quotient · <code>%</code> reste · <code>**</code> puissance · <code>round(x, 2)</code> · <code>abs(x)</code></td></tr><tr><td>logique</td><td><code>== != &lt; &lt;= &gt; &gt;=</code> · <code>and or not</code> · <code>in</code></td></tr><tr><td>conditions</td><td><code>if …:</code> / <code>elif …:</code> / <code>else:</code> · <code>match x:</code> / <code>case 1 | 2:</code> / <code>case _:</code></td></tr><tr><td>boucles</td><td><code>for i in range(a, b, pas):</code> (b exclu) · <code>while cond:</code> · <code>break</code> · <code>continue</code></td></tr><tr><td>chaînes</td><td><code>s[i]</code> · <code>s[a:b]</code> · <code>s[::-1]</code> · <code>len</code> · <code>upper lower capitalize title swapcase</code> · <code>ord chr</code></td></tr><tr><td>listes</td><td><code>append insert extend remove pop del sort reverse count index clear copy</code> · <code>len min max sum sorted</code></td></tr><tr><td>compréhension</td><td><code>[expr for x in L if cond]</code></td></tr><tr><td>échange</td><td><code>a, b = b, a</code> · <code>T[i], T[j] = T[j], T[i]</code></td></tr><tr><td>matrice</td><td><code>M[i][j]</code> · deux boucles <code>for</code> imbriquées</td></tr></table></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Fiche d'apprentissage de Python pour Informatique 1 (Algorithmique 1 / Python, S1, tronc commun MI, Faculté des Sciences de Rabat), construite à partir du cours du Pr. O. Ibrihich, des TP1 à TP5, des TD1 à TD5, de la série « Exercices pratiques » et de l'examen de février 2026. Chaque résultat affiché a été obtenu en exécutant le code avec Python 3. Fiche associée : <a href="https://claude.ai/artifact/Etac1b7r1eCGkbxCDqJsMq">« Apprendre l'algorithmique »</a>.</div></footer>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.dispatchEvent(new Event('katex-ready'))"></script>
+</body>
+</html>
